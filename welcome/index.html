@@ -2,9 +2,14 @@
 <!--
   Welcome page, opened once after install (docs/ARCHITECTURE.md §17).
   One page, two blocks: #pin (how to pin the icon) and #usage (how to use it). body[data-mode]
-  only folds #pin: "pin" — both blocks in full; "usage" — #pin is one line "✓ Icon pinned…".
+  only folds #pin: "pin" — both blocks in full; "usage" — #pin is one line "✓ Icon pinned…" and
+  a picture of the toolbar with the icon on it: only there, nobody else has that icon (W21).
   The .when-pin / .when-usage pairs are the texts of each mode. Without JS it stays "pin".
   English is the markup itself (data-i18n="key"); other languages come from strings.js.
+  .try (Daniil, 2026-11-29; EDGE_CASES W21): real links of our own site, so that the icon clicked
+  on this very page lists something. Each opens in a new tab: a click never takes the
+  instructions away. welcome.js points them at the same pages in the language of the texts.
+  Before pinning the icon is inside the puzzle menu, so .try and step 1 have a text per mode.
   Only relative paths: the page must work on the domain, on the local server and from file://.
   data-store-id: the Chrome Web Store ID, filled in after the first upload; empty — no polling
   unless the extension passed its own ID in the link.
@@ -76,14 +81,26 @@
             alt="Chrome's extensions menu showing the puzzle icon (1) and the pin next to Link Extractor (2)"
           />
         </div>
-        <p class="pinned when-usage">
-          <span class="check" aria-hidden="true">✓</span
-          ><span class="pinned-text" data-i18n="pinnedText">Icon pinned to your toolbar</span>
-          <span class="pinned-help"
-            ><span data-i18n="pinnedHelpText">Don't see it?</span>
-            <a href="#pin" data-switch="pin" data-i18n="pinnedHelpLink">Show how to pin it</a></span
-          >
-        </p>
+        <div class="when-usage">
+          <p class="pinned">
+            <span class="check" aria-hidden="true">✓</span
+            ><span class="pinned-text" data-i18n="pinnedText">Icon pinned to your toolbar</span>
+            <span class="pinned-help"
+              ><span data-i18n="pinnedHelpText">Don't see it?</span>
+              <a href="#pin" data-switch="pin" data-i18n="pinnedHelpLink"
+                >Show how to pin it</a
+              ></span
+            >
+          </p>
+          <img
+            class="figure toolbar"
+            src="img/toolbar-icon.svg"
+            width="720"
+            height="120"
+            data-i18n-alt="toolbarAlt"
+            alt="The Link Extractor icon on the Chrome toolbar"
+          />
+        </div>
         <!-- Screen readers: welcome.js puts a short "Icon pinned…" here when #pin folds while the
              page is open. The region is always in the page and empty until then — a region that
              appears from display:none is often not read out at all (R16-13). -->
@@ -95,23 +112,89 @@
           <span class="when-pin" data-i18n="usageNextTitle">How to use it</span
           ><span class="when-usage" data-i18n="usageHowTitle">How to use it</span>
         </h2>
-        <img
-          class="figure toolbar"
-          src="img/toolbar-icon.svg"
-          width="720"
-          height="120"
-          data-i18n-alt="toolbarAlt"
-          alt="The Link Extractor icon on the Chrome toolbar"
-        />
+        <div class="try">
+          <h3 data-i18n="tryTitle">Try it right here</h3>
+          <p class="mode-texts">
+            <span class="when-pin" data-i18n="tryTextPin"
+              >Icon not pinned yet? Click the puzzle icon, then Link Extractor — these links will
+              appear in the side panel:</span
+            >
+            <span class="when-usage" data-i18n="tryText"
+              >Click the Link Extractor icon — these links will appear in the side panel:</span
+            >
+          </p>
+          <ul class="try-links">
+            <li>
+              <a href="../" target="_blank" rel="noopener" data-i18n="tryHome"
+                >Link Extractor home page</a
+              >
+            </li>
+            <li>
+              <a
+                href="../guides/export-links-to-csv/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="tryCsv"
+                >Export links to CSV</a
+              >
+            </li>
+            <li>
+              <a
+                href="../guides/remove-tracking-and-redirects/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="tryTracking"
+                >Remove UTM tags and redirects</a
+              >
+            </li>
+            <li>
+              <a
+                href="../guides/extract-links-from-large-pages/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="tryLarge"
+                >Extract links from a large page</a
+              >
+            </li>
+            <li>
+              <a
+                href="../guides/extract-email-phone-and-file-links/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="tryEmail"
+                >Extract email, phone and file links</a
+              >
+            </li>
+            <li>
+              <a
+                href="../guides/copy-link-text-and-url/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="tryPairs"
+                >Copy link text and URL pairs</a
+              >
+            </li>
+          </ul>
+        </div>
+        <p class="scope" data-i18n="scope">
+          Link Extractor reads the page you have open, or the part you select. It doesn't crawl the
+          whole site.
+        </p>
         <ol class="steps">
           <li class="step">
             <div>
               <h3>
                 <span class="num">1</span><span data-i18n="step1Title">Open the link list</span>
               </h3>
-              <p data-i18n="step1Text">
-                Open any other web page and click the Link Extractor icon. A side panel opens with
-                all the links on the page.
+              <p class="mode-texts">
+                <span class="when-pin" data-i18n="step1TextPin"
+                  >Click the puzzle icon, then Link Extractor, here or on any other web page. A side
+                  panel opens with all the links on the page.</span
+                >
+                <span class="when-usage" data-i18n="step1Text"
+                  >Click the Link Extractor icon here or on any other web page. A side panel opens
+                  with all the links on the page.</span
+                >
               </p>
             </div>
             <picture>

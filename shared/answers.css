@@ -192,6 +192,7 @@ body[data-step='sent'] .given {
 
 /* the reason is in */
 .got {
+  scroll-margin: 16px; /* air above it when the script scrolls to it (count.js, U26) */
   display: flex;
   align-items: flex-start;
   gap: 12px;

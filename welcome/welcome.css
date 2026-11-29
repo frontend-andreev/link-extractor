@@ -59,7 +59,9 @@ body[data-mode="usage"] .when-pin { display: none; }
 .figure { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto; }
 
 /* шаги «как пользоваться»: текст слева, скриншот панели справа */
-.toolbar { margin: 4px auto 36px; }
+.toolbar { margin: 16px auto 0; }
+/* A low window (200 %, a phone on its side): the picture would push "How to use it" off it. */
+@media (max-height: 600px) { .toolbar { display: none; } }
 .steps { list-style: none; padding: 0; display: grid; gap: 0; }
 .step { display: grid; grid-template-columns: 1fr 300px; gap: 36px; align-items: center; padding: 32px 0; border-top: 1px solid var(--line); }
 .step h3 { display: flex; align-items: center; gap: 14px; font-size: 23px; line-height: 1.25; margin-bottom: 10px; }
@@ -93,8 +95,9 @@ body[data-mode="usage"] .when-pin { display: none; }
 .ui-icon { display: inline-block; width: 24px; height: 24px; vertical-align: -6px; }
 
 /* Дополнения разработчика (веха 16, правки теста m16).
-   B16-1: «откройте другую страницу» — шаг 1 блока #usage; с 2026-10-30 он виден и под шагами
-   закрепления, поэтому отдельная строка под картинкой закрепления убрана.
+   B16-1: что нажимать и где — шаг 1 блока #usage; с 2026-10-30 он виден и под шагами
+   закрепления, поэтому отдельная строка под картинкой закрепления убрана. С 2026-11-29 значок
+   можно нажать прямо на этой странице — блок .try в конце файла.
    B16-2: at 320 px the fixed 300 px shot was wider than the card. A plain 1fr track grows to the
    shot's width, so the track gets a zero minimum and the shot shrinks to fit it. The card's
    desktop width (100% − 48 px) with the narrow 12 px margins left it off-centre: 12 px on the
@@ -115,7 +118,8 @@ body[data-mode="usage"] .when-pin { display: none; }
    still pass (checked 2026-10-30, R16-15), no double correction was seen. The price: on a window
    resize the text the reader is on may drift — anchoring would have held it. */
 html, body { overflow-anchor: none; }
-/* Folded #pin: one line, the same card. */
+/* Folded #pin: one line and the toolbar with the icon on it, the same card. The picture folds
+   together with the steps, above #usage, so the scroll correction covers it too (W24). */
 body[data-mode="usage"] .pin-block { padding: 18px 28px; }
 .pinned { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; text-align: center; }
 .pinned .check {
@@ -140,3 +144,24 @@ body[data-mode="usage"] .pin-block { padding: 18px 28px; }
 /* B16-5: the link on the "✓" line never breaks inside (ru at 320 px: «Как его / закрепить»);
    when the line is too narrow, the whole link moves under "Don't see it?". */
 .pinned-help a { white-space: nowrap; }
+
+/* Решение Даниила 2026-11-29 (W21): блок «Попробуйте прямо здесь» — настоящие ссылки нашего
+   сайта, чтобы значок, нажатый на этой странице, показал список, — и строка о том, что
+   расширение читает открытую страницу, а не весь сайт. */
+.try { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; }
+.try h3 { font-size: 20px; line-height: 1.25; margin-bottom: 6px; }
+.try p { color: var(--muted); }
+/* The icon is in the puzzle menu until pinned: a text per mode. Both lie in one grid cell, the
+   other mode's is only invisible, so a fold never changes the height above the reader (W24). */
+.mode-texts { display: grid; }
+.mode-texts > * { grid-area: 1 / 1; }
+body[data-mode="pin"] .mode-texts .when-usage,
+body[data-mode="usage"] .mode-texts .when-pin { display: block; visibility: hidden; }
+.try-links { margin-top: 12px; padding-left: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+.try-links li { color: var(--muted); overflow-wrap: anywhere; }
+.try-links a { color: var(--link); }
+.scope { margin: 16px 0 28px; color: var(--muted); font-size: 15px; text-align: center; }
+@media (max-width: 760px) {
+  .try { padding: 18px 16px; }
+  .try-links { grid-template-columns: minmax(0, 1fr); }
+}

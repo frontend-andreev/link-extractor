@@ -19,8 +19,9 @@
  * anchoring is off (welcome.css), just in case, so that one mechanism decides.
  *
  * A plain script, not a module: modules do not load from file://. No imports from the
- * product — Form Filler copies this folder (with ../shared/count.js) and changes only
- * constants, texts and pictures.
+ * product: a copy for another product takes this folder and ../shared/count.js, changes the
+ * constants, texts and pictures — and needs its own site pages for the ".try" links
+ * (index.html) and its own SITE_FOLDERS.
  * Nothing from the link is ever written into the page; texts go in with textContent.
  *
  * The one request to another server is the install counter (countInstall), sent by the
@@ -35,8 +36,61 @@
   const POLL_FOR_MS = 10 * 60 * 1000;
   const EXTENSION_ID = /^[a-p]{32}$/;
   const LANGUAGE_TAG = /^[a-z]{2,3}([-_][a-z0-9]{1,8})*$/i;
-  /** Languages with texts (strings.js) and pictures (img/<lang>/); others get English. */
-  const LANGUAGES = ['en', 'ru'];
+  /** Languages with texts (strings.js; the same list in ../shared/count.js); others get English. */
+  const LANGUAGES = [
+    'en',
+    'cs',
+    'de',
+    'es',
+    'fr',
+    'it',
+    'ja',
+    'nl',
+    'pl',
+    'pt',
+    'ru',
+    'tr',
+    'uk',
+    'vi',
+    'zh',
+  ];
+  /**
+   * What the texts are written in, where the code of the table does not say it: Brazilian
+   * Portuguese, Simplified Chinese (html lang).
+   * @type {Record<string, string>}
+   */
+  const HTML_LANGS = { pt: 'pt-BR', zh: 'zh-CN' };
+  /** Traditional Chinese: our texts are in Simplified, so these tags get English. */
+  const TRADITIONAL_CHINESE = /^zh\b(?=.*-(hant|tw|hk|mo)\b)(?!.*-hans\b)/;
+  /** Languages with their own pictures (img/<lang>/); the others show the English ones. */
+  const PICTURES = ['en', 'ru'];
+  /**
+   * The panel has no texts in European Portuguese (public/_locales/pt_PT), so it is in English
+   * there: the Brazilian text of the page keeps the English names of buttons and menus. Other
+   * languages without a panel (nl, uk, cs, vi) have the English names in strings.js itself.
+   */
+  const ENGLISH_PANEL = /^pt[-_]pt$/i;
+  const UI_NAMES = ['uiFilters', 'uiCopy', 'uiCsv', 'uiSelection'];
+  /**
+   * The folder of the site with the home page and the guides in a language of the texts
+   * (scripts/site-languages.ts): the code and the folder are not always the same. A language
+   * that is not here has no pages of its own; its links stay on the English ones.
+   * @type {Record<string, string>}
+   */
+  const SITE_FOLDERS = {
+    de: 'de',
+    es: 'es',
+    fr: 'fr',
+    it: 'it',
+    ja: 'ja',
+    nl: 'nl',
+    pl: 'pl',
+    pt: 'pt-br',
+    ru: 'ru',
+    tr: 'tr',
+    uk: 'uk',
+    zh: 'zh-cn',
+  };
 
   /** @typedef {'pin' | 'usage'} Mode */
   /**
@@ -50,13 +104,23 @@
 
   /**
    * `hl` is the extension's UI language (the one its panel speaks); without a usable one —
-   * the browser's language; a language without texts — English.
+   * the browser's language.
    * @param {string | null} hl
    * @param {string | undefined} browserLanguage
    */
-  function pickLanguage(hl, browserLanguage) {
-    const tag = hl !== null && LANGUAGE_TAG.test(hl) ? hl : browserLanguage || '';
-    const primary = tag.toLowerCase().split(/[-_]/)[0] || '';
+  function languageTag(hl, browserLanguage) {
+    return hl !== null && LANGUAGE_TAG.test(hl) ? hl : browserLanguage || '';
+  }
+
+  /**
+   * The texts for a tag: by its first part, whatever the region (es-419, pt-PT), except
+   * Traditional Chinese; a language without texts — English. The same in ../shared/count.js.
+   * @param {string} languageTag
+   */
+  function pickLanguage(languageTag) {
+    const tag = languageTag.toLowerCase().replaceAll('_', '-');
+    if (TRADITIONAL_CHINESE.test(tag)) return 'en';
+    const primary = tag.split('-')[0] || '';
     return LANGUAGES.includes(primary) ? primary : 'en';
   }
 
@@ -106,28 +170,41 @@
   }
 
   /**
-   * English is the markup itself; another language replaces texts, alts and pictures.
+   * English is the markup itself; another language replaces texts, alts, pictures and the
+   * links to our own site (".try": ../guides/… -> ../ru/guides/…, W21), if it has pages in
+   * that language. Pictures stay English where there are none (their alts name no buttons).
    * @param {string} language
+   * @param {boolean} englishPanel the panel is in English: so are the names of its buttons
    */
-  function applyLanguage(language) {
+  function applyLanguage(language, englishPanel) {
     if (language === 'en') return;
     const strings = stringsFor(language);
     if (!strings) return; // no table — the page stays English as a whole, not half-translated
-    document.documentElement.lang = language;
+    document.documentElement.lang = HTML_LANGS[language] || language;
     for (const element of document.querySelectorAll('[data-i18n]')) {
-      const text = strings[element.getAttribute('data-i18n') || ''];
+      const key = element.getAttribute('data-i18n') || '';
+      if (englishPanel && UI_NAMES.includes(key)) continue;
+      const text = strings[key];
       if (typeof text === 'string') element.textContent = text;
     }
     for (const element of document.querySelectorAll('[data-i18n-alt]')) {
       const text = strings[element.getAttribute('data-i18n-alt') || ''];
       if (typeof text === 'string') element.setAttribute('alt', text);
     }
-    const prefix = 'img/' + language + '/';
-    for (const element of document.querySelectorAll('img[src^="img/en/"]')) {
-      element.setAttribute('src', prefix + (element.getAttribute('src') || '').slice(7));
+    if (PICTURES.includes(language)) {
+      const prefix = 'img/' + language + '/';
+      for (const element of document.querySelectorAll('img[src^="img/en/"]')) {
+        element.setAttribute('src', prefix + (element.getAttribute('src') || '').slice(7));
+      }
+      for (const element of document.querySelectorAll('source[srcset^="img/en/"]')) {
+        element.setAttribute('srcset', prefix + (element.getAttribute('srcset') || '').slice(7));
+      }
     }
-    for (const element of document.querySelectorAll('source[srcset^="img/en/"]')) {
-      element.setAttribute('srcset', prefix + (element.getAttribute('srcset') || '').slice(7));
+    const folder = SITE_FOLDERS[language];
+    if (!folder) return;
+    for (const element of document.querySelectorAll('.try-links a[href^="../"]')) {
+      const page = (element.getAttribute('href') || '').slice(3);
+      element.setAttribute('href', '../' + folder + '/' + page);
     }
   }
 
@@ -308,7 +385,8 @@
     site.sendOnce('installCounted', 'extension_installed', properties);
   }
 
-  applyLanguage(pickLanguage(params.get('hl'), navigator.language));
+  const uiTag = languageTag(params.get('hl'), navigator.language);
+  applyLanguage(pickLanguage(uiTag), ENGLISH_PANEL.test(uiTag));
 
   // #pin is the user's own choice, kept across a reload. #usage is only an anchor: the
   // browser scrolls to the block, the mode is decided as usual.

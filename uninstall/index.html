@@ -6,7 +6,7 @@
   body[data-step]: "ask" — the reason buttons; "got" — the reason is in, an optional comment;
   "sent" — thanks. Without JS it stays "ask". The card is shared with /feedback/
   (site/shared/count.js, site/shared/answers.css).
-  English is the markup itself (data-i18n="key"); Russian comes from strings.js.
+  English is the markup itself (data-i18n="key"); other languages come from strings.js.
   Only relative paths: the page must work on the domain, on the local server and from file://.
   data-posthog-key / data-posthog-host: the same PostHog project as the welcome page; CSP
   connect-src allows that host alone. Events go out only on https://link-extractor.com and
@@ -63,6 +63,18 @@
           </button>
           <button type="button" class="reason" data-reason="one_time">
             <span data-i18n="reasonOneTime">Only needed it once</span
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+          <button type="button" class="reason" data-reason="expected_other">
+            <span data-i18n="reasonExpectedOther">It’s not what I expected</span
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+          <button type="button" class="reason" data-reason="not_working">
+            <span data-i18n="reasonNotWorking">It doesn’t work</span
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+          <button type="button" class="reason" data-reason="not_my_language">
+            <span data-i18n="reasonNotMyLanguage">Not in my language</span
             ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
           </button>
           <button type="button" class="reason" data-reason="other">

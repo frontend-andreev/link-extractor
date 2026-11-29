@@ -4,7 +4,8 @@
  * the extension is removed: `/uninstall/?v=<version>&hl=<UI language>&utm_source=extension
  * &utm_medium=uninstall` (src/welcome/logic.ts, uninstallUrl).
  *
- * - Language: `hl` — Russian for ru, English otherwise (the browser's language without hl).
+ * - Language: `hl` — one of the languages of strings.js, English otherwise (the browser's
+ *   language without hl).
  * - "extension_uninstalled {version, chrome_language}" — only when the extension opened the
  *   page (utm_medium=uninstall and a version-shaped v), once per tab. A visitor from a search
  *   or a forwarded link gets the same page without it, and may still answer (U3).

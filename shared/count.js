@@ -55,8 +55,35 @@
   const ID_KEY = 'le_id';
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const LANGUAGE_TAG = /^[a-z]{2,3}([-_][a-z0-9]{1,8})*$/i;
-  /** Languages with texts (the page's strings.js); others get English. */
-  const LANGUAGES = ['en', 'ru'];
+  /**
+   * Languages with texts (the same list in ../welcome/welcome.js); others get English. A page
+   * whose strings.js has only some of them (/feedback/: ru) stays English in the rest.
+   */
+  const LANGUAGES = [
+    'en',
+    'cs',
+    'de',
+    'es',
+    'fr',
+    'it',
+    'ja',
+    'nl',
+    'pl',
+    'pt',
+    'ru',
+    'tr',
+    'uk',
+    'vi',
+    'zh',
+  ];
+  /**
+   * What the texts are written in, where the code of the table does not say it: Brazilian
+   * Portuguese, Simplified Chinese (html lang).
+   * @type {Record<string, string>}
+   */
+  const HTML_LANGS = { pt: 'pt-BR', zh: 'zh-CN' };
+  /** Traditional Chinese: our texts are in Simplified, so these tags get English. */
+  const TRADITIONAL_CHINESE = /^zh\b(?=.*-(hant|tw|hk|mo)\b)(?!.*-hans\b)/;
   /** The comment field's limit (also its maxlength). */
   const MAX_TEXT = 2000;
 
@@ -139,14 +166,16 @@
   }
 
   /**
-   * `hl` (the extension's UI language); without a usable one — the browser's language; a
-   * language without texts — English.
+   * `hl` (the extension's UI language); without a usable one — the browser's language. The
+   * texts go by the first part of the tag, whatever the region (es-419, pt-PT), except
+   * Traditional Chinese; a language without texts — English. The same in ../welcome/welcome.js.
    * @param {string | null} hl
    * @param {string | undefined} browserLanguage
    */
   function pickLanguage(hl, browserLanguage) {
-    const tag = languageTag(hl) || browserLanguage || '';
-    const primary = tag.toLowerCase().split(/[-_]/)[0] || '';
+    const tag = (languageTag(hl) || browserLanguage || '').toLowerCase().replaceAll('_', '-');
+    if (TRADITIONAL_CHINESE.test(tag)) return 'en';
+    const primary = tag.split('-')[0] || '';
     return LANGUAGES.includes(primary) ? primary : 'en';
   }
 
@@ -161,7 +190,7 @@
       const strings = /** @type {Record<string, unknown>} */ (table)[language];
       if (typeof strings === 'object' && strings !== null) {
         const texts = /** @type {Record<string, unknown>} */ (strings);
-        document.documentElement.lang = language;
+        document.documentElement.lang = HTML_LANGS[language] || language;
         for (const element of document.querySelectorAll('[data-i18n]')) {
           const text = texts[element.getAttribute('data-i18n') || ''];
           if (typeof text === 'string') element.textContent = text;
@@ -190,6 +219,7 @@
     const sendButton = document.querySelector('[data-send]');
     const chosen = document.querySelector('[data-chosen]');
     const gotTitle = document.querySelector('[data-got-title]');
+    const got = gotTitle ? gotTitle.closest('.got') : null;
     const sent = document.querySelector('[data-sent]');
     if (!(field instanceof HTMLTextAreaElement) || !(sendButton instanceof HTMLButtonElement)) {
       return;
@@ -217,9 +247,15 @@
         const label = button.querySelector('[data-i18n]');
         if (chosen) chosen.textContent = label ? label.textContent : button.textContent;
         showStep('got');
-        // "Something else" says nothing by itself: straight to the field.
-        if (reason === 'other') field.focus();
-        else if (gotTitle instanceof HTMLElement) gotTitle.focus();
+        // "Something else" says nothing by itself: straight to the field. It is the last reason,
+        // so the page is scrolled down to it and the focus alone would leave the answer above the
+        // screen (U26): scroll to the field, then to the answer, which wins when both do not fit.
+        // At once, no animation, so nothing to reduce for prefers-reduced-motion.
+        if (reason === 'other') {
+          field.focus({ preventScroll: true });
+          field.scrollIntoView({ block: 'nearest' });
+          if (got) got.scrollIntoView({ block: 'nearest' });
+        } else if (gotTitle instanceof HTMLElement) gotTitle.focus();
       });
     }
 
