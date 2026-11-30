@@ -24,7 +24,7 @@ An online extractor loads the page from its own server. It cannot see links that
 
 ## Privacy
 
-The list is built in your browser and your links are never sent anywhere. There is no account, and Chrome shows no access warning when you install it. Our website counts installs, low ratings and removals: see the privacy policy at link-extractor.com/privacy/.
+The list is built in your browser and your links are never sent anywhere. There is no account, and Chrome shows no access warning when you install it. Our website counts installs, low ratings and removals, and visits and clicks on the home page and the guides: see the privacy policy at link-extractor.com/privacy/.
 
 ## Links
 

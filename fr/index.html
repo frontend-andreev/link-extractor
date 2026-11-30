@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -70,8 +70,14 @@
         }
       }
     </script>
+    <!-- counter -->
+    <script src="../shared/visit.js" defer></script>
+    <!-- /counter -->
   </head>
-  <body>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
     <header class="hero">
       <img src="../welcome/img/icon-128.png" width="64" height="64" alt="" />
       <h1>Link Extractor</h1>
@@ -81,6 +87,7 @@
       </p>
       <a
         class="cta"
+        data-place="hero"
         href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=home"
         >Ajouter à Chrome — gratuit</a
       >
@@ -325,8 +332,8 @@
           liste est construite dans votre navigateur et l'extension ne fait aucune requête réseau :
           vos liens vont uniquement dans votre presse-papiers ou dans un fichier que vous
           téléchargez. Notre site compte les installations, les notes basses et les suppressions de
-          l'extension ; la <a href="../privacy/">politique de confidentialité</a> dit précisément
-          quoi.
+          l'extension, ainsi que les visites et les clics sur la page d'accueil et dans les guides ;
+          la <a href="../privacy/">politique de confidentialité</a> dit précisément quoi.
         </p>
 
         <h3>Qu'est-ce qu'elle ne fait pas ?</h3>
@@ -343,6 +350,7 @@
       <p class="again">
         <a
           class="cta"
+          data-place="bottom"
           href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=home"
           >Ajouter à Chrome — gratuit</a
         >

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,13 +48,20 @@
       content="https://link-extractor.com/nl/guides/copy-link-text-and-url/"
     />
     <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
   </head>
-  <body>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
     <header class="hero guide-hero">
       <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
       <h1>Linktekst en URL als paren kopiëren naar Excel, in paginavolgorde</h1>
       <a
         class="cta"
+        data-place="guide_top"
         href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
         >Toevoegen aan Chrome — gratis</a
       >
