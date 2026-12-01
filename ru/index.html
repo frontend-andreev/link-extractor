@@ -53,25 +53,45 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- jsonld -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Link Extractor",
-        "applicationCategory": "BrowserApplication",
-        "operatingSystem": "Google Chrome",
-        "url": "https://link-extractor.com/",
-        "installUrl": "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg",
-        "description": "Расширение для Chrome со списком всех ссылок открытой страницы — полные адреса с текстом ссылки, в порядке страницы, без дублей. Список можно отфильтровать, скопировать или выгрузить в CSV для Excel. Работает внутри браузера и никуда не отправляет ссылки.",
-        "screenshot": "https://link-extractor.com/shared/readme-screenshot.png",
-        "isAccessibleForFree": true,
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://link-extractor.com/#app",
+            "name": "Link Extractor",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Google Chrome",
+            "url": "https://link-extractor.com/ru/",
+            "installUrl": "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg",
+            "description": "Расширение для Chrome со списком всех ссылок открытой страницы — полные адреса с текстом ссылки, в порядке страницы, без дублей. Список можно отфильтровать, скопировать или выгрузить в CSV для Excel. Работает внутри браузера и никуда не отправляет ссылки.",
+            "screenshot": "https://link-extractor.com/shared/readme-screenshot.png",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
       }
     </script>
+    <!-- /jsonld -->
     <!-- counter -->
     <script src="../shared/visit.js" defer></script>
     <!-- /counter -->

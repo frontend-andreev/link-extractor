@@ -53,25 +53,45 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- jsonld -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Link Extractor",
-        "applicationCategory": "BrowserApplication",
-        "operatingSystem": "Google Chrome",
-        "url": "https://link-extractor.com/",
-        "installUrl": "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg",
-        "description": "Een Chrome-extensie die alle links van de geopende pagina toont — volledige URL's met linktekst, in paginavolgorde, zonder duplicaten — en waarmee je ze kunt filteren, kopiëren of exporteren naar CSV voor Excel. Hij werkt in de browser en stuurt geen links ergens naartoe.",
-        "screenshot": "https://link-extractor.com/shared/readme-screenshot.png",
-        "isAccessibleForFree": true,
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://link-extractor.com/#app",
+            "name": "Link Extractor",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Google Chrome",
+            "url": "https://link-extractor.com/nl/",
+            "installUrl": "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg",
+            "description": "Een Chrome-extensie die alle links van de geopende pagina toont — volledige URL's met linktekst, in paginavolgorde, zonder duplicaten — en waarmee je ze kunt filteren, kopiëren of exporteren naar CSV voor Excel. Hij werkt in de browser en stuurt geen links ergens naartoe.",
+            "screenshot": "https://link-extractor.com/shared/readme-screenshot.png",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
       }
     </script>
+    <!-- /jsonld -->
     <!-- counter -->
     <script src="../shared/visit.js" defer></script>
     <!-- /counter -->

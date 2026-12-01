@@ -50,25 +50,45 @@
     <meta property="og:image:alt" content="Link Extractor 侧边栏，列出一篇维基百科文章中的链接" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- jsonld -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Link Extractor",
-        "applicationCategory": "BrowserApplication",
-        "operatingSystem": "Google Chrome",
-        "url": "https://link-extractor.com/",
-        "installUrl": "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg",
-        "description": "一款 Chrome 扩展，列出当前网页上的所有链接——完整网址加链接文字，按页面顺序排列，已去重——还能过滤、复制，或导出供 Excel 使用的 CSV。它在浏览器内运行，不会把任何链接发送出去。",
-        "screenshot": "https://link-extractor.com/shared/readme-screenshot.png",
-        "isAccessibleForFree": true,
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://link-extractor.com/#app",
+            "name": "Link Extractor",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Google Chrome",
+            "url": "https://link-extractor.com/zh-cn/",
+            "installUrl": "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg",
+            "description": "一款 Chrome 扩展，列出当前网页上的所有链接——完整网址加链接文字，按页面顺序排列，已去重——还能过滤、复制，或导出供 Excel 使用的 CSV。它在浏览器内运行，不会把任何链接发送出去。",
+            "screenshot": "https://link-extractor.com/shared/readme-screenshot.png",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
       }
     </script>
+    <!-- /jsonld -->
     <!-- counter -->
     <script src="../shared/visit.js" defer></script>
     <!-- /counter -->
