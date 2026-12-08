@@ -28,7 +28,7 @@
       <header class="hero">
         <img src="../welcome/img/icon-128.png" width="56" height="56" alt="" />
         <h1>Privacy Policy — Link Extractor</h1>
-        <p><em>Last updated: November 30, 2026</em></p>
+        <p><em>Last updated: December 8, 2026</em></p>
       </header>
 
       <article class="card">
@@ -44,7 +44,12 @@
             The links you extract never leave your browser. They go only where you send them
             yourself: your clipboard or a file you download.
           </li>
-          <li>The extension has no analytics, no tracking and no ads.</li>
+          <li>
+            The extension does not track you, shows no ads and sends nothing while you use it. It
+            keeps three yes/no marks on your computer (whether you have opened its panel, seen links
+            in it, and copied them or started saving them to a file); they leave it only when you
+            remove the extension, in the address of our uninstall page.
+          </li>
           <li>
             Our website, link-extractor.com, counts the install, a 1–3 star rating and the removal
             of the extension, with the answers you choose to give there. Each of these events
@@ -121,6 +126,13 @@
             The number of stars is not stored;
           </li>
           <li>
+            three yes/no marks: whether you have ever opened its side panel, whether the panel has
+            ever shown a list with at least one link, and whether you have ever copied links or
+            started saving them to a file. Once a mark is "yes", it stays "yes". They hold no links,
+            addresses, sites, numbers, dates or IDs, and they are sent nowhere except in the address
+            of the uninstall page (see "Our website" below);
+          </li>
+          <li>
             for a moment, while the side panel opens: which tab to read and whether to read the
             whole page or the selection. Chrome deletes this when the browser closes.
           </li>
@@ -165,9 +177,10 @@
           <li>
             <strong>Uninstall page</strong>, which Chrome opens when you remove the extension:
             <strong>https://link-extractor.com/uninstall/</strong>. The address includes the
-            extension's version, your Chrome interface language and two fixed labels that show the
-            extension opened the page (<code>utm_source=extension</code>,
-            <code>utm_medium=uninstall</code>).
+            extension's version, your Chrome interface language, the three yes/no marks described in
+            "What is stored on your device" (<code>opened</code>, <code>listed</code>,
+            <code>copied</code>, each 0 or 1) and two fixed labels that show the extension opened
+            the page (<code>utm_source=extension</code>, <code>utm_medium=uninstall</code>).
           </li>
         </ul>
 
@@ -186,16 +199,19 @@
             the "What went wrong?" page: "feedback opened", with the stars, where you gave them, the
             version and the language;
           </li>
-          <li>the uninstall page: "extension uninstalled", with the version and the language.</li>
+          <li>
+            the uninstall page: "extension uninstalled", with the version, the language and the
+            three yes/no marks.
+          </li>
         </ul>
         <p>
           On the "What went wrong?" and uninstall pages you can also answer why. A click on a reason
           sends that reason (one of those on the page: six on "What went wrong?", nine on the
-          uninstall page), with the stars or the version; if you write a comment and press "Send",
-          the page sends your text (at most 2,000 characters) with your reason and the same stars or
-          version. Each answer also carries a random number for that one visit of the page, so that
-          a changed answer replaces the earlier one. No answer is sent until you click; please do
-          not write personal data in the comment.
+          uninstall page), with the stars, or the version and the three yes/no marks; if you write a
+          comment and press "Send", the page sends your text (at most 2,000 characters) with your
+          reason and the same stars, or version and marks. Each answer also carries a random number
+          for that one visit of the page, so that a changed answer replaces the earlier one. No
+          answer is sent until you click; please do not write personal data in the comment.
         </p>
         <p>
           Every event from these three pages also carries the site's name (link-extractor.com), so
@@ -218,6 +234,13 @@
           it; then the next event gets a new one and is no longer linked to the earlier ones.
           Besides this ID, the pages store only a mark in the tab's session storage, so that
           reloading a page does not count it twice. They set no cookies.
+        </p>
+        <p>
+          One more mark is only for us. A link of our own that ends in <code>?team=1</code> stores
+          "le-team" in the website's local storage of the browser that opened it, so that our own
+          installs, removals and checks are labelled and can be left out of the counts;
+          <code>?team=0</code> removes it. While it is there, every event from that browser says so.
+          Unless you open such a link, the website does not store it in your browser.
         </p>
 
         <h3>What the home page and the guides count</h3>
@@ -245,12 +268,13 @@
           name from a fixed list, the page and its language.
         </p>
         <p>
-          This counter gives you no lasting ID. It stores nothing in your browser, reads nothing
-          stored there and sets no cookies. Its events carry a random number that is made anew each
-          time a page loads and kept only in memory; it joins the events of that one page view and
-          nothing else. The counter does not use the random ID described above and is not linked to
-          the extension or its installs. It sends nothing if Do Not Track or Global Privacy Control
-          is on in your browser.
+          This counter gives you no lasting ID. It stores nothing in your browser (except the team
+          mark above, and only from a <code>?team=</code> link) and sets no cookies; the one thing
+          it reads there is whether that mark is set. Its events carry a random number that is made
+          anew each time a page loads and kept only in memory; it joins the events of that one page
+          view and nothing else. The counter does not use the random ID described above and is not
+          linked to the extension or its installs. It sends nothing if Do Not Track or Global
+          Privacy Control is on in your browser.
         </p>
 
         <h3>Where the data goes</h3>
@@ -266,8 +290,9 @@
           >).
         </p>
         <p>
-          The extension itself still sends nothing: it only tells Chrome which page to open, and the
-          links you extract never leave your browser.
+          The extension itself still sends nothing: it only tells Chrome which page to open, with
+          the three yes/no marks in the address of the uninstall page, and the links you extract
+          never leave your browser.
         </p>
 
         <h2>Payments</h2>

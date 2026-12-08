@@ -11,6 +11,10 @@
  *   or a forwarded link gets the same page without it, and may still answer (U3).
  * - The answers: "uninstall_reason {reason, answer_id, version}" on a click,
  *   "uninstall_comment {reason, text, answer_id, version}" on "Send" (site/shared/count.js).
+ * - Since 2026-12-08 the extension adds `opened=0|1&listed=0|1&copied=0|1`: the panel was
+ *   opened, showed a list, something was copied or saved (src/core/usage-flags.ts). Each that
+ *   is exactly 0 or 1 goes into all three events as a boolean; anything else is left out
+ *   (EDGE_CASES U33). An older version sends none: then none are in the events.
  */
 (function () {
   'use strict';
@@ -28,9 +32,15 @@
 
   const v = params.get('v');
   const version = v !== null && VERSION.test(v) ? v : null;
+  /** @type {Record<string, boolean>} */
+  const usage = {};
+  for (const name of ['opened', 'listed', 'copied']) {
+    const value = params.get(name);
+    if (value === '0' || value === '1') usage[name] = value === '1';
+  }
   if (params.get('utm_medium') === 'uninstall' && version !== null) {
     /** @type {Record<string, unknown>} */
-    const properties = { version };
+    const properties = { version, ...usage };
     const language = site.languageTag(params.get('hl'));
     if (language !== null) properties.chrome_language = language;
     site.sendOnce('uninstallCounted', 'extension_uninstalled', properties);
@@ -39,6 +49,6 @@
   site.setupAnswers({
     reasonEvent: 'uninstall_reason',
     commentEvent: 'uninstall_comment',
-    properties: { version },
+    properties: { version, ...usage },
   });
 })();

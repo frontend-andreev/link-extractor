@@ -2,9 +2,10 @@
 /**
  * The visit counter of the home page and the guides, in every language (Daniil, 2026-11-30;
  * EDGE_CASES "Счётчик посещений сайта"). Another one than count.js of /welcome/, /uninstall/ and
- * /feedback/: it keeps no ID. Nothing is stored in the browser or read from its storage — no
- * localStorage, sessionStorage, cookies or le_id. distinct_id is a random UUID in memory, a new
- * one on every page load, so two pages of one person cannot be joined.
+ * /feedback/: it keeps no ID. Nothing is stored in the browser — no localStorage,
+ * sessionStorage, cookies or le_id — and the one thing read is the team's mark ('le-team',
+ * teamMark: written only by a `?team=1` link of the owner, 2026-12-08). distinct_id is a random
+ * UUID in memory, a new one on every page load, so two pages of one person cannot be joined.
  *
  * One fetch with keepalive per event to PostHog's capture endpoint; its answer is not awaited and
  * errors are swallowed, so nothing on the page waits for it or depends on it. Silent unless all
@@ -23,6 +24,7 @@
  *                  "return" — the page was reloaded or come back to: its source is counted already
  *   utm_source, utm_medium, utm_campaign   from the address, if plain (UTM_VALUE) and not a "return";
  *                  else left out
+ *   team           true, only while the team's mark is set (teamMark); else left out
  * Events and what each adds:
  *   site_pageview     nothing; once per load, when the page is first seen: not while prerendered
  *                     or in a background tab, not again after back/forward (bfcache)
@@ -80,6 +82,48 @@
   });
   /** Phones whose name ends in "bot"; their browser is for people. */
   const PHONES = /cubot/gi;
+
+  // team mark: begin
+  /**
+   * The team's own visits (owner's decision 2026-12-08, EDGE_CASES U34): `?team=1` on a page
+   * of the site marks this browser, `?team=0` takes the mark away, and the parameter leaves
+   * the address before anything is counted. While the mark is there, every event says
+   * `team: true`, so the owner's own installs, removals and checks can be left out of the
+   * counts. Without `?team=1` nothing is written; the mark is only read. The same block is in
+   * count.js and visit.js (tests/unit/welcome-site.test.ts keeps them equal): a page loads
+   * one or the other.
+   * @returns {boolean}
+   */
+  function teamMark() {
+    const key = 'le-team';
+    const query = new URLSearchParams(location.search);
+    const asked = query.get('team');
+    if (asked !== null) {
+      try {
+        if (asked === '1') localStorage.setItem(key, '1');
+        else if (asked === '0') localStorage.removeItem(key);
+      } catch {
+        // storage closed: no mark, the page works as before
+      }
+      query.delete('team');
+      const rest = query.toString();
+      try {
+        const path = location.pathname + (rest ? '?' + rest : '') + location.hash;
+        history.replaceState(history.state, '', path);
+      } catch {
+        // a page opened from a file may refuse; the mark holds anyway
+      }
+    }
+    try {
+      return localStorage.getItem(key) === '1';
+    } catch {
+      return false;
+    }
+  }
+  // team mark: end
+
+  /** Read once, before anything is counted; `?team=` leaves the address here. */
+  const team = teamMark();
 
   /** Counting is never a reason for the page to fail. @param {() => void} count */
   function quietly(count) {
@@ -173,7 +217,12 @@
         api_key: target.key,
         event,
         distinct_id: id,
-        properties: { ...page, ...own, $process_person_profile: false },
+        properties: {
+          ...page,
+          ...own,
+          ...(team ? { team: true } : {}),
+          $process_person_profile: false,
+        },
       });
       // eslint-disable-next-line no-restricted-globals -- the visit counter, its one request
       fetch(target.host + '/i/v0/e/', {

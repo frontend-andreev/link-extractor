@@ -15,6 +15,7 @@
  *   (the bug of 2026-11-02: tests sent 20 false events). Page tests of the counter set it to
  *   false on purpose.
  * Errors are swallowed: whatever goes wrong, the page works as before.
+ * With the team's mark (teamMark, `?team=1`), every event also says `team: true`.
  *
  * The answer card (setupAnswers): body[data-step] is "ask" (reason buttons), "got" (the reason
  * is in, an optional comment) or "sent" (thanks). A click on a reason is the answer: it is
@@ -87,6 +88,48 @@
   /** The comment field's limit (also its maxlength). */
   const MAX_TEXT = 2000;
 
+  // team mark: begin
+  /**
+   * The team's own visits (owner's decision 2026-12-08, EDGE_CASES U34): `?team=1` on a page
+   * of the site marks this browser, `?team=0` takes the mark away, and the parameter leaves
+   * the address before anything is counted. While the mark is there, every event says
+   * `team: true`, so the owner's own installs, removals and checks can be left out of the
+   * counts. Without `?team=1` nothing is written; the mark is only read. The same block is in
+   * count.js and visit.js (tests/unit/welcome-site.test.ts keeps them equal): a page loads
+   * one or the other.
+   * @returns {boolean}
+   */
+  function teamMark() {
+    const key = 'le-team';
+    const query = new URLSearchParams(location.search);
+    const asked = query.get('team');
+    if (asked !== null) {
+      try {
+        if (asked === '1') localStorage.setItem(key, '1');
+        else if (asked === '0') localStorage.removeItem(key);
+      } catch {
+        // storage closed: no mark, the page works as before
+      }
+      query.delete('team');
+      const rest = query.toString();
+      try {
+        const path = location.pathname + (rest ? '?' + rest : '') + location.hash;
+        history.replaceState(history.state, '', path);
+      } catch {
+        // a page opened from a file may refuse; the mark holds anyway
+      }
+    }
+    try {
+      return localStorage.getItem(key) === '1';
+    } catch {
+      return false;
+    }
+  }
+  // team mark: end
+
+  /** Read once, before the page's own script sends anything. */
+  const team = teamMark();
+
   /**
    * The browser's random ID on this site (pseudonymous, not anonymous: docs/PRIVACY.md).
    * Missing or not a UUID — a new one, saved. Storage closed — a new one on every call: the
@@ -127,7 +170,12 @@
         api_key: target.key,
         event,
         distinct_id: anonId(),
-        properties: { ...properties, $process_person_profile: false, $host: location.host },
+        properties: {
+          ...properties,
+          ...(team ? { team: true } : {}),
+          $process_person_profile: false,
+          $host: location.host,
+        },
       });
       // eslint-disable-next-line no-restricted-globals -- the site's counter, its one request
       fetch(target.host + '/i/v0/e/', {
