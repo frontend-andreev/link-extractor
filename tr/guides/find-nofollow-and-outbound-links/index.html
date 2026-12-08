@@ -1,0 +1,329 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/find-nofollow-and-outbound-links/tr.md:
+  edit that file and run `npm run site:guide -- find-nofollow-and-outbound-links`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bir sayfadaki nofollow ve dış linkleri kontrol etme — Link Extractor</title>
+    <meta
+      name="description"
+      content="Bir sayfadaki nofollow, sponsored, ugc ve dofollow linkleri bulun, dış linkleri listeleyin, backlink'inizi kontrol edin ve hepsini CSV'ye aktarın."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/find-nofollow-and-outbound-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/find-nofollow-and-outbound-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Bir sayfadaki nofollow ve dış linkleri kontrol etme" />
+    <meta
+      property="og:description"
+      content="Herhangi bir sayfanın nofollow, sponsored, ugc ve dofollow linkleri tek listede, yalnızca dış linkler, Excel için rel sütunuyla."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/find-nofollow-and-outbound-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Bir sayfadaki nofollow, sponsored ve dış linkler nasıl bulunur",
+            "description": "Bir sayfadaki nofollow, sponsored, ugc ve dofollow linkleri bulun, dış linkleri listeleyin, backlink'inizi kontrol edin ve hepsini CSV'ye aktarın.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/find-nofollow-and-outbound-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/find-nofollow-and-outbound-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Bir sayfadaki nofollow, sponsored ve dış linkler nasıl bulunur",
+                "item": "https://link-extractor.com/tr/guides/find-nofollow-and-outbound-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>Bir sayfadaki nofollow, sponsored ve dış linkler nasıl bulunur</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> sayfayı açın, Link Extractor simgesine tıklayın ve
+          <b>Filtreler ve ayarlar</b> bölümünü açın. <b>Hedef</b> altında <b>Dış</b> seçeneğini
+          seçin, <b>SEO öznitelikleri (rel)</b> altında <b>nofollow</b>, <b>sponsored</b>,
+          <b>ugc</b> veya <b>dofollow</b> işaretleyin. <b>N bağlantıyı göster</b> düğmesine,
+          ardından <b>URL'leri kopyala</b> ya da <b>CSV'yi indir</b> düğmesine tıklayın: dosyada
+          <code>rel</code> ve <code>scope</code> sütunları vardır.
+        </p>
+        <p>
+          Nofollow bir link, diğer linklerden farklı görünmez: fark koddadır, linkin
+          <code>rel</code> özniteliğindedir. Google üç değer okur: <code>nofollow</code>, ücretli ve
+          reklam linkleri için <code>sponsored</code>, kullanıcıların yorumlarda ve forumlarda
+          bıraktığı linkler için <code>ugc</code>. Bunların hiçbiri olmayan linke SEO'cular dofollow
+          der; HTML'de böyle bir öznitelik yoktur, bu bir jargondur. Google 2019'dan beri üçünü de
+          kesin kural olarak değil, ipucu olarak değerlendiriyor. Yani asıl soru, sitenin anlaşmaya
+          uyup uymadığıdır. Tipik bir durum: bir tanıtım yazısı için ödeme yaptınız ve linkiniz
+          <code>rel="nofollow sponsored"</code> ile yayınlandı. Kontrol etmezseniz bunu aylar sonra
+          fark edersiniz. Aşağıda bu tür linkleri tek bir sayfadan bir dakikada ve kod yazmadan
+          nasıl listeleyeceğinizi anlatıyoruz.
+        </p>
+
+        <h2>Nofollow linkler nasıl kontrol edilir: bilinen yollar</h2>
+        <p>
+          <b>DevTools.</b> Linke sağ tıklayıp "İncele"yi seçin: <code>rel</code> hemen kodda
+          görünür. Tek bir link için bundan hızlısı yok. Sayfadaki tüm nofollow linkler için Konsolu
+          açın (Ctrl+Shift+J, Mac'te Cmd+Option+J), bu satırı yapıştırın ve Enter'a basın. İlk
+          seferde Chrome sizden <code>allow pasting</code> yazmanızı isteyebilir.
+        </p>
+        <pre><code>$$('a[rel~="nofollow" i]').map(a =&gt; a.href)</code></pre>
+        <p>
+          <code>i</code>, <code>rel="NoFollow"</code> yazımını da yakalar; <code>$$</code> yalnızca
+          DevTools konsolunda çalışır. Sonuçta iç ve dış linkler karışıktır, link metni yoktur ve
+          liste konsolda kalır.
+        </p>
+        <p>
+          <b>Linkleri vurgulayan uzantılar.</b> MozBar gibi SEO araç çubukları nofollow linkleri
+          renkli çerçeveyle gösterir. Hızlı bir bakış için iyidir; yüzlerce link olduğunda saymak ve
+          kopyalamak gözle yapılır.
+        </p>
+        <p>
+          <b>Çevrimiçi kontrol araçları.</b> Sayfanın HTML'ini kendi sunucularıyla indirirler. Bu
+          yüzden JavaScript'in eklediği linkleri görmezler, giriş gerektiren sayfaları açamazlar ve
+          sitenin bot korumasına takılabilirler.
+        </p>
+        <p>
+          <b>SEO tarayıcıları</b> (örneğin Screaming Frog SEO Spider) bütün bir site için doğru
+          araçtır. Tek bir sayfa için kurulumu, kontrolün kendisinden uzun sürer.
+        </p>
+
+        <h2>Link Extractor ile nofollow ve dış linkleri bulma</h2>
+        <p>
+          Link Extractor sayfayı Chrome'un gösterdiği gibi okur: betiklerin eklediği linklerle ve
+          giriş gerektiren sayfalarda da, çünkü zaten oturum açmışsınızdır. Linkler tarayıcınızda
+          kalır.
+        </p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Store'dan</a> yükleyin. Ücretsizdir, hesap gerekmez.
+          </li>
+          <li>Sayfayı açın. Kaydırdıkça yeni içerik yükleniyorsa önce en alta kadar kaydırın.</li>
+          <li>
+            Uzantı simgesine tıklayın ya da Alt+Shift+L'ye basın (Mac'te Ctrl+Shift+L). Yan panel
+            linkleri sayfadaki sırayla, metinleriyle birlikte listeler.
+          </li>
+          <li>
+            <b>Filtreler ve ayarlar</b> bölümünü açın ve <b>Hedef</b> altında <b>Dış</b> seçeneğini
+            seçin.
+          </li>
+          <li>
+            <b>SEO öznitelikleri (rel)</b> altında <b>nofollow</b>, <b>sponsored</b>, <b>ugc</b>
+            veya <b>dofollow</b> (üçünden hiçbiri) işaretleyin. Birden fazlasını işaretlerseniz,
+            bunlardan herhangi birine sahip her link listede kalır. Her seçeneğin yanındaki sayı, o
+            özniteliğe sahip satır sayısını gösterir.
+          </li>
+          <li>
+            <b>N bağlantıyı göster</b> düğmesine tıklayın. Artık her satırda, sahip olduğu işaretli
+            özniteliğin etiketi görünür; dofollow satırlarında etiket yoktur.
+          </li>
+          <li>
+            <b>URL'leri kopyala</b> düğmesine tıklayın ya da yanındaki menüden
+            <b>Excel için tablo</b> seçin. <b>CSV'yi indir</b> bir dosya kaydeder. Gördüğünüz
+            satırları alırsınız: arama ve filtreler geçerlidir.
+          </li>
+        </ol>
+        <p>
+          İngilizce Vikipedi'deki herhangi bir makalede deneyin. Oradaki kaynakçalardaki dış linkler
+          nofollow taşır; bu yüzden <b>Dış</b> ile <b>nofollow</b> size kaynak listesini verir,
+          <b>Dış</b> ile <b>dofollow</b> ise çoğunlukla Wikidata gibi Wikimedia projelerini bırakır.
+        </p>
+        <p>
+          <b>Kendi backlink'inizi kontrol etme.</b> Listenin üstündeki <b>Metin veya URL ara</b>
+          kutusuna alan adınızı yazın. Sonra <b>Filtreler ve ayarlar</b> bölümünü açın:
+          <b>SEO öznitelikleri (rel)</b> altındaki sayılar artık yalnızca bulunan satırları sayar.
+          Bir satıra tıklayın; sayfa o linke kayar ve onu vurgular, böylece linkin makalede mi,
+          kenar çubuğunda mı yoksa bir yorumda mı olduğunu görürsünüz. Yalnızca tanıtım yazısının
+          metnine bakmak için onu seçin, sağ tıklayın ve <b>Seçimdeki bağlantıları topla</b>
+          seçeneğini seçin (ayrıntılar: <a href="../copy-links-from-selection/">sayfanın seçili bir
+          bölümündeki linkleri kopyalama</a>).
+        </p>
+        <p>
+          Çoğu zaman hiç filtrelememek daha hızlıdır. CSV'de ve <b>Excel için tablo</b> ile
+          kopyaladığınızda <code>rel</code> sütununda <code>nofollow</code>, <code>sponsored</code>
+          veya <code>ugc</code> bulunur (birden fazlası boşlukla ayrılır), dofollow linklerde ise
+          sütun boştur; <code>scope</code> sütunu <code>internal</code> ya da <code>external</code>
+          der. Excel'de bir pivot tablo tüm kombinasyonları gösterir. Excel her şeyi tek sütuna
+          koyuyorsa <a href="../export-links-to-csv/">linkleri Excel için CSV'ye aktarma</a>
+          rehberine bakın.
+        </p>
+
+        <h3>Neler iç, neler dış link sayılır</h3>
+        <p>
+          Link Extractor siteleri bütün olarak karşılaştırır: <code>www.example.com</code> ve
+          <code>blog.example.com</code>, <code>example.com</code> için iç linktir;
+          <code>anna.github.io</code> ile <code>boris.github.io</code> ise farklı sitelerdir.
+          E-posta ve telefon linklerinin sitesi yoktur, bu yüzden <b>İç</b> veya <b>Dış</b>
+          seçiliyken gizlenirler. Ayrıntılar için:
+          <a href="../find-internal-and-external-links/">bir sayfadaki iç ve dış linkleri bulma</a>.
+        </p>
+
+        <h2>Bu kontrol neyi söyler, neyi söyleyemez</h2>
+        <p>
+          <b>Bir sayfa, sitenin tamamı değil.</b> Link Extractor bir tarayıcı robotu (crawler)
+          değildir: açık sekmeyi okur. Durum kodlarını da kontrol etmez ve linkleri hiç açmaz, yani
+          bir linkin bozuk olup olmadığını söyleyemez.
+        </p>
+        <p>
+          <b>Yalnızca linkin kendi <code>rel</code>'i.</b> Bir sayfa tüm linklerini tek seferde
+          nofollow yapabilir: <code>&lt;meta name="robots" content="nofollow"&gt;</code> etiketiyle
+          ya da <code>X-Robots-Tag</code> başlığıyla. Uzantı bunu hesaba katmaz ve bu linkler
+          dofollow görünür. Bir backlink için sayfa kaynağını da açın (Ctrl+U, Mac'te Cmd+Option+U)
+          ve <code>robots</code> kelimesini arayın.
+        </p>
+        <p>
+          <b>Gizli ve sonradan yüklenen linkler.</b> Kapalı menülerdeki linkler varsayılan olarak
+          listede yoktur; listenin üstündeki <b>+N gizli</b> kaç tane olduğunu gösterir. Arama
+          motorları onları görür, bu yüzden bir denetimde buna tıklayın. "Daha fazla yükle" ile
+          beliren bloklar <b>Yenile</b>'ye bastıktan sonra listeye girer.
+        </p>
+        <p>
+          <b>Yorum eklentileri.</b> Çoğu zaman başka bir siteden gelen gömülü bir bloktadırlar ve
+          Chrome, izniniz olmadan uzantının bu bloğu okumasına izin vermez. Panel kaç bloğun
+          okunamadığını söyler ve yalnızca o siteler için <b>İzin ver</b> seçeneğini sunar.
+        </p>
+        <p>
+          <b>Bir URL, iki yerde.</b> Bir link sayfada iki kez geçiyorsa, bir kez nofollow ile, bir
+          kez onsuz, listede ×2 işaretli tek bir satırdır ve bu satır nofollow etiketini taşır.
+          Yalnızca <b>dofollow</b> seçiliyken görünmez. Satıra tıklamak yerlerden birini gösterir;
+          ikisini de kontrol etmek için link metnini Ctrl+F ile arayın ya da DevTools'a bakın.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>rel="noopener" veya noreferrer, nofollow ile aynı şey mi?</h3>
+        <p>
+          Hayır. Bunlar güvenlikle ve ziyaretçinin geldiği adresin aktarılmasıyla ilgilidir, SEO ile
+          değil. Link Extractor bunları yok sayar: yalnızca <code>noopener</code> taşıyan bir link
+          dofollow sayılır.
+        </p>
+
+        <h3>Tüm sitemdeki nofollow linkleri kontrol edebilir miyim?</h3>
+        <p>
+          Bu uzantıyla hayır: açık sekmeyi okur. Bütün bir site için bir SEO tarayıcısı gerekir. Beş
+          on önemli sayfa söz konusuysa adımları her birinde tekrarlayın.
+        </p>
+
+        <h3>Backlink'imin dofollow olup olmadığını nasıl kontrol ederim?</h3>
+        <p>
+          Arama kutusuna alan adınızı yazın ve yukarıda anlatıldığı gibi
+          <b>SEO öznitelikleri (rel)</b> altındaki sayılara bakın. Sayfanın robots meta etiketini de
+          kontrol edin.
+        </p>
+
+        <h3>Uzantı ücretsiz mi?</h3>
+        <p>Evet. Ücretsizdir, hesap gerekmez ve linkleriniz tarayıcıdan çıkmaz.</p>
+
+        <h2>Özetle</h2>
+        <p>
+          Tek bir link için DevTools yeterli. Bütün bir sayfa için <b>Dış</b> ile
+          <b>SEO öznitelikleri (rel)</b> daha hızlıdır ve CSV, Excel için <code>rel</code> sütununu
+          korur. Bütün bir site ise başka türde bir program, bir SEO tarayıcısı ister.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>; ücretsizdir.
+        </p>
+
+        <p class="more">
+          İlgili:
+          <a href="../find-internal-and-external-links/">bir sayfadaki iç ve dış linkleri bulma</a>
+          ve <a href="../export-links-to-csv/">bir sayfanın tüm linklerini Excel için CSV'ye
+          aktarma</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/find-nofollow-and-outbound-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/find-nofollow-and-outbound-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/find-nofollow-and-outbound-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/find-nofollow-and-outbound-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/find-nofollow-and-outbound-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/find-nofollow-and-outbound-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/find-nofollow-and-outbound-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/find-nofollow-and-outbound-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/find-nofollow-and-outbound-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/find-nofollow-and-outbound-links/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/find-nofollow-and-outbound-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/find-nofollow-and-outbound-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

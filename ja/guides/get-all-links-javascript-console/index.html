@@ -1,0 +1,378 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/get-all-links-javascript-console/ja.md:
+  edit that file and run `npm run site:guide -- get-all-links-javascript-console`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavaScript でページ内のリンクを一覧取得する方法（コンソール） — Link Extractor</title>
+    <meta
+      name="description"
+      content="Chrome のコンソールに貼るだけのスニペットで、ページ内のリンクを完全な URL・リンクテキスト付き、重複なしで取得。document.links が見落とすリンクも解説します。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/get-all-links-javascript-console/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/get-all-links-javascript-console/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="JavaScript でページ内のリンクを一覧取得する方法（コンソール）" />
+    <meta
+      property="og:description"
+      content="ページ内のすべてのリンクを集める動くコンソール用スニペットと、document.links が黙って間違える場面。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/get-all-links-javascript-console/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "JavaScript でページ内のリンクをすべて取得する方法",
+            "description": "Chrome のコンソールに貼るだけのスニペットで、ページ内のリンクを完全な URL・リンクテキスト付き、重複なしで取得。document.links が見落とすリンクも解説します。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/get-all-links-javascript-console/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/get-all-links-javascript-console/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "JavaScript でページ内のリンクをすべて取得する方法",
+                "item": "https://link-extractor.com/ja/guides/get-all-links-javascript-console/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>JavaScript でページ内のリンクをすべて取得する方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>Chrome のコンソールを開き（Ctrl+Shift+J、Mac では
+          Cmd+Option+J）、<code>[...document.links].map(a =&gt; a.href)</code>
+          を実行します。下にある長めのスニペットなら、完全な
+          URL、重複なし、ページの順番、リンクテキスト付きのきれいな一覧をクリップボードにコピーできます。ただし追加のコードなしでは、どちらも Web コンポーネントや iframe
+          の中のリンクは見えません。どのスニペットでも届かないリンクもあります。
+        </p>
+        <p>
+          「javascript ページ内 リンク 取得」で検索すると、最初に出てくるのが <code>document.links</code>
+          です。シンプルなページならこれで十分です。ところが実際のサイトでは、この 1 行は気づかないうちに間違えます。Web コンポーネントや iframe
+          の中のリンクを取りこぼし、重複やページ内リンク、<code>javascript:void(0)</code> を返します。2026 年 12 月に msn.com
+          で試したところ、<code>document.querySelectorAll('a')</code> が見つけたリンクは 0 件で、shadow DOM をたどると約 50
+          件でした。ページが Web
+          コンポーネントで組み立てられているためです。私たちはリンクを集める拡張機能を作っていて、以下の落とし穴それぞれにテスト用のページを用意しています。コードに触れたくない場合は、<a href="../copy-all-links-from-a-web-page/">Web
+          ページのリンクをすべてコピーする 3 つの方法</a>をご覧ください。
+        </p>
+
+        <h2>document.links でページ内のリンクをすべて取得する</h2>
+        <p>
+          Ctrl+Shift+J を押します（Mac では Cmd+Option+J）。Chrome のデベロッパー ツールが Console タブで開きます。次の 1 行を貼り付けて
+          Enter キーを押します。
+        </p>
+        <pre><code>[...document.links].map(a =&gt; a.href)</code></pre>
+        <p>
+          <code>document.links</code> には、<code>href</code> を持つすべての <code>&lt;a&gt;</code> 要素と
+          <code>&lt;area&gt;</code> 要素が入っています。初めて貼り付けるときは、Chrome
+          が貼り付けをブロックし、許可するためのフレーズを入力するよう求めることがあります。詐欺から守るための仕組みです。Chrome が表示するフレーズを入力して Enter
+          キーを押し、もう一度貼り付けてください。
+        </p>
+        <p>
+          <code>a.getAttribute('href')</code> ではなく <code>a.href</code> を使います。プロパティは
+          <code>&lt;base&gt;</code> を考慮した完全なアドレスを返し、属性は <code>/about</code> のように HTML
+          に書かれたままの値を返します。ネットで見かけるスニペットでいちばん多い間違いです。
+        </p>
+        <p>実際に使える一覧が欲しいなら、代わりに次のスニペットを実行します。完全な URL を重複なし、ページの順番どおり、リンクテキスト付きでクリップボードにコピーします。</p>
+        <pre><code>// 完全な URL、重複なし、ページの順番、リンクテキスト付き
+const pageUrl = location.href.split('#')[0];
+const found = new Map();
+for (const a of document.querySelectorAll('a[href], area[href]')) {
+  const url = a.href;                          // 完全な URL（&lt;base&gt; を考慮済み）
+  if (!/^https?:/i.test(url)) continue;        // mailto:、tel:、javascript: を除く
+  if (url.startsWith(pageUrl + '#')) continue; // #top などのページ内リンクを除く
+  const text = (a.innerText || a.textContent || a.alt || '').replace(/\s+/g, ' ').trim();
+  if (!found.get(url)) found.set(url, text);   // 最初の空でないテキスト
+}
+copy([...found].map(([url, text]) =&gt; `${text}\t${url}`).join('\n'));
+console.log(`${found.size} links copied`);</code></pre>
+        <p>
+          <code>copy()</code> は DevTools のコンソールの関数で、テキストをクリップボードに入れます。ページの通常のスクリプトでは使えません。結果を Excel
+          や Google スプレッドシートに貼り付けると、タブで区切られているので、テキストが A 列、URL が B 列に入ります。<code>Map</code>
+          はアドレスを追加した順に保つので、一覧はページの順番になります。
+        </p>
+
+        <h2>document.links が教えてくれない 8 つのこと</h2>
+        <h3>1. 相対 URL と <code>&lt;base&gt;</code></h3>
+        <p>
+          ページに <code>&lt;base href&gt;</code>
+          タグがあると、相対リンクはページのアドレスではなく、このタグを基準に解決されます。<code>a.href</code>
+          はこれを考慮しますが、<code>location.origin</code>
+          と属性をつなげるやり方では考慮されません。細かい例として、<code>&lt;base&gt;</code>
+          が別のフォルダを指していると、<code>href="#reviews"</code>
+          でさえ別のページへのリンクになります。スニペットは解決済みのアドレスで判定するので、このようなリンクは一覧に残ります。
+        </p>
+
+        <h3>2. 実はリンクではないリンク</h3>
+        <p>
+          <code>javascript:void(0)</code>、<code>href="#"</code>、<code>mailto:</code>、<code>tel:</code>
+          はどれも <code>document.links</code> に入っています。<code>^https?:</code>
+          のチェックでスクリプト、メール、電話のリンクを除外します。メールアドレスも残したい場合は <code>/^(https?|mailto):/i</code>
+          に変えてください。<code>#top</code> や <code>#</code> のようなページ内リンクは <code>https://…/page#top</code>
+          という普通のアドレスなので、スニペットはページのアドレスと比べて除外します。空の <code>href=""</code> はページ自身を指すので、一覧に残ります。
+        </p>
+
+        <h3>3. 重複と、間違ったテキスト</h3>
+        <p>
+          ロゴと「ホーム」、商品カードの画像とタイトル。同じリンクが 2～3 回出てきます。<code>Map</code> や <code>Set</code>
+          で完全に同じものは消せますが、<code>page</code>、<code>page/</code>、<code>page#reviews</code>
+          は別々の文字列です。<code>#…</code> だけが違うリンクをまとめたいなら、<code>url.split('#')[0]</code>
+          をキーにします。末尾のスラッシュをどう扱うかは自分で決めてください。最初のコピーは代替テキストのない画像であることが多く、テキストが空になります。そのためスニペットは、最初の空でないテキストを使います。
+        </p>
+
+        <h3>4. Shadow DOM</h3>
+        <p>
+          <code>document.links</code> も <code>querySelectorAll</code> も、Web コンポーネントの中までは見ません。開いた
+          shadow root の中のリンクは、短い再帰でたどれます。
+        </p>
+        <pre><code>// 開いた shadow root の中も探す
+function allLinks(root, out = []) {
+  for (const el of root.querySelectorAll('*')) {
+    if (el.matches('a[href], area[href]')) out.push(el);
+    if (el.shadowRoot) allLinks(el.shadowRoot, out);
+  }
+  return out;
+}
+allLinks(document).map(a =&gt; a.href);</code></pre>
+        <p>
+          テキスト付きで重複もなくしたい場合は、この関数を実行してから、長いスニペットの
+          <code>document.querySelectorAll('a[href], area[href]')</code> を
+          <code>allLinks(document)</code> に置き換えて実行します。ネットのスニペットがあまり触れない制限が 2 つあります。閉じた shadow
+          root（<code>mode: 'closed'</code>）には、コンソールを含めどのスクリプトも入れません。また、<code>&lt;slot&gt;</code>
+          を通してコンポーネントに渡されたリンクは、画面上の位置ではなく、コンポーネント自身のリンクの後ろに並びます。
+        </p>
+
+        <h3>5. iframe</h3>
+        <p>
+          iframe の中のリンクは <code>document.links</code> に入りません。同じサイトの iframe なら
+          <code>contentDocument</code> で読めます。
+        </p>
+        <pre><code>// 同じサイトの iframe の中のリンク
+for (const frame of document.querySelectorAll('iframe')) {
+  const doc = frame.contentDocument;           // 別サイトの iframe では null
+  console.log(frame.src, doc ? [...doc.links].map(a =&gt; a.href) : 'not readable');
+}</code></pre>
+        <p>
+          別のサイトの iframe では、<code>contentDocument</code> は <code>null</code>
+          になります。回避策は、コンソール上部の「top」と書かれたプルダウンです。そこで iframe を選び、その中でスニペットを実行します。欠点は、一度に 1 つの iframe
+          しか扱えず、そのリンクがページ全体の順番の中での位置を失うことです。
+        </p>
+
+        <h3>6. あとから読み込まれるリンク</h3>
+        <p>
+          スニペットが見るのは、いまページにあるものだけです。無限スクロールなら、最後までスクロールしてからもう一度実行します。仮想リスト（X や Reddit
+          のフィード、長い表）は画面近くの行だけを残し、スクロールに合わせて残りを削除するので、1
+          回の実行ではすべてを集められません。<code>MutationObserver</code> を使えば、スクロールしている間にリンクをためていけます。
+        </p>
+        <pre><code>// ページをスクロールしている間、リンクをためる
+const collected = new Set();
+const grabLinks = () =&gt; { for (const a of document.links) collected.add(a.href); };
+grabLinks();
+const linkWatcher = new MutationObserver(grabLinks);
+linkWatcher.observe(document.body, { childList: true, subtree: true });</code></pre>
+        <p>
+          フィードを最後までスクロールしたら、<code>linkWatcher.disconnect(); copy([...collected].join('\n'))</code>
+          を実行します。
+        </p>
+
+        <h3>7. 非表示のリンクと SVG のリンク</h3>
+        <p>
+          折りたたまれたメニューやスマートフォン用メニューのリンクは、画面に見えなくても <code>document.links</code> に入っています。ブロックが
+          <code>visibility: hidden</code> で隠れていると <code>innerText</code> が空になるため、スニペットは
+          <code>textContent</code> に切り替えます。スクリーンリーダー向けのテキストは、見えているテキストにくっつきます。たとえば「Docs (opens in
+          new tab)」です。<code>&lt;svg&gt;</code> の中の <code>&lt;a&gt;</code> は、そもそも
+          <code>document.links</code> に入りません。その <code>href</code> は文字列ではなく
+          <code>SVGAnimatedString</code> オブジェクトなので、長いスニペットはこのリンクを飛ばします。<code>a[href]</code> では古い
+          <code>xlink:href</code> も見つかりません。
+        </p>
+
+        <h3>8. Excel と CSV</h3>
+        <p>
+          タブ区切りのテキストを貼り付けるのは問題ありません。自分で CSV ファイルを作る場合は、先頭に BOM（<code>\uFEFF</code>）が必要です。ないと Excel
+          で日本語が文字化けします。ドイツ語、フランス語、ロシア語の Excel では、区切り文字は <code>,</code> ではなく <code>;</code>
+          です。また、どちらの方法でも、<code>=</code>、<code>+</code>、<code>-</code>、<code>@</code> で始まるテキスト（「+81 3
+          …」のような電話番号など）を Excel が数式として扱うことがあります。詳しくは<a href="../export-links-to-csv/">ページのすべてのリンクを
+          Excel 用の CSV に出力する</a>をご覧ください。
+        </p>
+
+        <h2>コンソールを使わない方法：コード不要</h2>
+        <p>
+          1 回きりの作業なら、スニペットで十分です。リンクが頻繁に必要な場合や、F12 の場所を 3 回説明した同僚に渡す一覧なら、ボタン 1 つのほうが楽です。私たちの拡張機能 Link
+          Extractor は、上の落とし穴を避けられます。アイコンか Alt+Shift+L（Mac では Ctrl+Shift+L）で開きます。
+        </p>
+        <ul>
+          <li>
+            <code>&lt;base&gt;</code> を考慮した完全な URL、ページの順番。重複は <b>×2</b> のようなカウンター付きの 1
+            行にまとめ、最初の空でないテキストを使います。
+          </li>
+          <li>
+            ページ内リンクと <code>javascript:</code> のリンクは <b>+N 件のページ内リンク</b> に、折りたたまれたメニューのリンクは
+            <b>+N 件非表示</b> にまとめます。
+          </li>
+          <li>
+            開いた shadow root も閉じた shadow root
+            も読みます（拡張機能は閉じたものも読めますが、ページのスクリプトは読めません）。スロットのリンクは画面上の位置に並びます。
+          </li>
+          <li>
+            同じサイトの iframe は一覧の中の本来の位置に、別サイトの iframe は <b>許可する</b>
+            をクリックしたあとに読みます。アクセスはそのサイトだけです。読めなかった部分とその理由はパネルに表示されます。
+          </li>
+          <li>読み込みのあとは <b>更新</b>。シングルページアプリケーションには <b>ページが変わったときにリストを更新</b> があります。</li>
+          <li>
+            <b>CSV をダウンロード</b> は Excel で開けるファイルで、区切り文字を選べ、数式対策もしてあります。すべての列が欲しいなら、<b>URL をコピー</b>
+            の横のメニューから <b>Excel 用の表</b> を選びます。
+          </li>
+        </ul>
+        <p>
+          拡張機能にも限界があります。仮想フィードでは、拡張機能も画面上の行しか見えません。ここは <code>MutationObserver</code>
+          のスニペットのほうが多く集められます。<code>href</code> がなく JavaScript
+          でどこかへ移動するボタンはリンクではなく、パネルにもそう表示されます（「リンクに見えるボタン N 件は、リストに含まれていません。」）。リンクが 10,000
+          件あるページでもパネルは固まりません。<a href="../extract-links-from-large-pages/">巨大なページからリンクを抽出する方法</a>もご覧ください。一覧はブラウザの中だけにあります。<a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+          ウェブストアから Link Extractor をインストール</a>できます。無料で、アカウントも不要です。
+        </p>
+
+        <h2>よくある質問</h2>
+        <h3>document.links と querySelectorAll('a') の違いは？</h3>
+        <p>
+          <code>document.links</code> に入るのは <code>href</code> を持つ <code>&lt;a&gt;</code> と
+          <code>&lt;area&gt;</code>
+          だけで、ページの変化に合わせて中身が変わるライブなコレクションです。<code>querySelectorAll('a')</code> は <code>href</code>
+          のない <code>&lt;a&gt;</code>（アンカーの移動先、プレースホルダー）も返しますが、<code>&lt;area&gt;</code>
+          は返しません。リンクを集めるなら <code>querySelectorAll('a[href], area[href]')</code> を使います。
+        </p>
+
+        <h3>iframe の中のリンクを取得するには？</h3>
+        <p>
+          同じサイトなら、上のスニペットのように <code>iframe.contentDocument</code> を使います。別のサイトなら、コンソールの「top」プルダウンで
+          iframe を選んでそこでスニペットを実行するか、そのサイトへのアクセスを許可した拡張機能を使います。
+        </p>
+
+        <h3>スクリプトが相対 URL を返すのはなぜ？</h3>
+        <p>
+          <code>getAttribute('href')</code> を読んでいるからです。プロパティを使ってください。<code>a.href</code>
+          は常に完全なアドレスを返します。
+        </p>
+
+        <h3>コンソールからリンクをファイルに保存するには？</h3>
+        <p>
+          いちばん簡単なのは、<code>copy()</code> でコピーしてテキストエディタに貼り付け、保存する方法です。CSV
+          ファイルとして直接ダウンロードするには、次のようにします。
+        </p>
+        <pre><code>// すべての URL を links.csv としてダウンロード。BOM（\uFEFF）で Excel に UTF-8 だと伝える
+const csvText = '\uFEFF' + [...document.links].map(a =&gt; `"${a.href}"`).join('\n');
+const fileLink = document.createElement('a');
+fileLink.href = URL.createObjectURL(new Blob([csvText], { type: 'text/csv' }));
+fileLink.download = 'links.csv';
+fileLink.click();</code></pre>
+        <p>URL はそれぞれ引用符で囲んであるので、アドレスにカンマが入っていても行が分かれません。</p>
+
+        <h2>まとめ</h2>
+        <p>
+          1 回きりの作業なら、長いスニペットで十分です。完全な URL には <code>a.href</code>、順番と重複の除去には <code>Map</code>
+          を使います。サイトが Web コンポーネントや iframe、スクロールで読み込まれるフィードを使っているなら、落とし穴 4～6
+          を思い出してください。コードを貼るのが面倒になったら、<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加</a>してください。無料です。
+        </p>
+
+        <p class="more">
+          関連：<a href="../copy-all-links-from-a-web-page/">Web ページのリンクをすべてコピーする 3
+          つの方法</a>、<a href="../find-internal-and-external-links/">ページの内部リンクと外部リンクを調べる</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/get-all-links-javascript-console/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/get-all-links-javascript-console/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/get-all-links-javascript-console/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/get-all-links-javascript-console/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/get-all-links-javascript-console/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/get-all-links-javascript-console/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/get-all-links-javascript-console/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/get-all-links-javascript-console/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/get-all-links-javascript-console/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/get-all-links-javascript-console/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/get-all-links-javascript-console/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/get-all-links-javascript-console/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,330 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/find-nofollow-and-outbound-links/pl.md:
+  edit that file and run `npm run site:guide -- find-nofollow-and-outbound-links`, not this page.
+-->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jak sprawdzić linki nofollow i linki wychodzące na stronie — Link Extractor</title>
+    <meta
+      name="description"
+      content="Znajdź linki nofollow, sponsored, ugc i dofollow na stronie, wypisz linki wychodzące, sprawdź swój backlink i wyeksportuj wszystko do CSV. Za darmo."
+    />
+    <link rel="canonical" href="https://link-extractor.com/pl/guides/find-nofollow-and-outbound-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/find-nofollow-and-outbound-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta
+      property="og:title"
+      content="Jak sprawdzić linki nofollow i linki wychodzące na stronie"
+    />
+    <meta
+      property="og:description"
+      content="Linki nofollow, sponsored, ugc i dofollow dowolnej strony w jednej liście, tylko zewnętrzne, z kolumną rel do Excela. Za darmo w Chrome."
+    />
+    <meta property="og:url" content="https://link-extractor.com/pl/guides/find-nofollow-and-outbound-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Jak znaleźć linki nofollow, sponsored i wychodzące na stronie",
+            "description": "Znajdź linki nofollow, sponsored, ugc i dofollow na stronie, wypisz linki wychodzące, sprawdź swój backlink i wyeksportuj wszystko do CSV. Za darmo.",
+            "inLanguage": "pl",
+            "url": "https://link-extractor.com/pl/guides/find-nofollow-and-outbound-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/pl/guides/find-nofollow-and-outbound-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/pl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Jak znaleźć linki nofollow, sponsored i wychodzące na stronie",
+                "item": "https://link-extractor.com/pl/guides/find-nofollow-and-outbound-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Poradniki</p>
+      <h1>Jak znaleźć linki nofollow, sponsored i wychodzące na stronie</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Dodaj do Chrome — za darmo</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Krótko:</b> otwórz stronę, kliknij ikonę Link Extractor i otwórz
+          <b>Filtry i ustawienia</b>. W sekcji <b>Prowadzi do</b> wybierz <b>Zewnętrzne</b>, a w
+          sekcji <b>Atrybuty SEO (rel)</b> zaznacz <b>nofollow</b>, <b>sponsored</b>, <b>ugc</b>
+          albo <b>dofollow</b>. Kliknij <b>Pokaż N linków</b>, a potem <b>Kopiuj adresy</b> albo
+          <b>Pobierz CSV</b>: plik ma kolumny <code>rel</code> i <code>scope</code>.
+        </p>
+        <p>
+          Link nofollow wygląda tak samo jak każdy inny: różnica jest w kodzie, w atrybucie
+          <code>rel</code>. Google odczytuje trzy wartości: <code>nofollow</code>,
+          <code>sponsored</code> dla linków płatnych i reklamowych oraz <code>ugc</code> dla linków
+          zostawionych przez użytkowników w komentarzach i na forach. Link bez żadnej z nich SEO-wcy
+          nazywają dofollow; takiego atrybutu w HTML nie ma, to żargon. Od 2019 roku Google traktuje
+          wszystkie trzy jako wskazówkę, a nie sztywną regułę. Prawdziwe pytanie brzmi więc: czy
+          strona dotrzymała umowy? Typowa sytuacja: zapłaciłeś za artykuł sponsorowany, a twój link
+          stoi z <code>rel="nofollow sponsored"</code>. Bez sprawdzenia dowiesz się o tym po kilku
+          miesiącach. Oto jak w minutę i bez kodu wypisać takie linki z jednej strony.
+        </p>
+
+        <h2>Jak sprawdzić linki nofollow: zwykłe sposoby</h2>
+        <p>
+          <b>DevTools.</b> Kliknij link prawym przyciskiem i wybierz „Zbadaj”: <code>rel</code>
+          widać od razu w kodzie. Dla jednego linku nic nie jest szybsze. Żeby dostać wszystkie
+          linki nofollow strony, otwórz konsolę (Ctrl+Shift+J, na Macu Cmd+Option+J), wklej ten
+          wiersz i naciśnij Enter. Za pierwszym razem Chrome może poprosić o wpisanie
+          <code>allow pasting</code>.
+        </p>
+        <pre><code>$$('a[rel~="nofollow" i]').map(a =&gt; a.href)</code></pre>
+        <p>
+          Flaga <code>i</code> łapie też <code>rel="NoFollow"</code>, a <code>$$</code> działa tylko
+          w konsoli DevTools. Wynik miesza linki wewnętrzne i zewnętrzne, nie ma tekstu linku i
+          zostaje w konsoli.
+        </p>
+        <p>
+          <b>Rozszerzenia, które podświetlają linki.</b> Paski narzędzi SEO, takie jak MozBar,
+          obrysowują linki nofollow kolorem. Dobre na szybki rzut oka; przy setkach linków liczysz i
+          przepisujesz je na oko.
+        </p>
+        <p>
+          <b>Narzędzia online.</b> Pobierają HTML strony własnym serwerem. Dlatego nie widzą linków
+          dodanych przez JavaScript, nie otworzą stron za twoim logowaniem i może je zatrzymać
+          ochrona strony przed botami.
+        </p>
+        <p>
+          <b>Crawlery SEO</b>, takie jak Screaming Frog SEO Spider, to właściwe narzędzie do całej
+          witryny. Dla jednej strony konfiguracja trwa dłużej niż samo sprawdzenie.
+        </p>
+
+        <h2>Jak znaleźć linki nofollow i wychodzące w Link Extractor</h2>
+        <p>
+          Link Extractor czyta stronę tak, jak pokazuje ją Chrome: z linkami dodanymi przez skrypty
+          i za logowaniem, bo przecież jesteś już zalogowany. Linki zostają w twojej przeglądarce.
+        </p>
+        <ol>
+          <li>
+            Zainstaluj
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor z Chrome Web Store</a>. Jest za darmo i nie wymaga konta.
+          </li>
+          <li>
+            Otwórz stronę. Jeśli doczytuje treść przy przewijaniu, najpierw przewiń ją do końca.
+          </li>
+          <li>
+            Kliknij ikonę rozszerzenia albo naciśnij Alt+Shift+L (na Macu Ctrl+Shift+L). Panel
+            boczny pokaże linki w kolejności ze strony, z ich tekstem.
+          </li>
+          <li>
+            Otwórz <b>Filtry i ustawienia</b> i w sekcji <b>Prowadzi do</b> wybierz
+            <b>Zewnętrzne</b>.
+          </li>
+          <li>
+            W sekcji <b>Atrybuty SEO (rel)</b> zaznacz <b>nofollow</b>, <b>sponsored</b>, <b>ugc</b>
+            albo <b>dofollow</b> (żadnego z trzech). Gdy zaznaczysz kilka, zostaje każdy link, który
+            ma którykolwiek z nich. Liczba obok każdej opcji mówi, ile wierszy ma ten atrybut.
+          </li>
+          <li>
+            Kliknij <b>Pokaż N linków</b>. Każdy wiersz ma teraz etykietę z zaznaczonym atrybutem,
+            który posiada; wiersze dofollow etykiety nie mają.
+          </li>
+          <li>
+            Kliknij <b>Kopiuj adresy</b> albo wybierz <b>Tabela do Excela</b> w menu obok.
+            <b>Pobierz CSV</b> zapisuje plik. Dostajesz wiersze, które widzisz: wyszukiwanie i
+            filtry działają.
+          </li>
+        </ol>
+        <p>
+          Wypróbuj to na dowolnym artykule z angielskiej Wikipedii. Linki zewnętrzne w przypisach
+          mają tam nofollow, więc <b>Zewnętrzne</b> z <b>nofollow</b> dają listę źródeł, a
+          <b>Zewnętrzne</b> z <b>dofollow</b> zostawiają głównie projekty Wikimedia, na przykład
+          Wikidata.
+        </p>
+        <p>
+          <b>Sprawdzanie własnego backlinku.</b> Wpisz swoją domenę w pole
+          <b>Szukaj: tekst lub URL</b> nad listą. Potem otwórz <b>Filtry i ustawienia</b>: liczby w
+          sekcji <b>Atrybuty SEO (rel)</b> liczą teraz tylko znalezione wiersze. Kliknij wiersz, a
+          strona przewinie się do tego linku i go podświetli, więc zobaczysz, czy stoi w artykule, w
+          pasku bocznym, czy w komentarzu. Żeby sprawdzić tylko treść artykułu gościnnego, zaznacz
+          ją, kliknij prawym przyciskiem i wybierz <b>Zbierz linki z zaznaczenia</b> (więcej:
+          <a href="../copy-links-from-selection/">jak skopiować linki z zaznaczonej części
+          strony</a>).
+        </p>
+        <p>
+          Często szybciej jest w ogóle nie filtrować. W pliku CSV i przy kopiowaniu jako
+          <b>Tabela do Excela</b> kolumna <code>rel</code> zawiera <code>nofollow</code>,
+          <code>sponsored</code> lub <code>ugc</code> (kilka wartości rozdzielonych spacją) i jest
+          pusta przy linkach dofollow; <code>scope</code> mówi <code>internal</code> albo
+          <code>external</code>. Tabela przestawna w Excelu pokaże wtedy wszystkie kombinacje. Jeśli
+          Excel wrzuca wszystko do jednej kolumny, zobacz,
+          <a href="../export-links-to-csv/">jak wyeksportować linki do CSV dla Excela</a>.
+        </p>
+
+        <h3>Co liczy się jako link wewnętrzny, a co jako zewnętrzny</h3>
+        <p>
+          Link Extractor porównuje całe witryny: <code>www.example.com</code> i
+          <code>blog.example.com</code> są dla <code>example.com</code> wewnętrzne, a
+          <code>anna.github.io</code> i <code>boris.github.io</code> to różne witryny. Linki e-mail
+          i telefoniczne nie mają witryny, więc <b>Wewnętrzne</b> i <b>Zewnętrzne</b> je ukrywają.
+          Więcej w poradniku <a href="../find-internal-and-external-links/">jak znaleźć linki
+          wewnętrzne i zewnętrzne na stronie</a>.
+        </p>
+
+        <h2>Co to sprawdzenie pokaże, a czego nie</h2>
+        <p>
+          <b>Jedna strona, nie cała witryna.</b> Link Extractor nie jest crawlerem: czyta otwartą
+          kartę. Nie sprawdza też kodów odpowiedzi i nigdy nie otwiera linków, więc nie powie, czy
+          link działa.
+        </p>
+        <p>
+          <b>Tylko <code>rel</code> samego linku.</b> Strona może ustawić nofollow wszystkim swoim
+          linkom naraz, tagiem <code>&lt;meta name="robots" content="nofollow"&gt;</code> albo
+          nagłówkiem <code>X-Robots-Tag</code>. Rozszerzenie tego nie uwzględnia i takie linki
+          wyglądają na dofollow. Przy backlinku otwórz więc też źródło strony (Ctrl+U, na Macu
+          Cmd+Option+U) i poszukaj <code>robots</code>.
+        </p>
+        <p>
+          <b>Linki ukryte i doczytywane później.</b> Linki w zamkniętych menu domyślnie nie trafiają
+          do listy; <b>+N ukrytych</b> nad listą pokazuje, ile ich jest. Wyszukiwarki je widzą, więc
+          przy audycie kliknij ten przycisk. Bloki, które pojawiają się po „Pokaż więcej”, trafią do
+          listy po kliknięciu <b>Odśwież</b>.
+        </p>
+        <p>
+          <b>Widżety komentarzy.</b> Często siedzą we wbudowanym bloku z innej witryny, a Chrome nie
+          pozwala rozszerzeniu go odczytać bez twojej zgody. Panel podaje, ilu bloków nie odczytał,
+          i proponuje <b>Zezwalaj</b>, tylko dla tych witryn.
+        </p>
+        <p>
+          <b>Jeden adres w dwóch miejscach.</b> Jeśli link stoi na stronie dwa razy, raz z nofollow,
+          a raz bez, na liście jest jednym wierszem z oznaczeniem ×2 i ten wiersz ma etykietę
+          nofollow. Przy samym <b>dofollow</b> się nie pojawi. Kliknięcie wiersza pokazuje jedno z
+          miejsc; żeby sprawdzić oba, znajdź tekst linku przez Ctrl+F albo zajrzyj do DevTools.
+        </p>
+
+        <h2>Pytania</h2>
+        <h3>Czy rel="noopener" albo noreferrer to to samo co nofollow?</h3>
+        <p>
+          Nie. Dotyczą bezpieczeństwa i przekazywania adresu, z którego przyszedł użytkownik, a nie
+          SEO. Link Extractor je pomija: link tylko z <code>noopener</code> liczy się jako dofollow.
+        </p>
+
+        <h3>Czy mogę sprawdzić wszystkie linki nofollow w całej witrynie?</h3>
+        <p>
+          Nie tym rozszerzeniem: czyta ono otwartą kartę. Do całej witryny potrzebny jest crawler
+          SEO. Jeśli ważnych stron jest pięć czy dziesięć, powtórz kroki na każdej.
+        </p>
+
+        <h3>Jak sprawdzić, czy mój backlink jest dofollow?</h3>
+        <p>
+          Wpisz swoją domenę w wyszukiwarkę nad listą i spójrz na liczby w sekcji
+          <b>Atrybuty SEO (rel)</b>, jak opisano wyżej. Sprawdź też meta tag robots strony.
+        </p>
+
+        <h3>Czy rozszerzenie jest darmowe?</h3>
+        <p>Tak. Za darmo, bez konta, a twoje linki nie opuszczają przeglądarki.</p>
+
+        <h2>Podsumowanie</h2>
+        <p>
+          Do jednego linku wystarczą DevTools. Dla całej strony szybciej jest wybrać
+          <b>Zewnętrzne</b> i atrybut w sekcji <b>Atrybuty SEO (rel)</b>, a CSV zachowuje kolumnę
+          <code>rel</code> dla Excela. Cała witryna wymaga crawlera, czyli innego rodzaju programu.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Dodaj
+          Link Extractor do Chrome</a>, to nic nie kosztuje.
+        </p>
+
+        <p class="more">
+          Zobacz też: <a href="../find-internal-and-external-links/">jak znaleźć linki wewnętrzne i
+          zewnętrzne na stronie</a> i <a href="../export-links-to-csv/">jak wyeksportować wszystkie
+          linki strony do CSV dla Excela</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Strona główna</a> · <a href="../../../privacy/">Polityka prywatności</a> ·
+        <a href="../../../feedback/">Kontakt</a>
+      </p>
+      <p>Linki nie opuszczają Twojej przeglądarki.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/find-nofollow-and-outbound-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/find-nofollow-and-outbound-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/find-nofollow-and-outbound-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/find-nofollow-and-outbound-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/find-nofollow-and-outbound-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/find-nofollow-and-outbound-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/find-nofollow-and-outbound-links/" hreflang="nl" lang="nl">Nederlands</a> · <span aria-current="page">Polski</span> · <a href="../../../ru/guides/find-nofollow-and-outbound-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/find-nofollow-and-outbound-links/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/find-nofollow-and-outbound-links/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/find-nofollow-and-outbound-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/find-nofollow-and-outbound-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

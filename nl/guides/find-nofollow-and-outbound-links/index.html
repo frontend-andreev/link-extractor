@@ -1,0 +1,327 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/find-nofollow-and-outbound-links/nl.md:
+  edit that file and run `npm run site:guide -- find-nofollow-and-outbound-links`, not this page.
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nofollow en uitgaande links van een pagina checken — Link Extractor</title>
+    <meta
+      name="description"
+      content="Vind de nofollow-, sponsored-, ugc- en dofollow-links van een pagina, toon de uitgaande links, check je backlink en exporteer alles naar CSV. Gratis."
+    />
+    <link rel="canonical" href="https://link-extractor.com/nl/guides/find-nofollow-and-outbound-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/find-nofollow-and-outbound-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/find-nofollow-and-outbound-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Nofollow en uitgaande links van een pagina checken" />
+    <meta
+      property="og:description"
+      content="De nofollow-, sponsored-, ugc- en dofollow-links van elke pagina in een lijst, alleen de externe, met een rel-kolom voor Excel."
+    />
+    <meta property="og:url" content="https://link-extractor.com/nl/guides/find-nofollow-and-outbound-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Zo vind je nofollow-, sponsored- en uitgaande links op een pagina",
+            "description": "Vind de nofollow-, sponsored-, ugc- en dofollow-links van een pagina, toon de uitgaande links, check je backlink en exporteer alles naar CSV. Gratis.",
+            "inLanguage": "nl",
+            "url": "https://link-extractor.com/nl/guides/find-nofollow-and-outbound-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/nl/guides/find-nofollow-and-outbound-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/nl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Zo vind je nofollow-, sponsored- en uitgaande links op een pagina",
+                "item": "https://link-extractor.com/nl/guides/find-nofollow-and-outbound-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
+      <h1>Zo vind je nofollow-, sponsored- en uitgaande links op een pagina</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Toevoegen aan Chrome — gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kort antwoord:</b> open de pagina, klik op het pictogram van Link Extractor en open
+          <b>Filters &amp; settings</b>. Kies onder <b>Leads to</b> voor <b>External</b> en vink
+          onder <b>SEO attributes (rel)</b> <b>nofollow</b>, <b>sponsored</b>, <b>ugc</b> of
+          <b>dofollow</b> aan. Klik op <b>Show N links</b> en daarna op <b>Copy URLs</b> of
+          <b>Download CSV</b>: het bestand heeft de kolommen <code>rel</code> en <code>scope</code>.
+        </p>
+        <p>
+          Een nofollow-link ziet er precies zo uit als elke andere link: het verschil zit in de
+          code, in het attribuut <code>rel</code>. Google leest drie waarden: <code>nofollow</code>,
+          <code>sponsored</code> voor betaalde en advertentielinks, en <code>ugc</code> voor links
+          die gebruikers achterlaten in reacties en op fora. Een link zonder een van de drie noemen
+          SEO'ers dofollow; dat attribuut bestaat niet in HTML, het is jargon. Sinds 2019 behandelt
+          Google alle drie als hint, niet als harde regel. De echte vraag is dus of de site zich aan
+          de afspraak heeft gehouden. Een typisch geval: je betaalde voor een gastblog en je link
+          staat er met <code>rel="nofollow sponsored"</code>. Zonder controle merk je dat pas
+          maanden later. Zo zet je zulke links van één pagina in een minuut op een rij, zonder code.
+        </p>
+
+        <h2>Nofollow-links checken: de gebruikelijke manieren</h2>
+        <p>
+          <b>DevTools.</b> Klik met de rechtermuisknop op de link en kies "Inspecteren":
+          <code>rel</code> staat er meteen. Voor één link gaat niets sneller. Voor alle
+          nofollow-links van de pagina open je de Console (Ctrl+Shift+J, op een Mac Cmd+Option+J),
+          plak je deze regel en druk je op Enter. De eerste keer vraagt Chrome misschien om
+          <code>allow pasting</code> te typen.
+        </p>
+        <pre><code>$$('a[rel~="nofollow" i]').map(a =&gt; a.href)</code></pre>
+        <p>
+          De <code>i</code> vangt ook <code>rel="NoFollow"</code>, en <code>$$</code> werkt alleen
+          in de console van DevTools. Het resultaat mengt interne en externe links, heeft geen
+          linktekst en blijft in de console staan.
+        </p>
+        <p>
+          <b>Extensies die links markeren.</b> SEO-werkbalken zoals MozBar omlijnen nofollow-links
+          in kleur. Handig voor een snelle blik; bij honderden links tel en kopieer je op het oog.
+        </p>
+        <p>
+          <b>Online checkers.</b> Die downloaden de HTML van de pagina met hun eigen server. Ze
+          missen dus links die JavaScript toevoegt, kunnen geen pagina's achter je login openen en
+          kunnen worden tegengehouden door de botbeveiliging van de site.
+        </p>
+        <p>
+          <b>SEO-crawlers</b> zoals Screaming Frog SEO Spider zijn het juiste gereedschap voor een
+          hele website. Voor één pagina kost het instellen meer tijd dan de controle zelf.
+        </p>
+
+        <h2>Nofollow- en uitgaande links vinden met Link Extractor</h2>
+        <p>
+          Link Extractor leest de pagina zoals Chrome die toont: met links die scripts hebben
+          toegevoegd, en achter je login, want je bent al ingelogd. De links blijven in je browser.
+        </p>
+        <ol>
+          <li>
+            Installeer
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor uit de Chrome Web Store</a>. Gratis, geen account nodig.
+          </li>
+          <li>
+            Open de pagina. Laadt die meer inhoud bij het scrollen, scroll dan eerst helemaal naar
+            beneden.
+          </li>
+          <li>
+            Klik op het pictogram van de extensie of druk op Alt+Shift+L (op een Mac Ctrl+Shift+L).
+            Een zijpaneel toont de links in de volgorde van de pagina, met hun tekst.
+          </li>
+          <li>
+            Open <b>Filters &amp; settings</b> en kies onder <b>Leads to</b> voor <b>External</b>.
+          </li>
+          <li>
+            Vink onder <b>SEO attributes (rel)</b> <b>nofollow</b>, <b>sponsored</b>, <b>ugc</b> of
+            <b>dofollow</b> (geen van de drie) aan. Met meerdere vinkjes blijft elke link staan die
+            er een van heeft. Het getal naast elke optie zegt hoeveel rijen dat attribuut hebben.
+          </li>
+          <li>
+            Klik op <b>Show N links</b>. Elke rij toont nu een label met het aangevinkte attribuut
+            dat hij heeft; dofollow-rijen hebben geen label.
+          </li>
+          <li>
+            Klik op <b>Copy URLs</b> of kies <b>Table for Excel</b> in het menu ernaast.
+            <b>Download CSV</b> slaat een bestand op. Je krijgt de rijen die je ziet: zoeken en
+            filters tellen mee.
+          </li>
+        </ol>
+        <p>
+          Probeer het op een artikel van de Engelstalige Wikipedia. Daar hebben de externe links in
+          de bronnen nofollow. <b>External</b> met <b>nofollow</b> geeft dus de lijst met bronnen,
+          en <b>External</b> met <b>dofollow</b> laat vooral Wikimedia-projecten zoals Wikidata
+          over.
+        </p>
+        <p>
+          <b>Je eigen backlink checken.</b> Typ je domein in <b>Search text or URL</b> boven de
+          lijst. Open daarna <b>Filters &amp; settings</b>: de getallen onder
+          <b>SEO attributes (rel)</b> tellen nu alleen de gevonden rijen. Klik op een rij en de
+          pagina scrolt naar die link en markeert hem, zodat je ziet of hij in het artikel, de
+          zijbalk of een reactie staat. Wil je alleen de tekst van een gastblog bekijken? Selecteer
+          die, klik met de rechtermuisknop en kies <b>Extract links from the selection</b> (zie
+          <a href="../copy-links-from-selection/">links kopiëren uit een geselecteerd deel van de
+          pagina</a>).
+        </p>
+        <p>
+          Vaak is het sneller om helemaal niet te filteren. In de CSV en in <b>Table for Excel</b>
+          bevat de kolom <code>rel</code> de waarde <code>nofollow</code>, <code>sponsored</code> of
+          <code>ugc</code> (meerdere gescheiden door een spatie) en is hij leeg bij dofollow-links;
+          <code>scope</code> zegt <code>internal</code> of <code>external</code>. Een draaitabel in
+          Excel toont dan alle combinaties. Zet Excel alles in één kolom, lees dan
+          <a href="../export-links-to-csv/">hoe je links naar een CSV voor Excel exporteert</a>.
+        </p>
+
+        <h3>Wat telt als intern en wat als extern</h3>
+        <p>
+          Link Extractor vergelijkt hele sites: <code>www.example.com</code> en
+          <code>blog.example.com</code> zijn intern voor <code>example.com</code>, terwijl
+          <code>anna.github.io</code> en <code>boris.github.io</code> verschillende sites zijn.
+          Mail- en telefoonlinks hebben geen site, dus <b>Internal</b> en <b>External</b> verbergen
+          ze. Meer in <a href="../find-internal-and-external-links/">interne en externe links van
+          een pagina vinden</a>.
+        </p>
+
+        <h2>Wat deze controle wel en niet vertelt</h2>
+        <p>
+          <b>Eén pagina, niet de hele site.</b> Link Extractor is geen crawler: hij leest het open
+          tabblad. Hij controleert ook geen statuscodes en opent de links nooit, dus hij kan niet
+          zeggen of een link kapot is.
+        </p>
+        <p>
+          <b>Alleen de <code>rel</code> van de link zelf.</b> Een pagina kan al haar links in één
+          keer op nofollow zetten, met <code>&lt;meta name="robots" content="nofollow"&gt;</code> of
+          een <code>X-Robots-Tag</code>-header. De extensie houdt daar geen rekening mee, en zulke
+          links lijken dofollow. Open voor een backlink dus ook de broncode (Ctrl+U, op een Mac
+          Cmd+Option+U) en zoek naar <code>robots</code>.
+        </p>
+        <p>
+          <b>Verborgen en later geladen links.</b> Links in gesloten menu's vallen standaard weg;
+          <b>+N hidden</b> boven de lijst laat zien hoeveel het er zijn. Zoekmachines zien ze wel,
+          dus klik er voor een audit op. Blokken die na "Meer laden" verschijnen, komen in de lijst
+          na <b>Refresh</b>.
+        </p>
+        <p>
+          <b>Reactiewidgets.</b> Die zitten vaak in een ingesloten blok van een andere site, en
+          Chrome laat de extensie dat niet lezen zonder jouw toestemming. Het paneel zegt hoeveel
+          blokken niet gelezen zijn en biedt <b>Allow</b> aan, alleen voor die sites.
+        </p>
+        <p>
+          <b>Eén URL op twee plekken.</b> Staat een link twee keer op de pagina, een keer met
+          nofollow en een keer zonder, dan is hij in de lijst één rij met ×2, en die rij krijgt het
+          label nofollow. Met alleen <b>dofollow</b> verschijnt hij niet. Een klik op de rij toont
+          een van de plekken; om beide te checken, zoek je de linktekst met Ctrl+F of kijk je in
+          DevTools.
+        </p>
+
+        <h2>Vragen</h2>
+        <h3>Is rel="noopener" of noreferrer hetzelfde als nofollow?</h3>
+        <p>
+          Nee. Die gaan over veiligheid en over het doorgeven van het herkomstadres, niet over SEO.
+          Link Extractor negeert ze: een link met alleen <code>noopener</code> telt als dofollow.
+        </p>
+
+        <h3>Kan ik alle nofollow-links van mijn hele website checken?</h3>
+        <p>
+          Niet met deze extensie: die leest het open tabblad. Voor een hele website heb je een
+          SEO-crawler nodig. Gaat het om vijf of tien belangrijke pagina's, herhaal dan de stappen
+          op elke pagina.
+        </p>
+
+        <h3>Hoe check ik of mijn backlink dofollow is?</h3>
+        <p>
+          Typ je domein in het zoekveld en kijk naar de getallen onder <b>SEO attributes (rel)</b>,
+          zoals hierboven beschreven. Controleer ook de robots-metatag van de pagina.
+        </p>
+
+        <h3>Is de extensie gratis?</h3>
+        <p>Ja. Gratis, zonder account, en je links verlaten de browser niet.</p>
+
+        <h2>Kort samengevat</h2>
+        <p>
+          Voor één link volstaat DevTools. Voor een hele pagina gaat het sneller met <b>External</b>
+          en <b>SEO attributes (rel)</b>, en de CSV houdt de kolom <code>rel</code> voor Excel. Een
+          hele website vraagt om een crawler, een ander soort programma.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Voeg
+          Link Extractor toe aan Chrome</a>; het is gratis.
+        </p>
+
+        <p class="more">
+          Zie ook: <a href="../find-internal-and-external-links/">interne en externe links van een
+          pagina vinden</a> en <a href="../export-links-to-csv/">alle links van een pagina
+          exporteren naar een CSV voor Excel</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Privacybeleid</a> ·
+        <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Links verlaten je browser nooit.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/find-nofollow-and-outbound-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/find-nofollow-and-outbound-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/find-nofollow-and-outbound-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/find-nofollow-and-outbound-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/find-nofollow-and-outbound-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/find-nofollow-and-outbound-links/" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">Nederlands</span> · <a href="../../../pl/guides/find-nofollow-and-outbound-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/find-nofollow-and-outbound-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/find-nofollow-and-outbound-links/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/find-nofollow-and-outbound-links/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/find-nofollow-and-outbound-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/find-nofollow-and-outbound-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

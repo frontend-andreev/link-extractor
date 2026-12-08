@@ -1,0 +1,420 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/get-all-links-javascript-console/nl.md:
+  edit that file and run `npm run site:guide -- get-all-links-javascript-console`, not this page.
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alle links van een pagina ophalen met JavaScript (console) — Link Extractor</title>
+    <meta
+      name="description"
+      content="Een snippet voor de Chrome-console: alle links van een pagina met volledige URL, linktekst en zonder dubbele. En wat document.links over het hoofd ziet."
+    />
+    <link rel="canonical" href="https://link-extractor.com/nl/guides/get-all-links-javascript-console/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/get-all-links-javascript-console/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/get-all-links-javascript-console/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta
+      property="og:title"
+      content="Alle links van een pagina ophalen met JavaScript (console)"
+    />
+    <meta
+      property="og:description"
+      content="Een werkend console-snippet voor alle links van een pagina, en de plekken waar document.links het ongemerkt mis heeft."
+    />
+    <meta property="og:url" content="https://link-extractor.com/nl/guides/get-all-links-javascript-console/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Alle links van een pagina ophalen met JavaScript",
+            "description": "Een snippet voor de Chrome-console: alle links van een pagina met volledige URL, linktekst en zonder dubbele. En wat document.links over het hoofd ziet.",
+            "inLanguage": "nl",
+            "url": "https://link-extractor.com/nl/guides/get-all-links-javascript-console/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/nl/guides/get-all-links-javascript-console/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/nl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Alle links van een pagina ophalen met JavaScript",
+                "item": "https://link-extractor.com/nl/guides/get-all-links-javascript-console/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
+      <h1>Alle links van een pagina ophalen met JavaScript</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Toevoegen aan Chrome — gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kort antwoord:</b> open de Chrome-console (Ctrl+Shift+J; op een Mac Cmd+Option+J) en
+          voer <code>[...document.links].map(a =&gt; a.href)</code> uit. Het langere snippet
+          hieronder zet een schone lijst op je klembord: volledige URL's, zonder dubbele, in de
+          volgorde van de pagina, met linktekst. Zonder extra code zien ze allebei geen links in
+          webcomponenten en frames, en sommige links haalt geen enkel snippet.
+        </p>
+        <p>
+          <code>document.links</code> is het eerste antwoord als je zoekt op "javascript alle links
+          van een pagina ophalen", en voor een eenvoudige pagina is het genoeg. Op echte sites zit
+          de one-liner er ongemerkt naast: hij mist links in webcomponenten en frames, en geeft
+          dubbele links, ankerlinks en <code>javascript:void(0)</code> terug. Toen we msn.com in
+          december 2026 controleerden, vond <code>document.querySelectorAll('a')</code> 0 links, en
+          een rondgang door de shadow DOM ongeveer 50: de pagina is opgebouwd uit webcomponenten.
+          Wij maken een extensie die links verzamelt en hebben voor elke valkuil hieronder een
+          testpagina. Wil je liever geen code aanraken, kijk dan naar
+          <a href="../copy-all-links-from-a-web-page/">drie manieren om alle links van een webpagina
+          te kopiëren</a>.
+        </p>
+
+        <h2>Alle links van een pagina met document.links</h2>
+        <p>
+          Druk op Ctrl+Shift+J (op een Mac Cmd+Option+J): de ontwikkelaarstools van Chrome openen op
+          het tabblad Console. Plak deze regel en druk op Enter:
+        </p>
+        <pre><code>[...document.links].map(a =&gt; a.href)</code></pre>
+        <p>
+          <code>document.links</code> bevat alle <code>&lt;a&gt;</code>- en
+          <code>&lt;area&gt;</code>-elementen met een <code>href</code>. De eerste keer kan Chrome
+          het plakken blokkeren en je vragen een zin te typen om plakken toe te staan: een
+          bescherming tegen oplichting. Typ de zin die Chrome toont, druk op Enter en plak opnieuw.
+        </p>
+        <p>
+          Gebruik <code>a.href</code>, niet <code>a.getAttribute('href')</code>. De eigenschap geeft
+          het volledige adres, met <code>&lt;base&gt;</code> meegerekend; het attribuut geeft wat er
+          in de HTML staat, zoals <code>/about</code>. Dat is de meest gemaakte fout in snippets op
+          internet.
+        </p>
+        <p>
+          Voor een lijst waar je mee kunt werken, voer je dit snippet uit. Het kopieert volledige
+          URL's naar je klembord, zonder dubbele, in de volgorde van de pagina, met linktekst:
+        </p>
+        <pre><code>// Volledige URL's, geen dubbele, volgorde van de pagina, linktekst
+const pageUrl = location.href.split('#')[0];
+const found = new Map();
+for (const a of document.querySelectorAll('a[href], area[href]')) {
+  const url = a.href;                          // volledige URL, &lt;base&gt; meegerekend
+  if (!/^https?:/i.test(url)) continue;        // zonder mailto:, tel:, javascript:
+  if (url.startsWith(pageUrl + '#')) continue; // zonder #top en andere ankerlinks
+  const text = (a.innerText || a.textContent || a.alt || '').replace(/\s+/g, ' ').trim();
+  if (!found.get(url)) found.set(url, text);   // eerste niet-lege tekst
+}
+copy([...found].map(([url, text]) =&gt; `${text}\t${url}`).join('\n'));
+console.log(`${found.size} links copied`);</code></pre>
+        <p>
+          <code>copy()</code> is een functie van de DevTools-console die tekst op je klembord zet;
+          gewone scripts van de pagina hebben die niet. Plak het resultaat in Excel of Google
+          Spreadsheets: de tekst komt in kolom A en de URL in kolom B, omdat een tab ze scheidt. Een
+          <code>Map</code> bewaart adressen in de volgorde waarin ze zijn toegevoegd, dus de lijst
+          volgt de pagina.
+        </p>
+
+        <h2>8 dingen die document.links je niet vertelt</h2>
+        <h3>1. Relatieve URL's en <code>&lt;base&gt;</code></h3>
+        <p>
+          Heeft de pagina een <code>&lt;base href&gt;</code>-tag, dan worden relatieve links vanaf
+          die tag opgelost, niet vanaf het adres van de pagina. <code>a.href</code> houdt daar
+          rekening mee; <code>location.origin</code> voor het attribuut plakken niet. Een subtiel
+          geval: wijst <code>&lt;base&gt;</code> naar een andere map, dan leidt zelfs
+          <code>href="#reviews"</code> naar een andere pagina. Het snippet controleert het opgeloste
+          adres, dus zo'n link blijft in de lijst.
+        </p>
+
+        <h3>2. Links die eigenlijk geen links zijn</h3>
+        <p>
+          <code>javascript:void(0)</code>, <code>href="#"</code>, <code>mailto:</code> en
+          <code>tel:</code> staan allemaal in <code>document.links</code>. De controle
+          <code>^https?:</code> gooit scripts, e-mail- en telefoonlinks eruit; wil je e-mailadressen
+          houden, verander hem dan in <code>/^(https?|mailto):/i</code>. Ankerlinks als
+          <code>#top</code> en <code>#</code> zijn gewone adressen van de vorm
+          <code>https://…/page#top</code>, daarom vergelijkt het snippet ze met het adres van de
+          pagina. Een lege <code>href=""</code> is de pagina zelf en blijft staan.
+        </p>
+
+        <h3>3. Dubbele links en de verkeerde tekst</h3>
+        <p>
+          Het logo en "Home", de foto en de titel van een productkaart: één link, twee of drie keer.
+          Een <code>Map</code> of <code>Set</code> haalt exacte herhalingen weg, maar
+          <code>page</code>, <code>page/</code> en <code>page#reviews</code> zijn drie verschillende
+          strings. Wil je links samenvoegen die alleen in <code>#…</code> verschillen, gebruik dan
+          <code>url.split('#')[0]</code> als sleutel; over de slash aan het eind beslis je zelf. De
+          eerste kopie is vaak een afbeelding zonder alt-tekst en heeft dus geen tekst, daarom houdt
+          het snippet de eerste niet-lege tekst aan.
+        </p>
+
+        <h3>4. Shadow DOM</h3>
+        <p>
+          <code>document.links</code> en <code>querySelectorAll</code> kijken niet in
+          webcomponenten. Bij links in open shadow roots kom je met een korte recursieve rondgang:
+        </p>
+        <pre><code>// Ook in open shadow roots kijken
+function allLinks(root, out = []) {
+  for (const el of root.querySelectorAll('*')) {
+    if (el.matches('a[href], area[href]')) out.push(el);
+    if (el.shadowRoot) allLinks(el.shadowRoot, out);
+  }
+  return out;
+}
+allLinks(document).map(a =&gt; a.href);</code></pre>
+        <p>
+          Voor tekst en zonder dubbele voer je deze functie uit en daarna het lange snippet, met
+          <code>allLinks(document)</code> in plaats van
+          <code>document.querySelectorAll('a[href], area[href]')</code>. Twee beperkingen die
+          snippets op internet zelden noemen. Geen enkel script, ook de console niet, komt in een
+          gesloten shadow root (<code>mode: 'closed'</code>). En links die via een
+          <code>&lt;slot&gt;</code> in een component terechtkomen, belanden achter de eigen links
+          van het component, niet op hun plek op het scherm.
+        </p>
+
+        <h3>5. Iframes</h3>
+        <p>
+          Links in een frame staan niet in <code>document.links</code>. Een frame van dezelfde site
+          lees je via <code>contentDocument</code>:
+        </p>
+        <pre><code>// Links in frames van dezelfde site
+for (const frame of document.querySelectorAll('iframe')) {
+  const doc = frame.contentDocument;           // null bij een frame van een andere site
+  console.log(frame.src, doc ? [...doc.links].map(a =&gt; a.href) : 'not readable');
+}</code></pre>
+        <p>
+          Bij een frame van een andere site is <code>contentDocument</code> gelijk aan
+          <code>null</code>. De omweg is het keuzemenu "top" boven in de console: kies daar het
+          frame en voer het snippet erin uit. Het nadeel: één frame tegelijk, en de links ervan
+          verliezen hun plek in de volgorde van de pagina.
+        </p>
+
+        <h3>6. Links die later laden</h3>
+        <p>
+          Het snippet ziet alleen wat er nu op de pagina staat. Bij oneindig scrollen scroll je naar
+          het eind en voer je het opnieuw uit. Virtuele lijsten (feeds op X en Reddit, lange
+          tabellen) houden alleen de rijen bij het scherm vast en verwijderen de rest tijdens het
+          scrollen, dus één run krijgt nooit alles. Een <code>MutationObserver</code> kan links
+          verzamelen terwijl je scrolt:
+        </p>
+        <pre><code>// Links verzamelen terwijl je door de pagina scrolt
+const collected = new Set();
+const grabLinks = () =&gt; { for (const a of document.links) collected.add(a.href); };
+grabLinks();
+const linkWatcher = new MutationObserver(grabLinks);
+linkWatcher.observe(document.body, { childList: true, subtree: true });</code></pre>
+        <p>
+          Scrol door de feed en voer daarna
+          <code>linkWatcher.disconnect(); copy([...collected].join('\n'))</code> uit.
+        </p>
+
+        <h3>7. Verborgen links en SVG-links</h3>
+        <p>
+          Links in ingeklapte menu's en het mobiele menu staan in <code>document.links</code>, ook
+          al zie je ze niet. Onder <code>visibility: hidden</code> is <code>innerText</code> leeg,
+          daarom valt het snippet terug op <code>textContent</code>. Tekst voor schermlezers plakt
+          aan de zichtbare tekst: "Docs (opens in new tab)". Een <code>&lt;a&gt;</code> in een
+          <code>&lt;svg&gt;</code> staat helemaal niet in <code>document.links</code>. Zijn
+          <code>href</code> is een <code>SVGAnimatedString</code>-object, geen string, dus het lange
+          snippet slaat hem over, en <code>a[href]</code> ziet het oudere <code>xlink:href</code>
+          niet.
+        </p>
+
+        <h3>8. Excel en CSV</h3>
+        <p>
+          De tekst met tabs plakken werkt. Een CSV-bestand dat je zelf maakt, heeft een BOM nodig
+          (<code>\uFEFF</code> aan het begin), anders maakt Excel van letters met accenten een
+          warboel. Nederlandse, Duitse en Franse Excel verwachten <code>;</code> als
+          scheidingsteken, niet <code>,</code>. En in beide gevallen kan Excel tekst die begint met
+          <code>=</code>, <code>+</code>, <code>-</code> of <code>@</code>, zoals een telefoonnummer
+          "+31 20 …", als formule lezen. Meer in <a href="../export-links-to-csv/">alle links van
+          een pagina exporteren naar een CSV voor Excel</a>.
+        </p>
+
+        <h2>Zonder console: een optie zonder code</h2>
+        <p>
+          Voor een eenmalige klus is het snippet prima. Heb je vaak links nodig, of is de lijst voor
+          een collega aan wie je al drie keer hebt uitgelegd waar F12 zit, dan is een knop
+          makkelijker. Onze extensie, Link Extractor, omzeilt de valkuilen hierboven. De interface
+          is in het Engels. Open hem met het pictogram of met Alt+Shift+L (op een Mac Ctrl+Shift+L):
+        </p>
+        <ul>
+          <li>
+            volledige URL's met <code>&lt;base&gt;</code>, volgorde van de pagina, dubbele links
+            samengevoegd tot één rij met een teller als <b>×2</b> en de eerste niet-lege tekst;
+          </li>
+          <li>
+            ankerlinks en <code>javascript:</code>-links achter <b>+N jump links</b>, links uit
+            ingeklapte menu's achter <b>+N hidden</b>;
+          </li>
+          <li>
+            open en gesloten shadow roots (een extensie kan gesloten lezen, een script van de pagina
+            niet), links uit slots op hun plek op het scherm;
+          </li>
+          <li>
+            frames van dezelfde site op hun plek in de lijst, frames van andere sites na een klik op
+            <b>Allow</b>, met toegang tot alleen die sites; het paneel zegt wat het niet kon lezen
+            en waarom;
+          </li>
+          <li>
+            <b>Refresh</b> na het laden; <b>Update the list when the page changes</b> voor
+            single-page apps;
+          </li>
+          <li>
+            <b>Download CSV</b> dat in Excel opent, met keuze van scheidingsteken en bescherming
+            tegen formules; <b>Table for Excel</b> in het menu naast <b>Copy URLs</b> voor alle
+            kolommen.
+          </li>
+        </ul>
+        <p>
+          Ook de extensie heeft grenzen. In een virtuele feed ziet ze eveneens alleen de rijen op
+          het scherm; daar verzamelt het <code>MutationObserver</code>-snippet meer. Knoppen die via
+          JavaScript ergens heen leiden zonder <code>href</code> zijn geen links, en het paneel zegt
+          dat ook: "N buttons that look like links are not in the list". Een pagina met 10.000 links
+          laat het paneel niet vastlopen; zie
+          <a href="../extract-links-from-large-pages/">links extraheren van heel grote pagina's</a>.
+          De lijst blijft in je browser.
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Installeer
+          Link Extractor via de Chrome Web Store</a>: gratis, zonder account.
+        </p>
+
+        <h2>Vragen</h2>
+        <h3>Wat is het verschil tussen document.links en querySelectorAll('a')?</h3>
+        <p>
+          <code>document.links</code> bevat alleen <code>&lt;a&gt;</code> en
+          <code>&lt;area&gt;</code> met een <code>href</code>, en is live: de verzameling verandert
+          mee met de pagina. <code>querySelectorAll('a')</code> geeft ook <code>&lt;a&gt;</code>
+          zonder <code>href</code> (ankerdoelen, placeholders), maar geen <code>&lt;area&gt;</code>.
+          Gebruik voor links <code>querySelectorAll('a[href], area[href]')</code>.
+        </p>
+
+        <h3>Hoe haal ik links uit een iframe?</h3>
+        <p>
+          Van dezelfde site via <code>iframe.contentDocument</code>, zoals in het snippet hierboven.
+          Van een andere site kies je het frame in het keuzemenu "top" van de console en voer je het
+          snippet daar uit, of je gebruikt een extensie met toegang tot die site.
+        </p>
+
+        <h3>Waarom geeft mijn script relatieve URL's terug?</h3>
+        <p>
+          Het leest <code>getAttribute('href')</code>. Gebruik de eigenschap: <code>a.href</code>
+          geeft altijd het volledige adres.
+        </p>
+
+        <h3>Hoe sla ik de links vanuit de console op in een bestand?</h3>
+        <p>
+          Het eenvoudigst: <code>copy()</code>, plakken in een teksteditor en opslaan. Om meteen een
+          CSV-bestand te downloaden:
+        </p>
+        <pre><code>// Alle URL's downloaden als links.csv; de BOM (\uFEFF) vertelt Excel dat het UTF-8 is
+const csvText = '\uFEFF' + [...document.links].map(a =&gt; `"${a.href}"`).join('\n');
+const fileLink = document.createElement('a');
+fileLink.href = URL.createObjectURL(new Blob([csvText], { type: 'text/csv' }));
+fileLink.download = 'links.csv';
+fileLink.click();</code></pre>
+        <p>
+          Elke URL staat tussen aanhalingstekens, zodat een komma in een adres de rij niet splitst.
+        </p>
+
+        <h2>Kort samengevat</h2>
+        <p>
+          Voor een eenmalige klus is het lange snippet genoeg: <code>a.href</code> voor volledige
+          URL's, een <code>Map</code> voor de volgorde en zonder dubbele. Gebruikt de site
+          webcomponenten, frames of een feed die tijdens het scrollen laadt, denk dan aan valkuilen
+          4 tot en met 6. Ben je het plakken van code beu,
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">voeg
+          Link Extractor toe aan Chrome</a>; het is gratis.
+        </p>
+
+        <p class="more">
+          Zie ook: <a href="../copy-all-links-from-a-web-page/">drie manieren om alle links van een
+          webpagina te kopiëren</a> en <a href="../find-internal-and-external-links/">interne en
+          externe links op een pagina vinden</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Privacybeleid</a> ·
+        <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Links verlaten je browser nooit.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/get-all-links-javascript-console/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/get-all-links-javascript-console/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/get-all-links-javascript-console/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/get-all-links-javascript-console/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/get-all-links-javascript-console/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/get-all-links-javascript-console/" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">Nederlands</span> · <a href="../../../pl/guides/get-all-links-javascript-console/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/get-all-links-javascript-console/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/get-all-links-javascript-console/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/get-all-links-javascript-console/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/get-all-links-javascript-console/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/get-all-links-javascript-console/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>
