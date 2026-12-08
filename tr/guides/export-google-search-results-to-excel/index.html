@@ -1,0 +1,383 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/export-google-search-results-to-excel/tr.md:
+  edit that file and run `npm run site:guide -- export-google-search-results-to-excel`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google arama sonuçlarını Excel'e veya CSV'ye aktarma — Link Extractor</title>
+    <meta
+      name="description"
+      content="Google arama sonuçlarının başlıklarını ve URL'lerini sırasıyla Excel'e veya CSV dosyasına aktarın. Reklamsız, ücretsiz ve kod yazmadan."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/export-google-search-results-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/export-google-search-results-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Google arama sonuçlarını Excel'e veya CSV'ye aktarma" />
+    <meta
+      property="og:description"
+      content="Google arama sonuçlarının başlıkları ve gerçek URL'leri Excel tablosunda, sıralamadaki sırayla ve reklamsız."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/export-google-search-results-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Google arama sonuçları kod yazmadan Excel'e nasıl aktarılır",
+            "description": "Google arama sonuçlarının başlıklarını ve URL'lerini sırasıyla Excel'e veya CSV dosyasına aktarın. Reklamsız, ücretsiz ve kod yazmadan.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/export-google-search-results-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/export-google-search-results-to-excel/"
+            },
+            "image": "https://link-extractor.com/guides/export-google-search-results-to-excel/img/en/1-all-links-light.webp",
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Google arama sonuçları kod yazmadan Excel'e nasıl aktarılır",
+                "item": "https://link-extractor.com/tr/guides/export-google-search-results-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>Google arama sonuçları kod yazmadan Excel'e nasıl aktarılır</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> bir Google arama sonuçları sayfası açın, Link Extractor simgesine
+          tıklayın ve <b>Google arama sonuçları</b> satırında <b>Yalnızca sonuçlar (N)</b> düğmesine
+          basın. Ardından <b>URL'leri kopyala</b> düğmesinin yanındaki menüyü açıp
+          <b>Excel için tablo</b>'yu seçin. Excel'e yapıştırın: sonuçların başlıkları ve URL'leri
+          sıralamadaki sırayla kendi sütunlarına yerleşir.
+        </p>
+        <p>
+          SEO uzmanı ya da pazarlamacısınız ve bir Google aramasındaki linkleri tabloda görmeniz
+          gerekiyor. Google'da “Dışa aktar” düğmesi yok. Google arama sonuçlarındaki linkleri tek
+          tek kopyalamak uzun sürer. Bu konudaki rehberlerin neredeyse hepsi de kod, ücretli bir API
+          ya da Google'ın engellediği bir tablo formülü kullanıyor. Bu rehberde Google arama
+          sonuçlarını kod yazmadan Excel'e veya CSV'ye nasıl aktaracağınızı ve sonuçların URL'lerini
+          nasıl alacağınızı gösteriyoruz.
+        </p>
+
+        <h2>Neden sayfada yalnızca 10 sonuç var?</h2>
+        <p>
+          Eskiden tek sayfada çok sonuç görmenin basit bir yolu vardı: adrese
+          <code>&amp;num=100</code> eklerdiniz, Google 100 sonuç gösterirdi. Google Eylül 2025'te
+          bunu desteklemeyi bıraktı; SEO araçları o zaman on kat fazla istek göndermek zorunda
+          kaldıklarını bildirdi.
+        </p>
+        <p>
+          Google sonuçlarındaki kesintisiz kaydırma da kalktı, yeniden klasik sayfa numaralarına
+          dönüldü. Tek tıklamayla ilk 10 sonucu alırsınız, bazen daha azını: videolar, haritalar ve
+          kullanıcıların sorduğu sorular bloğu da yer kaplar. İlk 20 veya 30 sonuç sayfa sayfa
+          toplanabilir, aşağıda anlatıyoruz. Yüzlerce sonuç için başka bir araç gerekir; o da başka
+          bir iş.
+        </p>
+
+        <h2>Google arama sonuçları uzantı veya kod olmadan Excel'e aktarılabilir mi?</h2>
+        <p>Aktarılabilir, ama bazı şartlarla. Yaygın yollar şunlar:</p>
+        <ol>
+          <li>
+            <b>Elle.</b> Sonuca sağ tıklayın, “Bağlantı adresini kopyala”yı seçin, yapıştırın.
+            Birkaç sonuç için yeterli. 30 sonuç ise zaman alır ve araya hatalar girer.
+          </li>
+          <li>
+            <b>Google E-Tablolar ve sonuç sayfasının URL'siyle IMPORTXML.</b> Eski rehberlerin çoğu
+            bunu önerir. Bugün Google tabloya çoğu zaman boş yanıt ya da hata döndürüyor:
+            sonuçlarını robotların indirmesinden hoşlanmıyor.
+          </li>
+          <li>
+            <b>Python, SerpApi ve benzeri hizmetler.</b> Günde yüzlerce sorgu için doğru seçim, tek
+            bir arama için fazla. Kod, API anahtarı ve çoğu zaman ücretli bir plan gerekir.
+          </li>
+        </ol>
+
+        <h2>Google arama sonuçlarını bir dakikada Excel'e aktarma</h2>
+        <p>
+          En hızlı yol uzantımız Link Extractor. Linklerinizi hiçbir yerde saklamıyoruz; her şey
+          tarayıcınızda kalır.
+        </p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Mağazası'ndan</a> kurun. Ücretsizdir, hesap gerekmez.
+          </li>
+          <li>Google'ı açın, sorgunuzu yazın ve sonuçların yüklenmesini bekleyin.</li>
+          <li>
+            Chrome araç çubuğundaki uzantı simgesine tıklayın (ya da Alt+Shift+L'ye basın; Mac'te
+            Ctrl+Shift+L). Sayfanın tüm linklerini gösteren bir panel açılır. Yüzlerce link vardır:
+            Google'ın menüleri, filtreleri, reklamlar.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/export-google-search-results-to-excel/img/en/1-all-links-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/export-google-search-results-to-excel/img/en/1-all-links-light.webp"
+              width="360"
+              height="560"
+              alt="Google arama sonuçları sayfasında Link Extractor paneli: listenin üstünde Google arama sonuçları satırı ve Yalnızca sonuçlar (10) düğmesi"
+            />
+          </picture>
+        </figure>
+        <ol start="4">
+          <li>
+            Uzantı arama sonuçları sayfasını tanır ve listenin üstünde <b>Google arama sonuçları</b>
+            satırını gösterir. <b>Yalnızca sonuçlar (N)</b> düğmesine tıklayın; N, sonuç sayısıdır.
+          </li>
+          <li>
+            Listede yalnızca sonuçlar kalır, sıralamadaki sırayla. Her satırın metni sonucun
+            başlığıdır. Reklamlar, filtreler ve diğer tüm linkler kaldırılır,
+            <code>google.com/url?q=…</code> linkleri ise gerçek adrese açılır.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/export-google-search-results-to-excel/img/en/2-results-only-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/export-google-search-results-to-excel/img/en/2-results-only-light.webp"
+              width="360"
+              height="560"
+              alt="Yalnızca arama sonuçları: 10 / 35, sıralamadaki sırayla, başlıklarıyla"
+            />
+          </picture>
+        </figure>
+        <ol start="6">
+          <li>
+            <b>URL'leri kopyala</b> düğmesinin yanındaki menüyü açın ve <b>Excel için tablo</b>'yu
+            seçin.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/export-google-search-results-to-excel/img/en/3-copy-menu-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/export-google-search-results-to-excel/img/en/3-copy-menu-light.webp"
+              width="360"
+              height="560"
+              alt="URL'leri kopyala menüsü açık, içinde Excel için tablo"
+            />
+          </picture>
+        </figure>
+        <ol start="7">
+          <li>Excel'e veya Google E-Tablolar'a yapıştırın.</li>
+        </ol>
+
+        <h3>Tabloda neler var?</h3>
+        <p>
+          İlk satırda sütun adları bulunur. Ardından her sonuç için bir satır gelir:
+          <code>url</code> (adres), <code>text</code> (başlık), <code>domain</code> ve
+          <code>type</code> gibi birkaç sütun daha. Satırlar sıralamadaki sırayı izler. Sıra
+          numarası sütunu yoktur: gerekirse ilk sonucun yanına 1 yazın ve aşağı sürükleyin.
+        </p>
+        <p>
+          <code>domain</code> sütunu hazır bir rakip listesidir. Bu sütuna göre sıralayın; ilk 10'da
+          iki yer tutan siteleri görürsünüz.
+        </p>
+
+        <h3>Google arama sonuçlarını CSV'ye aktarma</h3>
+        <p>
+          Yapıştırmak yerine dosya istiyorsanız <b>CSV'yi indir</b> düğmesine tıklayın (dar panelde
+          düğmede yalnızca <b>CSV</b> yazar). Dosyada aynı sütunlar vardır; çift tıklayınca Excel'de
+          bozuk karakter olmadan açılır. Excel her şeyi tek sütuna koyarsa sebep ayırıcıdır:
+          <a href="../export-links-to-csv/">linkleri Excel için CSV'ye aktarma</a> rehberine bakın.
+        </p>
+
+        <h2>Google arama sonuçlarının birden fazla sayfasındaki linkler nasıl kopyalanır?</h2>
+        <p>Yöntem aynı: sonuç sayfalarında ilerleyin ve her birindeki sonuçları kopyalayın.</p>
+        <p>
+          Sonuçların altında <b>2</b>'ye veya “Sonraki”ye tıklayın. Paneldeki liste genellikle
+          kendiliğinden güncellenir ve <b>Liste güncellendi</b> yazar. Güncellenmezse uzantı
+          simgesine yeniden tıklayın. <b>Google arama sonuçları</b> satırı yeniden görünürse
+          <b>Yalnızca sonuçlar (N)</b> düğmesine tekrar tıklayın.
+        </p>
+        <p>
+          En kolayı şu: ilk sayfayı <b>Excel için tablo</b> olarak kopyalayıp yapıştırın, sonraki
+          her sayfayı onun altına yapıştırın ve fazladan gelen başlık satırını silin. İkinci
+          sayfadaki sonuçlar 11. sıradan başlar; bu yüzden sıra numaralarını en sonda, bütün tablo
+          için verin.
+        </p>
+
+        <h2>Neler ters gidebilir?</h2>
+        <p>
+          <b>“Google arama sonuçları” satırı görünmüyor.</b> “Tümü” sekmesinin açık olduğundan emin
+          olun: Görseller, Videolar, Haberler ve diğer sekmelerde mod çalışmaz, çünkü orada normal
+          sonuç yoktur. Paneli açtığınızda sonuçlar hâlâ yükleniyorsa <b>Yenile</b>'ye tıklayın.
+        </p>
+        <p>
+          <b>Panelde “Bu sayfada arama sonuçları tanınamadı.” yazıyor.</b> Büyük olasılıkla Google
+          sayfa düzenini değiştirdi. <b>Tüm bağlantıları göster</b> tam listeyi geri getirir;
+          ihtiyacınız olan adresleri arama kutusuyla bulabilirsiniz. Düzeltebilmemiz için lütfen
+          <a href="../../../feedback/">bize bildirin</a>.
+        </p>
+        <p>
+          <b>Sonuçların arasındaki videolar, görseller ve haritalar.</b> Mod normal sonuçlar için
+          yapıldı: bir başlık ve bir site adresi. Google video, görsel ve harita bloklarını farklı
+          yerleştirir; bu yüzden bunlar listede hiç olmayabilir ya da kısmen yer alabilir.
+          Kopyalamadan önce listeye göz atın.
+        </p>
+        <p>
+          <b>URL'yi Google gizliyor.</b> Bazı sonuçlarda Google gerçek adresi göstermez. Bu satırlar
+          <b>URL'yi Google gizliyor</b> olarak işaretlenir ve Google linki kopyalanır. Adresi tahmin
+          etmiyoruz; dürüstçe işaretlemek daha iyi.
+        </p>
+        <p>
+          <b>CAPTCHA.</b> Uzantı Google'a kendisi hiçbir istek göndermez: zaten açtığınız sayfayı
+          okur. Ama çok sayıda sayfayı çok hızlı çevirirseniz Google, herhangi bir insana olduğu
+          gibi size de CAPTCHA gösterebilir. Kendiniz çözün ve biraz yavaşlayın.
+        </p>
+        <p>
+          <b>Sıralamalar SEO aracınızdakinden farklı.</b> Google ülkenizi, dilinizi ve arama
+          geçmişinizi hesaba katar. Tablo sizin gördüğünüzü gösterir; bu normal.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Google arama sonuçları uzantı olmadan Excel'e aktarılabilir mi?</h3>
+        <p>
+          Elle, evet, her seferinde bir link. IMPORTXML, Google'dan çoğu zaman boş yanıt ya da hata
+          alır. Kod ve API'ler çalışır, ama tek bir arama için çok fazla hazırlık ister.
+        </p>
+
+        <h3>Neden yalnızca 10 sonuç görüyorum?</h3>
+        <p>
+          Google sayfa başına yaklaşık 10 sonuç gösterir ve Eylül 2025'ten beri
+          <code>&amp;num=100</code> parametresini yok sayar. Sonuçları yukarıda anlatıldığı gibi
+          sayfa sayfa toplayın.
+        </p>
+
+        <h3>Google arama sonuçlarının URL'lerini CSV'ye nasıl alırım?</h3>
+        <p>
+          <b>Yalnızca sonuçlar (N)</b> modunu açın ve <b>CSV'yi indir</b> düğmesine tıklayın.
+          Dosyada her sonucun URL'si ve başlığı, sıralamadaki sırayla yer alır.
+        </p>
+
+        <h3>Reklamlar tabloya girer mi?</h3>
+        <p>
+          Hayır. <b>Yalnızca sonuçlar (N)</b> düğmesinden sonra reklamlar ve Google'ın kendi
+          linkleri kaldırılır. Bu mod olmadan liste, reklamlar dahil sayfanın tüm linklerini içerir.
+        </p>
+
+        <h3>Bing'de çalışıyor mu?</h3>
+        <p>
+          Evet, aynı şekilde: satırda <b>Bing arama sonuçları</b> yazar ve bir
+          <b>Yalnızca sonuçlar (N)</b> düğmesi vardır.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          Sonuçları açın, simgeye tıklayın, ardından <b>Yalnızca sonuçlar (N)</b> ve
+          <b>Excel için tablo</b>'yu seçip Excel'e yapıştırın. İlk 30 sonuç için bunu üç sonuç
+          sayfasında tekrarlayın.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>; ücretsizdir.
+        </p>
+
+        <p class="more">
+          İlgili: <a href="../export-links-to-csv/">bir sayfanın tüm linklerini Excel için CSV'ye
+          aktarma</a> ve <a href="../remove-tracking-and-redirects/">UTM etiketlerini kaldırma,
+          yönlendirme linklerini gerçek adrese açma</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/export-google-search-results-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/export-google-search-results-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/export-google-search-results-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/export-google-search-results-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/export-google-search-results-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/export-google-search-results-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/export-google-search-results-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/export-google-search-results-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/export-google-search-results-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/export-google-search-results-to-excel/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/export-google-search-results-to-excel/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/export-google-search-results-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

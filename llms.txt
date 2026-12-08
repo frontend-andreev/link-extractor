@@ -12,6 +12,7 @@ It is not a crawler: it works with the one open tab, does not follow links and d
 - [How to extract all links from a large page with 10,000+ links](https://link-extractor.com/guides/extract-links-from-large-pages/): what happens on huge pages, the 200,000-link limit, infinite scroll, when another tool is better
 - [How to extract email, phone and PDF links from a page](https://link-extractor.com/guides/extract-email-phone-and-file-links/): which links count as email, phone and files, how to keep only them, what is not found (plain-text addresses)
 - [How to copy link text and URL pairs into Excel, in page order](https://link-extractor.com/guides/copy-link-text-and-url/): Table for Excel, Text — URL and CSV; how link text, order and repeats are chosen
+- [How to export Google search results to Excel without code](https://link-extractor.com/guides/export-google-search-results-to-excel/): the Results only mode on Google and Bing, Table for Excel and CSV, why Google shows 10 results per page, collecting pages 2 and 3, what can go wrong
 - [Privacy policy](https://link-extractor.com/privacy/)
 - [Chrome Web Store](https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg)
 

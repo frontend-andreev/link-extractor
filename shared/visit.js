@@ -26,8 +26,9 @@
  * Events and what each adds:
  *   site_pageview     nothing; once per load, when the page is first seen: not while prerendered
  *                     or in a background tab, not again after back/forward (bfcache)
- *   site_store_click  place: the link's data-place — "hero" and "bottom" on a home page,
- *                     "guide_top" on a guide (scripts/site-languages.ts) — or, without it,
+ *   site_store_click  place: the link's data-place as it is, if plain (PLACE) — "hero" and
+ *                     "bottom" on a home page, "guide_top" and "guide_text_N" on a guide
+ *                     (scripts/site-languages.ts, scripts/site-guide.ts) — or, without one,
  *                     "link_N": the N-th store link of the page, from 1
  *   site_link_click   target_path: a click on a link to a home page or a guide (language links too)
  *   site_scroll       depth: 25, 50, 75 or 100, the deepest part of the page seen; once, when the
@@ -37,7 +38,8 @@
  *                       "headless" or "other". The user agent itself is never sent.
  * There is no event for opening a question: the FAQ is plain text, always open (no <details>).
  *
- * The tags, the CSP and data-place are put into the pages by scripts/site-languages.ts.
+ * The tags, the CSP and data-place are put into the pages by scripts/site-languages.ts
+ * (data-place of a guide's text links: scripts/site-guide.ts).
  */
 (function () {
   'use strict';

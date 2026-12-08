@@ -1,0 +1,391 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/export-google-search-results-to-excel/nl.md:
+  edit that file and run `npm run site:guide -- export-google-search-results-to-excel`, not this page.
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google-zoekresultaten exporteren naar Excel of CSV — Link Extractor</title>
+    <meta
+      name="description"
+      content="Kopieer titels en URL's van Google-zoekresultaten naar Excel of CSV, in de volgorde van Google, zonder advertenties of google.com/url-links. Gratis."
+    />
+    <link rel="canonical" href="https://link-extractor.com/nl/guides/export-google-search-results-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/export-google-search-results-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Google-zoekresultaten exporteren naar Excel of CSV" />
+    <meta
+      property="og:description"
+      content="Titels en echte URL's van Google-zoekresultaten in een Excel-blad, in de volgorde van de ranking, zonder advertenties."
+    />
+    <meta property="og:url" content="https://link-extractor.com/nl/guides/export-google-search-results-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Google-zoekresultaten exporteren naar Excel zonder code",
+            "description": "Kopieer titels en URL's van Google-zoekresultaten naar Excel of CSV, in de volgorde van Google, zonder advertenties of google.com/url-links. Gratis.",
+            "inLanguage": "nl",
+            "url": "https://link-extractor.com/nl/guides/export-google-search-results-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/nl/guides/export-google-search-results-to-excel/"
+            },
+            "image": "https://link-extractor.com/guides/export-google-search-results-to-excel/img/en/1-all-links-light.webp",
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/nl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Google-zoekresultaten exporteren naar Excel zonder code",
+                "item": "https://link-extractor.com/nl/guides/export-google-search-results-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
+      <h1>Google-zoekresultaten exporteren naar Excel zonder code</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Toevoegen aan Chrome — gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kort antwoord:</b> open een pagina met Google-zoekresultaten, klik op het pictogram van
+          Link Extractor en klik in de regel <b>Google results page</b> op <b>Results only (N)</b>.
+          Open daarna het menu naast <b>Copy URLs</b> en kies <b>Table for Excel</b>. Plak in Excel:
+          de titels en URL's van de zoekresultaten komen elk in een eigen kolom, in de volgorde van
+          de ranking.
+        </p>
+        <p>
+          Je bent SEO-specialist of marketeer en je hebt de links van een Google-zoekopdracht nodig
+          in een spreadsheet. Google heeft geen knop "Exporteren". Elke link uit de zoekresultaten
+          een voor een kopiëren gaat traag. En bijna elke handleiding die je vindt, gebruikt code,
+          een betaalde API of een spreadsheetformule die Google blokkeert. Deze handleiding laat
+          zien hoe je Google-zoekresultaten exporteert naar Excel of CSV en de URL's eruit haalt
+          zonder één regel code.
+        </p>
+
+        <h2>Waarom je maar 10 resultaten per pagina krijgt</h2>
+        <p>
+          Vroeger was er een simpele truc om veel resultaten op één pagina te krijgen: zet
+          <code>&amp;num=100</code> achter het adres en Google toonde er 100. In september 2025
+          stopte Google daarmee, en SEO-tools meldden dat ze tien keer zoveel verzoeken moesten
+          versturen.
+        </p>
+        <p>
+          Ook doorlopend scrollen door de zoekresultaten is verdwenen: het zijn weer gewone
+          paginanummers. Met één klik krijg je de eerste 10 resultaten, soms minder, omdat video's,
+          kaarten en "Mensen vragen ook" ruimte innemen. De top 20 of 30 kun je pagina voor pagina
+          verzamelen, zie hieronder. Voor honderden resultaten heb je een ander hulpmiddel nodig, en
+          dat is een ander soort klus.
+        </p>
+
+        <h2>Kun je Google-zoekresultaten naar Excel exporteren zonder extensie of code?</h2>
+        <p>Dat kan, met kanttekeningen. Dit zijn de gebruikelijke manieren:</p>
+        <ol>
+          <li>
+            <b>Met de hand.</b> Rechtsklik op een resultaat, "Linkadres kopiëren", plakken. Prima
+            voor een paar resultaten. Voor 30 ben je wel even bezig, en er sluipen fouten in.
+          </li>
+          <li>
+            <b>Google Spreadsheets en IMPORTXML op de URL van de resultatenpagina.</b> Veel oudere
+            handleidingen raden dit aan. Tegenwoordig geeft Google de spreadsheet vaak een leeg
+            antwoord of een foutmelding: Google houdt er niet van als robots zijn zoekresultaten
+            downloaden.
+          </li>
+          <li>
+            <b>Python, SerpApi en vergelijkbare diensten.</b> De juiste keuze voor honderden
+            zoekopdrachten per dag, overdreven voor één. Je hebt code nodig, een API-sleutel en vaak
+            een betaald abonnement.
+          </li>
+        </ol>
+
+        <h2>Google-zoekresultaten in een minuut naar Excel exporteren</h2>
+        <p>
+          De snelste manier is onze extensie, Link Extractor. We slaan je links nergens op; alles
+          blijft in je browser.
+        </p>
+        <ol>
+          <li>
+            Installeer
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor uit de Chrome Web Store</a>. Het is gratis en je hebt geen account nodig.
+          </li>
+          <li>Open Google, typ je zoekopdracht en wacht op de resultaten.</li>
+          <li>
+            Klik op het pictogram van de extensie in de werkbalk van Chrome (of druk op Alt+Shift+L;
+            op een Mac Ctrl+Shift+L). Er opent een paneel met alle links van de pagina. Dat zijn er
+            honderden: menu's van Google, filters, advertenties.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/export-google-search-results-to-excel/img/en/1-all-links-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/export-google-search-results-to-excel/img/en/1-all-links-light.webp"
+              width="360"
+              height="560"
+              alt="Link Extractor-paneel op een pagina met Google-zoekresultaten: de regel Google results page en de knop Results only (10) boven de lijst"
+            />
+          </picture>
+        </figure>
+        <ol start="4">
+          <li>
+            Boven de lijst herkent de extensie de resultatenpagina en toont de regel
+            <b>Google results page</b>. Klik op <b>Results only (N)</b>, waarbij N het aantal
+            resultaten is.
+          </li>
+          <li>
+            Alleen de zoekresultaten blijven in de lijst staan, in de volgorde van de ranking. De
+            tekst van elke rij is de titel van het resultaat. Advertenties, filters en alle andere
+            links verdwijnen, en <code>google.com/url?q=…</code>-links worden omgezet naar het echte
+            adres.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/export-google-search-results-to-excel/img/en/2-results-only-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/export-google-search-results-to-excel/img/en/2-results-only-light.webp"
+              width="360"
+              height="560"
+              alt="Search results only: 10 of 35, in de volgorde van de ranking, met hun titels"
+            />
+          </picture>
+        </figure>
+        <ol start="6">
+          <li>Open het menu naast <b>Copy URLs</b> en kies <b>Table for Excel</b>.</li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/export-google-search-results-to-excel/img/en/3-copy-menu-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/export-google-search-results-to-excel/img/en/3-copy-menu-light.webp"
+              width="360"
+              height="560"
+              alt="Het menu Copy URLs open, met Table for Excel"
+            />
+          </picture>
+        </figure>
+        <ol start="7">
+          <li>Plak in Excel of Google Spreadsheets.</li>
+        </ol>
+
+        <h3>Wat er in de tabel staat</h3>
+        <p>
+          De eerste rij bevat de kolomnamen. Daarna één rij per resultaat: <code>url</code> (het
+          adres), <code>text</code> (de titel), <code>domain</code> en nog een paar kolommen, zoals
+          <code>type</code>. De rijen volgen de volgorde van de ranking. Er is geen kolom met de
+          positie: als je die nodig hebt, typ je 1 naast het eerste resultaat en sleep je naar
+          beneden.
+        </p>
+        <p>
+          De kolom <code>domain</code> is meteen een lijst met concurrenten. Sorteer erop en je ziet
+          wie twee plekken in de top 10 heeft.
+        </p>
+
+        <h3>Google-zoekresultaten exporteren naar CSV</h3>
+        <p>
+          Wil je liever een bestand dan plakken, klik dan op <b>Download CSV</b> (in een smal paneel
+          heet de knop gewoon <b>CSV</b>). Het bestand heeft dezelfde kolommen en opent in Excel met
+          een dubbelklik, zonder rare tekens. Zet Excel alles in één kolom, dan ligt het aan het
+          scheidingsteken: zie
+          <a href="../export-links-to-csv/">links exporteren naar een CSV voor Excel</a>.
+        </p>
+
+        <h2>Links kopiëren van meer dan één pagina met Google-zoekresultaten</h2>
+        <p>
+          Dat werkt op dezelfde manier: ga de resultatenpagina's langs en kopieer op elke pagina de
+          resultaten.
+        </p>
+        <p>
+          Klik onder aan de resultaten op <b>2</b> of "Volgende". De lijst in het paneel werkt zich
+          meestal vanzelf bij en toont <b>List updated</b>. Gebeurt dat niet, klik dan nog eens op
+          het pictogram van de extensie. Staat de regel <b>Google results page</b> er weer, klik dan
+          opnieuw op <b>Results only (N)</b>.
+        </p>
+        <p>
+          Het makkelijkst: kopieer pagina 1 als <b>Table for Excel</b> en plak die, plak daarna elke
+          volgende pagina eronder en verwijder de extra rij met kolomnamen. De resultaten op pagina
+          2 beginnen bij positie 11, dus nummer de posities pas helemaal aan het eind, over de hele
+          tabel.
+        </p>
+
+        <h2>Wat er mis kan gaan</h2>
+        <p>
+          <b>De regel "Google results page" verschijnt niet.</b> Controleer of het tabblad "Alles"
+          open is: op Afbeeldingen, Video's, Nieuws en de andere tabbladen werkt de modus niet,
+          omdat daar geen gewone resultaten staan. Waren de resultaten nog aan het laden toen je het
+          paneel opende, klik dan op <b>Refresh</b>.
+        </p>
+        <p>
+          <b>Het paneel meldt "Couldn't recognize the search results on this page."</b>
+          Waarschijnlijk heeft Google de opmaak veranderd. Met <b>Show all links</b> krijg je de
+          volledige lijst terug, en de adressen die je nodig hebt vind je met het zoekveld.
+          <a href="../../../feedback/">Laat het ons weten</a>, dan lossen we het op.
+        </p>
+        <p>
+          <b>Video's, afbeeldingen en kaarten tussen de resultaten.</b> De modus is gemaakt voor
+          gewone resultaten: een titel en het adres van een site. Google bouwt blokken met video's,
+          afbeeldingen en kaarten anders op, dus die kunnen in de lijst ontbreken of maar half
+          meekomen. Kijk de lijst na voordat je kopieert.
+        </p>
+        <p>
+          <b>URL verborgen door Google.</b> Bij sommige resultaten toont Google het echte adres
+          niet. Die rijen zijn gemarkeerd met <b>URL hidden by Google</b>, en de Google-link wordt
+          gekopieerd. We raden het adres niet; eerlijk markeren is beter.
+        </p>
+        <p>
+          <b>Een CAPTCHA.</b> De extensie stuurt zelf geen verzoeken naar Google: ze leest de pagina
+          die je al hebt geopend. Maar als je heel snel door veel pagina's bladert, kan Google een
+          CAPTCHA tonen, net als bij ieder ander. Los die zelf op en doe het wat rustiger aan.
+        </p>
+        <p>
+          <b>De posities wijken af van je SEO-tool.</b> Google houdt rekening met je land, taal en
+          zoekgeschiedenis. De tabel toont wat jij ziet, en dat is normaal.
+        </p>
+
+        <h2>Vragen</h2>
+        <h3>Kun je Google-zoekresultaten naar Excel exporteren zonder extensie?</h3>
+        <p>
+          Met de hand wel, één link tegelijk. IMPORTXML krijgt van Google vaak een leeg antwoord of
+          een foutmelding. Code en API's werken, maar voor één zoekopdracht is dat veel gedoe.
+        </p>
+
+        <h3>Waarom krijg ik maar 10 resultaten?</h3>
+        <p>
+          Google toont ongeveer 10 resultaten per pagina en negeert sinds september 2025
+          <code>&amp;num=100</code>. Verzamel de resultaten pagina voor pagina, zoals hierboven
+          beschreven.
+        </p>
+
+        <h3>Hoe krijg ik de URL's van Google-zoekresultaten in een CSV?</h3>
+        <p>
+          Zet <b>Results only (N)</b> aan en klik op <b>Download CSV</b>. Het bestand bevat de URL
+          en de titel van elk resultaat, in de volgorde van de ranking.
+        </p>
+
+        <h3>Komen advertenties in de tabel terecht?</h3>
+        <p>
+          Nee. Na <b>Results only (N)</b> zijn advertenties en de eigen links van Google weg. Zonder
+          die modus staan alle links van de pagina in de lijst, advertenties inbegrepen.
+        </p>
+
+        <h3>Werkt het ook op Bing?</h3>
+        <p>
+          Ja, op dezelfde manier: de regel heet dan <b>Bing results page</b>, met een knop
+          <b>Results only (N)</b>.
+        </p>
+
+        <h2>Kort samengevat</h2>
+        <p>
+          Open de resultaten, klik op het pictogram, daarna op <b>Results only (N)</b> en
+          <b>Table for Excel</b>, en plak in Excel. Voor de top 30 herhaal je dat op drie
+          resultatenpagina's.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Voeg
+          Link Extractor toe aan Chrome</a>; het is gratis.
+        </p>
+
+        <p class="more">
+          Zie ook: <a href="../export-links-to-csv/">alle links van een pagina exporteren naar een
+          CSV voor Excel</a> en <a href="../remove-tracking-and-redirects/">UTM-tags verwijderen en
+          redirectlinks omzetten</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Privacybeleid</a> ·
+        <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Links verlaten je browser nooit.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/export-google-search-results-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/export-google-search-results-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/export-google-search-results-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/export-google-search-results-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/export-google-search-results-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/export-google-search-results-to-excel/" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">Nederlands</span> · <a href="../../../pl/guides/export-google-search-results-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/export-google-search-results-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/export-google-search-results-to-excel/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/export-google-search-results-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/export-google-search-results-to-excel/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/export-google-search-results-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

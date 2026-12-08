@@ -1,0 +1,338 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/export-google-search-results-to-excel/ja.md:
+  edit that file and run `npm run site:guide -- export-google-search-results-to-excel`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google の検索結果をエクセル・CSV に出力する方法 — Link Extractor</title>
+    <meta
+      name="description"
+      content="Google の検索結果のタイトルと URL を、順位どおりに Excel（エクセル）や CSV ファイルへ出力します。広告や google.com/url のリンクは入りません。無料で、コードも不要です。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/export-google-search-results-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/export-google-search-results-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/export-google-search-results-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Google の検索結果をエクセル・CSV に出力する方法" />
+    <meta
+      property="og:description"
+      content="Google の検索結果のタイトルと実際の URL を、順位どおり、広告なしで Excel のシートに。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/export-google-search-results-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Google の検索結果をコードなしで Excel に出力する方法",
+            "description": "Google の検索結果のタイトルと URL を、順位どおりに Excel（エクセル）や CSV ファイルへ出力します。広告や google.com/url のリンクは入りません。無料で、コードも不要です。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/export-google-search-results-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/export-google-search-results-to-excel/"
+            },
+            "image": "https://link-extractor.com/guides/export-google-search-results-to-excel/img/en/1-all-links-light.webp",
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Google の検索結果をコードなしで Excel に出力する方法",
+                "item": "https://link-extractor.com/ja/guides/export-google-search-results-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>Google の検索結果をコードなしで Excel に出力する方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>Google の検索結果ページを開き、Link Extractor
+          のアイコンをクリックして、<b>Google の検索結果ページ</b>の行にある<b>結果のみ (N)</b> をクリックします。次に
+          <b>URL をコピー</b>の横のメニューを開き、<b>Excel 用の表</b>を選びます。Excel に貼り付けると、検索結果のタイトルと URL
+          が順位どおりにそれぞれの列に入ります。
+        </p>
+        <p>
+          SEO 担当者やマーケターなら、Google 検索の結果のリンクを表にまとめたいことがあるはずです。ところが Google
+          には「エクスポート」ボタンがありません。検索結果のリンクを 1 件ずつコピーするのは手間がかかります。しかも、ネット上の解説のほとんどは、コードや有料の API、あるいは
+          Google にブロックされるスプレッドシートの関数を使うものです。このガイドでは、コードを書かずに Google の検索結果をエクセルや CSV に出力し、検索結果の URL
+          を取り出す方法を紹介します。
+        </p>
+
+        <h2>1 ページに 10 件しか表示されない理由</h2>
+        <p>
+          以前は、1 ページに多くの結果を表示する簡単な方法がありました。アドレスに <code>&amp;num=100</code> を付けると、Google が 100
+          件の結果を表示したのです。2025 年 9 月に Google はこれのサポートをやめ、SEO ツール各社は 10 倍のリクエストを送らなければならなくなったと報告しました。
+        </p>
+        <p>
+          検索結果を続けて読み込むスクロールもなくなり、ふつうのページ番号に戻りました。1 回のクリックで取れるのは最初の 10
+          件で、動画や地図、「他の人はこちらも質問」が場所を取るため、それより少ないこともあります。上位 20 件や 30
+          件なら、ページごとに集められます（後述）。数百件となると別のツールが必要で、それは別の作業です。
+        </p>
+
+        <h2>拡張機能やコードなしで Google の検索結果をエクセルに出力できますか？</h2>
+        <p>できますが、条件付きです。よくある方法は次のとおりです。</p>
+        <ol>
+          <li><b>手作業。</b>結果を右クリックして「リンクのアドレスをコピー」を選び、貼り付けます。数件なら十分ですが、30 件となると時間がかかり、ミスも入り込みます。</li>
+          <li>
+            <b>Google スプレッドシートの IMPORTXML で検索結果ページの URL を読み込む。</b>古い解説の多くがすすめている方法です。今は Google
+            がシートに空の応答やエラーを返すことがよくあります。ロボットに検索結果をダウンロードされるのを嫌うためです。
+          </li>
+          <li>
+            <b>Python、SerpApi などのサービス。</b>1 日に数百件のクエリを扱うなら正しい選択ですが、1 回の検索には大げさです。コードと API
+            キーが必要で、有料プランが必要なこともよくあります。
+          </li>
+        </ol>
+
+        <h2>Google の検索結果を 1 分でエクセルに出力する方法</h2>
+        <p>いちばん早いのは、私たちの拡張機能 Link Extractor を使う方法です。リンクはどこにも保存しません。すべてブラウザの中で完結します。</p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor</a> をインストールします。無料で、アカウントも不要です。
+          </li>
+          <li>Google を開いてキーワードを入力し、検索結果が表示されるのを待ちます。</li>
+          <li>
+            Chrome のツールバーにある拡張機能のアイコンをクリックします（または Alt+Shift+L、Mac では Ctrl+Shift+L
+            を押します）。ページのすべてのリンクが入ったパネルが開きます。Google のメニュー、フィルタ、広告など、数百件あります。
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/export-google-search-results-to-excel/img/en/1-all-links-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/export-google-search-results-to-excel/img/en/1-all-links-light.webp"
+              width="360"
+              height="560"
+              alt="Google の検索結果ページで開いた Link Extractor のパネル：一覧の上に「Google の検索結果ページ」の行と「結果のみ (10)」ボタン"
+            />
+          </picture>
+        </figure>
+        <ol start="4">
+          <li>
+            拡張機能が検索結果ページを認識し、一覧の上に <b>Google の検索結果ページ</b>という行を表示します。<b>結果のみ (N)</b> をクリックします。N
+            は検索結果の件数です。
+          </li>
+          <li>
+            一覧には検索結果だけが順位どおりに残ります。各行のテキストは、その結果のタイトルです。広告やフィルタなど、ほかのリンクはすべて消え、<code>google.com/url?q=…</code>
+            のリンクは実際のアドレスに戻されます。
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/export-google-search-results-to-excel/img/en/2-results-only-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/export-google-search-results-to-excel/img/en/2-results-only-light.webp"
+              width="360"
+              height="560"
+              alt="検索結果のみ：10 / 35 件、順位どおり、タイトル付き"
+            />
+          </picture>
+        </figure>
+        <ol start="6">
+          <li><b>URL をコピー</b>の横のメニューを開き、<b>Excel 用の表</b>を選びます。</li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/export-google-search-results-to-excel/img/en/3-copy-menu-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/export-google-search-results-to-excel/img/en/3-copy-menu-light.webp"
+              width="360"
+              height="560"
+              alt="「URL をコピー」のメニューを開き、「Excel 用の表」が表示された状態"
+            />
+          </picture>
+        </figure>
+        <ol start="7">
+          <li>Excel または Google スプレッドシートに貼り付けます。</li>
+        </ol>
+
+        <h3>表の中身</h3>
+        <p>
+          1 行目は列名です。その下に、検索結果 1 件につき 1 行が並びます。列は
+          <code>url</code>（アドレス）、<code>text</code>（タイトル）、<code>domain</code> のほか、<code>type</code>
+          などがいくつかあります。行は順位どおりです。順位の列はありません。必要なら、最初の結果の横に 1 と入力して下までドラッグしてください。
+        </p>
+        <p><code>domain</code> 列は、そのまま競合のリストになります。この列で並べ替えると、上位 10 件のうち 2 枠を占めているサイトがわかります。</p>
+
+        <h3>Google の検索結果を CSV に出力する</h3>
+        <p>
+          貼り付けではなくファイルがほしい場合は、<b>CSV をダウンロード</b>をクリックします（パネルの幅が狭いと、ボタンの表示は <b>CSV</b>
+          だけになります）。ファイルの列は同じで、ダブルクリックすれば Excel で文字化けせずに開けます。Excel ですべてが 1
+          列に入ってしまう場合は、区切り文字が原因です。<a href="../export-links-to-csv/">リンクを Excel 用の CSV
+          に出力する方法</a>をご覧ください。
+        </p>
+
+        <h2>Google 検索結果の複数ページからリンクをコピーする方法</h2>
+        <p>やり方は同じです。検索結果のページを順に開き、それぞれのページで結果をコピーします。</p>
+        <p>
+          検索結果の下にある <b>2</b>
+          か「次へ」をクリックします。パネルの一覧はたいてい自動で更新され、<b>リストを更新しました</b>と表示されます。更新されない場合は、拡張機能のアイコンをもう一度クリックします。<b>Google
+          の検索結果ページ</b>の行がまた表示されたら、もう一度<b>結果のみ (N)</b> をクリックします。
+        </p>
+        <p>
+          いちばん簡単なのは、1 ページ目を <b>Excel 用の表</b>としてコピーして貼り付け、次のページからはその下に貼り付けて、余分な見出し行を削除する方法です。2
+          ページ目の結果は 11 位から始まるので、順位の番号は最後に表全体でまとめて振ります。
+        </p>
+
+        <h2>うまくいかないとき</h2>
+        <p>
+          <b>「Google
+          の検索結果ページ」の行が表示されない。</b>「すべて」タブが開いているか確認してください。画像、動画、ニュースなどのタブには通常の検索結果がないため、このモードは使えません。パネルを開いたときに結果がまだ読み込み中だった場合は、<b>更新</b>をクリックします。
+        </p>
+        <p>
+          <b>パネルに「このページの検索結果を認識できませんでした。」と表示される。</b>Google
+          がページの構成を変えた可能性が高いです。<b>すべてのリンクを表示</b>で一覧全体に戻り、必要なアドレスは検索ボックスで探せます。修正できるよう、ぜひ<a href="../../../feedback/">お知らせください</a>。
+        </p>
+        <p>
+          <b>検索結果の中の動画、画像、地図。</b>このモードは、タイトルとサイトのアドレスからなる通常の検索結果向けです。Google
+          は動画、画像、地図のブロックを別の形で配置しているため、一覧に入らなかったり、一部しか入らなかったりします。コピーする前に一覧に目を通してください。
+        </p>
+        <p>
+          <b>Google が URL を非表示。</b>一部の結果では、Google が実際のアドレスを表示しません。その行には
+          <b>Google が URL を非表示</b>と表示され、Google のリンクがコピーされます。アドレスを推測することはしません。正直に印を付けるほうがよいと考えています。
+        </p>
+        <p>
+          <b>CAPTCHA。</b>拡張機能が自分から Google
+          にリクエストを送ることはなく、すでに開いているページを読み取るだけです。ただ、多くのページをとても速くめくると、ほかの人と同じように Google が CAPTCHA
+          を表示することがあります。ご自身で解いて、ペースを落としてください。
+        </p>
+        <p><b>順位が SEO ツールと違う。</b>Google は国、言語、検索履歴を考慮します。表に入るのはあなたが見ている結果なので、違いが出るのは正常です。</p>
+
+        <h2>よくある質問</h2>
+        <h3>拡張機能なしで Google の検索結果をエクセルに出力できますか？</h3>
+        <p>
+          手作業なら、1 件ずつできます。IMPORTXML は Google から空の応答やエラーを受け取ることがよくあります。コードや API でも可能ですが、1
+          回の検索のためには準備が大がかりです。
+        </p>
+
+        <h3>10 件しか取れないのはなぜですか？</h3>
+        <p>
+          Google は 1 ページに約 10 件の結果を表示し、2025 年 9 月からは <code>&amp;num=100</code>
+          を無視しています。上で説明したとおり、ページごとに集めてください。
+        </p>
+
+        <h3>Google の検索結果の URL を CSV に出力するには？</h3>
+        <p><b>結果のみ (N)</b> をオンにして、<b>CSV をダウンロード</b>をクリックします。ファイルには、各結果の URL とタイトルが順位どおりに入ります。</p>
+
+        <h3>広告も表に入りますか？</h3>
+        <p>
+          いいえ。<b>結果のみ (N)</b> のあとは、広告と Google 自身のリンクが除かれます。このモードを使わないと、広告も含めたページのすべてのリンクが一覧に入ります。
+        </p>
+
+        <h3>Bing でも使えますか？</h3>
+        <p>はい、同じように使えます。行には <b>Bing の検索結果ページ</b>と表示され、<b>結果のみ (N)</b> ボタンがあります。</p>
+
+        <h2>まとめ</h2>
+        <p>
+          検索結果を開いてアイコンをクリックし、<b>結果のみ (N)</b>、<b>Excel 用の表</b>の順に選んで Excel に貼り付けます。上位 30 件なら、検索結果の 3
+          ページ分で繰り返します。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加</a>してください。無料です。
+        </p>
+
+        <p class="more">
+          関連：<a href="../export-links-to-csv/">ページのすべてのリンクを Excel 用の CSV
+          に出力する</a>、<a href="../remove-tracking-and-redirects/">UTM タグを削除し、リダイレクトリンクを実際の URL
+          に戻す</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/export-google-search-results-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/export-google-search-results-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/export-google-search-results-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/export-google-search-results-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/export-google-search-results-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/export-google-search-results-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/export-google-search-results-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/export-google-search-results-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/export-google-search-results-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/export-google-search-results-to-excel/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/export-google-search-results-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/export-google-search-results-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

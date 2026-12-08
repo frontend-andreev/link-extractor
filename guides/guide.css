@@ -89,6 +89,48 @@
 .guide .more {
   margin-top: 8px;
 }
+/* Code blocks and tables of guides written by scripts/site-guide.ts. Both scroll inside their own
+   box, so a long line or a wide table never widens the page on a phone. */
+.guide pre {
+  margin-top: 12px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  line-height: 1.5;
+}
+.guide pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+.guide .table {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+.guide table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+}
+.guide th,
+.guide td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.guide th {
+  background: var(--bg);
+  font-weight: 600;
+}
+.guide pre + p,
+.guide .table + p {
+  margin-top: 12px;
+}
 
 @media (max-width: 760px) {
   .guide-hero h1 {
