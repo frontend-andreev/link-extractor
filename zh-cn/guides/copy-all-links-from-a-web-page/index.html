@@ -1,0 +1,323 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-all-links-from-a-web-page/zh-cn.md:
+  edit that file and run `npm run site:guide -- copy-all-links-from-a-web-page`, not this page.
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>如何复制网页上的所有链接：3 种方法对比 — Link Extractor</title>
+    <meta
+      name="description"
+      content="Chrome 控制台、在线工具还是扩展程序：如何把网页上的所有链接复制成列表，以及每种方法会悄悄漏掉哪些链接。不需要编程基础。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/zh-cn/guides/copy-all-links-from-a-web-page/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="如何复制网页上的所有链接：3 种方法对比" />
+    <meta property="og:description" content="三种免费获取网页全部链接列表的方法，以及每种方法会漏掉的链接。" />
+    <meta property="og:url" content="https://link-extractor.com/zh-cn/guides/copy-all-links-from-a-web-page/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "如何复制网页上的所有链接",
+            "description": "Chrome 控制台、在线工具还是扩展程序：如何把网页上的所有链接复制成列表，以及每种方法会悄悄漏掉哪些链接。不需要编程基础。",
+            "inLanguage": "zh-CN",
+            "url": "https://link-extractor.com/zh-cn/guides/copy-all-links-from-a-web-page/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/zh-cn/guides/copy-all-links-from-a-web-page/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/zh-cn/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "如何复制网页上的所有链接",
+                "item": "https://link-extractor.com/zh-cn/guides/copy-all-links-from-a-web-page/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · 使用指南</p>
+      <h1>如何复制网页上的所有链接</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >添加到 Chrome——免费</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>简短回答：</b>不想安装任何东西，就在 Chrome
+          控制台里运行一行代码，页面上的所有网址都会进入剪贴板。在线工具从自己的服务器读取网页，看不到需要你登录的页面。扩展程序按你看到的样子读取网页：在 Link Extractor
+          里点击图标，然后点 <b>复制网址</b> 或 <b>下载 CSV</b>。
+        </p>
+        <p>
+          按 Ctrl+A 和 Ctrl+C 只能复制网页上的文字，链接背后的地址会丢掉。“复制链接地址”适合复制一个链接，可页面上有 200 个。网上的答案几乎都在讲 Python
+          和写脚本。如果你不写代码，其实只有三种办法。我们做的扩展程序就是干这件事的，所以清楚每种办法会在哪里出问题，我们自己的也不例外。最糟的不是方法不管用，而是它悄悄只给你 200
+          个链接里的 60 个，你却永远不会发现。
+        </p>
+
+        <h2>理想的链接列表是什么样</h2>
+        <p>
+          完整的地址：是 <code>https://example.com/about</code>，而不是 <code>/about</code>。你能看到的所有链接，包括页面加载后用
+          JavaScript 加上的链接。没有重复，尽管菜单和页脚总在重复同样的链接。按页面顺序排列，每个地址旁边有链接文字，不然一周后你就想不起某个网址是干什么的了。
+        </p>
+
+        <h2>方法 1：Chrome 控制台，无需安装</h2>
+        <ol>
+          <li>打开网页，按 Ctrl+Shift+J（Mac 上是 Cmd+Option+J）。Chrome 开发者工具会直接在控制台标签页打开。</li>
+          <li>粘贴下面这行代码，按回车：</li>
+        </ol>
+        <pre><code>copy([...document.links].map(a =&gt; a.href).join('\n'))</code></pre>
+        <p>控制台会显示 <code>undefined</code>。这是正常的：地址已经在剪贴板里了，每行一个。</p>
+        <p>
+          第一次粘贴时，Chrome 可能会拦下粘贴，要你先输入一句确认的话。这是为了防范骗子诱导别人粘贴恶意代码。我们这行代码只收集链接地址。输入 Chrome
+          显示的那句话，按回车，再粘贴一次。
+        </p>
+        <p>
+          这个方法会在哪里丢链接。重复的链接会保留：菜单和页脚里的同一个链接会变成两行。看不见的链接也会混进来：折叠菜单、手机版菜单、隐藏区块里的链接，还有
+          <code>#top</code>、<code>javascript:void(0)</code> 这类辅助链接。这行代码不会去看 Web 组件（shadow
+          DOM）和嵌入式内容（iframe）的内部，而有些网站的部分页面正是这样搭的。没有链接文字：要拿到文字得写更长的代码。如果你自己把结果存成 CSV，用 Excel
+          打开时中文可能变成乱码。
+        </p>
+        <p>我们的看法：想快速看一眼简单的网页，这是很好的方法。</p>
+
+        <h2>方法 2：粘贴网址的在线工具</h2>
+        <p>
+          你把网页地址粘贴到某个网站上，它从自己的服务器下载这个网页，然后列出链接。Google 表格里的 <code>IMPORTXML</code>
+          函数也是同样的原理。不用安装，手机上也能用，对于普通 HTML 的公开网页够用了。
+        </p>
+        <p>
+          但这个服务看到的是它自己下载的副本，不是你眼前的页面。需要你登录的页面它打不开：会员中心、CRM、内部论坛、邮件。页面用 JavaScript
+          画出来的链接，它常常看不到：单页应用、信息流、滚动时继续加载的商品目录都是这样。原始 HTML 里还没有这些链接。它甚至可能拿到另一个页面：“你是机器人吗？”的验证、Cookie
+          提示条、其他国家的版本。另外，网页地址会交给第三方网站，对于 <code>…/share/abc123</code> 这类私密链接，这一点很重要。
+        </p>
+
+        <h2>方法 3：Chrome 扩展程序</h2>
+        <p>扩展程序在你自己的标签页里读取网页。下面以我们的 Link Extractor 为例。</p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">从
+            Chrome 应用商店安装 Link Extractor</a>。免费，无需账号。
+          </li>
+          <li>
+            打开网页，点击 Chrome 工具栏上的扩展程序图标（或按 Alt+Shift+L，Mac 上是
+            Ctrl+Shift+L）。侧边栏会打开，按页面顺序列出页面上的所有链接：完整地址和链接文字。
+          </li>
+          <li>
+            点 <b>复制网址</b>，每行一个地址。旁边的菜单里有 <b>文本 — 网址</b> 和 <b>Excel 表格</b>。需要文件的话，点
+            <b>下载 CSV</b>（面板较窄时，按钮上只显示 <b>CSV</b>）。
+          </li>
+        </ol>
+        <p>
+          扩展程序看到的页面和你看到的一样：脚本运行之后的样子、登录状态下的页面、Web 组件内部。来自其他网站的嵌入式内容，要经你允许才会读取：面板会写出网站名，并显示 <b>允许</b>
+          按钮。重复的链接合并成一行，并带计数，例如
+          <b>×3</b>。看不见的链接和页内链接（<code>#…</code>、<code>javascript:</code>）默认不在列表里，但面板会显示有多少个，例如 <b>+N
+          个已隐藏</b>，点一下就能加进来。页面上有读不到的部分时，面板会明说。列表在你的浏览器里生成，不会发到任何地方。安装时，扩展程序不会要求访问所有网站：只有你点击图标时，它才读取当前网页。
+        </p>
+        <p>
+          缺点也有。需要安装，公司电脑上可能不允许装扩展。只能在电脑版 Chrome 上用，手机上不行。一次只处理一个标签页。它不会逐页遍历整个网站，那是 Screaming Frog
+          这类工具的事。它也不会替你滚动页面：如果链接是滚动时才加载的，先滚到底，再点图标或 <b>刷新</b>。
+        </p>
+
+        <h2>该选哪种方法</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>关注点</th>
+                <th>Chrome 控制台</th>
+                <th>在线工具</th>
+                <th>扩展程序</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>需要安装</td>
+                <td>否</td>
+                <td>否</td>
+                <td>是</td>
+              </tr>
+              <tr>
+                <td>JavaScript 加上的链接</td>
+                <td>能（已在页面上的）</td>
+                <td>常常不能</td>
+                <td>能</td>
+              </tr>
+              <tr>
+                <td>需要登录的页面</td>
+                <td>能</td>
+                <td>不能</td>
+                <td>能</td>
+              </tr>
+              <tr>
+                <td>shadow DOM 和嵌入式内容</td>
+                <td>不能</td>
+                <td>通常不能</td>
+                <td>能（其他网站需你允许）</td>
+              </tr>
+              <tr>
+                <td>重复链接</td>
+                <td>保留</td>
+                <td>看工具</td>
+                <td>合并，带计数</td>
+              </tr>
+              <tr>
+                <td>链接文字</td>
+                <td>要另写代码</td>
+                <td>看工具</td>
+                <td>有</td>
+              </tr>
+              <tr>
+                <td>隐藏的链接</td>
+                <td>混在一起</td>
+                <td>混在一起</td>
+                <td>单独列出，按需显示</td>
+              </tr>
+              <tr>
+                <td>能在 Excel 正常打开的 CSV</td>
+                <td>自己处理</td>
+                <td>看工具</td>
+                <td>能</td>
+              </tr>
+              <tr>
+                <td>网页地址交给第三方</td>
+                <td>否</td>
+                <td>是</td>
+                <td>否</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>简单的公开网页，只做一次：控制台或在线工具就够了。需要登录或滚动加载的页面，需要链接文字和 Excel，或者经常要做这件事：用扩展程序。</p>
+
+        <h2>无论用哪种方法，链接都可能在这些地方丢失</h2>
+        <p><b>滚动加载和“显示更多”。</b>还没出现在页面上的内容，哪种方法都看不到。先滚到底，或者把需要的部分都展开。</p>
+        <p>
+          <b>看起来像链接的按钮。</b>有些按钮没有地址：它会跳到哪里，只有页面自己的脚本知道。我们不会编造地址。面板会告诉你漏掉了多少个（“N
+          个看起来像链接的按钮不在列表中。”），旁边有 <b>为什么？</b> 按钮。
+        </p>
+        <p>
+          <b>包装过的链接。</b>像 <code>google.com/url?q=…</code> 或 <code>l.facebook.com/…</code>
+          这样的链接，如果方法不会拆开，就会原样保留，控制台那行代码就不会拆。Link Extractor 会显示真实地址（<b>显示真实网址而非重定向</b>
+          设置默认开启）。详见<a href="../remove-tracking-and-redirects/">移除 UTM 标签并还原重定向链接</a>。
+        </p>
+        <p>
+          <b>任何扩展程序都读不了的页面。</b>Chrome 不允许扩展程序读取它自己的页面（<code>chrome://</code>、设置）和 Chrome 应用商店。在
+          Chrome 内置查看器中打开的 PDF，里面的链接也读不到。
+        </p>
+
+        <h2>常见问题</h2>
+        <h3>不装扩展程序，怎么复制网页上的所有链接？</h3>
+        <p>用 Chrome 控制台和方法 1 里的那行代码。你会拿到所有网址，但带着重复链接，混着隐藏链接，也没有链接文字。</p>
+
+        <h3>为什么在线工具找到的链接比我看到的少？</h3>
+        <p>它是从自己的服务器下载网页的：没有你的登录状态，也常常没有在页面加载后添加链接的脚本。</p>
+
+        <h3>能收集整个网站的链接，而不只是一个页面吗？</h3>
+        <p>用这三种方法不行：每种都只读取一个页面。Link Extractor 有意只处理你打开的页面。</p>
+
+        <h3>怎样把链接直接放进 Excel？</h3>
+        <p>
+          在 Link Extractor 里，从 <b>复制网址</b> 旁边的菜单中选 <b>Excel 表格</b>，再粘贴到 Excel；或者点
+          <b>下载 CSV</b>。详见<a href="../export-links-to-csv/">把网页上的所有链接导出为 CSV 并在 Excel 中打开</a>。
+        </p>
+
+        <h2>总结</h2>
+        <p>
+          三种方法都能用，区别在于各自会悄悄漏掉哪些链接。快速看一眼简单的网页，控制台就够了。日常反复使用，选一个会告诉你哪些部分没读到的扩展程序更省心。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">把
+          Link Extractor 添加到 Chrome</a>，完全免费。还可以看看<a href="../../">它还能做什么</a>。
+        </p>
+
+        <p class="more">
+          相关阅读：<a href="../export-links-to-csv/">把网页上的所有链接导出为 CSV 并在 Excel
+          中打开</a>，以及<a href="../remove-tracking-and-redirects/">移除 UTM 标签并还原重定向链接</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">首页</a> · <a href="../../../privacy/">隐私政策</a> ·
+        <a href="../../../feedback/">联系我们</a>
+      </p>
+      <p>链接不会离开你的浏览器。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-all-links-from-a-web-page/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-all-links-from-a-web-page/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-all-links-from-a-web-page/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-all-links-from-a-web-page/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-all-links-from-a-web-page/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-all-links-from-a-web-page/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-all-links-from-a-web-page/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-all-links-from-a-web-page/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-all-links-from-a-web-page/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-all-links-from-a-web-page/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-all-links-from-a-web-page/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-all-links-from-a-web-page/" hreflang="ja" lang="ja">日本語</a> · <span aria-current="page">简体中文</span></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

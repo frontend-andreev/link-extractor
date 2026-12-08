@@ -1,0 +1,346 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-all-links-from-a-web-page/ja.md:
+  edit that file and run `npm run site:guide -- copy-all-links-from-a-web-page`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web ページのリンクをすべてコピーする 3 つの方法を比較 — Link Extractor</title>
+    <meta
+      name="description"
+      content="Chrome のコンソール、オンラインツール、拡張機能。ページ内のリンクを一括でコピーしてリストにする 3 つの方法と、それぞれが気づかないうちに取りこぼすリンクを比べます。無料です。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Web ページのリンクをすべてコピーする 3 つの方法を比較" />
+    <meta property="og:description" content="ページ内のすべてのリンクをリストにする無料の 3 つの方法と、それぞれが取りこぼすリンク。" />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Web ページのリンクをすべてコピーする方法",
+            "description": "Chrome のコンソール、オンラインツール、拡張機能。ページ内のリンクを一括でコピーしてリストにする 3 つの方法と、それぞれが気づかないうちに取りこぼすリンクを比べます。無料です。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Web ページのリンクをすべてコピーする方法",
+                "item": "https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>Web ページのリンクをすべてコピーする方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>何もインストールせずに済ませるなら、Chrome のコンソールで 1 行のコードを実行すれば、ページのすべての URL
+          がクリップボードに入ります。オンラインツールは自分のサーバーからページを読み込むので、ログインが必要なページは見えません。拡張機能は、あなたが見ているとおりにページを読み取ります。Link
+          Extractor ならアイコンをクリックし、<b>URL をコピー</b>か <b>CSV をダウンロード</b>をクリックします。
+        </p>
+        <p>
+          Ctrl+A と Ctrl+C でコピーできるのはページの文字だけで、リンク先のアドレスは付いてきません。「リンクのアドレスをコピー」は 1 件ずつなら使えますが、ページには
+          200 件あります。ネットで見つかる答えのほとんどは、Python やスクリプトを書く方法です。プログラマーでなければ、選べる方法は実質 3
+          つです。私たちはまさにこの作業のための拡張機能を作っているので、どの方法がどこでつまずくかを知っています。自分たちの拡張機能の弱点も正直に書きます。いちばん困るのは、動かない方法ではありません。200
+          件中 60 件だけを黙って返し、それに気づけない方法です。
+        </p>
+
+        <h2>理想のリンク一覧とは</h2>
+        <p>
+          完全なアドレスであること。<code>/about</code> ではなく <code>https://example.com/about</code>
+          です。目に見えるリンクがすべて入っていること。読み込み後に JavaScript
+          で追加されたリンクも含みます。重複がないこと。メニューやフッターには同じリンクが何度も出てきます。そしてページの順番どおりで、各アドレスの横にリンクのテキストがあること。そうでないと、1
+          週間後にはその URL が何だったのか分からなくなります。
+        </p>
+
+        <h2>方法 1：Chrome のコンソール（インストール不要）</h2>
+        <ol>
+          <li>
+            ページを開いて Ctrl+Shift+J を押します（Mac では Cmd+Option+J）。Chrome のデベロッパー ツールが、コンソールのタブで開きます。
+          </li>
+          <li>次の 1 行を貼り付けて Enter キーを押します。</li>
+        </ol>
+        <pre><code>copy([...document.links].map(a =&gt; a.href).join('\n'))</code></pre>
+        <p>コンソールには <code>undefined</code> と表示されます。これで正常です。アドレスはすでにクリップボードに 1 行に 1 件ずつ入っています。</p>
+        <p>
+          初めて貼り付けるときは、Chrome
+          が貼り付けをブロックし、先に確認のフレーズを入力するよう求めることがあります。悪意のあるコードを貼り付けさせる詐欺から守るための仕組みです。私たちの 1
+          行がしているのは、リンクのアドレスを集めることだけです。Chrome が表示するフレーズを入力して Enter キーを押し、もう一度貼り付けてください。
+        </p>
+        <p>
+          この方法で失われるもの。重複はそのまま残ります。メニューとフッターにある同じリンクは 2
+          行になります。目に見えないリンクも入ります。折りたたまれたメニュー、スマートフォン用のメニュー、非表示のブロックにあるリンクに加え、<code>#top</code> や
+          <code>javascript:void(0)</code> のような補助的なリンクもです。この 1 行は Web コンポーネント（shadow
+          DOM）や埋め込みコンテンツ（iframe）の中までは見ません。ページの一部をこの作りにしているサイトもあります。リンクのテキストは取れません。そのためにはもっと長いコードが必要です。また、結果を自分で
+          CSV に保存すると、Excel で開いたときに文字化けすることがあります。
+        </p>
+        <p>私たちの意見：シンプルなページをさっと確認するなら、とても良い方法です。</p>
+
+        <h2>方法 2：アドレスを貼り付けるオンラインツール</h2>
+        <p>
+          ページのアドレスを Web サイトに貼り付けると、そのサイトが自分のサーバーからページをダウンロードしてリンクを一覧にします。Google スプレッドシートの
+          <code>IMPORTXML</code> 関数も同じ仕組みです。インストールは不要で、スマートフォンからも使えます。シンプルな HTML の公開ページなら、これで十分です。
+        </p>
+        <p>
+          ただし、サービスが見ているのはあなたのページではなく、自分で取得したコピーです。ログインが必要なページは開けません。会員ページ、CRM、非公開のフォーラム、メールなどです。ページが
+          JavaScript で描画するリンクも、よく取りこぼします。シングルページアプリケーション、フィード、スクロールすると続きを読み込むカタログなどです。元の HTML
+          には、そうしたリンクがまだ存在しないからです。まったく別のページを受け取ることもあります。「ロボットではありません」の確認、Cookie
+          のバナー、別の国向けのページなどです。さらに、ページのアドレスは第三者のサイトに渡ります。<code>…/share/abc123</code>
+          のような非公開リンクでは、ここが問題になります。
+        </p>
+
+        <h2>方法 3：Chrome の拡張機能</h2>
+        <p>拡張機能は、あなた自身のタブの中でページを読み取ります。私たちの Link Extractor での手順を紹介します。</p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor</a> をインストールします。無料で、アカウントも不要です。
+          </li>
+          <li>
+            ページを開き、Chrome のツールバーにある拡張機能のアイコンをクリックします（または Alt+Shift+L、Mac では Ctrl+Shift+L
+            を押します）。サイドパネルが開き、ページのすべてのリンクがページの順番どおりに、完全なアドレスとテキスト付きで並びます。
+          </li>
+          <li>
+            <b>URL をコピー</b>をクリックすると、1 行に 1 件ずつアドレスがコピーされます。横のメニューには <b>テキスト — URL</b> と
+            <b>Excel 用の表</b>があります。ファイルにしたいときは <b>CSV をダウンロード</b>をクリックします（パネルの幅が狭いと、ボタンの表示は
+            <b>CSV</b> だけになります）。
+          </li>
+        </ol>
+        <p>
+          拡張機能は、あなたと同じようにページを見ます。スクリプトが動いた後の状態を、ログインしたままで、Web
+          コンポーネントの中まで読み取ります。別のサイトから埋め込まれたコンテンツは、あなたの許可を得てから読み取ります。パネルにそのサイト名と <b>許可する</b>
+          ボタンが表示されます。重複は 1 行にまとめられ、<b>×3</b>
+          のような数が付きます。目に見えないリンクとページ内リンク（<code>#…</code>、<code>javascript:</code>）は、初期設定では一覧に入りません。ただしパネルに
+          <b>+N 件非表示</b> のように件数が表示され、1
+          回のクリックで追加できます。ページの一部を読み取れなかった場合は、パネルがそう伝えます。一覧はブラウザの中で作られ、どこにも送られません。インストール時に、すべてのサイトへのアクセスを求めることもありません。ページを読み取るのは、あなたがアイコンをクリックしたときだけです。
+        </p>
+        <p>
+          弱点もあります。インストールが必要で、会社のパソコンでは許可されていないこともあります。使えるのはパソコンの Chrome だけで、スマートフォンでは使えません。一度に読むのは 1
+          つのタブです。サイト全体をページごとに巡回することはしません。それは Screaming Frog
+          のようなツールの仕事です。また、ページを代わりにスクロールすることもありません。スクロールでリンクが読み込まれるページでは、先に下までスクロールしてから、アイコンか
+          <b>更新</b> をクリックしてください。
+        </p>
+
+        <h2>どの方法を選ぶか</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>ポイント</th>
+                <th>Chrome のコンソール</th>
+                <th>オンラインツール</th>
+                <th>拡張機能</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>インストール</td>
+                <td>不要</td>
+                <td>不要</td>
+                <td>必要</td>
+              </tr>
+              <tr>
+                <td>JavaScript で追加されたリンク</td>
+                <td>取れる（ページ上にあれば）</td>
+                <td>取れないことが多い</td>
+                <td>取れる</td>
+              </tr>
+              <tr>
+                <td>ログインが必要なページ</td>
+                <td>使える</td>
+                <td>使えない</td>
+                <td>使える</td>
+              </tr>
+              <tr>
+                <td>shadow DOM と埋め込みコンテンツ</td>
+                <td>見えない</td>
+                <td>たいてい見えない</td>
+                <td>見える（別のサイトは許可後）</td>
+              </tr>
+              <tr>
+                <td>重複</td>
+                <td>残る</td>
+                <td>ツールによる</td>
+                <td>まとめて件数を表示</td>
+              </tr>
+              <tr>
+                <td>リンクのテキスト</td>
+                <td>追加のコードが必要</td>
+                <td>ツールによる</td>
+                <td>付く</td>
+              </tr>
+              <tr>
+                <td>非表示のリンク</td>
+                <td>混ざる</td>
+                <td>混ざる</td>
+                <td>別扱い、必要なら表示</td>
+              </tr>
+              <tr>
+                <td>Excel で正しく開ける CSV</td>
+                <td>自分で用意</td>
+                <td>ツールによる</td>
+                <td>対応</td>
+              </tr>
+              <tr>
+                <td>ページのアドレスが第三者に渡る</td>
+                <td>渡らない</td>
+                <td>渡る</td>
+                <td>渡らない</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          シンプルな公開ページを一度だけなら、コンソールかオンラインツールで十分です。ログインが必要なページやスクロールで読み込むページ、リンクのテキスト付きで Excel
+          に入れたいとき、あるいは頻繁に行う作業なら、拡張機能を使いましょう。
+        </p>
+
+        <h2>どの方法でもリンクが抜けるところ</h2>
+        <p>
+          <b>スクロールで読み込むページと「もっと見る」。</b>まだページに表示されていないものは、どの方法でも取れません。先に最後までスクロールするか、必要な部分をすべて開いておきましょう。
+        </p>
+        <p>
+          <b>リンクのように見えるボタン。</b>アドレスを持たないものがあり、どこに移動するかはページのスクリプトしか知りません。私たちはアドレスを推測で作りません。パネルが除外した数を伝え（「リンクに見えるボタン
+          N 件は、リストに含まれていません。」）、その横に <b>理由</b> ボタンがあります。
+        </p>
+        <p>
+          <b>ラップされたリンク。</b><code>google.com/url?q=…</code> や <code>l.facebook.com/…</code>
+          のようなリンクは、展開する仕組みがなければそのまま残ります。コンソールの 1 行は展開しません。Link Extractor
+          は実際のアドレスを表示します（<b>リダイレクトではなく実際の URL</b> の設定は初期状態でオンです）。詳しくは
+          <a href="../remove-tracking-and-redirects/">UTM タグを削除し、リダイレクトリンクを実際の URL に戻す</a>方法をご覧ください。
+        </p>
+        <p>
+          <b>どの拡張機能も読めないページ。</b>Chrome は、自身のページ（<code>chrome://</code>、設定）と Chrome
+          ウェブストアの読み取りを拡張機能に許可していません。Chrome のビューアで開いた PDF の中のリンクも読み取れません。
+        </p>
+
+        <h2>よくある質問</h2>
+        <h3>拡張機能なしでページのリンクをすべてコピーするには？</h3>
+        <p>Chrome のコンソールで、方法 1 の 1 行を実行します。すべての URL が取れますが、重複や非表示のリンクが混ざり、リンクのテキストは付きません。</p>
+
+        <h3>オンラインツールで見つかるリンクが、見えている数より少ないのはなぜ？</h3>
+        <p>ツールは自分のサーバーからページを読み込んでいます。あなたのログイン情報はなく、読み込み後にリンクを追加するスクリプトも動かないことが多いからです。</p>
+
+        <h3>1 ページではなく、サイト全体のリンクを集められますか？</h3>
+        <p>この 3 つの方法では集められません。どれも 1 ページを読み取る方法です。Link Extractor は、あえて開いているページだけを対象にしています。</p>
+
+        <h3>リンクを直接 Excel に入れるには？</h3>
+        <p>
+          Link Extractor で <b>URL をコピー</b>の横のメニューから <b>Excel 用の表</b>を選び、Excel に貼り付けます。または
+          <b>CSV をダウンロード</b>をクリックします。詳しくは
+          <a href="../export-links-to-csv/">ページのすべてのリンクを Excel 用の CSV に出力する</a>方法をご覧ください。
+        </p>
+
+        <h2>まとめ</h2>
+        <p>
+          3
+          つの方法はどれも使えます。違いは、それぞれがどのリンクを黙って取りこぼすかです。シンプルなページをさっと見るならコンソールで十分です。日常的な作業には、読み取れなかった部分を教えてくれる拡張機能が便利です。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加</a>してください。無料です。<a href="../../">ほかにできること</a>もご覧ください。
+        </p>
+
+        <p class="more">
+          関連：<a href="../export-links-to-csv/">ページのすべてのリンクを Excel 用の CSV
+          に出力する</a>、<a href="../remove-tracking-and-redirects/">UTM タグを削除し、リダイレクトリンクを実際の URL
+          に戻す</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-all-links-from-a-web-page/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-all-links-from-a-web-page/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-all-links-from-a-web-page/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-all-links-from-a-web-page/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-all-links-from-a-web-page/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-all-links-from-a-web-page/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-all-links-from-a-web-page/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-all-links-from-a-web-page/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-all-links-from-a-web-page/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-all-links-from-a-web-page/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-all-links-from-a-web-page/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/copy-all-links-from-a-web-page/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

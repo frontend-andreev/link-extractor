@@ -1,0 +1,349 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/find-internal-and-external-links/tr.md:
+  edit that file and run `npm run site:guide -- find-internal-and-external-links`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sayfadaki iç ve dış linkler nasıl bulunur — Link Extractor</title>
+    <meta
+      name="description"
+      content="Bir sayfanın iç linklerini kontrol edin ve dışa giden linklerini bulun: ayrı listeler, alan adına göre gruplanmış, Excel'e hazır. Chrome'da ücretsiz."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/find-internal-and-external-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Sayfadaki iç ve dış linkler nasıl bulunur" />
+    <meta
+      property="og:description"
+      content="Herhangi bir sayfanın iç ve dış linkleri ayrı listelerde, alan adına göre gruplanmış ve Excel'e hazır. Chrome'da ücretsiz."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/find-internal-and-external-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Bir sayfadaki tüm iç ve dış linkler nasıl bulunur",
+            "description": "Bir sayfanın iç linklerini kontrol edin ve dışa giden linklerini bulun: ayrı listeler, alan adına göre gruplanmış, Excel'e hazır. Chrome'da ücretsiz.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/find-internal-and-external-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/find-internal-and-external-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Bir sayfadaki tüm iç ve dış linkler nasıl bulunur",
+                "item": "https://link-extractor.com/tr/guides/find-internal-and-external-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>Bir sayfadaki tüm iç ve dış linkler nasıl bulunur</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> sayfayı açın, Link Extractor simgesine tıklayın,
+          <b>Filtreler ve ayarlar</b> bölümünü açın ve <b>Hedef</b> altında <b>İç</b> ya da
+          <b>Dış</b> seçeneğini seçin. <b>Alan adları</b> altında ihtiyacınız olan siteleri
+          işaretleyin. Ardından <b>URL'leri kopyala</b> düğmesine ya da <code>scope</code> ve
+          <code>domain</code> sütunlu bir dosya için <b>CSV'yi indir</b> düğmesine tıklayın.
+        </p>
+        <p>
+          Bir sayfada menüde, alt bilgide, metinde ve reklamlarda linkler vardır. Denetim için
+          genelde iki liste gerekir: ziyaretçiyi sitenizde tutan linkler ve onu başka yere gönderen
+          linkler. İç link aynı siteye, dış link başka bir siteye gider. Bu rehber tek bir sayfayı,
+          sekmenizde açık olan sayfayı anlatıyor. Link Extractor sitenin tamamını gezmez; bu durumda
+          ne yapılacağı sondaki sorularda.
+        </p>
+
+        <h2>İç ve dış linkleri bulmanın yolları</h2>
+        <h3>Chrome konsolu</h3>
+        <p>
+          Konsolu açın (Ctrl+Shift+J, Mac'te Cmd+Option+J), bu satırı yapıştırın ve Enter'a basın.
+          İlk seferde Chrome sizden <code>allow pasting</code> yazmanızı isteyebilir.
+        </p>
+        <pre><code>[...document.links].filter(a =&gt; a.protocol.startsWith('http') &amp;&amp; a.hostname !== location.hostname).map(a =&gt; a.href)</code></pre>
+        <p>
+          Dış URL'leri alırsınız; iç linkler için <code>!==</code> yerine <code>===</code> yazın.
+          Sınırları şunlar:
+        </p>
+        <ul>
+          <li>
+            <code>blog.example.com</code> sizin siteniz olsa da dış link sayılır. Sayfa
+            <code>www.example.com</code> üzerindeyse <code>example.com</code> da öyle.
+          </li>
+          <li>Tekrarlar kalır ve ek kod yazmadıkça link metni gelmez.</li>
+          <li>
+            Shadow DOM ve çerçeveler içindeki linkler <code>document.links</code> içinde yoktur.
+          </li>
+          <li>Sonuç konsolda bir listedir, tablo değildir. Elle kopyalamanız gerekir.</li>
+        </ul>
+
+        <h3>Çevrimiçi link kontrol araçları</h3>
+        <p>
+          Bir URL yapıştırırsınız ve bir liste alırsınız. Bu hizmetler sayfayı kendi sunucularıyla
+          indirir. Bu yüzden JavaScript'in eklediği linkleri çoğu zaman görmezler ve giriş
+          gerektiren sayfaları açamazlar.
+        </p>
+
+        <h2>Link Extractor ile iç ve dış linkleri bulma</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Mağazası'ndan</a> yükleyin. Ücretsizdir, hesap gerekmez.
+          </li>
+          <li>
+            Sayfayı Chrome'da açın. Sayfa kaydırdıkça yeni linkler yüklüyorsa önce en alta kadar
+            kaydırın.
+          </li>
+          <li>
+            Chrome araç çubuğundaki uzantı simgesine tıklayın ya da Alt+Shift+L'ye basın; Mac'te
+            Ctrl+Shift+L. Yan panelde sayfanın linkleri açılır: sayfadaki sırayla, tekrarsız, link
+            metniyle birlikte.
+          </li>
+          <li><b>Filtreler ve ayarlar</b> bölümünü açın.</li>
+          <li>
+            <b>Hedef</b> altında <b>İç</b> ya da <b>Dış</b> seçeneğini seçin. Her seçeneğin
+            yanındaki sayı, listede kaç satır (benzersiz URL) kalacağını gösterir.
+          </li>
+          <li>
+            Dış linkler için <b>Alan adları</b> bölümüne bakın. En çok link alan alan adları en
+            üsttedir, her birinin yanında bir sayı vardır. Çok sayıda alan adı varsa
+            <b>Alan adı bul</b> kutusuna yazın. Bir ya da birkaç alan adı işaretleyin; listede
+            yalnızca onlara giden linkler kalır.
+          </li>
+          <li>
+            Sonucu alın. <b>URL'leri kopyala</b> her satıra bir URL verir. Yanındaki menüde
+            <b>Excel için tablo</b> vardır. <b>CSV'yi indir</b> bir dosya kaydeder (dar panelde
+            düğmenin adı yalnızca <b>CSV</b> olur).
+          </li>
+        </ol>
+        <p>
+          Çoğu zaman hiç filtrelemeden tüm listeyi CSV olarak indirmek daha hızlıdır.
+          <code>scope</code> sütununda internal ya da external yazar, <code>domain</code> sütununda
+          site bulunur. Excel'de bu iki sütuna uygulanan bir filtre ya da pivot tablo size iki
+          listeyi ve alan adı başına link sayısını verir.
+        </p>
+        <p>
+          Menüde ve alt bilgide tekrar eden bir link tek satırdır ve yanında ×2 yazar. CSV'de tekrar
+          sayısı <code>count</code> sütunundadır. Bir satıra tıklarsanız sayfa o linke kayar ve onu
+          vurgular. Tuhaf bir dış link çıktığında nerede durduğunu görmek için işe yarar.
+        </p>
+        <p>
+          Yalnızca makale metnindeki linkler mi gerekiyor, menü ve alt bilgi olmadan? Sayfadaki
+          metni seçin, sağ tıklayın ve <b>Seçimdeki bağlantıları topla</b> seçeneğini seçin.
+          Linkleri ayrıca nofollow, sponsored, ugc ve dofollow olarak ayırmak isterseniz aynı
+          panelde <b>SEO öznitelikleri (rel)</b> var.
+        </p>
+
+        <h2>Hangi linkler iç link sayılır</h2>
+        <p>
+          Link Extractor tam ana bilgisayar adlarını değil, siteleri bütün olarak karşılaştırır.
+          <code>example.com</code> üzerindeki bir sayfa için <code>www.example.com</code>,
+          <code>blog.example.com</code> ve <code>shop.example.com</code> linkleri iç linktir.
+          Yukarıdaki konsol satırı bunları dış link sayar.
+        </p>
+        <p>
+          İstisna, her kullanıcıya kendi alt alan adını veren platformlardır:
+          <code>anna.github.io</code> ve <code>boris.github.io</code> ayrı sitelerdir, bu yüzden
+          aralarındaki link dış linktir.
+        </p>
+        <p>
+          Yönlendirme linkleri gittikleri yere göre sayılır. <code>example.com</code> sayfasındaki
+          <code>google.com/url?q=https://example.com/price</code> linki iç linktir ve
+          <b>Alan adları</b> altında <code>google.com</code> değil <code>example.com</code> olarak
+          görünür. Outlook Safe Links ve diğer sarmalayıcılar da aynı şekilde çalışır; satırlarında
+          <b>yönlendirmeden</b> etiketi olur. Bu, <b>Yönlendirme yerine gerçek URL</b> açık olduğu
+          sürece geçerlidir ve varsayılan olarak açıktır.
+        </p>
+        <p>
+          E-posta, telefon ve uygulama linkleri ne iç ne de dış linktir. <b>İç</b> ya da <b>Dış</b>
+          seçiliyken listede görünmezler.
+        </p>
+        <p>
+          Bunu İngilizce Vikipedi'deki herhangi bir makalede deneyebilirsiniz. Oradaki dış linkler
+          çoğunlukla kaynakçadaki kaynaklardır. <code>de.wikipedia.org</code> gibi diğer dil
+          sürümleri iç linktir: hepsi tek bir site, <code>wikipedia.org</code>. Yalnızca İngilizce
+          sürüm gerekiyorsa listenin üstündeki arama kutusuna <code>en.wikipedia.org</code> yazın.
+        </p>
+
+        <h2>Sayılar neden SEO aracınızla tutmayabilir</h2>
+        <ul>
+          <li>
+            <b>Gizli linkler.</b> Kapalı menülerdeki ve daraltılmış bloklardaki linkler varsayılan
+            olarak listede yoktur; listenin üstündeki <b>+N gizli</b> düğmesi kaç tane olduğunu
+            gösterir. İç link denetiminde genelde bunlar da gerekir: büyük bir menüde onlarca iç
+            link olabilir. <b>+N gizli</b> düğmesine tıklayın ya da <b>Filtreler ve ayarlar</b>
+            içinde, <b>Ayrıca göster</b> altında <b>Gizli bağlantılar</b> seçeneğini açın.
+          </li>
+          <li>
+            <b>Sayfa içi linkler.</b> Aynı sayfadaki bir yere giden linkler (<code>#bolum</code>) ve
+            <code>javascript:</code> linkleri de gizlidir, <b>+N sayfa içi</b> düğmesinin
+            arkasındadır. Denetimde nadiren gerekir.
+          </li>
+          <li>
+            <b>Satırlar, tekrarlar değil.</b> Her URL'yi bir kez listeleriz; bazı araçlar sayfadaki
+            her linki sayar. O sayı <code>count</code> sütunundadır.
+          </li>
+          <li>
+            <b>Link gibi görünen düğmeler.</b> Nereye gittiklerini yalnızca sayfanın kendi betiği
+            bilir, bu yüzden listede yer almazlar. Panel kaç tanesinin atlandığını yazar.
+          </li>
+          <li>
+            <b><code>/go/product</code> gibi ortaklık linkleri.</b> İç link gibi görünürler ama
+            ziyaretçiyi başka bir siteye gönderirler. Linkleri açmadığımız için nereye gittiklerini
+            bilemeyiz.
+          </li>
+          <li>
+            <b>Başka sitelerden gömülü bloklar (iframe).</b> Panel bunları <b>İzin ver</b> düğmesine
+            tıkladıktan sonra okur ve Chrome yalnızca bu sitelere erişim ister.
+          </li>
+          <li>
+            <b>Kaynak HTML ve ekrandaki sayfa.</b> Birçok SEO aracı sunucunun gönderdiği HTML'yi
+            okur. Biz sayfayı, betikleri çalıştıktan sonra Chrome'un gösterdiği haliyle okuruz. Fark
+            iki yönde de olabilir.
+          </li>
+        </ul>
+        <p>
+          SEO araçları gelen linkleri, yani bu sayfaya link veren sayfaları da gösterir. Bunlar
+          sayfanın kendisinde olmadığı için Link Extractor onları gösteremez.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Tek bir sayfanın değil, bir sitenin tüm iç linklerini nasıl bulurum?</h3>
+        <p>
+          Bunun için Screaming Frog SEO Spider gibi, siteyi sayfa sayfa gezen bir site denetim aracı
+          gerekir. Kendi siteniz için Google Search Console'daki "Bağlantılar" raporu da var. Link
+          Extractor bir tarayıcı robotu değildir: sekmenizde açık olan sayfayı okur.
+        </p>
+
+        <h3>Alt alan adları iç link sayılır mı?</h3>
+        <p>
+          Evet, aynı siteye aitlerse: <code>example.com</code> üzerindeki bir sayfa için
+          <code>blog.example.com</code> iç linktir. İstisna, <code>github.io</code> gibi her
+          kullanıcının kendi alt alan adı olan platformlardır.
+        </p>
+
+        <h3>Uzantı kırık linkleri kontrol ediyor mu?</h3>
+        <p>
+          Hayır. Link Extractor durum kodlarını kontrol etmez: yalnızca sayfayı okur ve linklere
+          hiçbir istek göndermez. Bunu bilerek böyle yaptık; linkleriniz tarayıcınızdan hiç çıkmaz.
+        </p>
+
+        <h3>Giriş gerektiren bir sayfada çalışır mı?</h3>
+        <p>
+          Evet, sayfa Chrome'unuzda açıksa. Uzantı sizin gördüğünüzü okur ve şifrenize ihtiyaç
+          duymaz.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          Sayfayı açın, <b>Hedef</b> altında <b>İç</b> ya da <b>Dış</b> seçeneğini seçin, dış
+          linkleri <b>Alan adları</b> altında daraltın, sonra kopyalayın ya da CSV'yi indirin. İç
+          link denetiminde önce gizli linkleri gösterin. Sitenin tamamı için bir site denetim aracı
+          kullanın.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>, ücretsizdir.
+        </p>
+
+        <p class="more">
+          İlgili: <a href="../export-links-to-csv/">bir sayfanın tüm linklerini Excel için CSV'ye
+          aktarma</a> ve <a href="../remove-tracking-and-redirects/">UTM etiketlerini kaldırma,
+          yönlendirme linklerini gerçek adrese açma</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/find-internal-and-external-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/find-internal-and-external-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/find-internal-and-external-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/find-internal-and-external-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/find-internal-and-external-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/find-internal-and-external-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/find-internal-and-external-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/find-internal-and-external-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/find-internal-and-external-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/find-internal-and-external-links/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/find-internal-and-external-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/find-internal-and-external-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

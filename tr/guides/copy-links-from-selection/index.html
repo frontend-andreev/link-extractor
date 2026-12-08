@@ -1,0 +1,294 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-links-from-selection/tr.md:
+  edit that file and run `npm run site:guide -- copy-links-from-selection`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome'da seçili metindeki linkler nasıl kopyalanır? — Link Extractor</title>
+    <meta
+      name="description"
+      content="Sayfanın bir kısmını seçin, yalnızca oradaki linkleri kopyalayın: menü, alt bilgi ve reklam olmadan, sayfa sırasıyla, link metniyle. Ücretsiz."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/copy-links-from-selection/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-links-from-selection/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Chrome'da seçili metindeki linkler nasıl kopyalanır?" />
+    <meta
+      property="og:description"
+      content="Sayfanın bir kısmını seçin ve yalnızca oradaki linkleri sayfa sırasıyla, metinleriyle birlikte alın."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/copy-links-from-selection/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Sayfanın seçili bir kısmındaki linkler nasıl kopyalanır?",
+            "description": "Sayfanın bir kısmını seçin, yalnızca oradaki linkleri kopyalayın: menü, alt bilgi ve reklam olmadan, sayfa sırasıyla, link metniyle. Ücretsiz.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/copy-links-from-selection/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/copy-links-from-selection/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Sayfanın seçili bir kısmındaki linkler nasıl kopyalanır?",
+                "item": "https://link-extractor.com/tr/guides/copy-links-from-selection/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>Sayfanın seçili bir kısmındaki linkler nasıl kopyalanır?</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> sayfada ihtiyacınız olan kısmı seçin, seçimin üzerine sağ tıklayın ve
+          <b>Seçimdeki bağlantıları topla</b> seçeneğini seçin. Link Extractor paneli yalnızca o
+          kısımdaki linkleri gösterir: sayfa sırasıyla, tekrarsız ve metinleriyle.
+          <b>URL'leri kopyala</b> düğmesine tıklayın ya da yanındaki menüyü açıp <b>Metin — URL</b>
+          veya <b>Excel için tablo</b>'yu seçin.
+        </p>
+        <p>
+          Sayfanın tek bir yerindeki linklere ihtiyacınız var: bir Vikipedi maddesinin Kaynakça
+          bölümü, bir tablo, bir yazının gövdesi. Tüm linkleri toplayan bir araç bunlarla birlikte
+          menüleri, alt bilgiyi ve reklamları da verir, sonra listeyi elle temizlersiniz. "Yalnızca
+          bu kısım" demenin en kolay yolu, o kısmı fareyle seçmektir.
+        </p>
+
+        <h2>Seçili linkler uzantı olmadan kopyalanabilir mi?</h2>
+        <p>
+          Kısmen. Seçimi Google Dokümanlar'a veya Word'e yapıştırırsanız linkler korunur, ama mavi
+          metin olarak: her adresi tek tek elle kopyalarsınız. Chrome konsolu bir seçimdeki linkleri
+          bulabilir, ama bunun için her linki seçimle karşılaştıran bir kod gerekir. URL
+          yapıştırdığınız çevrimiçi araçlar bunu hiç yapamaz: sayfayı kendileri yükler ve sizin neyi
+          seçtiğinizi görmezler.
+        </p>
+
+        <h2>Seçimdeki linkler nasıl kopyalanır?</h2>
+        <p>İki yolu var. Linklerinizi hiçbir yerde saklamıyoruz; her şey tarayıcınızda kalır.</p>
+
+        <h3>Sağ tıklayarak: en hızlı yol</h3>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Store'dan</a> yükleyin. Ücretsizdir, hesap gerekmez.
+          </li>
+          <li>Sayfada ihtiyacınız olan kısmı seçin.</li>
+          <li>
+            Seçili metnin üzerine sağ tıklayın ve <b>Seçimdeki bağlantıları topla</b> seçeneğini
+            seçin.
+          </li>
+          <li>
+            Sayfanın yanında bir panel açılır. Listenin üstünde <b>Seçimdeki bağlantılar</b> yazısı
+            ve <b>Tüm sayfa (N)</b> düğmesi görünür. Listede yalnızca seçiminizdeki linkler vardır:
+            sayfa sırasıyla, her biri bir kez, metniyle.
+          </li>
+          <li>
+            <b>URL'leri kopyala</b> düğmesine tıklayın. Link metnini de almak için düğmenin
+            yanındaki menüyü açın ve <b>Metin — URL</b> veya <b>Excel için tablo</b>'yu seçin. Dosya
+            isterseniz <b>CSV'yi indir</b> düğmesine tıklayın.
+          </li>
+        </ol>
+
+        <h3>Uzantı simgesiyle</h3>
+        <ol>
+          <li>
+            Sayfanın bir kısmını seçin ve Chrome araç çubuğundaki Link Extractor simgesine tıklayın
+            (ya da Alt+Shift+L'ye basın; Mac'te Control+Shift+L).
+          </li>
+          <li>
+            Panel önce tüm sayfayı gösterir, listenin üstünde de <b>Seçimde N bağlantı</b> satırı
+            çıkar. <b>Yalnızca bunları göster</b>'e tıklayın.
+          </li>
+        </ol>
+
+        <h3>Başka bir kısım, tüm sayfa, filtreler</h3>
+        <p>
+          Seçim bir linke kısmen bile değiyorsa o link listeye girer. Bir kelimenin başını ve sonunu
+          tam tutturmanız gerekmez.
+        </p>
+        <p>
+          Başka bir kısmı almak için onu seçin ve panelin üstündeki <b>Yenile</b> (↻) düğmesine
+          tıklayın. Panel açıkken simge yerine Yenile'yi kullanın: simgeye ikinci kez tıklamak
+          paneli kapatır. <b>Tüm sayfa (N)</b> sayfanın tüm linklerini geri getirir.
+        </p>
+        <p>
+          Arama ve filtreler seçimde de çalışır. Arama kutusunun yanındaki
+          <b>Filtreler ve ayarlar</b>'ı açın ve <b>Hedef</b> altında <b>Dış</b>'ı seçin. Outreach
+          için kullanışlıdır: bir makalenin gövdesini seçersiniz ve yazarın link verdiği sitelerin
+          listesi elinizdedir.
+        </p>
+
+        <h3>Fare dinlemediğinde doğru kısmı nasıl seçersiniz?</h3>
+        <p>
+          Kısım yalnızca linklerden oluşuyorsa, örneğin bir menüyse, bir linkten sürüklemek işe
+          yaramaz: Chrome linkin kendisini sürüklemeye başlar. Yanındaki düz metinden başlayın,
+          örneğin bölüm başlığından ya da soldaki boş alandan.
+        </p>
+        <p>
+          Uzun bir bölüm için başta düz metne tıklayın, sona kadar kaydırın ve orada Shift'e basılı
+          tutarak metne tıklayın. Ama linke değil: Chrome onu yeni bir pencerede açar. Üç kez
+          tıklamak bir paragrafı seçer. Bir tabloyu üstündeki metinden altındaki metne kadar
+          sürükleyerek seçin.
+        </p>
+        <p>
+          Chrome aynı anda yalnızca bir seçim tutar. İki bölüm gerekiyorsa önce birini, sonra
+          diğerini kopyalayın. Ya da birincinin başından ikincinin sonuna kadar seçin ve listeyi
+          aramayla daraltın.
+        </p>
+
+        <h2>Neler ters gidebilir?</h2>
+        <p>
+          <b>"Hiçbir şey seçilmedi".</b> Sayfaya tıklamak seçimi kaldırır, örneğin boş bir yere
+          tıklamak. Yeniden seçin ve <b>Yenile</b>'ye tıklayın.
+        </p>
+        <p>
+          <b>"Seçimde bağlantı yok."</b> Seçili metinde link yok. Ya da link gibi görünen şey
+          aslında adresi olmayan bir düğme: bunlar listeye girmez.
+        </p>
+        <p>
+          <b>Seçim, başka bir siteden yerleştirilmiş içerikte,</b> örneğin bir widget'ta veya
+          yerleştirilmiş bir belgede. Panel bunu açıkça söyler: Chrome, uzantının onu okumasına izin
+          vermiyor. <b>Tüm sayfa</b>'ya tıklayın: panel o site için <b>İzin ver</b> önerirse Chrome
+          yalnızca o siteye erişim ister ve uzantı içeriği okuyabilir. Ya da içeriği kendi sitesinde
+          açıp orada seçin.
+        </p>
+        <p>
+          <b>Gizli linkler.</b> Seçimdeki linklerden kapalı bir menüde veya daraltılmış bir blokta
+          olanlar ilk başta gösterilmez. Listenin üstündeki <b>+N gizli</b> onları ekler.
+        </p>
+        <p>
+          <b>Aynı sekmede başka bir sayfa açtınız.</b> Panel listeyi kendiliğinden günceller ve yeni
+          sayfanın tamamını gösterir: seçiminiz eski sayfada kaldı. Yeni sayfada bir kısım seçin ve
+          yeniden sağ tıklayın.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Chrome'da yalnızca seçili linkleri nasıl kopyalarım?</h3>
+        <p>
+          Sayfanın bir kısmını seçin, sağ tıklayın, <b>Seçimdeki bağlantıları topla</b>'yı seçin,
+          ardından <b>URL'leri kopyala</b>'ya tıklayın.
+        </p>
+
+        <h3>Yarısını seçtiğim bir link listeye girer mi?</h3>
+        <p>Evet. Seçimin değdiği her link listeye girer.</p>
+
+        <h3>Metin seçmek yerine bir alanı çerçeveyle seçebilir miyim?</h3>
+        <p>Şu an için hayır. Uzantı yalnızca metin seçimiyle çalışır.</p>
+
+        <h3>Link metnini URL'lerle birlikte nasıl alırım?</h3>
+        <p>
+          <b>URL'leri kopyala</b> düğmesinin yanındaki menüyü açın ve <b>Metin — URL</b> veya
+          <b>Excel için tablo</b>'yu seçin. Ayrıntılar: <a href="../copy-link-text-and-url/">link
+          metni ve URL çiftleri sayfa sırasıyla Excel'e nasıl kopyalanır</a>.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          Seçim, uzantıya yalnızca bu kısma ihtiyacınız olduğunu söylemenin en hızlı yolu. Sağ
+          tıklayın, listeye bakın, kopyalayın.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>; ücretsizdir.
+        </p>
+
+        <p class="more">
+          İlgili: <a href="../copy-link-text-and-url/">link metni ve URL çiftlerini sayfa sırasıyla
+          Excel'e kopyalama</a> ve <a href="../remove-tracking-and-redirects/">UTM etiketlerini
+          kaldırma, yönlendirme linklerini gerçek adrese açma</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-links-from-selection/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-links-from-selection/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-links-from-selection/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-links-from-selection/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-links-from-selection/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-links-from-selection/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-links-from-selection/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-links-from-selection/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-links-from-selection/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-links-from-selection/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/copy-links-from-selection/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-links-from-selection/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

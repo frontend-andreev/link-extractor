@@ -1,0 +1,356 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/find-internal-and-external-links/nl.md:
+  edit that file and run `npm run site:guide -- find-internal-and-external-links`, not this page.
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interne en externe links van een pagina vinden — Link Extractor</title>
+    <meta
+      name="description"
+      content="Controleer de interne links van een pagina en vind de uitgaande links: aparte lijsten, gegroepeerd per domein, klaar voor Excel. Gratis in Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/nl/guides/find-internal-and-external-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Interne en externe links van een pagina vinden" />
+    <meta
+      property="og:description"
+      content="Interne en externe links van elke pagina als aparte lijsten, gegroepeerd per domein en klaar voor Excel. Gratis in Chrome."
+    />
+    <meta property="og:url" content="https://link-extractor.com/nl/guides/find-internal-and-external-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Zo vind je alle interne en externe links op een pagina",
+            "description": "Controleer de interne links van een pagina en vind de uitgaande links: aparte lijsten, gegroepeerd per domein, klaar voor Excel. Gratis in Chrome.",
+            "inLanguage": "nl",
+            "url": "https://link-extractor.com/nl/guides/find-internal-and-external-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/nl/guides/find-internal-and-external-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/nl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Zo vind je alle interne en externe links op een pagina",
+                "item": "https://link-extractor.com/nl/guides/find-internal-and-external-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
+      <h1>Zo vind je alle interne en externe links op een pagina</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Toevoegen aan Chrome — gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kort antwoord:</b> open de pagina, klik op het pictogram van Link Extractor, open
+          <b>Filters &amp; settings</b> en kies onder <b>Leads to</b> voor <b>Internal</b> of
+          <b>External</b>. Vink onder <b>Domains</b> de sites aan die je nodig hebt. Klik daarna op
+          <b>Copy URLs</b>, of op <b>Download CSV</b> voor een bestand met de kolommen
+          <code>scope</code> en <code>domain</code>.
+        </p>
+        <p>
+          Een pagina heeft links in het menu, de footer, de tekst en de advertenties. Voor een audit
+          heb je meestal twee lijsten nodig: links die bezoekers op je eigen site houden en links
+          die ze ergens anders heen sturen. Een interne link gaat naar dezelfde site, een externe
+          link naar een andere. Deze handleiding gaat over één pagina: de pagina die in je tabblad
+          open staat. Link Extractor loopt geen hele websites af; voor dat geval, zie de vragen
+          onderaan.
+        </p>
+
+        <h2>Zo vind je interne en externe links</h2>
+        <h3>De console van Chrome</h3>
+        <p>
+          Open de console (Ctrl+Shift+J, op een Mac Cmd+Option+J), plak deze regel en druk op Enter.
+          De eerste keer vraagt Chrome misschien om <code>allow pasting</code> te typen.
+        </p>
+        <pre><code>[...document.links].filter(a =&gt; a.protocol.startsWith('http') &amp;&amp; a.hostname !== location.hostname).map(a =&gt; a.href)</code></pre>
+        <p>
+          Je krijgt de externe URL's; voor de interne vervang je <code>!==</code> door
+          <code>===</code>. De beperkingen:
+        </p>
+        <ul>
+          <li>
+            <code>blog.example.com</code> telt als extern, ook al is het je eigen site. Hetzelfde
+            geldt voor <code>example.com</code> als de pagina op <code>www.example.com</code> staat.
+          </li>
+          <li>
+            Dubbele links blijven staan, en de linktekst ontbreekt zolang je geen extra code
+            schrijft.
+          </li>
+          <li>Links in shadow DOM en in frames staan niet in <code>document.links</code>.</li>
+          <li>
+            Het resultaat is een lijst in de console, geen tabel. Je kopieert het met de hand.
+          </li>
+        </ul>
+
+        <h3>Online linkcheckers</h3>
+        <p>
+          Je plakt een URL en krijgt een lijst. Zulke diensten downloaden de pagina met hun eigen
+          server. Daardoor missen ze vaak links die JavaScript toevoegt, en pagina's achter een
+          login kunnen ze niet openen.
+        </p>
+
+        <h2>Zo vind je interne en externe links met Link Extractor</h2>
+        <ol>
+          <li>
+            Installeer
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor uit de Chrome Web Store</a>. Het is gratis en je hebt geen account nodig.
+          </li>
+          <li>
+            Open de pagina in Chrome. Laadt de pagina meer links als je scrolt, scrol dan eerst
+            helemaal naar beneden.
+          </li>
+          <li>
+            Klik op het pictogram van de extensie in de werkbalk van Chrome of druk op Alt+Shift+L;
+            op een Mac Ctrl+Shift+L. Er opent een zijpaneel met de links van de pagina: in de
+            volgorde van de pagina, zonder dubbele links, met de linktekst.
+          </li>
+          <li>Open <b>Filters &amp; settings</b>.</li>
+          <li>
+            Kies onder <b>Leads to</b> voor <b>Internal</b> of <b>External</b>. Het getal naast elke
+            optie geeft aan hoeveel rijen (unieke URL's) er in de lijst overblijven.
+          </li>
+          <li>
+            Kijk voor externe links onder <b>Domains</b>. Bovenaan staan de domeinen met de meeste
+            links, elk met een getal. Zijn het er veel, typ dan in <b>Find a domain</b>. Vink één
+            domein of meer aan, dan blijven alleen links naar die domeinen in de lijst.
+          </li>
+          <li>
+            Neem het resultaat mee. <b>Copy URLs</b> geeft één URL per regel. Het menu ernaast heeft
+            <b>Table for Excel</b>. <b>Download CSV</b> slaat een bestand op (in een smal paneel
+            heet de knop gewoon <b>CSV</b>).
+          </li>
+        </ol>
+        <p>
+          Vaak is het sneller om niet te filteren en de hele lijst als CSV te downloaden. In de
+          kolom <code>scope</code> staat internal of external, in de kolom <code>domain</code> de
+          site. Een filter of draaitabel in Excel op deze twee kolommen geeft je beide lijsten en
+          het aantal links per domein.
+        </p>
+        <p>
+          Een link die in het menu en nog eens in de footer staat, is één rij met ×2 erbij. In de
+          CSV staat het aantal herhalingen in de kolom <code>count</code>. Klik op een rij en de
+          pagina scrolt naar die link en markeert hem. Handig als er een vreemde externe link
+          opduikt en je wilt zien waar die staat.
+        </p>
+        <p>
+          Heb je alleen de links uit de tekst van een artikel nodig, zonder menu en footer?
+          Selecteer de tekst op de pagina, klik met de rechtermuisknop en kies
+          <b>Extract links from the selection</b>. Wil je de links ook splitsen op nofollow,
+          sponsored, ugc en dofollow, gebruik dan <b>SEO attributes (rel)</b> in hetzelfde paneel.
+        </p>
+
+        <h2>Wat telt als interne link</h2>
+        <p>
+          Link Extractor vergelijkt hele sites, geen exacte hostnamen. Voor een pagina op
+          <code>example.com</code> zijn links naar <code>www.example.com</code>,
+          <code>blog.example.com</code> en <code>shop.example.com</code> intern. De consoleregel
+          hierboven noemt ze extern.
+        </p>
+        <p>
+          De uitzondering zijn platforms die elke gebruiker een eigen subdomein geven:
+          <code>anna.github.io</code> en <code>boris.github.io</code> zijn verschillende sites, dus
+          een link tussen die twee is extern.
+        </p>
+        <p>
+          Redirectlinks tellen naar hun bestemming. Op een pagina van <code>example.com</code> is de
+          link <code>google.com/url?q=https://example.com/price</code> intern, en onder
+          <b>Domains</b> valt hij onder <code>example.com</code>, niet onder
+          <code>google.com</code>. Outlook Safe Links en andere verpakte links werken net zo, en hun
+          rijen hebben het label <b>from redirect</b>. Dat geldt zolang
+          <b>Real URL instead of redirect</b> aan staat, en dat is standaard zo.
+        </p>
+        <p>
+          Links naar e-mail, telefoon en apps zijn intern noch extern. Zolang <b>Internal</b> of
+          <b>External</b> gekozen is, zie je ze niet.
+        </p>
+        <p>
+          Je kunt het proberen op elk artikel van de Engelstalige Wikipedia. De externe links zijn
+          daar vooral de bronnen uit de referenties. Andere taalversies, zoals
+          <code>de.wikipedia.org</code>, zijn intern: het is allemaal één site,
+          <code>wikipedia.org</code>. Wil je alleen de Engelse versie, typ dan
+          <code>en.wikipedia.org</code> in het zoekveld boven de lijst.
+        </p>
+
+        <h2>Waarom de aantallen afwijken van je SEO-tool</h2>
+        <ul>
+          <li>
+            <b>Verborgen links.</b> Links in gesloten menu's en ingeklapte blokken staan standaard
+            niet in de lijst; de knop <b>+N hidden</b> boven de lijst laat zien hoeveel het er zijn.
+            Voor een audit van de interne links wil je ze meestal wel: een groot menu kan tientallen
+            interne links bevatten. Klik op <b>+N hidden</b>, of zet in
+            <b>Filters &amp; settings</b> onder <b>Also show</b> de optie <b>Hidden links</b> aan.
+          </li>
+          <li>
+            <b>Ankerlinks.</b> Links naar een plek op dezelfde pagina (<code>#sectie</code>) en
+            <code>javascript:</code>-links zijn ook verborgen, achter <b>+N jump links</b>. Een
+            audit heeft ze zelden nodig.
+          </li>
+          <li>
+            <b>Rijen, geen vermeldingen.</b> Wij tonen elke URL één keer; sommige tools tellen elke
+            link op de pagina. Dat aantal staat in de kolom <code>count</code>.
+          </li>
+          <li>
+            <b>Knoppen die op links lijken.</b> Alleen het script van de pagina weet waar ze heen
+            gaan, dus ze staan niet in de lijst. Het paneel meldt hoeveel er zijn overgeslagen.
+          </li>
+          <li>
+            <b>Affiliatelinks zoals <code>/go/product</code>.</b> Ze lijken intern, maar sturen
+            bezoekers naar een andere site. Wij openen geen links, dus we weten niet waar die heen
+            gaan.
+          </li>
+          <li>
+            <b>Ingesloten blokken van andere sites (iframes).</b> Het paneel leest ze nadat je op
+            <b>Allow</b> klikt, en Chrome vraagt dan alleen toegang tot precies die sites.
+          </li>
+          <li>
+            <b>Bron-HTML tegenover de pagina die je ziet.</b> Veel SEO-tools lezen de HTML die de
+            server stuurt. Wij lezen de pagina zoals Chrome die toont, nadat de scripts van de
+            pagina hebben gedraaid. Het verschil kan beide kanten op gaan.
+          </li>
+        </ul>
+        <p>
+          SEO-tools tonen ook inkomende links: de pagina's die naar deze pagina linken. Die staan
+          niet op de pagina zelf, dus Link Extractor kan ze niet laten zien.
+        </p>
+
+        <h2>Vragen</h2>
+        <h3>Hoe vind ik alle interne links van een website, niet van één pagina?</h3>
+        <p>
+          Daarvoor heb je een tool voor site-audits nodig, zoals Screaming Frog SEO Spider, die de
+          site pagina voor pagina afloopt. Voor je eigen site is er ook het rapport Links in Google
+          Search Console. Link Extractor is geen crawler: het leest de pagina die in je tabblad open
+          staat.
+        </p>
+
+        <h3>Zijn subdomeinen interne links?</h3>
+        <p>
+          Ja, als ze bij dezelfde site horen: <code>blog.example.com</code> is intern voor een
+          pagina op <code>example.com</code>. De uitzondering zijn platforms waar elke gebruiker een
+          eigen subdomein heeft, zoals <code>github.io</code>.
+        </p>
+
+        <h3>Controleert de extensie op dode links?</h3>
+        <p>
+          Nee. Link Extractor controleert geen statuscodes: het leest alleen de pagina en stuurt
+          geen verzoeken naar de links. Dat is zo bedoeld, zodat je links je browser nooit verlaten.
+        </p>
+
+        <h3>Werkt het op een pagina waarvoor je moet inloggen?</h3>
+        <p>
+          Ja, als de pagina open staat in je Chrome. De extensie leest wat jij ziet en heeft je
+          wachtwoord niet nodig.
+        </p>
+
+        <h2>Kort samengevat</h2>
+        <p>
+          Open de pagina, kies onder <b>Leads to</b> voor <b>Internal</b> of <b>External</b>, beperk
+          de externe links onder <b>Domains</b> en kopieer ze of download de CSV. Voor een audit van
+          de interne links zet je eerst de verborgen links aan. Voor een hele website gebruik je een
+          tool voor site-audits.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Voeg
+          Link Extractor toe aan Chrome</a>; het is gratis.
+        </p>
+
+        <p class="more">
+          Zie ook: <a href="../export-links-to-csv/">alle links van een pagina exporteren naar een
+          CSV voor Excel</a> en <a href="../remove-tracking-and-redirects/">UTM-tags verwijderen en
+          redirectlinks omzetten</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Privacybeleid</a> ·
+        <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Links verlaten je browser nooit.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/find-internal-and-external-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/find-internal-and-external-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/find-internal-and-external-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/find-internal-and-external-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/find-internal-and-external-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/find-internal-and-external-links/" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">Nederlands</span> · <a href="../../../pl/guides/find-internal-and-external-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/find-internal-and-external-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/find-internal-and-external-links/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/find-internal-and-external-links/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/find-internal-and-external-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/find-internal-and-external-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

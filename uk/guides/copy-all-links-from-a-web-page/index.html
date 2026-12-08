@@ -1,0 +1,393 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-all-links-from-a-web-page/uk.md:
+  edit that file and run `npm run site:guide -- copy-all-links-from-a-web-page`, not this page.
+-->
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Як скопіювати всі посилання зі сторінки: 3 способи — Link Extractor</title>
+    <meta
+      name="description"
+      content="Консоль Chrome, онлайн-сервіс чи розширення: як отримати список усіх посилань сторінки і які посилання кожен спосіб мовчки губить. Без програмування."
+    />
+    <link rel="canonical" href="https://link-extractor.com/uk/guides/copy-all-links-from-a-web-page/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Як скопіювати всі посилання зі сторінки: 3 способи" />
+    <meta
+      property="og:description"
+      content="Три безкоштовні способи отримати список усіх посилань сторінки і що кожен із них губить."
+    />
+    <meta property="og:url" content="https://link-extractor.com/uk/guides/copy-all-links-from-a-web-page/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Як скопіювати всі посилання зі сторінки",
+            "description": "Консоль Chrome, онлайн-сервіс чи розширення: як отримати список усіх посилань сторінки і які посилання кожен спосіб мовчки губить. Без програмування.",
+            "inLanguage": "uk",
+            "url": "https://link-extractor.com/uk/guides/copy-all-links-from-a-web-page/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/uk/guides/copy-all-links-from-a-web-page/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Як скопіювати всі посилання зі сторінки",
+                "item": "https://link-extractor.com/uk/guides/copy-all-links-from-a-web-page/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Інструкції</p>
+      <h1>Як скопіювати всі посилання зі сторінки</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Додати в Chrome — це безкоштовно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> без встановлення вистачить одного рядка коду в консолі Chrome, і всі
+          адреси сторінки опиняться в буфері обміну. Онлайн-сервіс читає сторінку зі свого сервера і
+          не бачить сторінок, для яких потрібен ваш вхід в акаунт. Розширення читає сторінку так, як
+          її бачите ви: у Link Extractor натисніть значок, потім <b>Copy URLs</b> або
+          <b>Download CSV</b>.
+        </p>
+        <p>
+          Ctrl+A і Ctrl+C копіюють текст сторінки, а адреси посилань губляться. «Копіювати адресу
+          посилання» працює для одного посилання, а їх на сторінці 200. Майже всі відповіді в пошуку
+          — про Python і «напишіть скрипт». Якщо ви не програміст, способів по суті три. Ми робимо
+          розширення саме для цього, тому знаємо, де ламається кожен спосіб, і про свій теж скажемо
+          чесно. Найгірше не тоді, коли спосіб не працює, а коли він мовчки віддає 60 посилань із
+          200, і ви про це не дізнаєтеся.
+        </p>
+
+        <h2>Що має вийти</h2>
+        <p>
+          Повні адреси: <code>https://example.com/about</code>, а не <code>/about</code>. Усі
+          посилання, які ви бачите, разом із тими, що сторінка домалювала скриптом після
+          завантаження. Без дублів, хоча меню й підвал повторюють ті самі посилання. У порядку
+          сторінки й з текстом посилання поруч з адресою, інакше за тиждень не згадаєте, що це була
+          за адреса.
+        </p>
+
+        <h2>Спосіб 1. Консоль Chrome, без встановлення</h2>
+        <ol>
+          <li>
+            Відкрийте сторінку й натисніть Ctrl+Shift+J (на Mac — Cmd+Option+J). Відкриються
+            інструменти розробника Chrome, одразу на вкладці консолі.
+          </li>
+          <li>Вставте цей рядок і натисніть Enter:</li>
+        </ol>
+        <pre><code>copy([...document.links].map(a =&gt; a.href).join('\n'))</code></pre>
+        <p>
+          Консоль відповість <code>undefined</code>. Це нормально: адреси вже в буфері обміну, по
+          одній на рядок.
+        </p>
+        <p>
+          Під час першої вставки Chrome може заблокувати код і попросити спочатку ввести
+          фразу-підтвердження. Це захист від шахраїв, які вмовляють людей вставити в консоль
+          шкідливий код. Наш рядок лише збирає адреси посилань. Введіть фразу, яку показує Chrome,
+          натисніть Enter і вставте рядок ще раз.
+        </p>
+        <p>
+          Де цей спосіб губить посилання. Дублі лишаються: те саме посилання в меню й у підвалі —
+          два рядки. Потрапляють і невидимі посилання: зі згорнутих меню, мобільного меню,
+          прихованих блоків, а ще службові на кшталт <code>#top</code> і
+          <code>javascript:void(0)</code>. Рядок не заходить усередину вебкомпонентів (shadow DOM) і
+          вбудованих блоків (iframe), а деякі сайти будують так частини сторінок. Тексту посилання
+          немає: для нього потрібен довший код. А якщо ви самі збережете результат у CSV, Excel може
+          перетворити кирилицю на «Ð¿Ñ€…».
+        </p>
+        <p>Наша думка: для швидкої перевірки простої сторінки це чудовий спосіб.</p>
+
+        <h2>Спосіб 2. Онлайн-сервіс: вставити адресу сторінки</h2>
+        <p>
+          Ви вставляєте адресу сторінки на сайті сервісу. Він завантажує сторінку зі свого сервера й
+          показує посилання. Так само працює формула <code>IMPORTXML</code> у Google Таблицях.
+          Нічого не треба встановлювати, працює з телефона, і для відкритої сторінки на звичайному
+          HTML цього досить.
+        </p>
+        <p>
+          Але сервіс бачить свою копію сторінки, а не вашу. Сторінки, для яких потрібен ваш вхід,
+          йому недоступні: особистий кабінет, CRM, закритий форум, лист у пошті. Часто він не бачить
+          посилань, які домальовує скрипт: в односторінкових застосунках, стрічках, каталогах із
+          довантаженням під час прокручування. У вихідному HTML цих посилань ще немає. Сервіс може
+          отримати взагалі іншу сторінку: перевірку «ви не робот?», банер cookies, версію для іншої
+          країни. І адреса сторінки йде чужому сайту, що важливо для закритих посилань на кшталт
+          <code>…/share/abc123</code>.
+        </p>
+
+        <h2>Спосіб 3. Розширення для Chrome</h2>
+        <p>
+          Розширення читає сторінку просто у вашій вкладці. Ось як це працює в нашому, Link
+          Extractor.
+        </p>
+        <ol>
+          <li>
+            Встановіть
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor із Chrome Web Store</a>. Безкоштовно, без акаунта.
+          </li>
+          <li>
+            Відкрийте сторінку й натисніть значок розширення на панелі Chrome (або Alt+Shift+L; на
+            Mac — Ctrl+Shift+L). Відкриється бічна панель з усіма посиланнями сторінки в її порядку:
+            повна адреса й текст.
+          </li>
+          <li>
+            Натисніть <b>Copy URLs</b>: у буфері буде по одній адресі на рядок. У меню поруч є
+            <b>Text — URL</b> і <b>Table for Excel</b>. Потрібен файл — натисніть
+            <b>Download CSV</b> (у вузькій панелі кнопка називається просто <b>CSV</b>).
+          </li>
+        </ol>
+        <p>
+          Розширення бачить сторінку так само, як ви: після роботи скриптів, з вашим входом в
+          акаунт, усередині вебкомпонентів. Вбудовані блоки з іншого сайту воно читає з вашого
+          дозволу: панель називає сайт і показує кнопку <b>Allow</b>. Дублі склеєні в один рядок із
+          лічильником, наприклад <b>×3</b>. Невидимі посилання та якорі (<code>#…</code>,
+          <code>javascript:</code>) за замовчуванням до списку не входять, але панель показує,
+          скільки їх, наприклад <b>+N hidden</b>, і одне натискання їх додає. Якщо якусь частину
+          сторінки прочитати не можна, панель про це каже. Список будується в браузері й нікуди не
+          йде, а доступу до всіх сайтів під час встановлення розширення не просить: сторінку воно
+          читає, лише коли ви натиснули значок.
+        </p>
+        <p>
+          Мінуси, чесно. Розширення треба встановити, а на робочому комп'ютері це може бути
+          заборонено. Тільки Chrome на комп'ютері, не телефон. Одна вкладка за раз. Сайт цілком воно
+          не обходить сторінка за сторінкою, для цього є програми на кшталт Screaming Frog. І
+          сторінку воно за вас не прокручує: якщо посилання довантажуються під час прокручування,
+          спочатку догорніть донизу, потім натисніть значок або <b>Refresh</b>.
+        </p>
+
+        <h2>Що вибрати</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Що важливо</th>
+                <th>Консоль Chrome</th>
+                <th>Онлайн-сервіс</th>
+                <th>Розширення</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Треба встановлювати</td>
+                <td>Ні</td>
+                <td>Ні</td>
+                <td>Так</td>
+              </tr>
+              <tr>
+                <td>Посилання, які домалював скрипт</td>
+                <td>Так, якщо вже на сторінці</td>
+                <td>Часто ні</td>
+                <td>Так</td>
+              </tr>
+              <tr>
+                <td>Сторінки за входом в акаунт</td>
+                <td>Так</td>
+                <td>Ні</td>
+                <td>Так</td>
+              </tr>
+              <tr>
+                <td>Shadow DOM і вбудовані блоки</td>
+                <td>Ні</td>
+                <td>Зазвичай ні</td>
+                <td>Так (чужі сайти — з вашого дозволу)</td>
+              </tr>
+              <tr>
+                <td>Дублі</td>
+                <td>Лишаються</td>
+                <td>Залежить від сервісу</td>
+                <td>Склеєні, з лічильником</td>
+              </tr>
+              <tr>
+                <td>Текст посилання</td>
+                <td>Потрібен свій код</td>
+                <td>Залежить від сервісу</td>
+                <td>Так</td>
+              </tr>
+              <tr>
+                <td>Невидимі посилання</td>
+                <td>Упереміш із видимими</td>
+                <td>Упереміш із видимими</td>
+                <td>Окремо, на вибір</td>
+              </tr>
+              <tr>
+                <td>CSV, що відкривається в Excel</td>
+                <td>Самостійно</td>
+                <td>Залежить від сервісу</td>
+                <td>Так</td>
+              </tr>
+              <tr>
+                <td>Адреса сторінки йде третій стороні</td>
+                <td>Ні</td>
+                <td>Так</td>
+                <td>Ні</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Проста відкрита сторінка один раз — вистачить консолі або сервісу. Сторінка за входом в
+          акаунт або з довантаженням під час прокручування, потрібен текст посилань і Excel, або ви
+          робите це часто — беріть розширення.
+        </p>
+
+        <h2>Де губляться посилання за будь-якого способу</h2>
+        <p>
+          <b>Ліниве довантаження і «Показати ще».</b> Чого ще немає на сторінці, того не бачить
+          ніхто. Спочатку догорніть до кінця або розгорніть усе потрібне.
+        </p>
+        <p>
+          <b>Кнопки, схожі на посилання.</b> У деяких із них немає адреси: куди вони ведуть, знає
+          лише скрипт сторінки. Ми такі адреси не вигадуємо. Панель каже, скільки їх пропущено («N
+          buttons that look like links are not in the list.»), а поруч є кнопка <b>Why?</b>.
+        </p>
+        <p>
+          <b>Посилання-обгортки.</b> Посилання на кшталт <code>google.com/url?q=…</code> або
+          <code>l.facebook.com/…</code> лишаться обгортками, якщо спосіб їх не розгортає, а рядок із
+          консолі не розгортає. Link Extractor показує справжню адресу (налаштування
+          <b>Real URL instead of redirect</b> увімкнене за замовчуванням). Докладніше — в інструкції
+          <a href="../remove-tracking-and-redirects/">як прибрати теги UTM і розгорнути
+          посилання-перенаправлення</a>.
+        </p>
+        <p>
+          <b>Сторінки, які не читає жодне розширення.</b> Chrome не дає розширенням читати свої
+          сторінки (<code>chrome://</code>, налаштування) і Chrome Web Store. Посилання всередині
+          PDF, відкритого в переглядачі Chrome, теж прочитати не можна.
+        </p>
+
+        <h2>Питання</h2>
+        <h3>Як скопіювати всі посилання сторінки без розширення?</h3>
+        <p>
+          Через консоль Chrome і рядок зі способу 1. Ви отримаєте всі адреси, але з дублями, з
+          прихованими посиланнями впереміш і без тексту.
+        </p>
+
+        <h3>Чому онлайн-сервіс знайшов менше посилань, ніж я бачу?</h3>
+        <p>
+          Він завантажив сторінку зі свого сервера: без вашого входу в акаунт і часто без скриптів,
+          які домальовують посилання після завантаження.
+        </p>
+
+        <h3>Чи можна зібрати посилання з усього сайту, а не з однієї сторінки?</h3>
+        <p>
+          Цими способами — ні: кожен читає одну сторінку. Link Extractor навмисно працює лише з
+          відкритою сторінкою.
+        </p>
+
+        <h3>Як отримати посилання одразу в Excel?</h3>
+        <p>
+          У Link Extractor виберіть <b>Table for Excel</b> у меню поруч із <b>Copy URLs</b> і
+          вставте в Excel або натисніть <b>Download CSV</b>. Докладніше — в інструкції
+          <a href="../export-links-to-csv/">як експортувати всі посилання сторінки в CSV для
+          Excel</a>.
+        </p>
+
+        <h2>Підсумок</h2>
+        <p>
+          Усі три способи робочі. Різниця в тому, які посилання кожен мовчки губить. Щоб швидко
+          переглянути просту сторінку, вистачить консолі. Для регулярної роботи зручніше розширення,
+          яке каже, чого не змогло прочитати.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Додайте
+          Link Extractor у Chrome</a> — це безкоштовно. А
+          <a href="../../">тут — що ще воно вміє</a>.
+        </p>
+
+        <p class="more">
+          Дивіться також: <a href="../export-links-to-csv/">як експортувати всі посилання сторінки в
+          CSV для Excel</a> і <a href="../remove-tracking-and-redirects/">як прибрати теги UTM і
+          розгорнути посилання-перенаправлення</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Головна</a> · <a href="../../../privacy/">Політика конфіденційності</a> ·
+        <a href="../../../feedback/">Контакти</a>
+      </p>
+      <p>Посилання не залишають ваш браузер.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-all-links-from-a-web-page/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-all-links-from-a-web-page/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-all-links-from-a-web-page/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-all-links-from-a-web-page/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-all-links-from-a-web-page/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-all-links-from-a-web-page/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-all-links-from-a-web-page/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-all-links-from-a-web-page/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-all-links-from-a-web-page/" hreflang="ru" lang="ru">Русский</a> · <span aria-current="page">Українська</span> · <a href="../../../tr/guides/copy-all-links-from-a-web-page/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-all-links-from-a-web-page/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-all-links-from-a-web-page/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

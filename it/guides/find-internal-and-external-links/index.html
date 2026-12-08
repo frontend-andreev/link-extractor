@@ -1,0 +1,347 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/find-internal-and-external-links/it.md:
+  edit that file and run `npm run site:guide -- find-internal-and-external-links`, not this page.
+-->
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Link interni ed esterni di una pagina: come trovarli — Link Extractor</title>
+    <meta
+      name="description"
+      content="Controlla i link interni di una pagina e trova i link in uscita: liste separate, raggruppate per dominio e pronte per Excel. Gratis in Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/it/guides/find-internal-and-external-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Link interni ed esterni di una pagina: come trovarli" />
+    <meta
+      property="og:description"
+      content="I link interni ed esterni di qualsiasi pagina in liste separate, raggruppati per dominio e pronti per Excel. Gratis in Chrome."
+    />
+    <meta property="og:url" content="https://link-extractor.com/it/guides/find-internal-and-external-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Come trovare tutti i link interni ed esterni di una pagina",
+            "description": "Controlla i link interni di una pagina e trova i link in uscita: liste separate, raggruppate per dominio e pronte per Excel. Gratis in Chrome.",
+            "inLanguage": "it",
+            "url": "https://link-extractor.com/it/guides/find-internal-and-external-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/it/guides/find-internal-and-external-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/it/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Come trovare tutti i link interni ed esterni di una pagina",
+                "item": "https://link-extractor.com/it/guides/find-internal-and-external-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guide</p>
+      <h1>Come trovare tutti i link interni ed esterni di una pagina</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Aggiungi a Chrome: è gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Risposta breve:</b> apri la pagina, fai clic sull'icona di Link Extractor, apri
+          <b>Filtri e impostazioni</b> e in <b>Dove portano</b> scegli <b>Interni</b> o
+          <b>Esterni</b>. In <b>Domini</b> seleziona i siti che ti servono. Poi fai clic su
+          <b>Copia URL</b>, oppure su <b>Scarica CSV</b> per un file con le colonne
+          <code>scope</code> e <code>domain</code>.
+        </p>
+        <p>
+          Una pagina ha link nel menu, nel footer, nel testo e nella pubblicità. Per un audit di
+          solito servono due liste: i link che tengono le persone sul tuo sito e quelli che le
+          mandano altrove. Un link interno porta allo stesso sito, uno esterno a un altro. Questa
+          guida riguarda una sola pagina, quella aperta nella scheda. Link Extractor non esplora
+          interi siti web; per quel caso, vedi le domande in fondo.
+        </p>
+
+        <h2>Come trovare i link interni ed esterni</h2>
+        <h3>La console di Chrome</h3>
+        <p>
+          Apri la console (Ctrl+Shift+J, su Mac Cmd+Option+J), incolla questa riga e premi Invio. La
+          prima volta Chrome potrebbe chiederti di digitare <code>allow pasting</code>.
+        </p>
+        <pre><code>[...document.links].filter(a =&gt; a.protocol.startsWith('http') &amp;&amp; a.hostname !== location.hostname).map(a =&gt; a.href)</code></pre>
+        <p>
+          Ottieni gli URL esterni; per quelli interni, sostituisci <code>!==</code> con
+          <code>===</code>. I limiti:
+        </p>
+        <ul>
+          <li>
+            <code>blog.example.com</code> risulta esterno, anche se è il tuo sito. Lo stesso vale
+            per <code>example.com</code> quando la pagina è su <code>www.example.com</code>.
+          </li>
+          <li>I duplicati restano, e il testo del link manca se non scrivi altro codice.</li>
+          <li>I link dentro lo shadow DOM e i frame non sono in <code>document.links</code>.</li>
+          <li>Il risultato è una lista nella console, non una tabella. Va copiato a mano.</li>
+        </ul>
+
+        <h3>Strumenti online per controllare i link</h3>
+        <p>
+          Incolli un URL e ottieni una lista. Questi servizi scaricano la pagina con il proprio
+          server, quindi spesso non vedono i link aggiunti da JavaScript e non possono aprire le
+          pagine che richiedono l'accesso.
+        </p>
+
+        <h2>Come trovare i link interni ed esterni con Link Extractor</h2>
+        <ol>
+          <li>
+            Installa
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor dal Chrome Web Store</a>. È gratis e non serve un account.
+          </li>
+          <li>
+            Apri la pagina in Chrome. Se carica altri link mentre scorri, scorri prima fino in
+            fondo.
+          </li>
+          <li>
+            Fai clic sull'icona dell'estensione nella barra degli strumenti di Chrome oppure premi
+            Alt+Shift+L; su Mac, Ctrl+Shift+L. Si apre un pannello laterale con i link della pagina:
+            nell'ordine della pagina, senza duplicati, con il testo del link.
+          </li>
+          <li>Apri <b>Filtri e impostazioni</b>.</li>
+          <li>
+            In <b>Dove portano</b> scegli <b>Interni</b> o <b>Esterni</b>. Il numero accanto a ogni
+            opzione indica quante righe (URL unici) resteranno nella lista.
+          </li>
+          <li>
+            Per i link esterni guarda in <b>Domini</b>. In alto ci sono i domini con più link,
+            ognuno con il suo numero. Se sono tanti, scrivi in <b>Trova un dominio</b>. Seleziona
+            uno o più domini: nella lista restano solo i link verso di essi.
+          </li>
+          <li>
+            Prendi il risultato. <b>Copia URL</b> dà un URL per riga. Il menu accanto ha
+            <b>Tabella per Excel</b>. <b>Scarica CSV</b> salva un file (in un pannello stretto il
+            pulsante si chiama solo <b>CSV</b>).
+          </li>
+        </ol>
+        <p>
+          Spesso fai prima a non filtrare affatto e a scaricare tutta la lista in CSV. La colonna
+          <code>scope</code> dice internal o external, la colonna <code>domain</code> contiene il
+          sito. Un filtro o una tabella pivot in Excel su queste due colonne ti dà entrambe le liste
+          e il numero di link per dominio.
+        </p>
+        <p>
+          Un link che compare nel menu e di nuovo nel footer è una sola riga, segnata ×2. Nel CSV il
+          numero di ripetizioni è nella colonna <code>count</code>. Se fai clic su una riga, la
+          pagina scorre fino a quel link e lo evidenzia. È utile quando spunta un link esterno
+          strano e vuoi capire dove si trova.
+        </p>
+        <p>
+          Ti servono solo i link nel corpo di un articolo, senza menu e footer? Seleziona il testo
+          sulla pagina, fai clic con il tasto destro e scegli
+          <b>Raccogli i link dalla selezione</b>. Per dividere i link anche per nofollow, sponsored,
+          ugc e dofollow, nello stesso pannello c'è <b>Attributi SEO (rel)</b>.
+        </p>
+
+        <h2>Che cosa conta come link interno</h2>
+        <p>
+          Link Extractor confronta siti interi, non nomi host esatti. Per una pagina su
+          <code>example.com</code>, i link verso <code>www.example.com</code>,
+          <code>blog.example.com</code> e <code>shop.example.com</code> sono interni. La riga di
+          console qui sopra li considera esterni.
+        </p>
+        <p>
+          L'eccezione sono le piattaforme che danno un sottodominio a ogni utente:
+          <code>anna.github.io</code> e <code>boris.github.io</code> sono siti diversi, quindi un
+          link tra i due è esterno.
+        </p>
+        <p>
+          I link di reindirizzamento contano in base alla destinazione. Su una pagina di
+          <code>example.com</code>, il link <code>google.com/url?q=https://example.com/price</code>
+          è interno, e in <b>Domini</b> compare come <code>example.com</code>, non come
+          <code>google.com</code>. Outlook Safe Links e gli altri link incapsulati funzionano allo
+          stesso modo, e le loro righe hanno l'etichetta <b>da reindirizzamento</b>. Vale finché
+          <b>URL reale invece del reindirizzamento</b> è attivo, come lo è di default.
+        </p>
+        <p>
+          I link a email, telefono e app non sono né interni né esterni. Mentre è scelto
+          <b>Interni</b> o <b>Esterni</b>, non compaiono.
+        </p>
+        <p>
+          Puoi provarlo su qualsiasi voce di Wikipedia in inglese. Lì i link esterni sono per lo più
+          le fonti delle note. Le altre edizioni linguistiche, come <code>de.wikipedia.org</code>,
+          sono interne: è tutto un unico sito, <code>wikipedia.org</code>. Se ti serve solo
+          l'edizione inglese, scrivi <code>en.wikipedia.org</code> nella ricerca sopra la lista.
+        </p>
+
+        <h2>Perché i numeri non coincidono con il tuo strumento SEO</h2>
+        <ul>
+          <li>
+            <b>Link nascosti.</b> I link dei menu chiusi e dei blocchi compressi per impostazione
+            predefinita non sono nella lista; il pulsante <b>+N nascosti</b> sopra la lista mostra
+            quanti sono. Per un audit dei link interni di solito ti servono: un menu grande può
+            contenere decine di link interni. Fai clic su <b>+N nascosti</b> oppure, in
+            <b>Filtri e impostazioni</b>, attiva <b>Link nascosti</b> sotto <b>Mostra anche</b>.
+          </li>
+          <li>
+            <b>Link ad ancora.</b> I link a un punto della stessa pagina (<code>#sezione</code>) e i
+            link <code>javascript:</code> sono nascosti anch'essi, dietro <b>+N link ad ancora</b>.
+            Un audit raramente ne ha bisogno.
+          </li>
+          <li>
+            <b>Righe, non occorrenze.</b> Mostriamo ogni URL una volta; alcuni strumenti contano
+            ogni link della pagina. Quel numero è nella colonna <code>count</code>.
+          </li>
+          <li>
+            <b>Pulsanti che sembrano link.</b> Solo lo script della pagina sa dove portano, quindi
+            non sono nella lista. Il pannello dice quanti ne ha saltati.
+          </li>
+          <li>
+            <b>Link di affiliazione come <code>/go/product</code>.</b> Sembrano interni, ma portano
+            a un altro sito. Non apriamo i link, quindi non sappiamo dove portano.
+          </li>
+          <li>
+            <b>Blocchi incorporati da altri siti (iframe).</b> Il pannello li legge dopo che fai
+            clic su <b>Consenti</b>, e Chrome chiede l'accesso solo a quei siti.
+          </li>
+          <li>
+            <b>HTML sorgente e pagina che vedi.</b> Molti strumenti SEO leggono l'HTML che invia il
+            server. Noi leggiamo la pagina come la mostra Chrome, dopo che i suoi script sono stati
+            eseguiti. La differenza può andare in entrambe le direzioni.
+          </li>
+        </ul>
+        <p>
+          Gli strumenti SEO mostrano anche i link in entrata, cioè le pagine che puntano a questa.
+          Non stanno sulla pagina stessa, quindi Link Extractor non può mostrarli.
+        </p>
+
+        <h2>Domande</h2>
+        <h3>Come trovo tutti i link interni di un sito, non di una sola pagina?</h3>
+        <p>
+          Serve uno strumento di audit del sito come Screaming Frog SEO Spider, che passa il sito
+          pagina per pagina. Per il tuo sito c'è anche il rapporto "Link" di Google Search Console.
+          Link Extractor non è un crawler: legge la pagina aperta nella tua scheda.
+        </p>
+
+        <h3>I sottodomini sono link interni?</h3>
+        <p>
+          Sì, se appartengono allo stesso sito: <code>blog.example.com</code> è interno per una
+          pagina su <code>example.com</code>. L'eccezione sono le piattaforme in cui ogni utente ha
+          il suo sottodominio, come <code>github.io</code>.
+        </p>
+
+        <h3>L'estensione controlla i link non funzionanti?</h3>
+        <p>
+          No. Link Extractor non controlla i codici di stato: legge solo la pagina e non invia
+          richieste ai link. L'abbiamo fatto apposta, così i tuoi link non escono mai dal browser.
+        </p>
+
+        <h3>Funziona su una pagina che richiede l'accesso?</h3>
+        <p>
+          Sì, se la pagina è aperta nel tuo Chrome. L'estensione legge quello che vedi tu e non le
+          serve la tua password.
+        </p>
+
+        <h2>In breve</h2>
+        <p>
+          Apri la pagina, scegli <b>Interni</b> o <b>Esterni</b> in <b>Dove portano</b>, restringi i
+          link esterni in <b>Domini</b>, poi copiali o scarica il CSV. Per un audit dei link
+          interni, mostra prima i link nascosti. Per un sito intero, usa uno strumento di audit del
+          sito.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Aggiungi
+          Link Extractor a Chrome</a>: è gratis.
+        </p>
+
+        <p class="more">
+          Vedi anche: <a href="../export-links-to-csv/">esportare tutti i link di una pagina in un
+          CSV per Excel</a> e <a href="../remove-tracking-and-redirects/">rimuovere i tag UTM e
+          sciogliere i link di reindirizzamento</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Informativa sulla privacy</a> ·
+        <a href="../../../feedback/">Contatti</a>
+      </p>
+      <p>I link non escono mai dal tuo browser.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/find-internal-and-external-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/find-internal-and-external-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/find-internal-and-external-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/find-internal-and-external-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/find-internal-and-external-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <span aria-current="page">Italiano</span> · <a href="../../../nl/guides/find-internal-and-external-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/find-internal-and-external-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/find-internal-and-external-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/find-internal-and-external-links/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/find-internal-and-external-links/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/find-internal-and-external-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/find-internal-and-external-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

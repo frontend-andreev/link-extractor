@@ -1,0 +1,396 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-all-links-from-a-web-page/nl.md:
+  edit that file and run `npm run site:guide -- copy-all-links-from-a-web-page`, not this page.
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alle links van een webpagina kopiëren: 3 manieren — Link Extractor</title>
+    <meta
+      name="description"
+      content="Chrome-console, online tool of extensie: alle links van een webpagina als lijst kopiëren, en welke links elke manier ongemerkt verliest. Gratis."
+    />
+    <link rel="canonical" href="https://link-extractor.com/nl/guides/copy-all-links-from-a-web-page/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Alle links van een webpagina kopiëren: 3 manieren" />
+    <meta
+      property="og:description"
+      content="Drie gratis manieren om een lijst van alle links op een pagina te krijgen, en welke links elk ervan mist."
+    />
+    <meta property="og:url" content="https://link-extractor.com/nl/guides/copy-all-links-from-a-web-page/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Alle links van een webpagina kopiëren",
+            "description": "Chrome-console, online tool of extensie: alle links van een webpagina als lijst kopiëren, en welke links elke manier ongemerkt verliest. Gratis.",
+            "inLanguage": "nl",
+            "url": "https://link-extractor.com/nl/guides/copy-all-links-from-a-web-page/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/nl/guides/copy-all-links-from-a-web-page/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/nl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Alle links van een webpagina kopiëren",
+                "item": "https://link-extractor.com/nl/guides/copy-all-links-from-a-web-page/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
+      <h1>Alle links van een webpagina kopiëren</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Toevoegen aan Chrome — gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kort antwoord:</b> zonder iets te installeren volstaat één regel code in de console van
+          Chrome, en alle URL's van de pagina staan op je klembord. Een online tool leest de pagina
+          vanaf zijn eigen server en ziet geen pagina's achter je login. Een extensie leest de
+          pagina zoals jij die ziet: klik in Link Extractor op het pictogram en daarna op
+          <b>Copy URLs</b> of <b>Download CSV</b>.
+        </p>
+        <p>
+          Ctrl+A en Ctrl+C kopiëren de tekst van een pagina, niet de adressen achter de links.
+          "Linkadres kopiëren" werkt voor één link, maar de pagina heeft er 200. Bijna alle
+          antwoorden online gaan over Python en zelf een script schrijven. Als je niet programmeert,
+          zijn er eigenlijk drie manieren. Wij maken een extensie voor precies deze klus, dus we
+          weten waar elke manier tekortschiet, de onze ook. Het ergste is niet een manier die niet
+          werkt, maar een die je stilletjes 60 van de 200 links geeft, zonder dat je het ooit merkt.
+        </p>
+
+        <h2>Wat je moet krijgen</h2>
+        <p>
+          Volledige adressen: <code>https://example.com/about</code>, niet <code>/about</code>. Alle
+          links die je ziet, ook de links die de pagina na het laden met JavaScript heeft
+          toegevoegd. Geen dubbele links, terwijl menu en footer dezelfde links herhalen. De
+          volgorde van de pagina, met de linktekst naast elk adres, anders weet je over een week
+          niet meer waar een URL voor was.
+        </p>
+
+        <h2>Manier 1: de Chrome-console, zonder installatie</h2>
+        <ol>
+          <li>
+            Open de pagina en druk op Ctrl+Shift+J (op een Mac Cmd+Option+J). De ontwikkelaarstools
+            van Chrome openen meteen op het tabblad van de console.
+          </li>
+          <li>Plak deze regel en druk op Enter:</li>
+        </ol>
+        <pre><code>copy([...document.links].map(a =&gt; a.href).join('\n'))</code></pre>
+        <p>
+          De console antwoordt <code>undefined</code>. Dat is normaal: de adressen staan al op je
+          klembord, één per regel.
+        </p>
+        <p>
+          De eerste keer kan Chrome het plakken blokkeren en je vragen eerst een bevestigingszin te
+          typen. Dat is een bescherming tegen oplichters die mensen schadelijke code laten plakken.
+          Onze regel verzamelt alleen de adressen van de links. Typ de zin die Chrome laat zien,
+          druk op Enter en plak de regel opnieuw.
+        </p>
+        <p>
+          Waar deze manier links verliest. Dubbele links blijven: dezelfde link in het menu en in de
+          footer wordt twee regels. Onzichtbare links komen er ook in: uit ingeklapte menu's, het
+          mobiele menu, verborgen blokken, plus hulplinks zoals <code>#top</code> en
+          <code>javascript:void(0)</code>. De regel kijkt niet in webcomponenten (shadow DOM) en
+          ingesloten inhoud (iframes), en sommige sites bouwen delen van hun pagina's zo. Linktekst
+          ontbreekt: daarvoor heb je langere code nodig. En als je het resultaat zelf als CSV
+          opslaat, kan Excel van é iets als <code>Ã©</code> maken.
+        </p>
+        <p>
+          Onze mening: voor een snelle controle van een eenvoudige pagina is dit een prima manier.
+        </p>
+
+        <h2>Manier 2: een online tool waarin je het adres plakt</h2>
+        <p>
+          Je plakt het adres van de pagina op een website. Die haalt de pagina op vanaf zijn eigen
+          server en toont de links. De formule <code>IMPORTXML</code> in Google Spreadsheets werkt
+          net zo. Niets te installeren, het werkt op je telefoon, en voor een openbare pagina met
+          gewone HTML volstaat het.
+        </p>
+        <p>
+          Maar de dienst ziet zijn eigen kopie van de pagina, niet de jouwe. Pagina's achter je
+          login kan hij niet openen: je klantomgeving, een CRM, een besloten forum, een e-mail.
+          Links die de pagina met JavaScript tekent, mist hij vaak: in single-page apps, feeds en
+          catalogi die bij het scrollen meer laden. In de bron-HTML staan die links nog niet. Hij
+          kan zelfs een andere pagina krijgen: een controle "ben je een robot?", een cookiebanner,
+          de versie voor een ander land. En het adres van de pagina gaat naar een derde partij, wat
+          telt bij privélinks zoals <code>…/share/abc123</code>.
+        </p>
+
+        <h2>Manier 3: een Chrome-extensie</h2>
+        <p>
+          Een extensie leest de pagina in je eigen tabblad. Zo werkt het bij de onze, Link
+          Extractor.
+        </p>
+        <ol>
+          <li>
+            Installeer
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor uit de Chrome Web Store</a>. Gratis, zonder account.
+          </li>
+          <li>
+            Open de pagina en klik op het pictogram van de extensie in de werkbalk van Chrome (of
+            druk op Alt+Shift+L; op een Mac Ctrl+Shift+L). Er opent een zijpaneel met alle links van
+            de pagina in hun volgorde: volledig adres en tekst.
+          </li>
+          <li>
+            Klik op <b>Copy URLs</b>: één adres per regel. In het menu ernaast staan
+            <b>Text — URL</b> en <b>Table for Excel</b>. Voor een bestand klik je op
+            <b>Download CSV</b> (in een smal paneel heet de knop alleen <b>CSV</b>).
+          </li>
+        </ol>
+        <p>
+          De extensie ziet de pagina zoals jij: nadat de scripts hebben gedraaid, achter je login,
+          in webcomponenten. Ingesloten inhoud van een andere site leest ze met jouw toestemming:
+          het paneel noemt de site en toont de knop <b>Allow</b>. Dubbele links worden één regel met
+          een teller, bijvoorbeeld <b>×3</b>. Onzichtbare links en ankerlinks (<code>#…</code>,
+          <code>javascript:</code>) staan standaard niet in de lijst, maar het paneel laat zien
+          hoeveel het er zijn, bijvoorbeeld <b>+N hidden</b>, en één klik voegt ze toe. Als een deel
+          van de pagina niet te lezen is, zegt het paneel dat. De lijst ontstaat in je browser en
+          gaat nergens heen. Bij de installatie vraagt de extensie geen toegang tot alle sites: ze
+          leest een pagina alleen als je op het pictogram klikt.
+        </p>
+        <p>
+          De nadelen. Je moet haar installeren, en op een werkcomputer mag dat misschien niet.
+          Alleen Chrome op een computer, niet op een telefoon. Eén tabblad tegelijk. Ze loopt geen
+          hele website pagina voor pagina af; daar zijn programma's als Screaming Frog voor. En ze
+          scrolt niet voor je: als links bij het scrollen laden, scrol dan eerst naar beneden en
+          klik daarna op het pictogram of op <b>Refresh</b>.
+        </p>
+
+        <h2>Welke manier kies je</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Wat telt</th>
+                <th>Chrome-console</th>
+                <th>Online tool</th>
+                <th>Extensie</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Installatie nodig</td>
+                <td>Nee</td>
+                <td>Nee</td>
+                <td>Ja</td>
+              </tr>
+              <tr>
+                <td>Links toegevoegd door JavaScript</td>
+                <td>Ja, als ze al op de pagina staan</td>
+                <td>Vaak niet</td>
+                <td>Ja</td>
+              </tr>
+              <tr>
+                <td>Pagina's achter een login</td>
+                <td>Ja</td>
+                <td>Nee</td>
+                <td>Ja</td>
+              </tr>
+              <tr>
+                <td>Shadow DOM en ingesloten inhoud</td>
+                <td>Nee</td>
+                <td>Meestal niet</td>
+                <td>Ja (andere sites: met jouw toestemming)</td>
+              </tr>
+              <tr>
+                <td>Dubbele links</td>
+                <td>Blijven</td>
+                <td>Hangt van de tool af</td>
+                <td>Samengevoegd, met teller</td>
+              </tr>
+              <tr>
+                <td>Linktekst</td>
+                <td>Extra code nodig</td>
+                <td>Hangt van de tool af</td>
+                <td>Ja</td>
+              </tr>
+              <tr>
+                <td>Verborgen links</td>
+                <td>Ertussen</td>
+                <td>Ertussen</td>
+                <td>Apart, als je wilt</td>
+              </tr>
+              <tr>
+                <td>CSV die goed opent in Excel</td>
+                <td>Zelf regelen</td>
+                <td>Hangt van de tool af</td>
+                <td>Ja</td>
+              </tr>
+              <tr>
+                <td>Adres van de pagina gaat naar een derde</td>
+                <td>Nee</td>
+                <td>Ja</td>
+                <td>Nee</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Een eenvoudige openbare pagina, één keer: de console of een online tool is genoeg. Een
+          pagina achter een login of die bij het scrollen laadt, je hebt linktekst en Excel nodig,
+          of je doet dit vaak: neem een extensie.
+        </p>
+
+        <h2>Waar links bij elke manier verloren gaan</h2>
+        <p>
+          <b>Laden bij het scrollen en "Meer tonen".</b> Wat nog niet op de pagina staat, ziet geen
+          enkele manier. Scrol eerst naar het einde of klap alles open wat je nodig hebt.
+        </p>
+        <p>
+          <b>Knoppen die op links lijken.</b> Sommige hebben geen adres: alleen het script van de
+          pagina weet waar ze heen gaan. Wij verzinnen geen adressen. Het paneel zegt hoeveel er
+          zijn overgeslagen ("N buttons that look like links are not in the list.") en heeft ernaast
+          de knop <b>Why?</b>.
+        </p>
+        <p>
+          <b>Verpakte links.</b> Links zoals <code>google.com/url?q=…</code> of
+          <code>l.facebook.com/…</code> blijven verpakt als de manier ze niet uitpakt, en de regel
+          uit de console doet dat niet. Link Extractor toont het echte adres (de instelling
+          <b>Real URL instead of redirect</b> staat standaard aan). Meer hierover:
+          <a href="../remove-tracking-and-redirects/">UTM-tags verwijderen en redirectlinks
+          omzetten</a>.
+        </p>
+        <p>
+          <b>Pagina's die geen enkele extensie mag lezen.</b> Chrome laat extensies zijn eigen
+          pagina's (<code>chrome://</code>, instellingen) en de Chrome Web Store niet lezen. Links
+          in een pdf die in de viewer van Chrome openstaat, zijn ook niet te lezen.
+        </p>
+
+        <h2>Vragen</h2>
+        <h3>Hoe kopieer ik alle links van een pagina zonder extensie?</h3>
+        <p>
+          Met de Chrome-console en de regel uit manier 1. Je krijgt alle URL's, maar met dubbele
+          links, met verborgen links ertussen en zonder linktekst.
+        </p>
+
+        <h3>Waarom vindt een online tool minder links dan ik zie?</h3>
+        <p>
+          Hij heeft de pagina vanaf zijn eigen server geladen: zonder jouw login en vaak zonder de
+          scripts die na het laden links toevoegen.
+        </p>
+
+        <h3>Kan ik de links van een hele website verzamelen, niet van één pagina?</h3>
+        <p>
+          Met deze manieren niet: elke manier leest één pagina. Link Extractor werkt bewust alleen
+          met de pagina die je open hebt.
+        </p>
+
+        <h3>Hoe krijg ik de links meteen in Excel?</h3>
+        <p>
+          Kies in Link Extractor <b>Table for Excel</b> in het menu naast <b>Copy URLs</b> en plak
+          in Excel, of klik op <b>Download CSV</b>. Meer hierover:
+          <a href="../export-links-to-csv/">alle links van een pagina exporteren naar een CSV voor
+          Excel</a>.
+        </p>
+
+        <h2>Kort samengevat</h2>
+        <p>
+          Alle drie de manieren werken. Het verschil zit in welke links elke manier stilletjes
+          verliest. Voor een snelle blik op een eenvoudige pagina is de console genoeg. Voor
+          regelmatig werk is een extensie handiger, die ook zegt wat ze niet kon lezen.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Voeg
+          Link Extractor toe aan Chrome</a>, het is gratis. En
+          <a href="../../">hier lees je wat het nog meer kan</a>.
+        </p>
+
+        <p class="more">
+          Zie ook: <a href="../export-links-to-csv/">alle links van een pagina exporteren naar een
+          CSV voor Excel</a> en <a href="../remove-tracking-and-redirects/">UTM-tags verwijderen en
+          redirectlinks omzetten</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Privacybeleid</a> ·
+        <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Links verlaten je browser nooit.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-all-links-from-a-web-page/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-all-links-from-a-web-page/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-all-links-from-a-web-page/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-all-links-from-a-web-page/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-all-links-from-a-web-page/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-all-links-from-a-web-page/" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">Nederlands</span> · <a href="../../../pl/guides/copy-all-links-from-a-web-page/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-all-links-from-a-web-page/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-all-links-from-a-web-page/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-all-links-from-a-web-page/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-all-links-from-a-web-page/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-all-links-from-a-web-page/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

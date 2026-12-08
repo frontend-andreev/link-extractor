@@ -1,0 +1,279 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/find-internal-and-external-links/zh-cn.md:
+  edit that file and run `npm run site:guide -- find-internal-and-external-links`, not this page.
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>如何查找网页上的所有内链和外链 — Link Extractor</title>
+    <meta
+      name="description"
+      content="检查网页的内部链接，找出所有外部链接：站内、站外分成两个列表，按域名归类，可直接粘贴到 Excel。Chrome 扩展，免费使用。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/zh-cn/guides/find-internal-and-external-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="如何查找网页上的所有内链和外链" />
+    <meta property="og:description" content="任意网页的内链和外链分成两个列表，按域名归类，可直接用于 Excel。Chrome 扩展，免费。" />
+    <meta property="og:url" content="https://link-extractor.com/zh-cn/guides/find-internal-and-external-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "如何查找一个网页上的所有内部链接和外部链接",
+            "description": "检查网页的内部链接，找出所有外部链接：站内、站外分成两个列表，按域名归类，可直接粘贴到 Excel。Chrome 扩展，免费使用。",
+            "inLanguage": "zh-CN",
+            "url": "https://link-extractor.com/zh-cn/guides/find-internal-and-external-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/zh-cn/guides/find-internal-and-external-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/zh-cn/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "如何查找一个网页上的所有内部链接和外部链接",
+                "item": "https://link-extractor.com/zh-cn/guides/find-internal-and-external-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · 使用指南</p>
+      <h1>如何查找一个网页上的所有内部链接和外部链接</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >添加到 Chrome——免费</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>简短回答：</b>打开网页，点击 Link Extractor 图标，打开 <b>过滤和设置</b>，在 <b>链接指向</b> 下选择 <b>站内</b> 或
+          <b>站外</b>。在 <b>域名</b> 下勾选需要的网站。然后点击 <b>复制网址</b>；如果要文件，点击 <b>下载 CSV</b>，文件里有
+          <code>scope</code> 和 <code>domain</code> 两列。
+        </p>
+        <p>
+          一个网页上，菜单、页脚、正文和广告里都有链接。做审核时，通常需要两个列表：把访客留在你自己网站上的链接，以及把访客带到别处的链接。内部链接（内链）指向同一个网站，外部链接（外链）指向别的网站。本指南只讲一个网页，也就是你当前标签页里打开的那个。Link
+          Extractor 不会遍历整个网站；遇到这种需求，请看文末的常见问题。
+        </p>
+
+        <h2>查找内链和外链的方法</h2>
+        <h3>Chrome 控制台</h3>
+        <p>
+          打开控制台（Ctrl+Shift+J，Mac 上是 Cmd+Option+J），粘贴下面这一行，按回车。第一次粘贴时，Chrome 可能会要求你先输入
+          <code>allow pasting</code>。
+        </p>
+        <pre><code>[...document.links].filter(a =&gt; a.protocol.startsWith('http') &amp;&amp; a.hostname !== location.hostname).map(a =&gt; a.href)</code></pre>
+        <p>得到的是外链网址；要看内链，把 <code>!==</code> 改成 <code>===</code>。它的局限：</p>
+        <ul>
+          <li>
+            <code>blog.example.com</code> 明明是你自己的网站，却算作外链。网页在 <code>www.example.com</code>
+            上时，<code>example.com</code> 也一样。
+          </li>
+          <li>重复的链接不会去掉；不另写代码，也拿不到链接文字。</li>
+          <li>shadow DOM 和框架里的链接不在 <code>document.links</code> 里。</li>
+          <li>结果是控制台里的一个列表，不是表格，只能手动复制出来。</li>
+        </ul>
+
+        <h3>在线链接检查工具</h3>
+        <p>粘贴一个网址，就能得到一个列表。这类服务用自己的服务器下载网页，所以常常看不到由 JavaScript 后添加的链接，也打不开需要登录的页面。</p>
+
+        <h2>用 Link Extractor 查找内链和外链</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">从
+            Chrome 应用商店安装 Link Extractor</a>。免费，无需账号。
+          </li>
+          <li>在 Chrome 中打开网页。如果网页在滚动时才加载更多链接，先滚动到底部。</li>
+          <li>
+            点击 Chrome 工具栏中的扩展图标，或按 Alt+Shift+L（Mac 上是
+            Ctrl+Shift+L）。侧边栏会列出网页上的链接：按网页中的顺序排列，没有重复，并带有链接文字。
+          </li>
+          <li>打开 <b>过滤和设置</b>。</li>
+          <li>在 <b>链接指向</b> 下选择 <b>站内</b> 或 <b>站外</b>。每个选项旁边的数字，就是列表里会留下多少行（不重复的网址）。</li>
+          <li>
+            外链可以在 <b>域名</b> 下细看。链接最多的域名排在最前面，每个都带数字。域名很多时，在 <b>搜索域名</b>
+            中输入。勾选一个或几个域名后，列表里只剩下指向它们的链接。
+          </li>
+          <li>
+            取出结果。<b>复制网址</b> 会每行复制一个网址。它旁边的菜单里有 <b>Excel 表格</b>。<b>下载 CSV</b> 会保存一个文件（侧边栏较窄时，按钮上只显示
+            <b>CSV</b>）。
+          </li>
+        </ol>
+        <p>
+          很多时候，干脆不过滤，直接把整个列表下载成 CSV 更快。<code>scope</code> 列写着 internal 或
+          external，<code>domain</code> 列是网站。在 Excel 里对这两列用筛选或数据透视表，就能同时得到两个列表和每个域名的链接数。
+        </p>
+        <p>
+          同一个链接既在菜单里又在页脚里，只占一行，并标着 ×2。在 CSV 中，重复次数在 <code>count</code>
+          列里。点击某一行，网页会滚动到这个链接并把它高亮。冒出一个奇怪的外链、想知道它在页面哪里时，这很方便。
+        </p>
+        <p>
+          只需要文章正文里的链接，不要菜单和页脚？在网页上选中正文，右键点击，选择 <b>获取所选内容中的链接</b>。如果还想按 nofollow、sponsored、ugc 和
+          dofollow 区分链接，同一个侧边栏里有 <b>SEO 属性（rel）</b>。
+        </p>
+
+        <h2>什么算内部链接</h2>
+        <p>
+          Link Extractor 比较的是整个网站，而不是完全相同的主机名。对于 <code>example.com</code> 上的网页，指向
+          <code>www.example.com</code>、<code>blog.example.com</code> 和 <code>shop.example.com</code>
+          的链接都是内链。上面那行控制台代码会把它们算作外链。
+        </p>
+        <p>
+          例外是给每个用户分配子域名的平台：<code>anna.github.io</code> 和 <code>boris.github.io</code>
+          是两个不同的网站，所以它们之间的链接是外链。
+        </p>
+        <p>
+          重定向链接按实际去向计算。在 <code>example.com</code> 的网页上，链接
+          <code>google.com/url?q=https://example.com/price</code> 是内链，在 <b>域名</b> 下归到
+          <code>example.com</code>，而不是 <code>google.com</code>。Outlook 安全链接（Safe
+          Links）等其他包装链接也是这样处理，这些行会标有 <b>来自重定向</b>。前提是 <b>显示真实网址而非重定向</b> 处于开启状态，它默认就是开启的。
+        </p>
+        <p>邮箱、电话和应用链接既不算内链，也不算外链。选中 <b>站内</b> 或 <b>站外</b> 时，它们不会显示。</p>
+        <p>
+          可以拿任意一篇英文维基百科条目试试。那里的外链大多是参考资料里引用的来源。<code>de.wikipedia.org</code>
+          这样的其他语言版本算内链，因为它们都属于同一个网站 <code>wikipedia.org</code>。如果只要英文版，在列表上方的搜索框里输入
+          <code>en.wikipedia.org</code>。
+        </p>
+
+        <h2>为什么数字和你的 SEO 工具对不上</h2>
+        <ul>
+          <li>
+            <b>隐藏的链接。</b>收起的菜单和折叠区块里的链接，默认不在列表中；列表上方的 <b>+N 个已隐藏</b>
+            按钮会显示有多少个。做内链审核时，通常需要把它们算进来：一个大菜单里可能有几十个内链。点击 <b>+N 个已隐藏</b>，或在 <b>过滤和设置</b> 的
+            <b>同时显示</b> 下打开 <b>隐藏的链接</b>。
+          </li>
+          <li>
+            <b>页内链接。</b>指向本页某个位置的链接（<code>#section</code>）和 <code>javascript:</code> 链接也是隐藏的，收在
+            <b>+N 个页内链接</b> 里。审核时很少需要它们。
+          </li>
+          <li><b>按行计，不按出现次数计。</b>每个网址我们只列一次；有些工具会把页面上的每一个链接都算上。这个数字在 <code>count</code> 列里。</li>
+          <li><b>看起来像链接的按钮。</b>只有网页自己的脚本知道它们通向哪里，所以它们不在列表中。侧边栏会说明跳过了多少个。</li>
+          <li>
+            <b><code>/go/product</code>
+            这类联盟推广链接。</b>网址在你自己的网站上，看起来是内链，实际却把访客送到别的网站。我们不打开链接，所以不知道它们通向哪里。
+          </li>
+          <li><b>来自其他网站的嵌入区块（iframe）。</b>点击 <b>允许</b> 后，侧边栏才会读取它们，Chrome 也只会请求访问这些网站。</li>
+          <li>
+            <b>源 HTML 与屏幕上的网页。</b>很多 SEO 工具读取的是服务器发来的 HTML。我们读取的是脚本运行之后、Chrome 实际显示的网页。差异两个方向都可能出现。
+          </li>
+        </ul>
+        <p>SEO 工具还会显示反向链接，也就是链接到这个网页的其他页面。它们不在网页本身上，所以 Link Extractor 无法显示。</p>
+
+        <h2>常见问题</h2>
+        <h3>怎样找出整个网站的所有内链，而不只是一个网页的？</h3>
+        <p>
+          需要 Screaming Frog SEO Spider 这类网站审核工具，它会一页一页地遍历网站。如果是你自己的网站，还可以看 Google Search Console
+          里的“链接”报告。Link Extractor 不是爬虫：它只读取你在标签页中打开的网页。
+        </p>
+
+        <h3>子域名算内部链接吗？</h3>
+        <p>
+          属于同一个网站就算：对于 <code>example.com</code> 上的网页，<code>blog.example.com</code> 是内链。例外是
+          <code>github.io</code> 这类每个用户都有自己子域名的平台。
+        </p>
+
+        <h3>扩展能检查死链吗？</h3>
+        <p>不能。Link Extractor 不检查状态码：它只读取网页，不向链接发送任何请求。我们特意这样设计，让你的链接始终不离开浏览器。</p>
+
+        <h3>需要登录的网页也能用吗？</h3>
+        <p>能，只要网页在你的 Chrome 中打开着。扩展读取的就是你看到的内容，不需要你的密码。</p>
+
+        <h2>总结</h2>
+        <p>
+          打开网页，在 <b>链接指向</b> 下选择 <b>站内</b> 或 <b>站外</b>，在 <b>域名</b> 下缩小外链范围，然后复制或下载
+          CSV。做内链审核时，先把隐藏的链接显示出来。整个网站则要用网站审核工具。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">把
+          Link Extractor 添加到 Chrome</a>，免费使用。
+        </p>
+
+        <p class="more">
+          相关阅读：<a href="../export-links-to-csv/">把网页上的所有链接导出为 CSV 并在 Excel
+          中打开</a>，以及<a href="../remove-tracking-and-redirects/">移除 UTM 标签并还原重定向链接</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">首页</a> · <a href="../../../privacy/">隐私政策</a> ·
+        <a href="../../../feedback/">联系我们</a>
+      </p>
+      <p>链接不会离开你的浏览器。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/find-internal-and-external-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/find-internal-and-external-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/find-internal-and-external-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/find-internal-and-external-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/find-internal-and-external-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/find-internal-and-external-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/find-internal-and-external-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/find-internal-and-external-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/find-internal-and-external-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/find-internal-and-external-links/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/find-internal-and-external-links/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/find-internal-and-external-links/" hreflang="ja" lang="ja">日本語</a> · <span aria-current="page">简体中文</span></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-links-from-selection/uk.md:
+  edit that file and run `npm run site:guide -- copy-links-from-selection`, not this page.
+-->
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Як скопіювати посилання лише з виділеного тексту — Link Extractor</title>
+    <meta
+      name="description"
+      content="Виділіть частину сторінки й скопіюйте лише її посилання: без меню, футера й реклами, у порядку сторінки, з текстом. Покроково, безкоштовно в Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/uk/guides/copy-links-from-selection/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-links-from-selection/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Як скопіювати посилання лише з виділеного тексту" />
+    <meta
+      property="og:description"
+      content="Виділіть частину сторінки й отримайте лише її посилання, у порядку сторінки та з текстом."
+    />
+    <meta property="og:url" content="https://link-extractor.com/uk/guides/copy-links-from-selection/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Як скопіювати посилання з виділеної частини сторінки",
+            "description": "Виділіть частину сторінки й скопіюйте лише її посилання: без меню, футера й реклами, у порядку сторінки, з текстом. Покроково, безкоштовно в Chrome.",
+            "inLanguage": "uk",
+            "url": "https://link-extractor.com/uk/guides/copy-links-from-selection/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/uk/guides/copy-links-from-selection/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Як скопіювати посилання з виділеної частини сторінки",
+                "item": "https://link-extractor.com/uk/guides/copy-links-from-selection/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Інструкції</p>
+      <h1>Як скопіювати посилання з виділеної частини сторінки</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Додати в Chrome — це безкоштовно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> виділіть потрібну частину сторінки, натисніть на виділене правою кнопкою
+          миші й виберіть <b>Extract links from the selection</b>. У панелі Link Extractor будуть
+          лише посилання з цієї частини: у порядку сторінки, без дублів, з текстом. Натисніть
+          <b>Copy URLs</b> або відкрийте меню поруч і виберіть <b>Text — URL</b> чи
+          <b>Table for Excel</b>.
+        </p>
+        <p>
+          Вам потрібні посилання з одного місця сторінки: з розділу «Примітки» статті у Вікіпедії, з
+          таблиці, з тексту допису. Інструмент, що збирає всі посилання, видасть разом із ними меню,
+          футер і рекламу, а потім список доведеться чистити вручну. Найпростіше сказати «мені
+          потрібна лише ця частина» — виділити її мишею.
+        </p>
+
+        <h2>Чи можна скопіювати виділені посилання без розширення</h2>
+        <p>
+          Частково. Якщо вставити виділене в Google Документи чи Word, посилання збережуться, але
+          синім текстом: адреси доведеться копіювати по одній. Консоль Chrome уміє знайти посилання
+          у виділенні, але для цього потрібен код, який звіряє з виділенням кожне посилання.
+          Онлайн-сервіси, куди вставляють адресу сторінки, цього не вміють зовсім: вони самі
+          завантажують сторінку й не бачать, що ви виділили.
+        </p>
+
+        <h2>Як скопіювати посилання з виділеного фрагмента</h2>
+        <p>Способів два. Ми ніде не зберігаємо ваші посилання, усе залишається в браузері.</p>
+
+        <h3>Правою кнопкою — найшвидше</h3>
+        <ol>
+          <li>
+            Установіть
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor із Chrome Web Store</a>. Це безкоштовно й без акаунта.
+          </li>
+          <li>Виділіть потрібну частину сторінки.</li>
+          <li>
+            Натисніть на виділений текст правою кнопкою й виберіть
+            <b>Extract links from the selection</b>.
+          </li>
+          <li>
+            Поруч зі сторінкою відкриється панель. Над списком — рядок
+            <b>Links from the selection</b> і кнопка <b>Whole page (N)</b>. У списку лише посилання
+            з виділення: у порядку сторінки, кожне один раз, з текстом.
+          </li>
+          <li>
+            Натисніть <b>Copy URLs</b>. Щоб отримати й текст посилань, відкрийте меню поруч із
+            кнопкою й виберіть <b>Text — URL</b> або <b>Table for Excel</b>. Якщо потрібен файл,
+            натисніть <b>Download CSV</b>.
+          </li>
+        </ol>
+
+        <h3>Через значок розширення</h3>
+        <ol>
+          <li>
+            Виділіть частину сторінки й натисніть значок Link Extractor на панелі інструментів
+            Chrome (або Alt+Shift+L; на Mac — Control+Shift+L).
+          </li>
+          <li>
+            Спершу панель покаже всю сторінку, а над списком — рядок
+            <b>N links in the selection</b>. Натисніть <b>Show only these</b>.
+          </li>
+        </ol>
+
+        <h3>Інший фрагмент, уся сторінка, фільтри</h3>
+        <p>
+          Посилання потрапляє до списку, якщо виділення зачепило його хоч частково. Влучати точно в
+          початок і кінець слова не потрібно.
+        </p>
+        <p>
+          Щоб узяти інший фрагмент, виділіть його й натисніть <b>Refresh</b> (↻) угорі панелі. Поки
+          панель відкрита, натискайте Refresh, а не значок: повторне натискання значка закриває
+          панель. <b>Whole page (N)</b> поверне всі посилання сторінки.
+        </p>
+        <p>
+          Пошук і фільтри працюють і для виділення. Відкрийте <b>Filters &amp; settings</b> поруч із
+          пошуком і в блоці <b>Leads to</b> виберіть <b>External</b>. Для аутричу це зручно:
+          виділили текст статті — і маєте список сайтів, на які посилається автор.
+        </p>
+
+        <h3>Як виділити потрібне, якщо миша не слухається</h3>
+        <p>
+          Якщо фрагмент складається з самих посилань, наприклад меню, тягнути мишею від посилання не
+          вийде: Chrome почне перетягувати саме посилання. Почніть зі звичайного тексту поруч — із
+          заголовка розділу або з порожнього місця ліворуч.
+        </p>
+        <p>
+          Довгий розділ: клацніть по звичайному тексту на початку, прогорніть до кінця й клацніть по
+          тексту там із затиснутим Shift. Тільки не по посиланню: Chrome відкриє його в новому
+          вікні. Потрійне клацання виділяє абзац. Таблицю виділяйте від тексту над нею до тексту під
+          нею.
+        </p>
+        <p>
+          Chrome тримає одне виділення за раз. Потрібні два розділи — скопіюйте спершу перший, потім
+          другий. Або виділіть від початку першого до кінця другого й звузьте список пошуком.
+        </p>
+
+        <h2>Що може піти не так</h2>
+        <p>
+          <b>«Nothing is selected».</b> Клацання по сторінці знімає виділення, наприклад клацання по
+          порожньому місцю. Виділіть знову й натисніть <b>Refresh</b>.
+        </p>
+        <p>
+          <b>«No links in the selection.»</b> У виділеному тексті немає посилань. Або те, що схоже
+          на посилання, насправді кнопка без адреси: такі до списку не потрапляють.
+        </p>
+        <p>
+          <b>Виділення у вбудованому блоці іншого сайту,</b> наприклад у віджеті чи вбудованому
+          документі. Панель так і пише: Chrome не дає розширенню його прочитати. Натисніть
+          <b>Whole page</b>: якщо панель запропонує <b>Allow</b> для цього сайту, Chrome попросить
+          доступ лише до нього, і розширення зможе прочитати блок. Або відкрийте вміст блоку на його
+          власному сайті й виділіть там.
+        </p>
+        <p>
+          <b>Приховані посилання.</b> Посилання з виділення, що лежать у закритому меню чи
+          згорнутому блоці, спершу не показуються. Кнопка <b>+N hidden</b> над списком додасть їх.
+        </p>
+        <p>
+          <b>Ви перейшли на іншу сторінку в тій самій вкладці.</b> Панель сама оновить список і
+          покаже всю нову сторінку: виділення ж залишилося на старій. Виділіть частину нової
+          сторінки й знову натисніть праву кнопку.
+        </p>
+
+        <h2>Питання</h2>
+        <h3>Як скопіювати лише виділені посилання в Chrome?</h3>
+        <p>
+          Виділіть частину сторінки, натисніть праву кнопку, виберіть
+          <b>Extract links from the selection</b>, потім <b>Copy URLs</b>.
+        </p>
+
+        <h3>Чи потрапить посилання, яке я виділив наполовину?</h3>
+        <p>Так. До списку потрапляє будь-яке посилання, якого торкнулося виділення.</p>
+
+        <h3>Чи можна вибрати область рамкою, а не виділяти текст?</h3>
+        <p>Поки що ні. Розширення працює лише з виділеним текстом.</p>
+
+        <h3>Як отримати текст посилань разом з адресами?</h3>
+        <p>
+          Відкрийте меню поруч із <b>Copy URLs</b> і виберіть <b>Text — URL</b> або
+          <b>Table for Excel</b>. Докладніше — в інструкції <a href="../copy-link-text-and-url/">як
+          скопіювати пари «текст посилання — URL» в Excel</a>.
+        </p>
+
+        <h2>Підсумок</h2>
+        <p>
+          Виділення — найшвидший спосіб сказати розширенню, що потрібна лише ця частина. Права
+          кнопка, перевірили список, скопіювали.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Установіть
+          Link Extractor у Chrome</a> — це безкоштовно.
+        </p>
+
+        <p class="more">
+          Дивіться також: <a href="../copy-link-text-and-url/">як скопіювати пари «текст посилання —
+          URL» в Excel у порядку сторінки</a> і <a href="../remove-tracking-and-redirects/">як
+          прибрати теги UTM і розгорнути посилання-перенаправлення</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Головна</a> · <a href="../../../privacy/">Політика конфіденційності</a> ·
+        <a href="../../../feedback/">Контакти</a>
+      </p>
+      <p>Посилання не залишають ваш браузер.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-links-from-selection/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-links-from-selection/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-links-from-selection/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-links-from-selection/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-links-from-selection/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-links-from-selection/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-links-from-selection/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-links-from-selection/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-links-from-selection/" hreflang="ru" lang="ru">Русский</a> · <span aria-current="page">Українська</span> · <a href="../../../tr/guides/copy-links-from-selection/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-links-from-selection/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-links-from-selection/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

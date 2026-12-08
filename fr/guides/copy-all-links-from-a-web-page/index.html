@@ -1,0 +1,401 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-all-links-from-a-web-page/fr.md:
+  edit that file and run `npm run site:guide -- copy-all-links-from-a-web-page`, not this page.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copier tous les liens d'une page web : 3 méthodes — Link Extractor</title>
+    <meta
+      name="description"
+      content="Console Chrome, outil en ligne ou extension : copier tous les liens d'une page web sous forme de liste, et voir quels liens chaque méthode perd en silence."
+    />
+    <link rel="canonical" href="https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Copier tous les liens d'une page web : 3 méthodes" />
+    <meta
+      property="og:description"
+      content="Trois façons gratuites d'obtenir la liste de tous les liens d'une page, et les liens que chacune rate."
+    />
+    <meta property="og:url" content="https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Comment copier tous les liens d'une page web",
+            "description": "Console Chrome, outil en ligne ou extension : copier tous les liens d'une page web sous forme de liste, et voir quels liens chaque méthode perd en silence.",
+            "inLanguage": "fr",
+            "url": "https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/fr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Comment copier tous les liens d'une page web",
+                "item": "https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guides</p>
+      <h1>Comment copier tous les liens d'une page web</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Ajouter à Chrome — gratuit</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>En bref :</b> sans rien installer, une ligne de code dans la console Chrome suffit :
+          toutes les URL de la page partent dans le presse-papiers. Un outil en ligne lit la page
+          depuis son propre serveur et ne voit pas les pages derrière votre connexion. Une extension
+          lit la page telle que vous la voyez : dans Link Extractor, cliquez sur l'icône, puis sur
+          <b>Copier les URL</b> ou <b>Télécharger le CSV</b>.
+        </p>
+        <p>
+          Ctrl+A puis Ctrl+C copient le texte d'une page, pas les adresses cachées derrière les
+          liens. « Copier l'adresse du lien » marche pour un lien, mais la page en compte 200.
+          Presque toutes les réponses en ligne parlent de Python et de script à écrire. Si vous ne
+          codez pas, il existe en fait trois méthodes. Nous développons une extension pour cette
+          tâche, donc nous savons où chaque méthode coince, y compris la nôtre. Le pire n'est pas
+          une méthode qui ne marche pas, c'est une méthode qui vous donne 60 liens sur 200 sans rien
+          dire, et vous ne le saurez jamais.
+        </p>
+
+        <h2>Ce que vous devez obtenir</h2>
+        <p>
+          Des adresses complètes : <code>https://example.com/about</code>, pas <code>/about</code>.
+          Tous les liens que vous voyez, y compris ceux que la page a ajoutés en JavaScript après le
+          chargement. Pas de doublons, alors que le menu et le pied de page répètent les mêmes
+          liens. L'ordre de la page, avec le texte du lien à côté de chaque adresse, sinon dans une
+          semaine vous ne saurez plus à quoi correspondait une URL.
+        </p>
+
+        <h2>Méthode 1 : la console Chrome, sans rien installer</h2>
+        <ol>
+          <li>
+            Ouvrez la page et appuyez sur Ctrl+Shift+J (sur Mac, Cmd+Option+J). Les outils de
+            développement de Chrome s'ouvrent directement sur l'onglet de la console.
+          </li>
+          <li>Collez cette ligne et appuyez sur Entrée :</li>
+        </ol>
+        <pre><code>copy([...document.links].map(a =&gt; a.href).join('\n'))</code></pre>
+        <p>
+          La console répond <code>undefined</code>. C'est normal : les adresses sont déjà dans le
+          presse-papiers, une par ligne.
+        </p>
+        <p>
+          La première fois, Chrome peut bloquer le collage et vous demander de taper d'abord une
+          phrase de confirmation. C'est une protection contre les arnaques qui poussent les gens à
+          coller du code malveillant. Notre ligne ne fait que récupérer les adresses des liens.
+          Tapez la phrase affichée par Chrome, appuyez sur Entrée et collez la ligne à nouveau.
+        </p>
+        <p>
+          Là où cette méthode perd des liens. Les doublons restent : le même lien dans le menu et
+          dans le pied de page donne deux lignes. Les liens invisibles entrent aussi : menus
+          repliés, menu mobile, blocs masqués, plus des liens techniques comme <code>#top</code> et
+          <code>javascript:void(0)</code>. La ligne ne regarde pas à l'intérieur des composants web
+          (shadow DOM) ni des contenus intégrés (iframes), et certains sites construisent ainsi des
+          parties de leurs pages. Le texte des liens manque : il faut un code plus long. Et si vous
+          enregistrez vous-même le résultat en CSV, Excel risque de transformer les é en
+          <code>Ã©</code>.
+        </p>
+        <p>Notre avis : pour vérifier vite une page simple, c'est une excellente méthode.</p>
+
+        <h2>Méthode 2 : un outil en ligne où l'on colle l'adresse</h2>
+        <p>
+          Vous collez l'adresse de la page sur un site. Il télécharge la page depuis son propre
+          serveur et affiche les liens. La formule <code>IMPORTXML</code> de Google Sheets
+          fonctionne de la même façon. Rien à installer, ça marche depuis un téléphone, et pour une
+          page publique en HTML simple, ça suffit.
+        </p>
+        <p>
+          Mais le service voit sa propre copie de la page, pas la vôtre. Il ne peut pas ouvrir les
+          pages derrière votre connexion : votre espace client, un CRM, un forum privé, un e-mail.
+          Il rate souvent les liens que la page dessine en JavaScript : applications monopages, fils
+          d'actualité, catalogues qui chargent la suite au défilement. Dans le HTML source, ces
+          liens n'existent pas encore. Il peut aussi recevoir une autre page : une vérification «
+          êtes-vous un robot ? », un bandeau de cookies, la version d'un autre pays. Et l'adresse de
+          la page part chez un tiers, ce qui compte pour des liens privés du type
+          <code>…/share/abc123</code>.
+        </p>
+
+        <h2>Méthode 3 : une extension Chrome</h2>
+        <p>
+          Une extension lit la page directement dans votre onglet. Voici comment fonctionne la
+          nôtre, Link Extractor.
+        </p>
+        <ol>
+          <li>
+            Installez
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor depuis le Chrome Web Store</a>. Gratuit, sans compte.
+          </li>
+          <li>
+            Ouvrez la page et cliquez sur l'icône de l'extension dans la barre d'outils de Chrome
+            (ou Alt+Shift+L ; sur Mac, Ctrl+Shift+L). Un panneau latéral s'ouvre avec tous les liens
+            de la page dans leur ordre : adresse complète et texte.
+          </li>
+          <li>
+            Cliquez sur <b>Copier les URL</b> : une adresse par ligne. Le menu à côté propose
+            <b>Texte — URL</b> et <b>Tableau pour Excel</b>. Pour un fichier, cliquez sur
+            <b>Télécharger le CSV</b> (dans un panneau étroit, le bouton s'appelle juste
+            <b>CSV</b>).
+          </li>
+        </ol>
+        <p>
+          L'extension voit la page comme vous : après l'exécution des scripts, derrière votre
+          connexion, dans les composants web. Les contenus intégrés d'un autre site sont lus avec
+          votre permission : le panneau nomme le site et affiche le bouton <b>Autoriser</b>. Les
+          doublons deviennent une seule ligne avec un compteur, par exemple <b>×3</b>. Les liens
+          invisibles et les liens ancres (<code>#…</code>, <code>javascript:</code>) ne sont pas
+          dans la liste par défaut, mais le panneau indique combien il y en a, par exemple
+          <b>+N masqués</b>, et un clic les ajoute. Si une partie de la page ne peut pas être lue,
+          le panneau le dit. La liste est construite dans votre navigateur et ne part nulle part. À
+          l'installation, l'extension ne demande pas l'accès à tous les sites : elle lit une page
+          seulement quand vous cliquez sur son icône.
+        </p>
+        <p>
+          Les inconvénients. Il faut l'installer, et sur un ordinateur de travail ce n'est pas
+          toujours permis. Chrome sur ordinateur uniquement, pas sur téléphone. Un onglet à la fois.
+          Elle ne parcourt pas un site entier page par page : des programmes comme Screaming Frog
+          sont faits pour ça. Et elle ne fait pas défiler la page pour vous : si des liens se
+          chargent au défilement, descendez d'abord, puis cliquez sur l'icône ou sur
+          <b>Actualiser</b>.
+        </p>
+
+        <h2>Quelle méthode choisir</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Ce qui compte</th>
+                <th>Console Chrome</th>
+                <th>Outil en ligne</th>
+                <th>Extension</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Installation</td>
+                <td>Non</td>
+                <td>Non</td>
+                <td>Oui</td>
+              </tr>
+              <tr>
+                <td>Liens ajoutés par JavaScript</td>
+                <td>Oui, s'ils sont déjà sur la page</td>
+                <td>Souvent non</td>
+                <td>Oui</td>
+              </tr>
+              <tr>
+                <td>Pages derrière une connexion</td>
+                <td>Oui</td>
+                <td>Non</td>
+                <td>Oui</td>
+              </tr>
+              <tr>
+                <td>Shadow DOM et contenus intégrés</td>
+                <td>Non</td>
+                <td>En général non</td>
+                <td>Oui (autres sites : avec votre permission)</td>
+              </tr>
+              <tr>
+                <td>Doublons</td>
+                <td>Restent</td>
+                <td>Selon l'outil</td>
+                <td>Fusionnés, avec compteur</td>
+              </tr>
+              <tr>
+                <td>Texte du lien</td>
+                <td>Code à écrire</td>
+                <td>Selon l'outil</td>
+                <td>Oui</td>
+              </tr>
+              <tr>
+                <td>Liens invisibles</td>
+                <td>Mélangés aux autres</td>
+                <td>Mélangés aux autres</td>
+                <td>À part, sur demande</td>
+              </tr>
+              <tr>
+                <td>CSV qui s'ouvre bien dans Excel</td>
+                <td>À faire soi-même</td>
+                <td>Selon l'outil</td>
+                <td>Oui</td>
+              </tr>
+              <tr>
+                <td>L'adresse de la page part chez un tiers</td>
+                <td>Non</td>
+                <td>Oui</td>
+                <td>Non</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Une page publique simple, une seule fois : la console ou un outil en ligne suffisent. Une
+          page derrière une connexion ou qui charge au défilement, besoin du texte des liens et
+          d'Excel, ou une tâche que vous répétez souvent : prenez une extension.
+        </p>
+
+        <h2>Où les liens se perdent, quelle que soit la méthode</h2>
+        <p>
+          <b>Chargement au défilement et « Afficher plus ».</b> Ce qui n'est pas encore sur la page,
+          aucune méthode ne le voit. Descendez jusqu'en bas ou dépliez tout ce qu'il faut d'abord.
+        </p>
+        <p>
+          <b>Boutons qui ressemblent à des liens.</b> Certains n'ont pas d'adresse : seul le script
+          de la page sait où ils mènent. Nous n'inventons pas d'adresses. Le panneau indique combien
+          ont été laissés de côté (« N boutons qui ressemblent à des liens ne sont pas dans la
+          liste. ») et propose un bouton <b>Pourquoi ?</b>.
+        </p>
+        <p>
+          <b>Liens enveloppés.</b> Les liens du type <code>google.com/url?q=…</code> ou
+          <code>l.facebook.com/…</code> restent enveloppés si la méthode ne les déballe pas, et la
+          ligne de la console ne le fait pas. Link Extractor montre la vraie adresse (le réglage
+          <b>URL réelle au lieu de la redirection</b> est activé par défaut). Pour en savoir plus :
+          <a href="../remove-tracking-and-redirects/">supprimer les balises UTM et afficher la vraie
+          URL des liens de redirection</a>.
+        </p>
+        <p>
+          <b>Pages qu'aucune extension ne peut lire.</b> Chrome n'autorise pas les extensions à lire
+          ses propres pages (<code>chrome://</code>, paramètres) ni le Chrome Web Store. Les liens
+          d'un PDF ouvert dans la visionneuse de Chrome ne peuvent pas être lus non plus.
+        </p>
+
+        <h2>Questions</h2>
+        <h3>Comment copier tous les liens d'une page sans extension ?</h3>
+        <p>
+          Avec la console Chrome et la ligne de la méthode 1. Vous obtenez toutes les URL, mais avec
+          les doublons, les liens invisibles mélangés aux autres et sans le texte des liens.
+        </p>
+
+        <h3>Pourquoi un outil en ligne trouve-t-il moins de liens que ce que je vois ?</h3>
+        <p>
+          Il a téléchargé la page depuis son propre serveur : sans votre connexion, et souvent sans
+          les scripts qui ajoutent des liens après le chargement.
+        </p>
+
+        <h3>Peut-on récupérer les liens d'un site entier, pas d'une seule page ?</h3>
+        <p>
+          Pas avec ces méthodes : chacune lit une seule page. Link Extractor travaille
+          volontairement avec la page que vous avez ouverte.
+        </p>
+
+        <h3>Comment mettre les liens directement dans Excel ?</h3>
+        <p>
+          Dans Link Extractor, choisissez <b>Tableau pour Excel</b> dans le menu à côté de
+          <b>Copier les URL</b> et collez dans Excel, ou cliquez sur <b>Télécharger le CSV</b>. Les
+          détails : <a href="../export-links-to-csv/">exporter tous les liens d'une page en CSV pour
+          Excel</a>.
+        </p>
+
+        <h2>En résumé</h2>
+        <p>
+          Les trois méthodes fonctionnent. Ce qui les distingue, ce sont les liens que chacune perd
+          sans le dire. Pour un coup d'œil rapide sur une page simple, la console suffit. Pour un
+          travail régulier, une extension qui dit ce qu'elle n'a pas pu lire est plus pratique.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Ajoutez
+          Link Extractor à Chrome</a>, c'est gratuit. Et voici
+          <a href="../../">ce qu'il sait faire d'autre</a>.
+        </p>
+
+        <p class="more">
+          À lire aussi :
+          <a href="../export-links-to-csv/">exporter tous les liens d'une page en CSV pour Excel</a>
+          et <a href="../remove-tracking-and-redirects/">supprimer les balises UTM et afficher la
+          vraie URL des liens de redirection</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Accueil</a> · <a href="../../../privacy/">Politique de confidentialité</a>
+        · <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Les liens ne quittent jamais votre navigateur.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-all-links-from-a-web-page/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-all-links-from-a-web-page/" hreflang="de" lang="de">Deutsch</a> · <span aria-current="page">Français</span> · <a href="../../../es/guides/copy-all-links-from-a-web-page/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-all-links-from-a-web-page/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-all-links-from-a-web-page/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-all-links-from-a-web-page/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-all-links-from-a-web-page/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-all-links-from-a-web-page/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-all-links-from-a-web-page/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-all-links-from-a-web-page/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-all-links-from-a-web-page/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-all-links-from-a-web-page/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

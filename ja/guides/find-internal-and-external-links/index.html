@@ -1,0 +1,301 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/find-internal-and-external-links/ja.md:
+  edit that file and run `npm run site:guide -- find-internal-and-external-links`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ページの内部リンクと外部リンクを確認・抽出する方法 — Link Extractor</title>
+    <meta
+      name="description"
+      content="ページの内部リンクを確認し、外部リンク（発リンク）を見つけます。内部と外部を別々のリストにし、ドメインごとにまとめて Excel へ。Chrome で無料。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/find-internal-and-external-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="ページの内部リンクと外部リンクを確認・抽出する方法" />
+    <meta
+      property="og:description"
+      content="どのページでも、内部リンクと外部リンクを別々のリストに。ドメインごとにまとめて、そのまま Excel へ。Chrome で無料。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/find-internal-and-external-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "ページの内部リンクと外部リンクをすべて見つける方法",
+            "description": "ページの内部リンクを確認し、外部リンク（発リンク）を見つけます。内部と外部を別々のリストにし、ドメインごとにまとめて Excel へ。Chrome で無料。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/find-internal-and-external-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/find-internal-and-external-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ページの内部リンクと外部リンクをすべて見つける方法",
+                "item": "https://link-extractor.com/ja/guides/find-internal-and-external-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>ページの内部リンクと外部リンクをすべて見つける方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>ページを開いて Link Extractor
+          のアイコンをクリックし、<b>フィルタと設定</b>を開いて、<b>リンク先</b>で<b>内部</b>か<b>外部</b>を選びます。<b>ドメイン</b>で必要なサイトにチェックを入れます。あとは
+          <b>URL をコピー</b>をクリックするか、<code>scope</code> 列と <code>domain</code> 列のあるファイルが必要なら
+          <b>CSV をダウンロード</b>をクリックします。
+        </p>
+        <p>
+          ページには、メニュー、フッター、本文、広告にリンクがあります。監査では、たいてい 2
+          つのリストが必要です。訪問者を自分のサイトにとどめるリンクと、ほかのサイトへ送り出すリンクです。内部リンクは同じサイトへ、外部リンクは別のサイトへのリンクです。このガイドで扱うのは
+          1 ページ、つまりタブで開いているページです。Link Extractor はサイト全体を巡回しません。その場合の方法は、最後の「よくある質問」をご覧ください。
+        </p>
+
+        <h2>内部リンクと外部リンクを見つける方法</h2>
+        <h3>Chrome のコンソール</h3>
+        <p>
+          コンソールを開き（Ctrl+Shift+J、Mac では Cmd+Option+J）、次の 1 行を貼り付けて Enter を押します。初回は Chrome から
+          <code>allow pasting</code> と入力するよう求められることがあります。
+        </p>
+        <pre><code>[...document.links].filter(a =&gt; a.protocol.startsWith('http') &amp;&amp; a.hostname !== location.hostname).map(a =&gt; a.href)</code></pre>
+        <p>外部の URL が出てきます。内部リンクなら <code>!==</code> を <code>===</code> に変えます。ただし、次の限界があります。</p>
+        <ul>
+          <li>
+            <code>blog.example.com</code> は自分のサイトなのに外部と判定されます。ページが <code>www.example.com</code>
+            にあるときの <code>example.com</code> も同じです。
+          </li>
+          <li>重複は残ります。リンクテキストも、コードを書き足さないと出ません。</li>
+          <li>shadow DOM やフレームの中のリンクは <code>document.links</code> に入りません。</li>
+          <li>結果はコンソール上のリストで、表ではありません。手作業でコピーすることになります。</li>
+        </ul>
+
+        <h3>オンラインのリンクチェッカー</h3>
+        <p>
+          URL を貼り付けると、リストが返ってきます。こうしたサービスは自分のサーバーでページをダウンロードするので、JavaScript
+          があとから追加するリンクを見落とすことが多く、ログインが必要なページも開けません。
+        </p>
+
+        <h2>Link Extractor で内部リンクと外部リンクを見つける</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor</a> をインストールします。無料で、アカウントも不要です。
+          </li>
+          <li>Chrome でページを開きます。スクロールするとリンクが読み込まれるページなら、先にいちばん下までスクロールします。</li>
+          <li>
+            Chrome のツールバーにある拡張機能のアイコンをクリックするか、Alt+Shift+L（Mac では
+            Ctrl+Shift+L）を押します。サイドパネルにページのリンクが一覧で表示されます。ページ上の順番どおりで、重複はなく、リンクテキストも付いています。
+          </li>
+          <li><b>フィルタと設定</b>を開きます。</li>
+          <li><b>リンク先</b>で<b>内部</b>か<b>外部</b>を選びます。各項目の横の数字は、リストに残る行（重複のない URL）の数です。</li>
+          <li>
+            外部リンクなら、<b>ドメイン</b>を見ます。リンクの多いドメインが上に並び、それぞれに数字が付いています。ドメインが多いときは
+            <b>ドメインを検索</b>に入力します。ドメインを 1 つまたは複数選ぶと、そのドメインへのリンクだけがリストに残ります。
+          </li>
+          <li>
+            結果を取り出します。<b>URL をコピー</b>は 1 行に 1 つの URL をコピーします。その横のメニューには
+            <b>Excel 用の表</b>があります。<b>CSV をダウンロード</b>はファイルを保存します（パネルの幅が狭いと、ボタンの表示は <b>CSV</b>
+            だけになります）。
+          </li>
+        </ol>
+        <p>
+          フィルタをかけずに、リスト全体を CSV でダウンロードしたほうが早いことも少なくありません。<code>scope</code> 列には internal か
+          external、<code>domain</code> 列にはサイトが入っています。Excel でこの 2 列にフィルタやピボットテーブルを使えば、2
+          つのリストとドメインごとのリンク数がまとめて得られます。
+        </p>
+        <p>
+          メニューとフッターの両方にある同じリンクは 1 行になり、×2 と表示されます。CSV では、繰り返しの回数は <code>count</code>
+          列に入ります。行をクリックすると、ページがそのリンクまでスクロールしてハイライトします。見慣れない外部リンクが出てきて、ページのどこにあるのか知りたいときに便利です。
+        </p>
+        <p>
+          メニューやフッターを除いて、記事の本文にあるリンクだけが必要な場合は、ページ上で本文を選択して右クリックし、<b>選択範囲のリンクを取得</b>を選びます。リンクを
+          nofollow、sponsored、ugc、dofollow でも分けたいときは、同じパネルの <b>SEO 属性 (rel)</b> を使います。
+        </p>
+
+        <h2>内部リンクとみなされるもの</h2>
+        <p>
+          Link Extractor は、ホスト名が完全に一致するかではなく、サイト単位で比べます。<code>example.com</code>
+          のページなら、<code>www.example.com</code>、<code>blog.example.com</code>、<code>shop.example.com</code>
+          へのリンクはすべて内部リンクです。上のコンソールの 1 行では、これらは外部リンクになります。
+        </p>
+        <p>
+          例外は、ユーザーごとにサブドメインを割り当てるプラットフォームです。<code>anna.github.io</code> と
+          <code>boris.github.io</code> は別のサイトなので、この 2 つの間のリンクは外部リンクです。
+        </p>
+        <p>
+          リダイレクトリンクは、実際の行き先で判定します。<code>example.com</code> のページにある
+          <code>google.com/url?q=https://example.com/price</code> は内部リンクで、<b>ドメイン</b>では
+          <code>google.com</code> ではなく <code>example.com</code> に入ります。Outlook の安全なリンク（Safe
+          Links）などのラッパーも同じ扱いで、その行には<b>リダイレクト経由</b>と表示されます。これは<b>リダイレクトではなく実際の URL</b>
+          がオンのときの動作で、初期設定ではオンになっています。
+        </p>
+        <p>メール、電話、アプリへのリンクは、内部でも外部でもありません。<b>内部</b>か<b>外部</b>を選んでいる間は、リストに表示されません。</p>
+        <p>
+          英語版ウィキペディアの記事なら、どれでも試せます。外部リンクの大半は、脚注に挙がっている出典です。<code>de.wikipedia.org</code>
+          のような他言語版は内部リンクになります。すべて <code>wikipedia.org</code> という 1
+          つのサイトだからです。英語版だけが必要なら、リストの上の検索ボックスに <code>en.wikipedia.org</code> と入力します。
+        </p>
+
+        <h2>SEO ツールと数が合わない理由</h2>
+        <ul>
+          <li>
+            <b>非表示のリンク。</b>閉じたメニューや折りたたまれたブロックの中のリンクは、初期状態ではリストに入りません。リストの上の <b>+N
+            件非表示</b>ボタンに、その数が出ます。内部リンクの監査では、たいてい含めたほうがよいでしょう。大きなメニューには内部リンクが数十本あることもあります。<b>+N
+            件非表示</b>をクリックするか、<b>フィルタと設定</b>の<b>次も表示</b>で<b>非表示のリンク</b>をオンにします。
+          </li>
+          <li>
+            <b>ページ内リンク。</b>同じページ内の場所へのリンク（<code>#section</code>）と <code>javascript:</code>
+            のリンクも、<b>+N 件のページ内リンク</b>の中に隠れています。監査で必要になることはほとんどありません。
+          </li>
+          <li>
+            <b>出現回数ではなく行数。</b>私たちは各 URL を 1 回だけ表示します。ツールによっては、ページ上のリンクを 1 本ずつ数えます。その数は
+            <code>count</code> 列にあります。
+          </li>
+          <li><b>リンクのように見えるボタン。</b>行き先を知っているのはページ自身のスクリプトだけなので、リストには入りません。いくつ省いたかはパネルに表示されます。</li>
+          <li>
+            <b><code>/go/product</code> のようなアフィリエイトリンク。</b>URL
+            は自分のサイトなので内部リンクに見えますが、実際には別のサイトへ送ります。私たちはリンクを開かないので、行き先はわかりません。
+          </li>
+          <li>
+            <b>他サイトの埋め込みブロック（iframe）。</b>パネルは、<b>許可する</b>をクリックしたあとに読み取ります。そのとき Chrome
+            は、そのサイトだけへのアクセスを求めます。
+          </li>
+          <li>
+            <b>ソースの HTML と、画面に表示されたページ。</b>多くの SEO ツールは、サーバーが送る HTML を読みます。私たちは、スクリプトが動いたあとの、Chrome
+            に表示されているとおりのページを読みます。差はどちらの方向にも出ます。
+          </li>
+        </ul>
+        <p>SEO ツールは被リンク、つまりこのページにリンクしているページも表示します。被リンクはページ自体には載っていないので、Link Extractor では表示できません。</p>
+
+        <h2>よくある質問</h2>
+        <h3>1 ページではなく、サイト全体の内部リンクを見つけるには？</h3>
+        <p>
+          Screaming Frog SEO Spider のような、サイトを 1 ページずつたどるサイト監査ツールが必要です。自分のサイトなら、Google Search Console
+          の「リンク」レポートもあります。Link Extractor はクローラーではなく、タブで開いているページを読みます。
+        </p>
+
+        <h3>サブドメインは内部リンクですか？</h3>
+        <p>
+          同じサイトに属していれば、内部リンクです。<code>example.com</code> のページから見て、<code>blog.example.com</code>
+          は内部リンクです。例外は、<code>github.io</code> のように、ユーザーごとにサブドメインがあるプラットフォームです。
+        </p>
+
+        <h3>リンク切れはチェックできますか？</h3>
+        <p>
+          いいえ。Link Extractor
+          はステータスコードを確認しません。ページを読むだけで、リンク先にリクエストを送りません。リンクがブラウザの外に出ないよう、あえてそうしています。
+        </p>
+
+        <h3>ログインが必要なページでも使えますか？</h3>
+        <p>はい。そのページが Chrome で開いていれば使えます。拡張機能はあなたが見ているものを読むだけで、パスワードは必要ありません。</p>
+
+        <h2>まとめ</h2>
+        <p>
+          ページを開き、<b>リンク先</b>で<b>内部</b>か<b>外部</b>を選び、外部リンクは<b>ドメイン</b>で絞り込んで、コピーするか CSV
+          をダウンロードします。内部リンクの監査では、先に非表示のリンクを表示させます。サイト全体なら、サイト監査ツールを使ってください。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加</a>してください。無料です。
+        </p>
+
+        <p class="more">
+          関連：<a href="../export-links-to-csv/">ページのすべてのリンクを Excel 用の CSV
+          に出力する</a>、<a href="../remove-tracking-and-redirects/">UTM タグを削除し、リダイレクトリンクを実際の URL
+          に戻す</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/find-internal-and-external-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/find-internal-and-external-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/find-internal-and-external-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/find-internal-and-external-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/find-internal-and-external-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/find-internal-and-external-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/find-internal-and-external-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/find-internal-and-external-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/find-internal-and-external-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/find-internal-and-external-links/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/find-internal-and-external-links/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/find-internal-and-external-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

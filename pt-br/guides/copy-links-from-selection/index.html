@@ -1,0 +1,295 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-links-from-selection/pt-br.md:
+  edit that file and run `npm run site:guide -- copy-links-from-selection`, not this page.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Como copiar os links de um texto selecionado no Chrome — Link Extractor</title>
+    <meta
+      name="description"
+      content="Selecione uma parte da página e copie só os links dela: sem menus, rodapé nem anúncios, na ordem da página e com o texto de cada link. Grátis."
+    />
+    <link rel="canonical" href="https://link-extractor.com/pt-br/guides/copy-links-from-selection/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-links-from-selection/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Como copiar os links de um texto selecionado no Chrome" />
+    <meta
+      property="og:description"
+      content="Selecione uma parte da página e pegue só os links dela, na ordem da página e com o texto de cada um."
+    />
+    <meta property="og:url" content="https://link-extractor.com/pt-br/guides/copy-links-from-selection/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Como copiar os links de uma parte selecionada da página",
+            "description": "Selecione uma parte da página e copie só os links dela: sem menus, rodapé nem anúncios, na ordem da página e com o texto de cada link. Grátis.",
+            "inLanguage": "pt-BR",
+            "url": "https://link-extractor.com/pt-br/guides/copy-links-from-selection/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/pt-br/guides/copy-links-from-selection/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/pt-br/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Como copiar os links de uma parte selecionada da página",
+                "item": "https://link-extractor.com/pt-br/guides/copy-links-from-selection/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guias</p>
+      <h1>Como copiar os links de uma parte selecionada da página</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Adicionar ao Chrome — é grátis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Resposta curta:</b> selecione a parte da página que você precisa, clique com o botão
+          direito nela e escolha <b>Coletar links da seleção</b>. O painel do Link Extractor mostra
+          só os links dessa parte: na ordem da página, sem duplicados e com o texto. Clique em
+          <b>Copiar URLs</b> ou abra o menu ao lado e escolha <b>Texto — URL</b> ou
+          <b>Tabela para Excel</b>.
+        </p>
+        <p>
+          Você precisa dos links de um lugar só da página: as referências de um artigo da Wikipédia,
+          uma tabela, o texto de um post. Uma ferramenta que coleta todos os links entrega junto os
+          menus, o rodapé e os anúncios, e depois você limpa a lista na mão. O jeito mais simples de
+          dizer "só esta parte" é selecioná-la com o mouse.
+        </p>
+
+        <h2>Dá para copiar os links selecionados sem extensão?</h2>
+        <p>
+          Em parte. Se você colar a seleção no Google Docs ou no Word, os links ficam, mas como
+          texto azul: cada endereço precisa ser copiado à mão. O console do Chrome consegue achar os
+          links de uma seleção, mas para isso é preciso código que compara cada link com a seleção.
+          Os serviços online em que você cola uma URL não fazem isso de jeito nenhum: eles carregam
+          a página por conta própria e não veem o que você selecionou.
+        </p>
+
+        <h2>Como copiar os links de uma seleção</h2>
+        <p>Há dois jeitos. Não guardamos seus links em lugar nenhum; tudo fica no seu navegador.</p>
+
+        <h3>Com o botão direito: o jeito mais rápido</h3>
+        <ol>
+          <li>
+            Instale o
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor pela Chrome Web Store</a>. É grátis e não precisa de conta.
+          </li>
+          <li>Selecione a parte da página que você precisa.</li>
+          <li>
+            Clique com o botão direito no texto selecionado e escolha
+            <b>Coletar links da seleção</b>.
+          </li>
+          <li>
+            Um painel abre ao lado da página. Acima da lista aparecem <b>Links da seleção</b> e o
+            botão <b>Página inteira (N)</b>. A lista tem só os links da sua seleção, na ordem da
+            página, cada um uma vez, com o texto.
+          </li>
+          <li>
+            Clique em <b>Copiar URLs</b>. Para levar também o texto dos links, abra o menu ao lado
+            do botão e escolha <b>Texto — URL</b> ou <b>Tabela para Excel</b>. Se quiser um arquivo,
+            clique em <b>Baixar CSV</b>.
+          </li>
+        </ol>
+
+        <h3>Pelo ícone da extensão</h3>
+        <ol>
+          <li>
+            Selecione a parte da página e clique no ícone do Link Extractor na barra de ferramentas
+            do Chrome (ou pressione Alt+Shift+L; no Mac, Control+Shift+L).
+          </li>
+          <li>
+            O painel mostra primeiro a página inteira e, acima da lista, a linha
+            <b>N links na seleção</b>. Clique em <b>Mostrar só estes</b>.
+          </li>
+        </ol>
+
+        <h3>Outra parte, a página inteira, filtros</h3>
+        <p>
+          Um link conta se a seleção encostar nele, mesmo que só em parte. Não é preciso acertar
+          exatamente o começo e o fim de uma palavra.
+        </p>
+        <p>
+          Para pegar outra parte, selecione-a e clique em <b>Atualizar</b> (↻) no topo do painel.
+          Com o painel aberto, use "Atualizar" e não o ícone: um segundo clique no ícone fecha o
+          painel. <b>Página inteira (N)</b> traz de volta todos os links da página.
+        </p>
+        <p>
+          A busca e os filtros também valem para a seleção. Abra <b>Filtros e configurações</b> ao
+          lado da caixa de busca e, em <b>Destino</b>, escolha <b>Externos</b>. Para link building
+          isso ajuda muito: selecione o corpo de um artigo e você tem a lista de sites para os quais
+          o autor aponta links.
+        </p>
+
+        <h3>Como selecionar a parte certa quando o mouse não ajuda</h3>
+        <p>
+          Se a parte é feita só de links, como um menu, arrastar a partir de um link não funciona: o
+          Chrome começa a arrastar o próprio link. Comece em um texto comum ao lado, como o título
+          da seção ou o espaço vazio à esquerda.
+        </p>
+        <p>
+          Para uma seção longa, clique em texto comum no começo, role até o fim e clique em texto
+          segurando Shift. Só não clique em um link: o Chrome abre o link em uma nova janela. Um
+          clique triplo seleciona um parágrafo. Uma tabela se seleciona arrastando do texto acima
+          dela até o texto abaixo.
+        </p>
+        <p>
+          O Chrome mantém uma seleção por vez. Se você precisa de duas seções, copie uma e depois a
+          outra. Ou selecione do começo da primeira até o fim da segunda e filtre a lista com a
+          busca.
+        </p>
+
+        <h2>O que pode dar errado</h2>
+        <p>
+          <b>"Nada selecionado".</b> Um clique na página desfaz a seleção, por exemplo um clique num
+          espaço vazio. Selecione de novo e clique em <b>Atualizar</b>.
+        </p>
+        <p>
+          <b>"Não há links na seleção."</b> O texto selecionado não tem links. Ou o que parece um
+          link é, na verdade, um botão sem endereço: esses não entram na lista.
+        </p>
+        <p>
+          <b>A seleção está em um conteúdo incorporado de outro site,</b> como um widget ou um
+          documento incorporado. O painel avisa: o Chrome não deixa a extensão ler esse conteúdo.
+          Clique em <b>Página inteira</b>: se o painel oferecer <b>Permitir</b> para esse site, o
+          Chrome pede acesso só a ele, e a extensão consegue ler o conteúdo. Ou abra esse conteúdo
+          no próprio site dele e selecione lá.
+        </p>
+        <p>
+          <b>Links ocultos.</b> Links da seleção que estão num menu fechado ou num bloco recolhido
+          não aparecem de início. <b>+N ocultos</b> acima da lista acrescenta esses links.
+        </p>
+        <p>
+          <b>Você abriu outra página na mesma guia.</b> O painel atualiza a lista sozinho e mostra a
+          página nova inteira: sua seleção ficou na página anterior. Selecione uma parte da página
+          nova e clique com o botão direito de novo.
+        </p>
+
+        <h2>Perguntas</h2>
+        <h3>Como copiar só os links selecionados no Chrome?</h3>
+        <p>
+          Selecione a parte da página, clique com o botão direito, escolha
+          <b>Coletar links da seleção</b> e depois <b>Copiar URLs</b>.
+        </p>
+
+        <h3>Um link que eu selecionei pela metade entra?</h3>
+        <p>Sim. Qualquer link em que a seleção encoste entra na lista.</p>
+
+        <h3>Dá para marcar uma área com um retângulo em vez de selecionar texto?</h3>
+        <p>Por enquanto, não. A extensão trabalha só com texto selecionado.</p>
+
+        <h3>Como pegar o texto dos links junto com as URLs?</h3>
+        <p>
+          Abra o menu ao lado de <b>Copiar URLs</b> e escolha <b>Texto — URL</b> ou
+          <b>Tabela para Excel</b>. Mais detalhes em <a href="../copy-link-text-and-url/">como
+          copiar pares de texto do link e URL para o Excel</a>.
+        </p>
+
+        <h2>Resumindo</h2>
+        <p>
+          Selecionar é o jeito mais rápido de dizer à extensão que você só precisa dessa parte.
+          Botão direito, confira a lista, copie.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Adicione
+          o Link Extractor ao Chrome</a>; é grátis.
+        </p>
+
+        <p class="more">
+          Relacionado: <a href="../copy-link-text-and-url/">copiar pares de texto do link e URL para
+          o Excel, na ordem da página</a> e <a href="../remove-tracking-and-redirects/">remover tags
+          UTM e revelar o endereço real de links de redirecionamento</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Início</a> · <a href="../../../privacy/">Política de privacidade</a> ·
+        <a href="../../../feedback/">Contato</a>
+      </p>
+      <p>Os links nunca saem do seu navegador.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-links-from-selection/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-links-from-selection/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-links-from-selection/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-links-from-selection/" hreflang="es" lang="es">Español</a> · <span aria-current="page">Português (Brasil)</span> · <a href="../../../it/guides/copy-links-from-selection/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-links-from-selection/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-links-from-selection/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-links-from-selection/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-links-from-selection/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-links-from-selection/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-links-from-selection/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-links-from-selection/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

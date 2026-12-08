@@ -1,0 +1,349 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/find-internal-and-external-links/uk.md:
+  edit that file and run `npm run site:guide -- find-internal-and-external-links`, not this page.
+-->
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Внутрішні та зовнішні посилання на сторінці: як знайти — Link Extractor</title>
+    <meta
+      name="description"
+      content="Як перевірити внутрішні посилання на сторінці й знайти зовнішні: окремі списки, групування за доменами, вивантаження в Excel. Безкоштовно в Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/uk/guides/find-internal-and-external-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/find-internal-and-external-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/find-internal-and-external-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Внутрішні та зовнішні посилання на сторінці: як знайти" />
+    <meta
+      property="og:description"
+      content="Внутрішні та зовнішні посилання будь-якої сторінки — окремими списками, за доменами, готові для Excel. Безкоштовно в Chrome."
+    />
+    <meta property="og:url" content="https://link-extractor.com/uk/guides/find-internal-and-external-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Як знайти всі внутрішні та зовнішні посилання на сторінці",
+            "description": "Як перевірити внутрішні посилання на сторінці й знайти зовнішні: окремі списки, групування за доменами, вивантаження в Excel. Безкоштовно в Chrome.",
+            "inLanguage": "uk",
+            "url": "https://link-extractor.com/uk/guides/find-internal-and-external-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/uk/guides/find-internal-and-external-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Як знайти всі внутрішні та зовнішні посилання на сторінці",
+                "item": "https://link-extractor.com/uk/guides/find-internal-and-external-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Інструкції</p>
+      <h1>Як знайти всі внутрішні та зовнішні посилання на сторінці</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Додати в Chrome — це безкоштовно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> відкрийте сторінку, натисніть значок Link Extractor, відкрийте
+          <b>Filters &amp; settings</b> і в розділі <b>Leads to</b> виберіть <b>Internal</b>
+          (внутрішні) або <b>External</b> (зовнішні). У розділі <b>Domains</b> позначте потрібні
+          сайти. Потім натисніть <b>Copy URLs</b> або <b>Download CSV</b> — у файлі будуть стовпці
+          <code>scope</code> і <code>domain</code>.
+        </p>
+        <p>
+          На сторінці посилання є в меню, у футері, у тексті й у рекламі. Для аудиту зазвичай
+          потрібні два списки: посилання, які залишають людину на вашому сайті, і посилання, які
+          ведуть на інші. Внутрішнє посилання веде на той самий сайт, зовнішнє — на інший. Ця
+          інструкція — про одну сторінку, ту, що відкрита у вкладці. Увесь сайт Link Extractor не
+          обходить; що робити в такому разі, написано в питаннях наприкінці.
+        </p>
+
+        <h2>Як знайти внутрішні та зовнішні посилання</h2>
+        <h3>Консоль Chrome</h3>
+        <p>
+          Відкрийте консоль (Ctrl+Shift+J, на Mac — Cmd+Option+J), вставте цей рядок і натисніть
+          Enter. Першого разу Chrome може попросити ввести <code>allow pasting</code>.
+        </p>
+        <pre><code>[...document.links].filter(a =&gt; a.protocol.startsWith('http') &amp;&amp; a.hostname !== location.hostname).map(a =&gt; a.href)</code></pre>
+        <p>
+          Вийде список зовнішніх адрес; для внутрішніх замініть <code>!==</code> на
+          <code>===</code>. Обмеження такі:
+        </p>
+        <ul>
+          <li>
+            <code>blog.example.com</code> для цього рядка — зовнішній сайт, хоча він ваш. І
+            <code>example.com</code> теж, якщо сторінка відкрита на <code>www.example.com</code>.
+          </li>
+          <li>Дублікати лишаються, а тексту посилання немає, якщо не дописати код.</li>
+          <li>Посилань із shadow DOM і фреймів у <code>document.links</code> немає.</li>
+          <li>Результат — список у консолі, а не таблиця. Переносити його доведеться вручну.</li>
+        </ul>
+
+        <h3>Онлайн-сервіси перевірки посилань</h3>
+        <p>
+          Вставляєте адресу — отримуєте список. Такі сервіси завантажують сторінку своїм сервером,
+          тому часто не бачать посилань, які додає JavaScript, і не можуть відкрити сторінки, де
+          потрібен вхід в акаунт.
+        </p>
+
+        <h2>Як знайти внутрішні та зовнішні посилання з Link Extractor</h2>
+        <ol>
+          <li>
+            Установіть
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor із Chrome Web Store</a>. Це безкоштовно, акаунт не потрібен.
+          </li>
+          <li>
+            Відкрийте сторінку в Chrome. Якщо посилання довантажуються під час прокручування, спершу
+            прокрутіть її до кінця.
+          </li>
+          <li>
+            Натисніть значок розширення на панелі Chrome або Alt+Shift+L (на Mac — Ctrl+Shift+L).
+            Відкриється бічна панель із посиланнями сторінки: у порядку сторінки, без дублікатів, із
+            текстом посилання.
+          </li>
+          <li>Відкрийте <b>Filters &amp; settings</b>.</li>
+          <li>
+            У розділі <b>Leads to</b> виберіть <b>Internal</b> або <b>External</b>. Число біля
+            пункту — скільки рядків (унікальних адрес) залишиться в списку.
+          </li>
+          <li>
+            Для зовнішніх посилань відкрийте розділ <b>Domains</b>. Угорі — домени, на які веде
+            найбільше посилань, у кожного своє число. Якщо доменів багато, знайдіть потрібний через
+            поле <b>Find a domain</b>. Можна позначити один домен або кілька — у списку залишаться
+            тільки посилання на них.
+          </li>
+          <li>
+            Заберіть результат. <b>Copy URLs</b> дає по адресі на рядок. У меню поруч із цією
+            кнопкою є <b>Table for Excel</b>. <b>Download CSV</b> зберігає файл (у вузькій панелі
+            кнопка називається просто <b>CSV</b>).
+          </li>
+        </ol>
+        <p>
+          Часто зручніше взагалі не фільтрувати, а завантажити в CSV увесь список. У стовпці
+          <code>scope</code> написано internal або external, у стовпці <code>domain</code> — сайт.
+          Фільтр або зведена таблиця в Excel за цими двома стовпцями одразу дає обидва списки й
+          кількість посилань на кожен домен.
+        </p>
+        <p>
+          Посилання, яке є і в меню, і у футері, — це один рядок із позначкою ×2. У CSV кількість
+          повторів — у стовпці <code>count</code>. Якщо натиснути на рядок, сторінка прокрутиться до
+          цього посилання й підсвітить його. Це зручно, коли в списку знайшлося дивне зовнішнє
+          посилання й незрозуміло, звідки воно.
+        </p>
+        <p>
+          Потрібні тільки посилання з тексту статті, без меню й футера? Виділіть текст на сторінці,
+          натисніть праву кнопку миші й виберіть <b>Extract links from the selection</b>. А якщо
+          треба ще розділити посилання за nofollow, sponsored, ugc і dofollow, у тій самій панелі є
+          <b>SEO attributes (rel)</b>.
+        </p>
+
+        <h2>Що вважається внутрішнім посиланням</h2>
+        <p>
+          Link Extractor порівнює сайти цілком, а не точні адреси. Для сторінки на
+          <code>example.com</code> посилання на <code>www.example.com</code>,
+          <code>blog.example.com</code> і <code>shop.example.com</code> — внутрішні. Рядок із
+          консолі вище вважає їх зовнішніми.
+        </p>
+        <p>
+          Виняток — платформи, де в кожного користувача свій піддомен. <code>anna.github.io</code> і
+          <code>boris.github.io</code> — різні сайти, тому посилання між ними зовнішнє.
+        </p>
+        <p>
+          Посилання-перенаправлення рахуються за тим, куди ведуть. На сторінці
+          <code>example.com</code> посилання <code>google.com/url?q=https://example.com/price</code>
+          — внутрішнє, і в розділі <b>Domains</b> воно належить до <code>example.com</code>, а не до
+          <code>google.com</code>. Так само розбираються Outlook Safe Links та інші обгортки, у
+          їхніх рядків є позначка <b>from redirect</b>. Це працює, поки ввімкнено
+          <b>Real URL instead of redirect</b>, а за замовчуванням воно ввімкнене.
+        </p>
+        <p>
+          Пошта, телефони й посилання на застосунки — ні внутрішні, ні зовнішні. Коли вибрано
+          <b>Internal</b> або <b>External</b>, їх у списку немає.
+        </p>
+        <p>
+          Спробувати можна на будь-якій статті англійської Вікіпедії. Зовнішні посилання там —
+          здебільшого джерела з виносок. Інші мовні розділи, наприклад
+          <code>de.wikipedia.org</code>, — внутрішні: це все один сайт, <code>wikipedia.org</code>.
+          Якщо потрібен тільки англійський розділ, введіть <code>en.wikipedia.org</code> у пошук над
+          списком.
+        </p>
+
+        <h2>Чому числа не збігаються з SEO-сервісом</h2>
+        <ul>
+          <li>
+            <b>Приховані посилання.</b> Посилання із закритих меню та згорнутих блоків за
+            замовчуванням не потрапляють до списку, а кнопка <b>+N hidden</b> над списком показує,
+            скільки їх. Для аудиту внутрішньої перелінковки їх зазвичай варто ввімкнути: у великому
+            меню бувають десятки внутрішніх посилань. Натисніть <b>+N hidden</b> або відкрийте
+            <b>Filters &amp; settings</b> і ввімкніть <b>Hidden links</b> у блоці <b>Also show</b>.
+          </li>
+          <li>
+            <b>Якорі.</b> Посилання на місце цієї ж сторінки (<code>#розділ</code>) і посилання
+            <code>javascript:</code> теж приховані, за кнопкою <b>+N jump links</b>. Для аудиту вони
+            зазвичай не потрібні.
+          </li>
+          <li>
+            <b>Рядки, а не входження.</b> Ми показуємо кожну адресу один раз, а деякі сервіси
+            рахують кожне посилання на сторінці. Це число є в стовпці <code>count</code>.
+          </li>
+          <li>
+            <b>Кнопки, схожі на посилання.</b> Куди вони ведуть, знає тільки скрипт сторінки, тому в
+            списку їх немає. Панель пише, скільки таких кнопок пропущено.
+          </li>
+          <li>
+            <b>Партнерські посилання на кшталт <code>/go/product</code>.</b> Виглядають внутрішніми,
+            але ведуть на інший сайт. Ми посилання не відкриваємо, тому не знаємо, куди вони ведуть.
+          </li>
+          <li>
+            <b>Вбудовані блоки з інших сайтів (iframe).</b> Панель прочитає їх після кнопки
+            <b>Allow</b>, а Chrome попросить доступ тільки до цих сайтів.
+          </li>
+          <li>
+            <b>Вихідний HTML і сторінка на екрані.</b> Багато SEO-сервісів читають HTML, який віддає
+            сервер. Ми читаємо сторінку такою, якою її показує Chrome, після роботи її скриптів.
+            Різниця буває в обидва боки.
+          </li>
+        </ul>
+        <p>
+          SEO-сервіси показують і вхідні посилання — сторінки, які посилаються на цю. На самій
+          сторінці їх немає, тому Link Extractor їх не покаже.
+        </p>
+
+        <h2>Питання</h2>
+        <h3>Як знайти всі внутрішні посилання на сайті, а не на одній сторінці?</h3>
+        <p>
+          Потрібен інструмент для аудиту сайту, наприклад Screaming Frog SEO Spider: він проходить
+          сайт сторінка за сторінкою. Для свого сайту є ще звіт «Посилання» в Google Search Console.
+          Link Extractor не краулер: він читає сторінку, відкриту у вас у вкладці.
+        </p>
+
+        <h3>Піддомени — це внутрішні посилання?</h3>
+        <p>
+          Так, якщо це той самий сайт: <code>blog.example.com</code> для сторінки на
+          <code>example.com</code> — внутрішнє посилання. Виняток — платформи, де в кожного
+          користувача свій піддомен, наприклад <code>github.io</code>.
+        </p>
+
+        <h3>Розширення перевіряє биті посилання?</h3>
+        <p>
+          Ні. Link Extractor не перевіряє коди відповіді: він тільки читає сторінку й нікуди не
+          звертається за посиланнями. Ми зробили так навмисно, щоб ваші посилання не залишали
+          браузер.
+        </p>
+
+        <h3>Чи працює на сторінці, де потрібен вхід?</h3>
+        <p>
+          Так, якщо сторінка відкрита у вас у Chrome. Розширення читає те саме, що бачите ви, і
+          пароль йому не потрібен.
+        </p>
+
+        <h2>Підсумок</h2>
+        <p>
+          Відкрийте сторінку, виберіть <b>Internal</b> або <b>External</b> у розділі
+          <b>Leads to</b>, звузьте зовнішні посилання в розділі <b>Domains</b>, потім скопіюйте їх
+          або завантажте CSV. Для аудиту перелінковки спершу ввімкніть приховані посилання. Для
+          всього сайту потрібен інструмент аудиту сайту.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Установіть
+          Link Extractor у Chrome</a>, це безкоштовно.
+        </p>
+
+        <p class="more">
+          Дивіться також: <a href="../export-links-to-csv/">як експортувати всі посилання сторінки в
+          CSV для Excel</a> і <a href="../remove-tracking-and-redirects/">як прибрати теги UTM і
+          розгорнути посилання-перенаправлення</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Головна</a> · <a href="../../../privacy/">Політика конфіденційності</a> ·
+        <a href="../../../feedback/">Контакти</a>
+      </p>
+      <p>Посилання не залишають ваш браузер.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/find-internal-and-external-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/find-internal-and-external-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/find-internal-and-external-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/find-internal-and-external-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/find-internal-and-external-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/find-internal-and-external-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/find-internal-and-external-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/find-internal-and-external-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/find-internal-and-external-links/" hreflang="ru" lang="ru">Русский</a> · <span aria-current="page">Українська</span> · <a href="../../../tr/guides/find-internal-and-external-links/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/find-internal-and-external-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/find-internal-and-external-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

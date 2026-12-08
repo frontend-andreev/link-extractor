@@ -1,0 +1,294 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-links-from-selection/pl.md:
+  edit that file and run `npm run site:guide -- copy-links-from-selection`, not this page.
+-->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jak skopiować linki z zaznaczonego tekstu w Chrome — Link Extractor</title>
+    <meta
+      name="description"
+      content="Zaznacz fragment strony i skopiuj tylko jego linki: bez menu, stopki i reklam, w kolejności ze strony, z tekstem linków. Za darmo w Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/pl/guides/copy-links-from-selection/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-links-from-selection/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-links-from-selection/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Jak skopiować linki z zaznaczonego tekstu w Chrome" />
+    <meta
+      property="og:description"
+      content="Zaznacz fragment strony i pobierz tylko jego linki, w kolejności ze strony i z tekstem."
+    />
+    <meta property="og:url" content="https://link-extractor.com/pl/guides/copy-links-from-selection/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Jak skopiować linki z zaznaczonego fragmentu strony",
+            "description": "Zaznacz fragment strony i skopiuj tylko jego linki: bez menu, stopki i reklam, w kolejności ze strony, z tekstem linków. Za darmo w Chrome.",
+            "inLanguage": "pl",
+            "url": "https://link-extractor.com/pl/guides/copy-links-from-selection/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/pl/guides/copy-links-from-selection/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/pl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Jak skopiować linki z zaznaczonego fragmentu strony",
+                "item": "https://link-extractor.com/pl/guides/copy-links-from-selection/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Poradniki</p>
+      <h1>Jak skopiować linki z zaznaczonego fragmentu strony</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Dodaj do Chrome — za darmo</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Krótko:</b> zaznacz potrzebny fragment strony, kliknij go prawym przyciskiem myszy i
+          wybierz <b>Zbierz linki z zaznaczenia</b>. Panel Link Extractor pokaże tylko linki z tego
+          fragmentu: w kolejności ze strony, bez duplikatów, z tekstem. Kliknij <b>Kopiuj adresy</b>
+          albo otwórz menu obok i wybierz <b>Tekst — URL</b> lub <b>Tabela do Excela</b>.
+        </p>
+        <p>
+          Potrzebujesz linków z jednego miejsca na stronie: z przypisów pod artykułem w Wikipedii, z
+          tabeli, z treści wpisu. Narzędzie, które zbiera wszystkie linki, doda do nich menu, stopkę
+          i reklamy, a potem trzeba czyścić listę ręcznie. Najprościej powiedzieć „tylko ten
+          fragment”, zaznaczając go myszą.
+        </p>
+
+        <h2>Czy da się skopiować zaznaczone linki bez rozszerzenia?</h2>
+        <p>
+          Częściowo. Jeśli wkleisz zaznaczenie do Dokumentów Google albo Worda, linki zostaną, ale
+          jako niebieski tekst: każdy adres trzeba skopiować ręcznie. Konsola Chrome potrafi znaleźć
+          linki w zaznaczeniu, ale potrzebny jest kod, który porównuje z zaznaczeniem każdy link.
+          Serwisy online, do których wkleja się adres strony, w ogóle tego nie potrafią: same
+          pobierają stronę i nie widzą, co zaznaczyłeś.
+        </p>
+
+        <h2>Jak skopiować linki z zaznaczenia</h2>
+        <p>
+          Są dwa sposoby. Nigdzie nie przechowujemy twoich linków; wszystko zostaje w przeglądarce.
+        </p>
+
+        <h3>Prawym przyciskiem: najszybciej</h3>
+        <ol>
+          <li>
+            Zainstaluj
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor z Chrome Web Store</a>. Za darmo, bez konta.
+          </li>
+          <li>Zaznacz potrzebny fragment strony.</li>
+          <li>
+            Kliknij zaznaczony tekst prawym przyciskiem i wybierz <b>Zbierz linki z zaznaczenia</b>.
+          </li>
+          <li>
+            Obok strony otworzy się panel. Nad listą zobaczysz <b>Linki z zaznaczenia</b> i przycisk
+            <b>Cała strona (N)</b>. Na liście są tylko linki z twojego zaznaczenia, w kolejności ze
+            strony, każdy raz, z tekstem.
+          </li>
+          <li>
+            Kliknij <b>Kopiuj adresy</b>. Jeśli potrzebujesz też tekstu linków, otwórz menu obok
+            przycisku i wybierz <b>Tekst — URL</b> lub <b>Tabela do Excela</b>. Jeśli wolisz plik,
+            kliknij <b>Pobierz CSV</b>.
+          </li>
+        </ol>
+
+        <h3>Przez ikonę rozszerzenia</h3>
+        <ol>
+          <li>
+            Zaznacz fragment strony i kliknij ikonę Link Extractor na pasku narzędzi Chrome (albo
+            naciśnij Alt+Shift+L; na Macu Control+Shift+L).
+          </li>
+          <li>
+            Panel najpierw pokaże całą stronę, a nad listą wiersz <b>N linków w zaznaczeniu</b>.
+            Kliknij <b>Pokaż tylko te</b>.
+          </li>
+        </ol>
+
+        <h3>Inny fragment, cała strona, filtry</h3>
+        <p>
+          Link trafia na listę, jeśli zaznaczenie go dotyka, nawet częściowo. Nie trzeba trafiać
+          dokładnie w początek i koniec słowa.
+        </p>
+        <p>
+          Żeby wziąć inny fragment, zaznacz go i kliknij <b>Odśwież</b> (↻) u góry panelu. Gdy panel
+          jest otwarty, używaj „Odśwież”, a nie ikony: drugie kliknięcie ikony zamyka panel.
+          <b>Cała strona (N)</b> przywraca wszystkie linki strony.
+        </p>
+        <p>
+          Wyszukiwanie i filtry działają też na zaznaczeniu. Otwórz <b>Filtry i ustawienia</b> obok
+          pola wyszukiwania i w sekcji <b>Prowadzi do</b> wybierz <b>Zewnętrzne</b>. Przy link
+          buildingu to wygodne: zaznaczasz treść artykułu i masz listę stron, do których linkuje
+          autor.
+        </p>
+
+        <h3>Jak zaznaczyć właściwy fragment, gdy mysz nie słucha</h3>
+        <p>
+          Jeśli fragment składa się z samych linków, jak menu, przeciąganie od linku nie zadziała:
+          Chrome zacznie przeciągać sam link. Zacznij od zwykłego tekstu obok, na przykład od
+          nagłówka sekcji albo od pustego miejsca po lewej.
+        </p>
+        <p>
+          Długą sekcję zaznaczysz tak: kliknij zwykły tekst na początku, przewiń do końca i kliknij
+          tekst z wciśniętym Shiftem. Tylko nie link: Chrome otworzy go w nowym oknie. Potrójne
+          kliknięcie zaznacza akapit. Tabelę zaznaczaj od tekstu nad nią do tekstu pod nią.
+        </p>
+        <p>
+          Chrome trzyma tylko jedno zaznaczenie naraz. Jeśli potrzebujesz dwóch sekcji, skopiuj
+          najpierw jedną, potem drugą. Albo zaznacz od początku pierwszej do końca drugiej i zawęź
+          listę wyszukiwaniem.
+        </p>
+
+        <h2>Co może pójść nie tak</h2>
+        <p>
+          <b>„Nic nie zaznaczono”.</b> Kliknięcie na stronie usuwa zaznaczenie, na przykład
+          kliknięcie w puste miejsce. Zaznacz ponownie i kliknij <b>Odśwież</b>.
+        </p>
+        <p>
+          <b>„W zaznaczeniu nie ma linków.”</b> W zaznaczonym tekście nie ma linków. Albo to, co
+          wygląda jak link, jest przyciskiem bez adresu: takie nie trafiają na listę.
+        </p>
+        <p>
+          <b>Zaznaczenie jest w umieszczonej treści z innej witryny,</b> na przykład w widżecie albo
+          osadzonym dokumencie. Panel mówi wprost, że Chrome nie pozwala rozszerzeniu jej odczytać.
+          Kliknij <b>Cała strona</b>: jeśli panel zaproponuje <b>Zezwalaj</b> dla tej witryny,
+          Chrome poprosi o dostęp tylko do niej i rozszerzenie będzie mogło odczytać tę treść. Albo
+          otwórz tę treść na jej własnej stronie i zaznacz tam.
+        </p>
+        <p>
+          <b>Ukryte linki.</b> Linki z zaznaczenia, które są w zamkniętym menu albo zwiniętym bloku,
+          na początku się nie wyświetlają. <b>+N ukrytych</b> nad listą je dodaje.
+        </p>
+        <p>
+          <b>Otworzyłeś inną stronę w tej samej karcie.</b> Panel sam odświeży listę i pokaże całą
+          nową stronę: zaznaczenie zostało przecież na starej. Zaznacz fragment nowej strony i znów
+          kliknij go prawym przyciskiem.
+        </p>
+
+        <h2>Pytania</h2>
+        <h3>Jak skopiować w Chrome tylko zaznaczone linki?</h3>
+        <p>
+          Zaznacz fragment strony, kliknij prawym przyciskiem, wybierz
+          <b>Zbierz linki z zaznaczenia</b>, a potem <b>Kopiuj adresy</b>.
+        </p>
+
+        <h3>Czy link zaznaczony do połowy też trafi na listę?</h3>
+        <p>Tak. Na listę trafia każdy link, którego dotyka zaznaczenie.</p>
+
+        <h3>Czy można zaznaczyć obszar ramką zamiast zaznaczać tekst?</h3>
+        <p>Na razie nie. Rozszerzenie działa tylko z zaznaczonym tekstem.</p>
+
+        <h3>Jak dostać tekst linków razem z adresami?</h3>
+        <p>
+          Otwórz menu obok <b>Kopiuj adresy</b> i wybierz <b>Tekst — URL</b> lub
+          <b>Tabela do Excela</b>. Więcej w poradniku
+          <a href="../copy-link-text-and-url/">jak skopiować pary tekst linku i URL do Excela</a>.
+        </p>
+
+        <h2>Podsumowanie</h2>
+        <p>
+          Zaznaczenie to najszybszy sposób, żeby powiedzieć rozszerzeniu, że potrzebujesz tylko tego
+          fragmentu. Prawy przycisk, rzut oka na listę, kopiowanie.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Dodaj
+          Link Extractor do Chrome</a>; jest za darmo.
+        </p>
+
+        <p class="more">
+          Zobacz też: <a href="../copy-link-text-and-url/">jak skopiować pary tekst linku i URL do
+          Excela, w kolejności ze strony</a> i <a href="../remove-tracking-and-redirects/">jak
+          usunąć tagi UTM i odczytać prawdziwy adres z linków przekierowujących</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Strona główna</a> · <a href="../../../privacy/">Polityka prywatności</a> ·
+        <a href="../../../feedback/">Kontakt</a>
+      </p>
+      <p>Linki nie opuszczają Twojej przeglądarki.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-links-from-selection/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-links-from-selection/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-links-from-selection/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-links-from-selection/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-links-from-selection/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-links-from-selection/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-links-from-selection/" hreflang="nl" lang="nl">Nederlands</a> · <span aria-current="page">Polski</span> · <a href="../../../ru/guides/copy-links-from-selection/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-links-from-selection/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-links-from-selection/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-links-from-selection/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-links-from-selection/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

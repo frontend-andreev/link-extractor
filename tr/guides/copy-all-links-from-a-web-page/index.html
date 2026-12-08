@@ -1,0 +1,394 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-all-links-from-a-web-page/tr.md:
+  edit that file and run `npm run site:guide -- copy-all-links-from-a-web-page`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bir web sayfasındaki tüm linkleri kopyalama: 3 yol — Link Extractor</title>
+    <meta
+      name="description"
+      content="Chrome konsolu, çevrimiçi araç veya uzantı: bir sayfadaki tüm linkleri liste olarak kopyalamanın yolları ve her yolun sessizce kaçırdığı linkler. Ücretsiz."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/copy-all-links-from-a-web-page/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-all-links-from-a-web-page/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-all-links-from-a-web-page/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Bir web sayfasındaki tüm linkleri kopyalama: 3 yol" />
+    <meta
+      property="og:description"
+      content="Bir sayfadaki tüm linklerin listesini almanın üç ücretsiz yolu ve her birinin kaçırdığı linkler."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/copy-all-links-from-a-web-page/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Bir web sayfasındaki tüm linkler nasıl kopyalanır",
+            "description": "Chrome konsolu, çevrimiçi araç veya uzantı: bir sayfadaki tüm linkleri liste olarak kopyalamanın yolları ve her yolun sessizce kaçırdığı linkler. Ücretsiz.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/copy-all-links-from-a-web-page/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/copy-all-links-from-a-web-page/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Bir web sayfasındaki tüm linkler nasıl kopyalanır",
+                "item": "https://link-extractor.com/tr/guides/copy-all-links-from-a-web-page/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>Bir web sayfasındaki tüm linkler nasıl kopyalanır</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> hiçbir şey kurmadan, Chrome konsolunda tek satır kod yeterli: sayfadaki
+          tüm URL'ler panoya kopyalanır. Çevrimiçi bir araç sayfayı kendi sunucusundan okur ve giriş
+          yapmanızı gerektiren sayfaları göremez. Bir uzantı sayfayı sizin gördüğünüz gibi okur:
+          Link Extractor'da simgeye, ardından <b>URL'leri kopyala</b> veya <b>CSV'yi indir</b>
+          düğmesine tıklayın.
+        </p>
+        <p>
+          Ctrl+A ve Ctrl+C bir sayfanın metnini kopyalar, linklerin arkasındaki adresleri değil.
+          "Bağlantı adresini kopyala" tek bir link için işe yarar, ama sayfada 200 link var.
+          İnternetteki cevapların neredeyse hepsi Python ve script yazmakla ilgili. Kod
+          yazmıyorsanız aslında üç yol var. Bu iş için bir uzantı geliştiriyoruz, bu yüzden her
+          yolun nerede aksadığını biliyoruz, kendi yolumuz da dahil. En kötüsü hiç çalışmayan bir
+          yol değil, 200 linkten 60'ını sessizce veren ve sizin bunu hiç fark etmediğiniz bir
+          yoldur.
+        </p>
+
+        <h2>Elde etmeniz gereken liste</h2>
+        <p>
+          Tam adresler: <code>/about</code> değil, <code>https://example.com/about</code>.
+          Gördüğünüz tüm linkler, sayfanın yüklendikten sonra JavaScript ile eklediği linkler de.
+          Tekrar yok, oysa menü ve alt bilgi aynı linkleri tekrarlar. Sayfadaki sırayla ve her
+          adresin yanında link metniyle; yoksa bir hafta sonra bir URL'nin ne için olduğunu
+          hatırlamazsınız.
+        </p>
+
+        <h2>1. yol: Chrome konsolu, kurulum yok</h2>
+        <ol>
+          <li>
+            Sayfayı açın ve Ctrl+Shift+J tuşlarına basın (Mac'te Cmd+Option+J). Chrome geliştirici
+            araçları doğrudan konsol sekmesinde açılır.
+          </li>
+          <li>Bu satırı yapıştırın ve Enter'a basın:</li>
+        </ol>
+        <pre><code>copy([...document.links].map(a =&gt; a.href).join('\n'))</code></pre>
+        <p>
+          Konsol <code>undefined</code> yanıtını verir. Bu normaldir: adresler zaten panoda, her
+          satırda bir tane.
+        </p>
+        <p>
+          İlk seferde Chrome yapıştırmayı engelleyip önce bir onay ifadesi yazmanızı isteyebilir.
+          Bu, insanları zararlı kod yapıştırmaya ikna eden dolandırıcılara karşı bir korumadır.
+          Bizim satırımız yalnızca linklerin adreslerini toplar. Chrome'un gösterdiği ifadeyi yazın,
+          Enter'a basın ve satırı yeniden yapıştırın.
+        </p>
+        <p>
+          Bu yolun link kaybettiği yerler. Tekrarlar kalır: menüdeki ve alt bilgideki aynı link iki
+          satır olur. Görünmeyen linkler de girer: daraltılmış menüler, mobil menü, gizli bloklar,
+          ayrıca <code>#top</code> ve <code>javascript:void(0)</code> gibi yardımcı linkler. Satır,
+          web bileşenlerinin (shadow DOM) ve yerleştirilmiş içeriklerin (iframe) içine bakmaz; bazı
+          siteler sayfalarının bazı kısımlarını tam olarak böyle kurar. Link metni yoktur, bunun
+          için daha uzun kod gerekir. Sonucu kendiniz CSV olarak kaydederseniz, Excel ş harfini
+          <code>ÅŸ</code> gibi anlamsız karakterlere çevirebilir.
+        </p>
+        <p>Bizim görüşümüz: basit bir sayfaya hızlıca bakmak için harika bir yol.</p>
+
+        <h2>2. yol: adresi yapıştırdığınız çevrimiçi bir araç</h2>
+        <p>
+          Sayfanın adresini bir web sitesine yapıştırırsınız. Site, sayfayı kendi sunucusundan
+          indirir ve linkleri listeler. Google E-Tablolar'daki <code>IMPORTXML</code> formülü de
+          aynı şekilde çalışır. Kurulacak bir şey yok, telefonda da çalışır ve sade HTML'li herkese
+          açık bir sayfa için yeterlidir.
+        </p>
+        <p>
+          Ama hizmet sizin sayfanızı değil, kendi kopyasını görür. Giriş yapmanızı gerektiren
+          sayfaları açamaz: müşteri paneliniz, bir CRM, kapalı bir forum, bir e-posta. Sayfanın
+          JavaScript ile çizdiği linkleri çoğu zaman göremez: tek sayfalık uygulamalar, akışlar,
+          kaydırdıkça yeni ürün yükleyen kataloglar. Kaynak HTML'de bu linkler henüz yoktur. Hatta
+          bambaşka bir sayfa alabilir: "robot musunuz?" kontrolü, çerez bandı, başka bir ülkenin
+          sürümü. Ayrıca sayfanın adresi üçüncü bir tarafa gider; <code>…/share/abc123</code> gibi
+          gizli linklerde bu önemlidir.
+        </p>
+
+        <h2>3. yol: bir Chrome uzantısı</h2>
+        <p>
+          Bir uzantı sayfayı kendi sekmenizin içinde okur. Bizimkinde, Link Extractor'da bu şöyle
+          çalışır.
+        </p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Mağazası'ndan</a> yükleyin. Ücretsizdir, hesap gerekmez.
+          </li>
+          <li>
+            Sayfayı açın ve Chrome araç çubuğundaki uzantı simgesine tıklayın (veya Alt+Shift+L'ye
+            basın; Mac'te Ctrl+Shift+L). Sayfadaki tüm linklerin sayfadaki sırayla, tam adresi ve
+            metniyle listelendiği bir yan panel açılır.
+          </li>
+          <li>
+            <b>URL'leri kopyala</b> düğmesine tıklayın: her satırda bir adres. Yanındaki menüde
+            <b>Metin — URL</b> ve <b>Excel için tablo</b> vardır. Dosya için <b>CSV'yi indir</b>
+            düğmesine tıklayın (dar bir panelde düğmede yalnızca <b>CSV</b> yazar).
+          </li>
+        </ol>
+        <p>
+          Uzantı sayfayı sizin gördüğünüz gibi görür: scriptler çalıştıktan sonra, giriş yaptığınız
+          hesapla, web bileşenlerinin içinde. Başka bir siteden yerleştirilmiş içerikleri sizin
+          izninizle okur: panel sitenin adını verir ve <b>İzin ver</b> düğmesini gösterir.
+          Tekrarlar, sayaçlı tek bir satıra dönüşür, örneğin <b>×3</b>. Görünmeyen linkler ve sayfa
+          içi linkler (<code>#…</code>, <code>javascript:</code>) varsayılan olarak listede yer
+          almaz, ama panel kaç tane olduklarını gösterir, örneğin <b>+N gizli</b>, ve tek tıkla
+          eklenirler. Sayfanın bir bölümü okunamıyorsa panel bunu söyler. Liste tarayıcınızda oluşur
+          ve hiçbir yere gitmez. Uzantı kurulurken tüm sitelere erişim istemez: bir sayfayı yalnızca
+          simgesine tıkladığınızda okur.
+        </p>
+        <p>
+          Dezavantajları. Kurmanız gerekir, iş bilgisayarında buna izin verilmeyebilir. Yalnızca
+          bilgisayarda Chrome, telefonda değil. Aynı anda tek sekme. Bütün bir siteyi sayfa sayfa
+          dolaşmaz; bunun için Screaming Frog gibi programlar var. Sayfayı sizin yerinize de
+          kaydırmaz: linkler kaydırdıkça yükleniyorsa önce aşağı kaydırın, sonra simgeye veya
+          <b>Yenile</b> düğmesine tıklayın.
+        </p>
+
+        <h2>Hangi yolu seçmeli</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Önemli olan</th>
+                <th>Chrome konsolu</th>
+                <th>Çevrimiçi araç</th>
+                <th>Uzantı</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Kurulum gerekir</td>
+                <td>Hayır</td>
+                <td>Hayır</td>
+                <td>Evet</td>
+              </tr>
+              <tr>
+                <td>JavaScript'in eklediği linkler</td>
+                <td>Evet, zaten sayfadaysa</td>
+                <td>Çoğu zaman hayır</td>
+                <td>Evet</td>
+              </tr>
+              <tr>
+                <td>Giriş gerektiren sayfalar</td>
+                <td>Evet</td>
+                <td>Hayır</td>
+                <td>Evet</td>
+              </tr>
+              <tr>
+                <td>Shadow DOM ve yerleştirilmiş içerik</td>
+                <td>Hayır</td>
+                <td>Genelde hayır</td>
+                <td>Evet (başka siteler: izninizle)</td>
+              </tr>
+              <tr>
+                <td>Tekrarlar</td>
+                <td>Kalır</td>
+                <td>Araca bağlı</td>
+                <td>Birleştirilir, sayaçlı</td>
+              </tr>
+              <tr>
+                <td>Link metni</td>
+                <td>Ek kod gerekir</td>
+                <td>Araca bağlı</td>
+                <td>Evet</td>
+              </tr>
+              <tr>
+                <td>Gizli linkler</td>
+                <td>Karışık</td>
+                <td>Karışık</td>
+                <td>Ayrı, isteğe bağlı</td>
+              </tr>
+              <tr>
+                <td>Excel'de düzgün açılan CSV</td>
+                <td>Kendiniz halledersiniz</td>
+                <td>Araca bağlı</td>
+                <td>Evet</td>
+              </tr>
+              <tr>
+                <td>Sayfa adresi üçüncü tarafa gider</td>
+                <td>Hayır</td>
+                <td>Evet</td>
+                <td>Hayır</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Basit, herkese açık bir sayfa, tek seferlik: konsol veya çevrimiçi bir araç yeterli. Giriş
+          gerektiren ya da kaydırdıkça yüklenen bir sayfa, link metni ve Excel gerekiyorsa veya bu
+          işi sık yapıyorsanız: bir uzantı kullanın.
+        </p>
+
+        <h2>Her yolda linklerin kaybolduğu yerler</h2>
+        <p>
+          <b>Kaydırdıkça yükleme ve "Daha fazla göster".</b> Henüz sayfada olmayanı hiçbir yol
+          göremez. Önce sonuna kadar kaydırın veya gereken her şeyi açın.
+        </p>
+        <p>
+          <b>Link gibi görünen düğmeler.</b> Bazılarının adresi yoktur: nereye gittiklerini yalnızca
+          sayfanın scripti bilir. Biz adres uydurmayız. Panel kaç tanesinin dışarıda kaldığını
+          söyler ("Bağlantıya benzeyen N düğme listede yok.") ve yanında <b>Neden?</b> düğmesi
+          vardır.
+        </p>
+        <p>
+          <b>Sarmalanmış linkler.</b> <code>google.com/url?q=…</code> veya
+          <code>l.facebook.com/…</code> gibi linkler, yol onları açmıyorsa sarmalanmış kalır;
+          konsoldaki satır da açmaz. Link Extractor gerçek adresi gösterir
+          (<b>Yönlendirme yerine gerçek URL</b> ayarı varsayılan olarak açıktır). Ayrıntılar:
+          <a href="../remove-tracking-and-redirects/">UTM etiketlerini kaldırma, yönlendirme
+          linklerini gerçek adrese açma</a>.
+        </p>
+        <p>
+          <b>Hiçbir uzantının okuyamadığı sayfalar.</b> Chrome, uzantıların kendi sayfalarını
+          (<code>chrome://</code>, ayarlar) ve Chrome Web Mağazası'nı okumasına izin vermez.
+          Chrome'un görüntüleyicisinde açılmış bir PDF'in içindeki linkler de okunamaz.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Bir sayfadaki tüm linkleri uzantı olmadan nasıl kopyalarım?</h3>
+        <p>
+          Chrome konsolu ve 1. yoldaki satırla. Tüm URL'leri alırsınız, ama tekrarlarla, gizli
+          linkler karışık halde ve link metni olmadan.
+        </p>
+
+        <h3>Çevrimiçi araç neden gördüğümden daha az link buldu?</h3>
+        <p>
+          Sayfayı kendi sunucusundan indirdi: sizin girişiniz olmadan ve çoğu zaman sayfa
+          yüklendikten sonra link ekleyen scriptler olmadan.
+        </p>
+
+        <h3>Tek bir sayfanın değil, bütün bir sitenin linklerini toplayabilir miyim?</h3>
+        <p>
+          Bu yollarla hayır: her biri tek bir sayfayı okur. Link Extractor bilerek yalnızca açık
+          olan sayfayla çalışır.
+        </p>
+
+        <h3>Linkleri doğrudan Excel'e nasıl alırım?</h3>
+        <p>
+          Link Extractor'da <b>URL'leri kopyala</b> düğmesinin yanındaki menüden
+          <b>Excel için tablo</b> seçeneğini seçip Excel'e yapıştırın veya <b>CSV'yi indir</b>
+          düğmesine tıklayın. Ayrıntılar: <a href="../export-links-to-csv/">bir sayfanın tüm
+          linklerini Excel için CSV'ye aktarma</a>.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          Üç yol da çalışır. Fark, her birinin sessizce hangi linkleri kaybettiğindedir. Basit bir
+          sayfaya hızlıca bakmak için konsol yeterli. Düzenli iş için, neyi okuyamadığını söyleyen
+          bir uzantı daha rahattır.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>, ücretsiz. Ve
+          <a href="../../">başka neler yapabildiğine buradan bakın</a>.
+        </p>
+
+        <p class="more">
+          İlgili: <a href="../export-links-to-csv/">bir sayfanın tüm linklerini Excel için CSV'ye
+          aktarma</a> ve <a href="../remove-tracking-and-redirects/">UTM etiketlerini kaldırma,
+          yönlendirme linklerini gerçek adrese açma</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-all-links-from-a-web-page/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-all-links-from-a-web-page/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-all-links-from-a-web-page/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-all-links-from-a-web-page/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-all-links-from-a-web-page/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-all-links-from-a-web-page/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-all-links-from-a-web-page/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-all-links-from-a-web-page/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-all-links-from-a-web-page/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-all-links-from-a-web-page/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/copy-all-links-from-a-web-page/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-all-links-from-a-web-page/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

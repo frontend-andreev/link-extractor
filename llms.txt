@@ -13,6 +13,9 @@ It is not a crawler: it works with the one open tab, does not follow links and d
 - [How to extract email, phone and PDF links from a page](https://link-extractor.com/guides/extract-email-phone-and-file-links/): which links count as email, phone and files, how to keep only them, what is not found (plain-text addresses)
 - [How to copy link text and URL pairs into Excel, in page order](https://link-extractor.com/guides/copy-link-text-and-url/): Table for Excel, Text — URL and CSV; how link text, order and repeats are chosen
 - [How to export Google search results to Excel without code](https://link-extractor.com/guides/export-google-search-results-to-excel/): the Results only mode on Google and Bing, Table for Excel and CSV, why Google shows 10 results per page, collecting pages 2 and 3, what can go wrong
+- [How to copy all links from a web page](https://link-extractor.com/guides/copy-all-links-from-a-web-page/): three ways to copy all links from a page (Chrome console, online link extractor, extension), which links each one misses, a comparison table, where links get lost with any method
+- [How to copy links from a selected part of a page](https://link-extractor.com/guides/copy-links-from-selection/): the right-click Extract links from the selection, Show only these after the icon, partly selected links, selecting a long section or a table, embedded blocks, hidden links, what can go wrong
+- [How to find all internal and external links on a page](https://link-extractor.com/guides/find-internal-and-external-links/): internal and external links of one page with Leads to and Domains, how subdomains and redirect links are counted, why the numbers differ from SEO tools, what it does not check
 - [Privacy policy](https://link-extractor.com/privacy/)
 - [Chrome Web Store](https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg)
 
