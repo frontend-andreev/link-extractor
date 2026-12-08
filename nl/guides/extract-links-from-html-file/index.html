@@ -1,0 +1,342 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-html-file/nl.md:
+  edit that file and run `npm run site:guide -- extract-links-from-html-file`, not this page.
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Links uit een HTML-bestand halen, zonder code — Link Extractor</title>
+    <meta
+      name="description"
+      content="Open een lokaal HTML-bestand in Chrome en krijg alle links met hun tekst: als lijst, tabel of CSV. Zonder code en zonder het bestand te uploaden."
+    />
+    <link rel="canonical" href="https://link-extractor.com/nl/guides/extract-links-from-html-file/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-from-html-file/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Links uit een HTML-bestand halen, zonder code" />
+    <meta
+      property="og:description"
+      content="Open het bestand in Chrome, geef één keer toegang tot bestanden en krijg alle links met hun tekst. Het bestand blijft op je computer."
+    />
+    <meta property="og:url" content="https://link-extractor.com/nl/guides/extract-links-from-html-file/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Zo haal je alle links uit een HTML-bestand zonder code",
+            "description": "Open een lokaal HTML-bestand in Chrome en krijg alle links met hun tekst: als lijst, tabel of CSV. Zonder code en zonder het bestand te uploaden.",
+            "inLanguage": "nl",
+            "url": "https://link-extractor.com/nl/guides/extract-links-from-html-file/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/nl/guides/extract-links-from-html-file/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/nl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Zo haal je alle links uit een HTML-bestand zonder code",
+                "item": "https://link-extractor.com/nl/guides/extract-links-from-html-file/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
+      <h1>Zo haal je alle links uit een HTML-bestand zonder code</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Toevoegen aan Chrome — gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kort antwoord:</b> open het bestand in Chrome (sleep het naar het venster of druk op
+          Ctrl+O; op een Mac Cmd+O). Geef Link Extractor één keer toegang tot bestanden in de
+          extensie-instellingen van Chrome. Klik op het pictogram van de extensie: het paneel toont
+          alle links van het bestand in documentvolgorde, met hun tekst, zonder duplicaten. Daarna
+          <b>Copy URLs</b> of <b>Download CSV</b>. Het bestand blijft op je computer.
+        </p>
+        <p>
+          De links staan in een bestand, niet op een website: geëxporteerde bookmarks uit Chrome
+          (<code>bookmarks.html</code>), een geëxporteerde chat uit Telegram Desktop
+          (<code>messages.html</code>), een opgeslagen pagina, een HTML-mail of nieuwsbriefsjabloon,
+          een rapport uit een of ander programma. Zoek je op "links uit HTML-bestand halen", dan
+          krijg je Perl-modules en npm-pakketten, gemaakt voor wie programmeert. Het kan korter:
+          Chrome opent een HTML-bestand als pagina, en daarna is het hetzelfde werk als bij een
+          website.
+        </p>
+
+        <h2>Drie manieren om links uit een HTML-bestand te halen</h2>
+        <p>
+          <b>Code.</b> Python met BeautifulSoup, de Perl-module HTML::LinkExtor, <code>grep</code>.
+          Betrouwbaar als je programmeert. De bekende tip <code>grep -o 'href="[^"]*"'</code> mist
+          <code>href</code> tussen enkele aanhalingstekens of zonder aanhalingstekens en laat
+          relatieve adressen zoals ze zijn. Wil je code gebruiken zonder de browser te verlaten,
+          lees dan <a href="../get-all-links-javascript-console/">hoe je alle links ophaalt met een
+          JavaScript-snippet in de console</a>.
+        </p>
+        <p>
+          <b>Online tools waar je HTML in plakt.</b> Die werken, maar je bestand gaat naar de server
+          van iemand anders. Een chatexport is je privécorrespondentie: dat geef je niet zomaar weg
+          voor een lijstje links.
+        </p>
+        <p>
+          <b>Chrome plus een extensie.</b> Het bestand blijft op je computer. Chrome leest de HTML
+          zoals elke website, inclusief aanhalingstekens, relatieve adressen en
+          <code>&lt;base&gt;</code>, en de extensie haalt de links uit de getoonde pagina. De enige
+          extra stap: één keer toegang tot lokale bestanden geven. Programmeer je niet, dan raden we
+          deze route aan.
+        </p>
+
+        <h2>Stap 1: geef de extensie toegang tot lokale bestanden</h2>
+        <p>
+          Standaard laat Chrome geen enkele extensie bestanden op je computer zien, de adressen die
+          met <code>file://</code> beginnen. Je geeft die toestemming per extensie en kunt hem
+          altijd weer uitzetten.
+        </p>
+        <ol>
+          <li>
+            Installeer
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor uit de Chrome Web Store</a> als je dat nog niet hebt gedaan. Gratis, geen
+            account nodig.
+          </li>
+          <li>
+            Open <code>chrome://extensions</code> (of <b>Meer</b> → <b>Extensies</b> →
+            <b>Extensies beheren</b>) en klik bij Link Extractor op <b>Details</b>.
+          </li>
+          <li>
+            Zet de schakelaar voor toegang tot bestanden aan (in de Engelse Chrome heet hij Allow
+            access to file URLs).
+          </li>
+        </ol>
+        <p>
+          Vergeet je het, dan zegt het paneel het zelf op het bestand:
+          <b>Turn on access to files</b>, of <b>Chrome doesn't let extensions read this page</b> met
+          de hint "Is it a file on your computer (file://)?". In beide gevallen staat er een knop
+          <b>Open extension settings</b> die meteen de juiste pagina opent. Laad daarna het tabblad
+          met het bestand opnieuw en klik nog een keer op het pictogram van de extensie.
+        </p>
+
+        <h2>Stap 2: open het bestand en verzamel de links</h2>
+        <ol>
+          <li>
+            Open het bestand in Chrome: sleep het naar het venster of druk op Ctrl+O (op een Mac
+            Cmd+O). Het adres begint nu met <code>file:///</code>.
+          </li>
+          <li>
+            Klik op het pictogram van Link Extractor in de werkbalk van Chrome (of druk op
+            Alt+Shift+L; op een Mac Control+Shift+L). Naast de pagina opent een paneel met alle
+            links van het bestand, in documentvolgorde, met hun tekst. Herhalingen staan er één keer
+            in, met een teller zoals ×3.
+          </li>
+          <li>
+            Om de lijst te verkleinen typ je in <b>Search text or URL</b> of open je
+            <b>Filters &amp; settings</b>. Onder <b>Domains</b> houd je bijvoorbeeld alleen de
+            <code>youtube.com</code>-links uit je bookmarks over, onder <b>Type</b> alleen
+            <b>Pages</b>, <b>Files</b>, <b>Email</b>, <b>Phones</b> of <b>Other</b>.
+          </li>
+          <li>
+            <b>Copy URLs</b> geeft één adres per regel. Het menu ernaast heeft <b>Text — URL</b> en
+            <b>Table for Excel</b>, voor Excel of Google Spreadsheets. <b>Download CSV</b> slaat een
+            bestand op met een naam als <code>links-2026-12-08.csv</code>.
+          </li>
+        </ol>
+        <p>
+          Meer hierover: <a href="../export-links-to-csv/">links exporteren naar CSV</a> en
+          <a href="../copy-link-text-and-url/">linktekst en URL als paren naar Excel kopiëren</a>.
+        </p>
+
+        <h3>Voorbeeld: Chrome-bookmarks en Telegram-chats</h3>
+        <p>
+          Bookmarks: klik in Chrome op <b>Meer</b> → <b>Bookmarks en lijsten</b> →
+          <b>Bookmarkmanager</b>, en daarna bovenaan in de Bookmarkmanager op <b>Meer</b> →
+          <b>Bookmarks exporteren</b>. Chrome slaat een HTML-bestand op. Open het, klik op het
+          pictogram van de extensie en dan op <b>Download CSV</b>: elke bookmark wordt een rij met
+          naam en adres.
+        </p>
+        <p>
+          Telegram Desktop: open in een chat het menu (…), kies voor het exporteren van de
+          chatgeschiedenis en houd het formaat HTML. Open daarna <code>messages.html</code> uit de
+          exportmap.
+        </p>
+
+        <h3>Alleen HTML-code en geen bestand? Sla het op als .html</h3>
+        <p>
+          HTML gekopieerd uit de broncode van een mail, uit een CMS of uit een API-antwoord? Sla het
+          op als bestand en open dat in Chrome.
+        </p>
+        <ul>
+          <li>
+            Windows, Kladblok: plak de code en sla hem via het menu Bestand op als
+            <code>links.html</code>, type: alle bestanden, codering UTF-8.
+          </li>
+          <li>
+            Mac, TextEdit: zet een nieuw document eerst om naar platte tekst (menu Opmaak), anders
+            bewaart TextEdit opgemaakte tekst. Plak de code, bewaar met een naam die eindigt op
+            <code>.html</code> en kies de optie <code>.html</code> als TextEdit erom vraagt.
+          </li>
+        </ul>
+        <p>
+          Bevat de code relatieve links zoals <code>/about</code>, zet dan helemaal bovenaan een
+          regel met het adres van de site: <code>&lt;base href="https://example.com/"&gt;</code>.
+          Dan komen de adressen er volledig uit.
+        </p>
+
+        <h2>Veelvoorkomende problemen en oplossingen</h2>
+        <p>
+          <b>Links beginnen met <code>file:///</code>.</b> Het bestand bevat relatieve adressen
+          (<code>/about</code>, <code>page2.html</code>). Op een website vult de browser het domein
+          aan; bij een bestand is de "site" een map op je schijf, dus <code>page2.html</code> wordt
+          <code>file:///…/page2.html</code>. Chrome zou bij een klik hetzelfde adres openen, het is
+          dus geen fout van de extensie. Zet
+          <code>&lt;base href="https://adres-van-de-site/"&gt;</code> aan het begin van het bestand
+          en verzamel opnieuw, of vervang het begin van de adressen in je spreadsheet. Onder
+          <b>Type</b> vallen zulke links onder <b>Other</b>: kies <b>Pages</b> om ze weg te laten.
+        </p>
+        <p>
+          <b>Links die een script moet maken.</b> Bouwt de pagina haar links met JavaScript, dan
+          werkt het script vanaf je schijf misschien niet: geen server, geen data, soms geen
+          internet. De extensie ziet wat Chrome toont, dus controleer of de links die je nodig hebt
+          zichtbaar zijn in het geopende bestand.
+        </p>
+        <p>
+          <b>Een chat in meerdere bestanden.</b> Telegram Desktop kan een lange chat opsplitsen in
+          <code>messages.html</code>, <code>messages2.html</code> enzovoort. Verzamel de links per
+          bestand en voeg de CSV-bestanden daarna samen in je spreadsheet.
+        </p>
+        <p>
+          <b>Geen HTML.</b> Pdf's, Word-documenten, spreadsheets en <code>.eml</code>-mails werken
+          zo niet. Chrome toont een pdf in zijn eigen viewer, extensies kunnen er niet in kijken, en
+          het paneel meldt <b>Links inside a PDF can't be read</b>.
+        </p>
+        <p><b>Een groot bestand.</b> De lijst blijft vlot, ook bij 10.000 links en meer.</p>
+
+        <h2>Vragen</h2>
+        <h3>Wordt mijn bestand ergens geüpload?</h3>
+        <p>
+          Nee. Je eigen Chrome opent het bestand, de extensie leest het ter plekke, en de links
+          blijven in je browser.
+        </p>
+
+        <h3>Moet de toegang tot bestanden aan blijven staan?</h3>
+        <p>
+          Nee. Zet hem aan, verzamel de links en zet hem weer uit als je wilt. De volgende keer laat
+          het paneel zien hoe je hem weer aanzet.
+        </p>
+
+        <h3>Kan ik links uit veel HTML-bestanden tegelijk halen?</h3>
+        <p>
+          Op dit moment niet: één bestand tegelijk. Voor honderden bestanden is een script het
+          betere gereedschap.
+        </p>
+
+        <h3>Waarom ontbreken sommige links?</h3>
+        <p>
+          Links in ingeklapte blokken en gesloten menu's zitten achter <b>+N hidden</b> boven de
+          lijst; links naar een plek in hetzelfde bestand (#…) en <code>javascript:</code>-links
+          achter <b>+N jump links</b>. Voor links die een script moet maken: zie hierboven.
+        </p>
+
+        <h2>Kort samengevat</h2>
+        <p>
+          Een HTML-bestand is een pagina: open het in Chrome, geef één keer toegang tot bestanden en
+          verzamel de links zoals op elke website. Zonder code en zonder upload.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Voeg
+          Link Extractor toe aan Chrome</a>; het is gratis.
+        </p>
+
+        <p class="more">
+          Zie ook: <a href="../copy-all-links-from-a-web-page/">drie manieren om alle links van een
+          webpagina te kopiëren</a> en
+          <a href="../extract-email-phone-and-file-links/">e-mailadressen, telefoonnummers en links
+          naar bestanden van een pagina halen</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Privacybeleid</a> ·
+        <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Links verlaten je browser nooit.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-from-html-file/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-from-html-file/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-from-html-file/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-from-html-file/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-from-html-file/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-from-html-file/" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">Nederlands</span> · <a href="../../../pl/guides/extract-links-from-html-file/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-from-html-file/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-from-html-file/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-from-html-file/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/extract-links-from-html-file/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-from-html-file/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

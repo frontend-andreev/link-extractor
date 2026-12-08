@@ -1,0 +1,320 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-email/uk.md:
+  edit that file and run `npm run site:guide -- extract-links-from-email`, not this page.
+-->
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Як витягти всі посилання з листа в Gmail або Outlook — Link Extractor</title>
+    <meta
+      name="description"
+      content="Усі посилання листа — чистим списком або таблицею для Excel, без макросів. Outlook Safe Links розгортаються, мітки utm прибираються. Безкоштовно в Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/uk/guides/extract-links-from-email/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Як витягти всі посилання з листа в Gmail або Outlook" />
+    <meta
+      property="og:description"
+      content="Виділіть лист у Gmail або Outlook у Chrome й отримайте його посилання чистим списком, з текстом і без обгорток Safe Links."
+    />
+    <meta property="og:url" content="https://link-extractor.com/uk/guides/extract-links-from-email/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Як витягти всі посилання з листа в Gmail або Outlook",
+            "description": "Усі посилання листа — чистим списком або таблицею для Excel, без макросів. Outlook Safe Links розгортаються, мітки utm прибираються. Безкоштовно в Chrome.",
+            "inLanguage": "uk",
+            "url": "https://link-extractor.com/uk/guides/extract-links-from-email/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/uk/guides/extract-links-from-email/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Як витягти всі посилання з листа в Gmail або Outlook",
+                "item": "https://link-extractor.com/uk/guides/extract-links-from-email/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Інструкції</p>
+      <h1>Як витягти всі посилання з листа в Gmail або Outlook</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Додати в Chrome — це безкоштовно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> відкрийте лист у Gmail або Outlook у Chrome, виділіть текст листа,
+          натисніть на виділене правою кнопкою миші й виберіть
+          <b>Extract links from the selection</b>. Link Extractor покаже посилання листа в його
+          порядку, кожне один раз, з текстом. Outlook Safe Links і посилання-перенаправлення Google
+          показують справжню адресу. Натисніть <b>Copy URLs</b>, виберіть <b>Table for Excel</b> у
+          меню поруч або натисніть <b>Download CSV</b>.
+        </p>
+        <p>
+          У розсилці буває тридцять кнопок і посилань, а куди веде кожне, видно, лише якщо навести
+          на нього мишу. Скопіювати текст листа не допоможе: скопіюються слова, а не адреси. Але
+          Gmail і Outlook у браузері показують лист як частину вебсторінки, тож його посилання можна
+          зібрати так само, як посилання будь-якого сайту. Знадобиться, якщо ви щотижня переглядаєте
+          розсилки конкурентів і виписуєте їхні акції.
+        </p>
+
+        <h2>Як дістати посилання з листа без розширення</h2>
+        <p>
+          <b>Наводити мишу на кожне посилання</b> й читати адресу внизу вікна. Годиться для трьох
+          посилань, не для тридцяти.
+        </p>
+        <p>
+          <b>Подивитися вихідний код листа.</b> У Gmail поруч із кнопкою відповіді натисніть
+          <b>Більше</b> (⋮) і виберіть <b>Показати оригінал</b>. Адреси там є, але впереміш із HTML
+          і часто закодовані: <code>=3D</code> замість <code>=</code>, довгі рядки розбиті знаком
+          <code>=</code>, іноді посеред адреси. Витягати з цього посилання вручну довго.
+        </p>
+        <p>
+          <b>Макроси VBA або Power Automate</b> для Outlook — якщо ви готові писати код чи
+          налаштовувати автоматизацію.
+        </p>
+        <p>
+          <b>Відкрити в браузері.</b> У багатьох розсилок угорі є посилання на вебверсію листа. Це
+          звичайна вебсторінка, і її посилання збираються як із будь-якого сайту.
+        </p>
+
+        <h2>Як витягти всі посилання з листа в Gmail або Outlook</h2>
+        <ol>
+          <li>
+            Установіть
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor із Chrome Web Store</a>. Це безкоштовно.
+          </li>
+          <li>Відкрийте лист у Chrome: у Gmail або в Outlook в Інтернеті.</li>
+          <li>
+            Виділіть текст листа від першого рядка до підпису. Так до списку не потраплять посилання
+            самої пошти: папки, меню, кнопки.
+          </li>
+          <li>
+            Натисніть на виділене правою кнопкою миші й виберіть
+            <b>Extract links from the selection</b>. Якщо такого пункту в меню немає, натисніть
+            значок Link Extractor на панелі Chrome (Alt+Shift+L; на Mac — Control+Shift+L), а потім
+            <b>Show only these</b> над списком.
+          </li>
+          <li>
+            У панелі — <b>Links from the selection</b>: посилання листа в його порядку, кожне один
+            раз, з текстом посилання чи кнопки. <b>Whole page (N)</b> покаже всі посилання вкладки.
+          </li>
+          <li>
+            За потреби відкрийте <b>Filters &amp; settings</b>. Увімкніть
+            <b>Remove utm and other tracking tags</b>. <b>Real URL instead of redirect</b> залиште
+            ввімкненим (за замовчуванням воно ввімкнене). У <b>Domains</b> видно, на які сайти веде
+            лист. У <b>Type</b> залиште <b>Pages</b> або виберіть <b>Email</b> — для адрес
+            <code>mailto:</code>.
+          </li>
+          <li>
+            Натисніть <b>Copy URLs</b>. Щоб отримати й текст посилань, відкрийте меню поруч із
+            кнопкою й виберіть <b>Text — URL</b> або <b>Table for Excel</b>. Якщо потрібен файл,
+            натисніть <b>Download CSV</b>.
+          </li>
+        </ol>
+        <p>
+          Розширення не входить у вашу пошту й не читає скриньку. Воно читає відкриту вкладку і лише
+          після того, як ви натиснете значок чи пункт меню: так працює дозвіл Chrome
+          <code>activeTab</code>. Під час установлення воно не просить доступу до сайтів, а
+          посилання нікуди не виходять за межі браузера.
+        </p>
+        <p>
+          Жодне посилання при цьому не відкривається: розширення лише читає адреси. Це зручно, якщо
+          лист підозрілий. Але це не антивірус: воно показує, куди веде посилання, а не чи безпечний
+          сайт.
+        </p>
+
+        <h2>Трекінгові посилання, перенаправлення та Outlook Safe Links</h2>
+        <p>
+          <b>Мітки</b> — параметри, які додають до адреси, щоб рахувати переходи:
+          <code>utm_source</code>, <code>mc_cid</code> і <code>mc_eid</code> (Mailchimp),
+          <code>_hsenc</code> і <code>_hsmi</code> (HubSpot), <code>mkt_tok</code> (Marketo).
+          <b>Remove utm and other tracking tags</b> знімає їх, а посилання, які відрізнялися лише
+          мітками, зливаються в один рядок.
+        </p>
+        <p>
+          <b>Посилання-обгортки</b> ховають справжню адресу всередині іншої. У пошті це найчастіше
+          Outlook Safe Links: в організаціях із Microsoft Defender для Office 365 посилання в листах
+          можуть переписуватися на адреси на кшталт
+          <code>https://nam01.safelinks.protection.outlook.com/?url=…</code>, і Outlook.com може
+          робити так само в передплатників Microsoft 365 Personal і Family. Чи є такі посилання у
+          вашій пошті, залежить від цих налаштувань. Перенаправлення Google має вигляд
+          <code>google.com/url?q=…</code>. Для таких посилань список показує адресу, куди вони
+          ведуть, і позначає рядок <b>from redirect</b>; наведіть на позначку мишу, щоб побачити
+          обгортку. У CSV обгортка потрапляє в колонку <code>original_url</code>.
+        </p>
+        <p>
+          <b>Трекінгові посилання сервісів розсилок</b> — інша річ:
+          <code>https://…list-manage.com/track/click?…</code> у Mailchimp і схожі адреси в інших
+          сервісах. Справжньої адреси в них немає. Сервіс зберігає її на своєму сервері й
+          переспрямовує вас туди, коли ви натискаєте посилання. Link Extractor нічого не відкриває й
+          не надсилає запитів, тому такі посилання лишаються як є — як скорочені посилання bit.ly.
+        </p>
+        <p>
+          Одна деталь: у трекінгових посиланнях і в посиланні «Відписатися» часто зашито
+          ідентифікатор, пов'язаний із вашою адресою. Приберіть такі посилання, перш ніж надсилати
+          список колегам чи викладати його. А перехід за таким посиланням може зарахуватися як ваш
+          клік.
+        </p>
+
+        <h2>Що може піти не так</h2>
+        <p>
+          <b>Довгий лист обрізано.</b> Якщо Gmail показує початок розсилки й посилання, щоб відкрити
+          лист повністю, то посилань нижче цього місця на сторінці немає, і до списку вони потрапити
+          не можуть. Відкрийте лист повністю й зберіть посилання там.
+        </p>
+        <p>
+          <b>Згорнуті цитати в ланцюжку.</b> Попередні листи можуть ховатися за кнопкою (у Gmail —
+          три крапки). Розгорніть їх перед виділенням. Посилання з виділення, що лежать у
+          прихованому блоці, видно як <b>+N hidden</b> над списком: натисніть, щоб додати їх.
+        </p>
+        <p>
+          <b>Кнопки-картинки.</b> Посилання-картинка отримує як текст альтернативний текст картинки,
+          якщо відправник його написав. Інакше в рядку буде <b>(no text)</b>.
+        </p>
+        <p>
+          <b>Адреси пошти простим текстом.</b> <code>name@example.com</code> без посилання
+          розширення не знайде: воно збирає посилання, а не текст.
+        </p>
+        <p>
+          <b>Поштові програми й телефон.</b> Outlook для комп'ютера, Apple Mail і поштові застосунки
+          на телефоні — не Chrome, розширення там не працює. Відкрийте ту саму скриньку в Chrome на
+          комп'ютері або вебверсію розсилки.
+        </p>
+
+        <h2>Питання</h2>
+        <h3>Розширення читає мою пошту?</h3>
+        <p>
+          Ні. Лише відкриту вкладку і лише після натискання на значок чи пункт меню. Посилання
+          лишаються в браузері.
+        </p>
+
+        <h3>Чи можна зібрати посилання одразу з усіх листів?</h3>
+        <p>Ні. Лише з відкритого листа чи сторінки.</p>
+
+        <h3>Як розшифрувати Outlook Safe Links?</h3>
+        <p>
+          Зберіть посилання листа: у списку будуть справжні адреси, а в CSV обгортки лишаться в
+          колонці <code>original_url</code>. Докладніше — в інструкції
+          <a href="../remove-tracking-and-redirects/">як прибрати теги UTM і розгорнути
+          посилання-перенаправлення</a>.
+        </p>
+
+        <h3>Як витягти з листа адреси електронної пошти?</h3>
+        <p>
+          Відкрийте <b>Filters &amp; settings</b> і в <b>Type</b> виберіть <b>Email</b>: у списку
+          лишаться посилання <code>mailto:</code>. Докладніше — в інструкції
+          <a href="../extract-email-phone-and-file-links/">як витягти зі сторінки посилання на
+          email, телефони та PDF</a>.
+        </p>
+
+        <h2>Підсумок</h2>
+        <p>
+          Лист, відкритий у браузері, — це вебсторінка: виділіть його, зберіть посилання, приберіть
+          мітки й скопіюйте в таблицю. Трекінгові посилання розсилок лишаються як є, і ми чесно про
+          це кажемо, а не вгадуємо.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Установіть
+          Link Extractor у Chrome</a> — це безкоштовно.
+        </p>
+
+        <p class="more">
+          Дивіться також: <a href="../copy-links-from-selection/">як скопіювати посилання з
+          виділеної частини сторінки</a> і <a href="../export-links-to-csv/">як експортувати всі
+          посилання зі сторінки в CSV для Excel</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Головна</a> · <a href="../../../privacy/">Політика конфіденційності</a> ·
+        <a href="../../../feedback/">Контакти</a>
+      </p>
+      <p>Посилання не залишають ваш браузер.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-from-email/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-from-email/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-from-email/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-from-email/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-from-email/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-from-email/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-from-email/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-from-email/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-from-email/" hreflang="ru" lang="ru">Русский</a> · <span aria-current="page">Українська</span> · <a href="../../../tr/guides/extract-links-from-email/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/extract-links-from-email/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-from-email/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

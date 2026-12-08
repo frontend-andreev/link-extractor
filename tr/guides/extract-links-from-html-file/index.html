@@ -1,0 +1,340 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-html-file/tr.md:
+  edit that file and run `npm run site:guide -- extract-links-from-html-file`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTML dosyasından tüm linkleri kodsuz çıkarma — Link Extractor</title>
+    <meta
+      name="description"
+      content="Yerel bir HTML dosyasını Chrome'da açın ve tüm linkleri metinleriyle alın: liste, tablo ya da CSV olarak. Kod yazmadan, dosyayı hiçbir yere yüklemeden."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/extract-links-from-html-file/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-from-html-file/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="HTML dosyasından tüm linkleri kodsuz çıkarma" />
+    <meta
+      property="og:description"
+      content="Dosyayı Chrome'da açın, dosyalara erişime bir kez izin verin ve tüm linkleri metinleriyle alın. Dosya bilgisayarınızda kalır."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/extract-links-from-html-file/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "HTML dosyasındaki tüm linkler kod yazmadan nasıl çıkarılır",
+            "description": "Yerel bir HTML dosyasını Chrome'da açın ve tüm linkleri metinleriyle alın: liste, tablo ya da CSV olarak. Kod yazmadan, dosyayı hiçbir yere yüklemeden.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/extract-links-from-html-file/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/extract-links-from-html-file/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "HTML dosyasındaki tüm linkler kod yazmadan nasıl çıkarılır",
+                "item": "https://link-extractor.com/tr/guides/extract-links-from-html-file/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>HTML dosyasındaki tüm linkler kod yazmadan nasıl çıkarılır</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> dosyayı Chrome'da açın (pencereye sürükleyin ya da Ctrl+O'ya basın;
+          Mac'te Cmd+O). Chrome'un uzantı ayarlarında Link Extractor'a bir kez dosyalara erişim izni
+          verin. Uzantı simgesine tıklayın: panel, dosyadaki tüm linkleri belge sırasıyla,
+          metinleriyle ve tekrarsız gösterir. Sonra <b>URL'leri kopyala</b> ya da
+          <b>CSV'yi indir</b>. Dosya bilgisayarınızda kalır.
+        </p>
+        <p>
+          Linkler bir sitede değil, bir dosyada: Chrome'dan dışa aktarılan yer işaretleri
+          (<code>bookmarks.html</code>), Telegram Desktop'tan dışa aktarılan bir sohbet
+          (<code>messages.html</code>), kaydedilmiş bir sayfa, bir HTML e-posta ya da bülten
+          şablonu, bir programın raporu. "HTML dosyasından link çıkarma" diye aradığınızda karşınıza
+          Perl modülleri ve npm paketleri çıkar; bunlar kod yazanlar için. Daha kısa bir yol var:
+          Chrome bir HTML dosyasını sayfa olarak açar, sonrası bir siteden link almakla aynı iş.
+        </p>
+
+        <h2>HTML dosyasından link çıkarmanın üç yolu</h2>
+        <p>
+          <b>Kod.</b> BeautifulSoup ile Python, Perl'ün HTML::LinkExtor modülü, <code>grep</code>.
+          Programlama biliyorsanız güvenilir. Sık verilen <code>grep -o 'href="[^"]*"'</code>
+          önerisi tek tırnaklı ya da tırnaksız <code>href</code>'leri kaçırır ve göreli adresleri
+          olduğu gibi bırakır. Tarayıcıdan çıkmadan kod kullanmak isterseniz
+          <a href="../get-all-links-javascript-console/">JavaScript konsolunda bir kod parçasıyla
+          tüm linkleri alma</a> rehberine bakın.
+        </p>
+        <p>
+          <b>"HTML'nizi yapıştırın" türü çevrimiçi araçlar.</b> Çalışırlar ama dosyanız başkasının
+          sunucusuna gider. Bir sohbet dışa aktarımı sizin özel yazışmanızdır: bir link listesi için
+          yabancı bir servise vermeye değmez.
+        </p>
+        <p>
+          <b>Chrome ve bir uzantı.</b> Dosya bilgisayarınızda kalır. Chrome HTML'yi her siteyi
+          okuduğu gibi okur; tırnaklar, göreli adresler ve <code>&lt;base&gt;</code> da buna dahil.
+          Uzantı linkleri hazır sayfadan alır. Tek ek adım, yerel dosyalara bir kez erişim izni
+          vermek. Kod yazmıyorsanız önerdiğimiz yol bu.
+        </p>
+
+        <h2>1. adım: uzantının yerel dosyaları okumasına izin verin</h2>
+        <p>
+          Chrome varsayılan olarak hiçbir uzantının bilgisayarınızdaki dosyaları, yani
+          <code>file://</code> ile başlayan adresleri görmesine izin vermez. İzin her uzantıya ayrı
+          ayrı verilir ve istediğiniz an kapatılabilir.
+        </p>
+        <ol>
+          <li>
+            Henüz yüklemediyseniz
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Store'dan</a> yükleyin. Ücretsizdir, hesap gerekmez.
+          </li>
+          <li>
+            <code>chrome://extensions</code> adresini açın (ya da <b>Diğer</b> → <b>Uzantılar</b> →
+            <b>Uzantıları yönet</b>) ve Link Extractor'da <b>Ayrıntılar</b>'ı tıklayın.
+          </li>
+          <li>
+            Dosyalara erişim anahtarını açın (İngilizce Chrome'da adı Allow access to file URLs).
+          </li>
+        </ol>
+        <p>
+          Unutursanız panel dosyanın üzerinde kendisi söyler: <b>Dosyalara erişimi açın</b> ya da
+          "Bilgisayarınızdaki bir dosya mı (file://)?" ipucuyla birlikte
+          <b>Chrome, uzantıların bu sayfayı okumasına izin vermiyor</b>. İki durumda da doğru
+          sayfayı açan <b>Uzantı ayarlarını aç</b> düğmesi vardır. Anahtarı açtıktan sonra dosyanın
+          sekmesini yeniden yükleyin ve uzantı simgesine tekrar tıklayın.
+        </p>
+
+        <h2>2. adım: dosyayı açın ve linkleri toplayın</h2>
+        <ol>
+          <li>
+            Dosyayı Chrome'da açın: pencereye sürükleyin ya da Ctrl+O'ya basın (Mac'te Cmd+O). Adres
+            artık <code>file:///</code> ile başlar.
+          </li>
+          <li>
+            Chrome araç çubuğundaki Link Extractor simgesine tıklayın (ya da Alt+Shift+L'ye basın;
+            Mac'te Control+Shift+L). Sayfanın yanında, dosyadaki tüm linkleri belge sırasıyla ve
+            metinleriyle gösteren bir panel açılır. Tekrar eden linkler bir kez, ×3 gibi bir sayaçla
+            listelenir.
+          </li>
+          <li>
+            Listeyi daraltmak için <b>Metin veya URL ara</b> alanına yazın ya da
+            <b>Filtreler ve ayarlar</b>'ı açın. <b>Alan adları</b> bölümünde örneğin yer
+            işaretlerinizden yalnızca <code>youtube.com</code> linklerini bırakabilirsiniz;
+            <b>Tür</b> bölümünde yalnızca <b>Sayfalar</b>, <b>Dosyalar</b>, <b>E-posta</b>,
+            <b>Telefonlar</b> ya da <b>Diğer</b>.
+          </li>
+          <li>
+            <b>URL'leri kopyala</b> her satıra bir adres verir. Yanındaki menüde <b>Metin — URL</b>
+            ve Excel ya da Google E-Tablolar için <b>Excel için tablo</b> vardır.
+            <b>CSV'yi indir</b>, <code>links-2026-12-08.csv</code> gibi adlandırılmış bir dosya
+            kaydeder.
+          </li>
+        </ol>
+        <p>
+          Daha fazlası: <a href="../export-links-to-csv/">linkleri CSV'ye aktarma</a> ve
+          <a href="../copy-link-text-and-url/">link metni ve URL çiftlerini Excel'e kopyalama</a>.
+        </p>
+
+        <h3>Örnek: Chrome yer işaretleri ve Telegram sohbetleri</h3>
+        <p>
+          Yer işaretleri: Chrome'da <b>Diğer</b> → <b>Yer işaretleri ve listeler</b> →
+          <b>Yer imi yöneticisi</b>'ni, ardından yöneticinin üst kısmında <b>Diğer</b> →
+          <b>Yer İşaretlerini Dışa Aktar</b>'ı seçin. Chrome bir HTML dosyası kaydeder. Dosyayı
+          açın, uzantı simgesine ve ardından <b>CSV'yi indir</b>'e tıklayın: her yer işareti, adı ve
+          adresiyle bir satır olur.
+        </p>
+        <p>
+          Telegram Desktop: bir sohbette menüyü (…) açın, sohbet geçmişini dışa aktarmayı seçin ve
+          biçimi HTML olarak bırakın. Ardından dışa aktarma klasöründeki <code>messages.html</code>
+          dosyasını açın.
+        </p>
+
+        <h3>Elinizde dosya değil de HTML kodu mu var? .html olarak kaydedin</h3>
+        <p>
+          HTML'yi bir e-postanın kaynağından, bir CMS'ten ya da bir API yanıtından mı kopyaladınız?
+          Bir dosyaya kaydedip Chrome'da açın.
+        </p>
+        <ul>
+          <li>
+            Windows, Not Defteri: kodu yapıştırın ve Dosya menüsünden <code>links.html</code> adıyla
+            kaydedin; dosya türü: tüm dosyalar, kodlama: UTF-8.
+          </li>
+          <li>
+            Mac, TextEdit: yeni belgeyi önce düz metne çevirin (Biçim menüsü), yoksa TextEdit
+            biçimli metin kaydeder. Kodu yapıştırın, adı <code>.html</code> ile biten bir dosya
+            olarak kaydedin ve TextEdit sorarsa <code>.html</code> seçeneğini seçin.
+          </li>
+        </ul>
+        <p>
+          Kodda <code>/about</code> gibi göreli linkler varsa, en başa sitenin adresini içeren bir
+          satır ekleyin: <code>&lt;base href="https://example.com/"&gt;</code>. Böylece adresler tam
+          çıkar.
+        </p>
+
+        <h2>Sık karşılaşılan sorunlar ve çözümleri</h2>
+        <p>
+          <b>Linkler <code>file:///</code> ile başlıyor.</b> Dosyada göreli adresler var
+          (<code>/about</code>, <code>page2.html</code>). Bir sitede tarayıcı bunlara alan adını
+          ekler; dosyada ise "site" diskinizdeki bir klasördür, bu yüzden <code>page2.html</code>,
+          <code>file:///…/page2.html</code> olur. Chrome tıklayınca da aynı adresi açardı; yani bu
+          bir uzantı hatası değil. Dosyanın başına
+          <code>&lt;base href="https://site-adresi/"&gt;</code> ekleyip linkleri yeniden toplayın ya
+          da tablonuzda adreslerin başını değiştirin. <b>Tür</b> filtresinde bu linkler <b>Diğer</b>
+          sayılır: dışarıda bırakmak için <b>Sayfalar</b>'ı seçin.
+        </p>
+        <p>
+          <b>Bir betiğin oluşturması gereken linkler.</b> Sayfa linklerini JavaScript ile
+          oluşturuyorsa betik diskten çalışmayabilir: sunucu yok, veri yok, bazen internet de yok.
+          Uzantı Chrome'un gösterdiğini görür; ihtiyacınız olan linklerin açılan dosyada görünüp
+          görünmediğini kontrol edin.
+        </p>
+        <p>
+          <b>Birkaç dosyaya bölünmüş sohbet.</b> Telegram Desktop uzun bir sohbeti
+          <code>messages.html</code>, <code>messages2.html</code> gibi dosyalara bölebilir. Her
+          dosyanın linklerini ayrı toplayın, sonra CSV dosyalarını tablonuzda birleştirin.
+        </p>
+        <p>
+          <b>HTML değil.</b> PDF'ler, Word belgeleri, e-tablolar ve <code>.eml</code> e-postaları bu
+          yolla okunmaz. Chrome PDF'yi kendi görüntüleyicisinde gösterir, uzantılar içini göremez ve
+          panel <b>PDF içindeki bağlantılar okunamıyor</b> der.
+        </p>
+        <p><b>Büyük bir dosya.</b> Liste 10.000 ve daha fazla linkte de akıcı kalır.</p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Dosyam bir yere yükleniyor mu?</h3>
+        <p>
+          Hayır. Dosyayı sizin Chrome'unuz açar, uzantı onu yerinde okur ve linkler tarayıcınızda
+          kalır.
+        </p>
+
+        <h3>Dosyalara erişimi açık tutmam gerekiyor mu?</h3>
+        <p>
+          Hayır. Açın, linkleri toplayın, isterseniz kapatın. Bir dahaki sefere panel nasıl
+          açacağınızı yine gösterir.
+        </p>
+
+        <h3>Birçok HTML dosyasından linkleri aynı anda çıkarabilir miyim?</h3>
+        <p>
+          Şu an için hayır: her seferinde bir dosya. Yüzlerce dosya için bir betik daha uygun bir
+          araçtır.
+        </p>
+
+        <h3>Bazı linkler neden eksik?</h3>
+        <p>
+          Daraltılmış bloklardaki ve kapalı menülerdeki linkler listenin üstündeki <b>+N gizli</b>
+          düğmesinin arkasındadır; aynı dosyada bir yere giden linkler (#…) ve
+          <code>javascript:</code> linkleri ise <b>+N sayfa içi</b> düğmesinin arkasında. Bir
+          betiğin oluşturması gereken linkler için yukarıya bakın.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          HTML dosyası bir sayfadır: Chrome'da açın, dosyalara erişime bir kez izin verin ve
+          linkleri her sitede olduğu gibi toplayın. Kod yok, dosya internete gitmiyor.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>; ücretsizdir.
+        </p>
+
+        <p class="more">
+          İlgili: <a href="../copy-all-links-from-a-web-page/">bir web sayfasındaki tüm linkleri
+          kopyalamanın üç yolu</a> ve <a href="../extract-email-phone-and-file-links/">bir sayfadan
+          e-posta adreslerini, telefon numaralarını ve dosya linklerini toplama</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-from-html-file/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-from-html-file/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-from-html-file/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-from-html-file/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-from-html-file/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-from-html-file/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-from-html-file/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-from-html-file/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-from-html-file/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-from-html-file/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/extract-links-from-html-file/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-from-html-file/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

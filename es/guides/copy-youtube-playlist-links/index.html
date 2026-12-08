@@ -1,0 +1,315 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-youtube-playlist-links/es.md:
+  edit that file and run `npm run site:guide -- copy-youtube-playlist-links`, not this page.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cómo copiar todos los enlaces de una playlist de YouTube — Link Extractor</title>
+    <meta
+      name="description"
+      content="La URL de cada video de una lista de reproducción o canal de YouTube, en orden: desplázate, recopila, copia o descarga un CSV. Gratis para Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/es/guides/copy-youtube-playlist-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Cómo copiar todos los enlaces de una playlist de YouTube" />
+    <meta
+      property="og:description"
+      content="La URL de cada video de una lista de reproducción o canal de YouTube, en orden: baja hasta el final, recopila, copia."
+    />
+    <meta property="og:url" content="https://link-extractor.com/es/guides/copy-youtube-playlist-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Cómo copiar los enlaces de todos los videos de una lista de YouTube",
+            "description": "La URL de cada video de una lista de reproducción o canal de YouTube, en orden: desplázate, recopila, copia o descarga un CSV. Gratis para Chrome.",
+            "inLanguage": "es",
+            "url": "https://link-extractor.com/es/guides/copy-youtube-playlist-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/es/guides/copy-youtube-playlist-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/es/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Cómo copiar los enlaces de todos los videos de una lista de YouTube",
+                "item": "https://link-extractor.com/es/guides/copy-youtube-playlist-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guías</p>
+      <h1>Cómo copiar los enlaces de todos los videos de una lista de YouTube</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Añadir a Chrome: es gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Respuesta corta:</b> abre la página de la lista de reproducción
+          (youtube.com/playlist?list=…) y baja hasta que no se carguen más videos. Haz clic en el
+          icono de Link Extractor y escribe <code>watch?v=</code> en la búsqueda: queda una fila por
+          video, en el orden de la lista. Haz clic en <b>Copiar URL</b> o <b>Descargar CSV</b>. Si
+          bajaste después de abrir el panel, haz clic primero en <b>Actualizar</b> (↻). En la
+          versión 1.1.0, junto a cada video aparece su duración, no su título.
+        </p>
+        <p>
+          YouTube no tiene un botón que copie los enlaces de todos los videos de una lista de
+          reproducción. Al compartir obtienes un solo enlace a la lista entera, y lo que necesitas
+          es un enlace por video: para una hoja de cálculo, una lista para estudiantes, otra
+          aplicación.
+        </p>
+
+        <h2>¿Se puede hacer sin extensión?</h2>
+        <p>
+          A mano: clic derecho en el título de un video y «Copiar dirección del enlace». Sirve para
+          cinco o diez videos.
+        </p>
+        <p>
+          Los conversores de playlists en línea, donde pegas el enlace de una lista, funcionan con
+          listas públicas. Una lista privada, «Ver más tarde» o tus videos que te gustan quedan
+          fuera de su alcance: el sitio abre YouTube sin tu sesión.
+        </p>
+        <p>
+          Si usas la línea de comandos,
+          <code>yt-dlp --flat-playlist --print url &lt;enlace de la lista&gt;</code> muestra las URL
+          de los videos, una por línea, sin descargar los videos y sin desplazarte. Si ya tienes
+          yt-dlp, es más rápido que nuestro método. Instalarlo para una sola lista es más de lo que
+          la mayoría necesita.
+        </p>
+        <p>
+          Nuestra opinión: para una lista pública de vez en cuando, basta un conversor. La extensión
+          es más cómoda para listas privadas y «Ver más tarde», y cuando prefieres no enviar tus
+          listas a otro sitio.
+        </p>
+
+        <h2>Primero, baja hasta el final de la lista</h2>
+        <p>
+          YouTube no carga una lista larga de una vez. Normalmente la página muestra primero 100
+          videos de una lista, o 30 en la pestaña «Videos» de un canal, y añade el siguiente bloque
+          cada vez que llegas abajo. YouTube puede cambiar estas cifras. Lo que no se ha cargado no
+          está en la página, y Link Extractor no se desplaza por ti.
+        </p>
+        <p>
+          La forma rápida de bajar: haz clic en un espacio vacío de la página y pulsa Fin varias
+          veces (en Mac, Fn + flecha derecha) hasta que dejen de aparecer videos nuevos. La cabecera
+          de la lista dice cuántos videos tiene; compáralo con el número del panel.
+        </p>
+        <p>
+          ¿Bajaste después de abrir el panel? Haz clic en <b>Actualizar</b> (↻) arriba del panel: la
+          lista no se actualiza sola mientras te desplazas. Después tendrá tantos videos como haya
+          cargado la página.
+        </p>
+
+        <h2>Cómo copiar todos los enlaces de una lista de YouTube</h2>
+        <ol>
+          <li>
+            Instala
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor desde la Chrome Web Store</a>. Es gratis y no necesitas cuenta.
+          </li>
+          <li>
+            Abre la página de la propia lista, youtube.com/playlist?list=…, no un video que se
+            reproduce desde ella: la página de un video también tiene recomendaciones, y acabarían
+            en la lista. Para un canal, abre su pestaña «Videos»: youtube.com/@nombre/videos.
+          </li>
+          <li>Baja hasta el final.</li>
+          <li>
+            Haz clic en el icono de Link Extractor en la barra de herramientas de Chrome o pulsa
+            Alt+Shift+L (en Mac, Control+Shift+L). Junto a la página se abre un panel con todos sus
+            enlaces: videos, el menú de YouTube, botones.
+          </li>
+          <li>
+            Escribe <code>watch?v=</code> en el campo <b>Buscar texto o URL</b>. Solo quedan los
+            enlaces a videos; el contador muestra cuántos coinciden, por ejemplo 302 de 308.
+          </li>
+          <li>
+            Haz clic en <b>Copiar URL</b> para tener una URL por línea, o en <b>Descargar CSV</b>
+            para un archivo. Ambos toman lo que hay ahora en la lista, con la búsqueda aplicada.
+          </li>
+        </ol>
+        <p>
+          Un video, una fila: la miniatura y el título llevan a la misma dirección, así que aparece
+          una vez, con ×2 al lado. Los avisos sobre la lista acerca de un enlace oculto o un
+          contenido insertado omitido no afectan a los videos.
+        </p>
+
+        <h3>Junto a cada video: su duración, no su título</h3>
+        <p>
+          En la versión 1.1.0, el texto de la fila de un video es su duración, por ejemplo 1:49, no
+          su título. Lo mismo pasa con la columna de texto de la <b>Tabla para Excel</b> y del
+          archivo CSV. En YouTube la miniatura va antes del título, su texto es la etiqueta de
+          duración, y nosotros tomamos el primer texto. Es un error nuestro. Las URL son correctas y
+          completas: para recopilar las URL de los videos, la extensión cumple; los títulos no te
+          los dará esta versión.
+        </p>
+
+        <h3>Filas de más: reproducir todo y aleatorio</h3>
+        <p>
+          En la página de una lista, la búsqueda <code>watch?v=</code> deja también dos o tres filas
+          de los botones de YouTube que reproducen toda la lista o en orden aleatorio. Por eso el
+          primer video, y el que eligió el modo aleatorio, aparecen dos veces. En una lista solo los
+          enlaces de los videos llevan <code>&amp;index=</code>: busca <code>index=</code> y
+          quedarán solo los videos. La pestaña «Videos» de un canal no tiene esos botones.
+        </p>
+
+        <h3>Por qué los enlaces terminan en &amp;list= y &amp;index=</h3>
+        <p>
+          En la página de una lista, YouTube añade <code>&amp;list=…&amp;index=N&amp;pp=…</code> a
+          cada enlace de video, para que el video se abra dentro de la lista. Tomamos la dirección
+          tal como está en la página. No son parámetros de seguimiento publicitario, así que la
+          opción <b>Quitar utm y otros parámetros de seguimiento</b> no los toca. El enlace abre el
+          mismo video.
+        </p>
+        <p>
+          Para la forma corta youtube.com/watch?v=ID, pega las URL en una hoja de cálculo y corta
+          todo desde el primer &amp;. En Excel: selecciona la columna, abre «Buscar y reemplazar»,
+          busca <code>&amp;*</code>, reemplaza por nada, reemplaza todo. En Hojas de cálculo de
+          Google, lo mismo con <code>&amp;.*</code> y la opción de expresiones regulares activada.
+        </p>
+
+        <h2>Si faltan videos o sobran</h2>
+        <p>
+          <b>Hay menos videos de los que indica la cabecera.</b> Baja más y haz clic en
+          <b>Actualizar</b>. Además, YouTube oculta los videos no disponibles, como los eliminados o
+          privados: sus enlaces no están en la página.
+        </p>
+        <p>
+          <b>Otra lista en la misma pestaña.</b> Bájala hasta el final y haz clic en
+          <b>Actualizar</b>.
+        </p>
+        <p>
+          <b>Un canal con miles de videos.</b> El panel aguanta listas largas; lo lento es
+          desplazarse por el propio YouTube. Más en
+          <a href="../extract-links-from-large-pages/">cómo extraer todos los enlaces de una página
+          muy grande</a>.
+        </p>
+
+        <h2>Preguntas</h2>
+        <h3>¿Cómo copio los enlaces de todos los videos de un canal de YouTube?</h3>
+        <p>
+          Abre la pestaña «Videos» del canal, baja hasta el final, haz clic en el icono, busca
+          <code>watch?v=</code> y haz clic en <b>Copiar URL</b>. Los Shorts tienen su propia
+          pestaña, y sus direcciones contienen /shorts/ en lugar de watch?v=.
+        </p>
+
+        <h3>¿Puedo exportar una lista de YouTube a Excel o a CSV?</h3>
+        <p>
+          Las URL, sí: <b>Descargar CSV</b>, o <b>Tabla para Excel</b> en el menú junto a
+          <b>Copiar URL</b>. Los títulos, no en la versión 1.1.0: la columna de texto tiene la
+          duración del video. Más en <a href="../export-links-to-csv/">cómo exportar enlaces a un
+          CSV que se abre bien en Excel</a>.
+        </p>
+
+        <h3>¿Funciona con una lista privada, «Ver más tarde» o los videos que te gustan?</h3>
+        <p>
+          Sí, si puedes abrir la lista en tu navegador con tu sesión iniciada: la extensión lee la
+          página tal como tú la ves. Los enlaces no salen de tu navegador.
+        </p>
+
+        <h2>En resumen</h2>
+        <p>
+          Página de la lista, bajar hasta el final, el icono, <code>watch?v=</code>,
+          <b>Copiar URL</b>: la URL de cada video cargado, en el orden de la lista, sin títulos en
+          esta versión.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Añade
+          Link Extractor a Chrome</a>; es gratis.
+        </p>
+
+        <p class="more">
+          Relacionado: <a href="../copy-all-links-from-a-web-page/">cómo copiar todos los enlaces de
+          una página web</a> y <a href="../extract-links-from-large-pages/">cómo extraer todos los
+          enlaces de una página muy grande</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Inicio</a> · <a href="../../../privacy/">Política de privacidad</a> ·
+        <a href="../../../feedback/">Contacto</a>
+      </p>
+      <p>Los enlaces nunca salen de tu navegador.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-youtube-playlist-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-youtube-playlist-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-youtube-playlist-links/" hreflang="fr" lang="fr">Français</a> · <span aria-current="page">Español</span> · <a href="../../../pt-br/guides/copy-youtube-playlist-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-youtube-playlist-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-youtube-playlist-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-youtube-playlist-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-youtube-playlist-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-youtube-playlist-links/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-youtube-playlist-links/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-youtube-playlist-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-youtube-playlist-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

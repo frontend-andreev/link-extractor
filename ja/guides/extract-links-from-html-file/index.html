@@ -1,0 +1,302 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-html-file/ja.md:
+  edit that file and run `npm run site:guide -- extract-links-from-html-file`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTML ファイルからリンクをすべて抽出する方法（コード不要） — Link Extractor</title>
+    <meta
+      name="description"
+      content="ローカルの HTML ファイルを Chrome で開き、すべてのリンクをテキスト付きで一覧、表、CSV に。コードは不要で、ファイルをどこかにアップロードすることもありません。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/extract-links-from-html-file/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-from-html-file/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="HTML ファイルからリンクをすべて抽出する方法（コード不要）" />
+    <meta
+      property="og:description"
+      content="ファイルを Chrome で開き、ファイルへのアクセスを一度だけ許可すれば、すべてのリンクをテキスト付きで取得できます。ファイルはパソコンから出ません。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/extract-links-from-html-file/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "HTML ファイルからすべてのリンクをコードなしで抽出する方法",
+            "description": "ローカルの HTML ファイルを Chrome で開き、すべてのリンクをテキスト付きで一覧、表、CSV に。コードは不要で、ファイルをどこかにアップロードすることもありません。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/extract-links-from-html-file/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/extract-links-from-html-file/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "HTML ファイルからすべてのリンクをコードなしで抽出する方法",
+                "item": "https://link-extractor.com/ja/guides/extract-links-from-html-file/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>HTML ファイルからすべてのリンクをコードなしで抽出する方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>ファイルを Chrome で開きます（ウィンドウにドラッグするか、Ctrl+O、Mac では Cmd+O）。Chrome の拡張機能の設定で、Link
+          Extractor
+          にファイルへのアクセスを一度だけ許可します。拡張機能のアイコンをクリックすると、パネルにファイル内のすべてのリンクが文書の順序どおり、テキスト付き、重複なしで表示されます。あとは<b>URL
+          をコピー</b>か<b>CSV をダウンロード</b>です。ファイルはパソコンから出ません。
+        </p>
+        <p>
+          リンクがあるのはサイトではなくファイルの中、という場面があります。Chrome
+          からエクスポートしたブックマーク（<code>bookmarks.html</code>）、Telegram Desktop
+          からエクスポートしたチャット（<code>messages.html</code>）、保存したページ、HTML
+          メールやメルマガのテンプレート、何かのソフトが出力したレポートなどです。「HTML ファイル リンク 抽出」で検索すると、Perl のモジュールや npm
+          のパッケージが出てきますが、これはコードを書く人向けです。もっと近道があります。Chrome は HTML
+          ファイルをページとして開けるので、あとはサイトからリンクを集めるのと同じ作業です。
+        </p>
+
+        <h2>HTML ファイルからリンクを抽出する 3 つの方法</h2>
+        <p>
+          <b>コード。</b> Python と BeautifulSoup、Perl の HTML::LinkExtor、<code>grep</code>
+          など。プログラミングができるなら確実です。よく紹介される <code>grep -o 'href="[^"]*"'</code> は、シングルクォートやクォートなしの
+          <code>href</code>
+          を拾えず、相対アドレスもそのまま残ります。ブラウザの中でコードを使いたいなら、<a href="../get-all-links-javascript-console/">JavaScript
+          コンソールのスニペットですべてのリンクを取得する方法</a>をご覧ください。
+        </p>
+        <p>
+          <b>「HTML を貼り付ける」オンラインツール。</b>
+          使えますが、ファイルは他人のサーバーに送られます。チャットのエクスポートはあなたの個人的なやり取りです。リンクの一覧と引き換えに渡すものではありません。
+        </p>
+        <p>
+          <b>Chrome と拡張機能。</b> ファイルはパソコンに残ります。Chrome はどのサイトとも同じように HTML
+          を読み込み、クォートや相対アドレス、<code>&lt;base&gt;</code>
+          も正しく扱います。拡張機能は表示されたページからリンクを取り出します。追加の手順は、ローカルファイルへのアクセスを一度だけ許可することだけです。コードを書かない方には、この方法をおすすめします。
+        </p>
+
+        <h2>ステップ 1：拡張機能にローカルファイルの読み取りを許可する</h2>
+        <p>
+          Chrome は初期状態では、どの拡張機能にもパソコン上のファイル、つまり <code>file://</code>
+          で始まるアドレスを見せません。許可は拡張機能ごとに個別に与え、いつでもオフにできます。
+        </p>
+        <ol>
+          <li>
+            まだなら、<a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor</a> をインストールします。無料で、アカウントも不要です。
+          </li>
+          <li>
+            <code>chrome://extensions</code> を開き（またはその他アイコン →<b>拡張機能</b>→<b>拡張機能を管理</b>）、Link
+            Extractor の<b>詳細</b>をクリックします。
+          </li>
+          <li>ファイルへのアクセスを許可するスイッチをオンにします（英語版の Chrome では Allow access to file URLs という名前です）。</li>
+        </ol>
+        <p>
+          忘れていても、ファイルを開いたときにパネルが教えてくれます。<b>ファイルへのアクセスをオンにしてください</b>、または「パソコン上のファイル (file://)
+          ですか？」というヒント付きの<b>Chrome
+          はこのページの読み取りを拡張機能に許可していません</b>が表示されます。どちらにも<b>拡張機能の設定を開く</b>ボタンがあり、必要な設定ページが開きます。スイッチをオンにしたら、ファイルのタブを再読み込みして、もう一度拡張機能のアイコンをクリックしてください。
+        </p>
+
+        <h2>ステップ 2：ファイルを開いてリンクを集める</h2>
+        <ol>
+          <li>
+            ファイルを Chrome で開きます。ウィンドウにドラッグするか、Ctrl+O（Mac では Cmd+O）を押します。アドレスが <code>file:///</code>
+            で始まるようになります。
+          </li>
+          <li>
+            Chrome のツールバーにある Link Extractor のアイコンをクリックします（または Alt+Shift+L、Mac では Control+Shift+L
+            を押します）。ページの横にパネルが開き、ファイル内のすべてのリンクが文書の順序どおり、テキスト付きで並びます。繰り返し出てくるリンクは 1 回だけ、×3
+            のようなカウンター付きで表示されます。
+          </li>
+          <li>
+            一覧を絞り込むには、<b>テキストまたは URL を検索</b>に入力するか、<b>フィルタと設定</b>を開きます。<b>ドメイン</b>では、たとえばブックマークのうち
+            <code>youtube.com</code>
+            へのリンクだけを残せます。<b>種類</b>では<b>ページ</b>、<b>ファイル</b>、<b>メール</b>、<b>電話</b>、<b>その他</b>から選べます。
+          </li>
+          <li>
+            <b>URL をコピー</b>は 1 行に 1 つのアドレスをコピーします。横のメニューには<b>テキスト — URL</b> と、Excel や Google
+            スプレッドシートに貼り付ける<b>Excel 用の表</b>があります。<b>CSV
+            をダウンロード</b>は、<code>links-2026-12-08.csv</code> のような名前のファイルを保存します。
+          </li>
+        </ol>
+        <p>
+          詳しくは、<a href="../export-links-to-csv/">リンクを CSV
+          にエクスポートする方法</a>と<a href="../copy-link-text-and-url/">リンクテキストと URL の組を Excel
+          にコピーする方法</a>をご覧ください。
+        </p>
+
+        <h3>例：Chrome のブックマークと Telegram のチャット</h3>
+        <p>
+          ブックマーク：Chrome で右上のその他アイコン →<b>ブックマークとリスト</b>→<b>ブックマーク マネージャ</b>を選び、ブックマーク マネージャ上部のその他アイコン
+          →<b>ブックマークをエクスポート</b>を選びます。Chrome が HTML
+          ファイルを保存します。それを開いて拡張機能のアイコンをクリックし、<b>CSV をダウンロード</b>をクリックすると、ブックマークが 1 件ずつ、名前とアドレスの行になります。
+        </p>
+        <p>
+          Telegram Desktop：チャットでメニュー（…）を開き、チャット履歴のエクスポートを選んで、形式は HTML のままにします。エクスポートしたフォルダの
+          <code>messages.html</code> を開きます。
+        </p>
+
+        <h3>ファイルではなく HTML コードしかない場合は .html で保存</h3>
+        <p>メールのソース、CMS、API のレスポンスから HTML をコピーした場合は、ファイルに保存して Chrome で開きます。</p>
+        <ul>
+          <li>
+            Windows のメモ帳：コードを貼り付け、「ファイル」メニューから <code>links.html</code>
+            という名前で保存します。ファイルの種類はすべてのファイル、文字コードは UTF-8 にします。
+          </li>
+          <li>
+            Mac
+            のテキストエディット：新規書類をまず標準テキストに切り替えます（「フォーマット」メニュー）。そうしないとリッチテキストで保存されます。コードを貼り付け、<code>.html</code>
+            で終わる名前で保存し、確認が出たら <code>.html</code> を使う方を選びます。
+          </li>
+        </ul>
+        <p>
+          コードに <code>/about</code> のような相対リンクがある場合は、いちばん先頭にサイトのアドレスを書いた行を追加します：<code>&lt;base
+          href="https://example.com/"&gt;</code>。これでアドレスが完全な形になります。
+        </p>
+
+        <h2>よくある問題と対処法</h2>
+        <p>
+          <b>リンクが <code>file:///</code> で始まる。</b>
+          ファイルに相対アドレス（<code>/about</code>、<code>page2.html</code>）が含まれています。サイト上ならブラウザがドメインを補いますが、ファイルの場合の「サイト」はディスク上のフォルダなので、<code>page2.html</code>
+          は <code>file:///…/page2.html</code> になります。リンクをクリックしても Chrome
+          は同じアドレスを開くので、拡張機能の誤りではありません。ファイルの先頭に <code>&lt;base href="https://サイトのアドレス/"&gt;</code>
+          を追加してもう一度集めるか、表計算ソフトでアドレスの先頭を置き換えてください。<b>種類</b>ではこうしたリンクは<b>その他</b>に入ります。除外するには<b>ページ</b>を選びます。
+        </p>
+        <p>
+          <b>スクリプトが作るはずのリンク。</b> ページが JavaScript
+          でリンクを作っている場合、ディスクからではスクリプトが動かないことがあります。サーバーもデータもなく、インターネットにつながらないこともあるからです。拡張機能は Chrome
+          が表示したものを見るので、必要なリンクが開いたファイルに見えているか確かめてください。
+        </p>
+        <p>
+          <b>チャットが複数のファイルに分かれている。</b> Telegram Desktop は長いチャットを
+          <code>messages.html</code>、<code>messages2.html</code> のように分割することがあります。ファイルごとにリンクを集め、CSV
+          を表計算ソフトでまとめてください。
+        </p>
+        <p>
+          <b>HTML ではない。</b> PDF、Word 文書、スプレッドシート、<code>.eml</code> のメールはこの方法では読めません。Chrome は PDF
+          を専用のビューアで表示し、拡張機能は中身を見られないため、パネルに<b>PDF 内のリンクは読み取れません</b>と表示されます。
+        </p>
+        <p><b>大きなファイル。</b> 1 万件以上のリンクでも一覧はスムーズに動きます。</p>
+
+        <h2>よくある質問</h2>
+        <h3>ファイルはどこかにアップロードされますか？</h3>
+        <p>いいえ。ファイルを開くのはお使いの Chrome で、拡張機能はその場で読み取り、リンクはブラウザの中に残ります。</p>
+
+        <h3>ファイルへのアクセスはオンのままにする必要がありますか？</h3>
+        <p>いいえ。オンにしてリンクを集めたら、オフに戻してもかまいません。次回はパネルがまたオンにする方法を案内します。</p>
+
+        <h3>たくさんの HTML ファイルから一度にリンクを抽出できますか？</h3>
+        <p>今のところできません。1 ファイルずつです。数百のファイルなら、スクリプトのほうが向いています。</p>
+
+        <h3>一部のリンクがないのはなぜですか？</h3>
+        <p>
+          折りたたまれたブロックや閉じたメニューのリンクは、一覧の上の<b>+N 件非表示</b>の中にあります。同じファイル内の場所へのリンク（#…）と
+          <code>javascript:</code> リンクは<b>+N 件のページ内リンク</b>の中です。スクリプトが作るはずのリンクについては、上の説明をご覧ください。
+        </p>
+
+        <h2>まとめ</h2>
+        <p>
+          HTML ファイルはページです。Chrome
+          で開き、ファイルへのアクセスを一度だけ許可すれば、どのサイトとも同じようにリンクを集められます。コードは不要で、ファイルがネットに出ることもありません。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加</a>できます。無料です。
+        </p>
+
+        <p class="more">
+          関連：<a href="../copy-all-links-from-a-web-page/">ウェブページのすべてのリンクをコピーする 3
+          つの方法</a>、<a href="../extract-email-phone-and-file-links/">ページからメールアドレス、電話番号、ファイルへのリンクを取り出す</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-from-html-file/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-from-html-file/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-from-html-file/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-from-html-file/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-from-html-file/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-from-html-file/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-from-html-file/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-from-html-file/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-from-html-file/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-from-html-file/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-from-html-file/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/extract-links-from-html-file/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

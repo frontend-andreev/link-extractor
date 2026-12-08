@@ -1,0 +1,319 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-email/ru.md:
+  edit that file and run `npm run site:guide -- extract-links-from-email`, not this page.
+-->
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Как извлечь все ссылки из письма в Gmail или Outlook — Link Extractor</title>
+    <meta
+      name="description"
+      content="Все ссылки письма — чистым списком или таблицей для Excel, без макросов. Outlook Safe Links разворачиваются, utm-метки убираются. Бесплатно в Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/ru/guides/extract-links-from-email/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Как извлечь все ссылки из письма в Gmail или Outlook" />
+    <meta
+      property="og:description"
+      content="Выделите письмо в Gmail или Outlook в Chrome и получите его ссылки чистым списком, с текстом и без обёрток Safe Links."
+    />
+    <meta property="og:url" content="https://link-extractor.com/ru/guides/extract-links-from-email/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Как извлечь все ссылки из письма в Gmail или Outlook",
+            "description": "Все ссылки письма — чистым списком или таблицей для Excel, без макросов. Outlook Safe Links разворачиваются, utm-метки убираются. Бесплатно в Chrome.",
+            "inLanguage": "ru",
+            "url": "https://link-extractor.com/ru/guides/extract-links-from-email/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ru/guides/extract-links-from-email/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ru/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Как извлечь все ссылки из письма в Gmail или Outlook",
+                "item": "https://link-extractor.com/ru/guides/extract-links-from-email/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Инструкции</p>
+      <h1>Как извлечь все ссылки из письма в Gmail или Outlook</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Добавить в Chrome — это бесплатно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> откройте письмо в Gmail или Outlook в Chrome, выделите текст письма,
+          нажмите на выделенное правой кнопкой и выберите <b>Собрать ссылки из выделенного</b>. Link
+          Extractor покажет ссылки письма в его порядке, каждую по одному разу, с текстом. У Outlook
+          Safe Links и ссылок-редиректов Google будет настоящий адрес. Нажмите
+          <b>Копировать адреса</b>, выберите <b>Таблица для Excel</b> в меню рядом с кнопкой или
+          нажмите <b>Скачать CSV</b>.
+        </p>
+        <p>
+          В рассылке бывает тридцать кнопок и ссылок, а куда ведёт каждая, видно, только если
+          навести на неё мышь. Скопировать текст письма не поможет: скопируются слова, а не адреса.
+          Но Gmail и Outlook в браузере показывают письмо как часть веб-страницы, значит, его ссылки
+          можно собрать так же, как ссылки любого сайта. Пригодится, если вы каждую неделю
+          разбираете рассылки конкурентов и выписываете их акции.
+        </p>
+
+        <h2>Как достать ссылки из письма без расширения</h2>
+        <p>
+          <b>Наводить мышь на каждую ссылку</b> и читать адрес внизу окна. Годится для трёх ссылок,
+          не для тридцати.
+        </p>
+        <p>
+          <b>Посмотреть исходный код письма.</b> В Gmail нажмите <b>Ещё</b> (⋮) рядом с кнопкой
+          ответа и выберите <b>Показать оригинал</b>. Адреса там есть, но вперемешку с HTML и часто
+          в кодировке: <code>=3D</code> вместо <code>=</code>, длинные строки разбиты знаком
+          <code>=</code>, иногда посреди адреса. Вытаскивать ссылки из этого руками долго.
+        </p>
+        <p>
+          <b>Макросы VBA или Power Automate</b> для Outlook — если вы готовы писать код или
+          настраивать автоматизацию.
+        </p>
+        <p>
+          <b>Открыть в браузере.</b> У многих рассылок вверху есть ссылка на веб-версию письма. Это
+          обычная веб-страница, и её ссылки собираются как с любого сайта.
+        </p>
+
+        <h2>Как извлечь все ссылки из письма в Gmail или Outlook</h2>
+        <ol>
+          <li>
+            Установите
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor из Chrome Web Store</a>. Это бесплатно.
+          </li>
+          <li>Откройте письмо в Chrome: в Gmail или в Outlook в браузере.</li>
+          <li>
+            Выделите текст письма от первой строки до подписи. Так в список не попадут ссылки самой
+            почты: папки, меню, кнопки.
+          </li>
+          <li>
+            Нажмите на выделенное правой кнопкой и выберите <b>Собрать ссылки из выделенного</b>.
+            Если такого пункта в меню нет, нажмите значок Link Extractor на панели Chrome
+            (Alt+Shift+L, на Mac — Control+Shift+L), а затем <b>Показать только их</b> над списком.
+          </li>
+          <li>
+            В панели — <b>Ссылки из выделения</b>: ссылки письма в его порядке, каждая по одному
+            разу, с текстом ссылки или кнопки. <b>Вся страница (N)</b> покажет все ссылки вкладки.
+          </li>
+          <li>
+            Если нужно, откройте <b>Фильтры и настройки</b>. Включите
+            <b>Убирать utm и другие метки</b>. <b>Настоящий адрес вместо редиректа</b> оставьте
+            включённым (он включён по умолчанию). В <b>Домены</b> видно, на какие сайты ведёт
+            письмо. В <b>Тип</b> оставьте <b>Страницы</b> или выберите <b>Почта</b> — для адресов
+            <code>mailto:</code>.
+          </li>
+          <li>
+            Нажмите <b>Копировать адреса</b>. Чтобы получить и текст ссылок, откройте меню рядом с
+            кнопкой и выберите <b>Текст — адрес</b> или <b>Таблица для Excel</b>. Если нужен файл,
+            нажмите <b>Скачать CSV</b>.
+          </li>
+        </ol>
+        <p>
+          Расширение не входит в вашу почту и не читает ящик. Оно читает открытую вкладку и только
+          после того, как вы нажмёте значок или пункт меню: так работает разрешение Chrome
+          <code>activeTab</code>. При установке оно не просит доступа к сайтам, а ссылки никуда не
+          уходят из браузера.
+        </p>
+        <p>
+          Ни одна ссылка при этом не открывается: расширение только читает адреса. Это удобно, если
+          письмо подозрительное. Но это не антивирус: оно показывает, куда ведёт ссылка, а не
+          безопасен ли сайт.
+        </p>
+
+        <h2>Трекинговые ссылки, редиректы и Outlook Safe Links</h2>
+        <p>
+          <b>Метки</b> — параметры, которые добавляют к адресу, чтобы считать переходы:
+          <code>utm_source</code>, <code>mc_cid</code> и <code>mc_eid</code> (Mailchimp),
+          <code>_hsenc</code> и <code>_hsmi</code> (HubSpot), <code>mkt_tok</code> (Marketo).
+          <b>Убирать utm и другие метки</b> снимает их, а ссылки, которые отличались только метками,
+          склеиваются в одну строку.
+        </p>
+        <p>
+          <b>Ссылки-обёртки</b> прячут настоящий адрес внутри другого. В почте это чаще всего
+          Outlook Safe Links: в организациях с Microsoft Defender для Office 365 ссылки в письмах
+          могут переписываться в адреса вида
+          <code>https://nam01.safelinks.protection.outlook.com/?url=…</code>, и Outlook.com может
+          делать так же у подписчиков Microsoft 365 (для семьи или персональный). Есть ли такие
+          ссылки в вашей почте, зависит от этих настроек. Редирект Google выглядит как
+          <code>google.com/url?q=…</code>. У таких ссылок список показывает адрес, куда они ведут, и
+          ставит значок <b>из редиректа</b>; наведите на него мышь, чтобы увидеть обёртку. В CSV
+          обёртка попадает в колонку <code>original_url</code>.
+        </p>
+        <p>
+          <b>Трекинговые ссылки сервисов рассылок</b> — другое дело:
+          <code>https://…list-manage.com/track/click?…</code> у Mailchimp и похожие адреса у других
+          сервисов. Настоящего адреса в них нет. Сервис хранит его у себя на сервере и отправляет
+          вас туда, когда вы нажимаете на ссылку. Link Extractor ничего не открывает и не делает
+          запросов, поэтому такие ссылки остаются как есть — как сокращённые ссылки bit.ly.
+        </p>
+        <p>
+          Одна деталь: в трекинговых ссылках и в ссылке «Отписаться» часто зашит идентификатор,
+          связанный с вашим адресом. Уберите такие ссылки, прежде чем отправлять список коллегам или
+          выкладывать его. А переход по такой ссылке может засчитаться как ваш клик.
+        </p>
+
+        <h2>Что может пойти не так</h2>
+        <p>
+          <b>Длинное письмо обрезано.</b> Если Gmail показывает начало рассылки и ссылку, чтобы
+          открыть письмо полностью, то ссылок ниже этого места на странице нет, и в список они
+          попасть не могут. Откройте письмо полностью и соберите ссылки там.
+        </p>
+        <p>
+          <b>Свёрнутые цитаты в цепочке.</b> Предыдущие письма могут прятаться за кнопкой (в Gmail —
+          три точки). Разверните их перед выделением. Ссылки из выделения, которые лежат в скрытом
+          блоке, видны как <b>+N скрытых</b> над списком: нажмите, чтобы добавить их.
+        </p>
+        <p>
+          <b>Картинки-кнопки.</b> У ссылки-картинки текстом становится альтернативный текст
+          картинки, если отправитель его написал. Иначе в строке будет <b>(без текста)</b>.
+        </p>
+        <p>
+          <b>Адреса почты простым текстом.</b> <code>name@example.com</code> без ссылки расширение
+          не найдёт: оно собирает ссылки, а не текст.
+        </p>
+        <p>
+          <b>Почтовые программы и телефон.</b> Outlook для компьютера, Apple Mail и почтовые
+          приложения на телефоне — не Chrome, расширение там не работает. Откройте тот же ящик в
+          Chrome на компьютере или веб-версию рассылки.
+        </p>
+
+        <h2>Вопросы</h2>
+        <h3>Расширение читает мою почту?</h3>
+        <p>
+          Нет. Только открытую вкладку и только после нажатия на значок или пункт меню. Ссылки
+          остаются в браузере.
+        </p>
+
+        <h3>Можно собрать ссылки сразу из всех писем?</h3>
+        <p>Нет. Только из открытого письма или страницы.</p>
+
+        <h3>Как расшифровать Outlook Safe Links?</h3>
+        <p>
+          Соберите ссылки письма: в списке будут настоящие адреса, а в CSV обёртки останутся в
+          колонке <code>original_url</code>. Подробнее — в инструкции
+          <a href="../remove-tracking-and-redirects/">как убрать метки UTM и получить настоящие
+          адреса вместо редиректов</a>.
+        </p>
+
+        <h3>Как вытащить из письма адреса электронной почты?</h3>
+        <p>
+          Откройте <b>Фильтры и настройки</b> и в <b>Тип</b> выберите <b>Почта</b>: в списке
+          останутся ссылки <code>mailto:</code>. Подробнее — в инструкции
+          <a href="../extract-email-phone-and-file-links/">как собрать со страницы email, телефоны и
+          ссылки на PDF</a>.
+        </p>
+
+        <h2>Итог</h2>
+        <p>
+          Письмо, открытое в браузере, — это веб-страница: выделите его, соберите ссылки, уберите
+          метки и скопируйте в таблицу. Трекинговые ссылки рассылок остаются как есть, и мы честно
+          об этом говорим, а не гадаем.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Установите
+          Link Extractor в Chrome</a> — это бесплатно.
+        </p>
+
+        <p class="more">
+          Смотрите также: <a href="../copy-links-from-selection/">как скопировать ссылки из
+          выделенной части страницы</a> и
+          <a href="../export-links-to-csv/">как выгрузить все ссылки страницы в CSV для Excel</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">На главную</a> ·
+        <a href="../../../privacy/">Политика конфиденциальности</a> ·
+        <a href="../../../feedback/">Связаться с нами</a>
+      </p>
+      <p>Ссылки не покидают ваш браузер.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-from-email/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-from-email/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-from-email/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-from-email/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-from-email/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-from-email/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-from-email/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-from-email/" hreflang="pl" lang="pl">Polski</a> · <span aria-current="page">Русский</span> · <a href="../../../uk/guides/extract-links-from-email/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-from-email/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/extract-links-from-email/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-from-email/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

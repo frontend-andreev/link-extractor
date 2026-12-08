@@ -1,0 +1,274 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-youtube-playlist-links/ja.md:
+  edit that file and run `npm run site:guide -- copy-youtube-playlist-links`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube の再生リストのリンクをすべてコピーする方法 — Link Extractor</title>
+    <meta
+      name="description"
+      content="YouTube の再生リストやチャンネルにある全動画の URL を順番どおりに。最後までスクロールし、取得して、コピーか CSV でダウンロード。無料の Chrome 拡張機能です。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/copy-youtube-playlist-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="YouTube の再生リストのリンクをすべてコピーする方法" />
+    <meta
+      property="og:description"
+      content="YouTube の再生リストやチャンネルの全動画の URL を順番どおりに。最後までスクロールして、取得して、コピー。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/copy-youtube-playlist-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "YouTube の再生リストにある全動画のリンクをコピーする方法",
+            "description": "YouTube の再生リストやチャンネルにある全動画の URL を順番どおりに。最後までスクロールし、取得して、コピーか CSV でダウンロード。無料の Chrome 拡張機能です。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/copy-youtube-playlist-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/copy-youtube-playlist-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "YouTube の再生リストにある全動画のリンクをコピーする方法",
+                "item": "https://link-extractor.com/ja/guides/copy-youtube-playlist-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>YouTube の再生リストにある全動画のリンクをコピーする方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>再生リストのページ（youtube.com/playlist?list=…）を開き、新しい動画が読み込まれなくなるまで下へスクロールします。Link
+          Extractor のアイコンをクリックし、検索欄に <code>watch?v=</code> と入力すると、動画ごとに 1 行、再生リストの順に並びます。<b>URL
+          をコピー</b>か<b>CSV をダウンロード</b>をクリックします。パネルを開いたあとでスクロールした場合は、先に<b>更新</b>（↻）を押してください。バージョン
+          1.1.0 では、各動画の横に表示されるのはタイトルではなく再生時間です。
+        </p>
+        <p>
+          YouTube には、再生リストにある全動画のリンクをまとめてコピーするボタンがありません。共有で得られるのは再生リスト全体への 1
+          本のリンクで、欲しいのは動画ごとのリンクです。表計算に使う、学生に配るリスト、別のアプリに読み込むなどの用途です。
+        </p>
+
+        <h2>拡張機能なしでできますか？</h2>
+        <p>手作業なら、動画のタイトルを右クリックして「リンクのアドレスをコピー」を選びます。5〜10 本ならこれで足ります。</p>
+        <p>
+          再生リストのリンクを貼り付けるオンラインの変換サービスは、公開の再生リストなら使えます。非公開の再生リスト、「後で見る」、高く評価した動画には届きません。そのサイトはあなたのログインなしで
+          YouTube を開くからです。
+        </p>
+        <p>
+          コマンドラインを使う方なら、<code>yt-dlp --flat-playlist --print url &lt;再生リストのリンク&gt;</code> で動画の URL が
+          1 行に 1 件ずつ表示されます。動画はダウンロードされず、スクロールも不要です。yt-dlp をすでに入れているなら、私たちの方法より速いです。リスト 1
+          つのためにインストールするのは、たいていの人には手間がかかりすぎます。
+        </p>
+        <p>
+          私たちの考えでは、たまに必要になる公開の再生リストなら変換サービスで十分です。非公開の再生リストや「後で見る」、それに自分のリストを他のサイトに送りたくない場合は、拡張機能のほうが便利です。
+        </p>
+
+        <h2>まず再生リストを最後までスクロールする</h2>
+        <p>
+          YouTube は長い再生リストを一度に読み込みません。通常、ページには最初に再生リストの動画が 100 本、チャンネルの「動画」タブなら 30
+          本表示され、いちばん下まで行くたびに次のまとまりが追加されます。この数は YouTube が変えることがあります。読み込まれていない動画はページ上にないので、Link
+          Extractor にも見えません。Link Extractor がページを代わりにスクロールすることもありません。
+        </p>
+        <p>
+          すばやく下まで行くには、ページの何もない場所をクリックし、新しい動画が出てこなくなるまで End キーを何度か押します（Mac では Fn +
+          →）。再生リストの見出しに動画の本数が書いてあるので、パネルの件数と比べてください。
+        </p>
+        <p>
+          パネルを開いたあとでスクロールしましたか？パネル上部の<b>更新</b>（↻）を押してください。スクロールしても一覧は自動では更新されません。更新すると、ページに読み込まれた分だけ動画が一覧に入ります。
+        </p>
+
+        <h2>YouTube の再生リストのリンクをすべてコピーする方法</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor</a> をインストールします。無料で、アカウントも不要です。
+          </li>
+          <li>
+            再生リストそのもののページ（youtube.com/playlist?list=…）を開きます。再生リストから再生中の動画のページではありません。動画のページにはおすすめ動画もあり、それが一覧に入ってしまいます。チャンネルなら「動画」タブ（youtube.com/@名前/videos）を開きます。
+          </li>
+          <li>最後までスクロールします。</li>
+          <li>
+            Chrome のツールバーにある Link Extractor のアイコンをクリックするか、Alt+Shift+L（Mac では
+            Control+Shift+L）を押します。ページの横にパネルが開き、動画、YouTube のメニュー、ボタンなど、ページのすべてのリンクが表示されます。
+          </li>
+          <li>
+            <b>テキストまたは URL を検索</b>の欄に <code>watch?v=</code>
+            と入力します。動画へのリンクだけが残り、件数の表示に一致した数が出ます（例：302 / 308 件）。
+          </li>
+          <li>
+            1 行に 1 つの URL
+            が欲しければ<b>URL をコピー</b>、ファイルが欲しければ<b>CSV をダウンロード</b>をクリックします。どちらも、検索を反映した今の一覧をそのまま使います。
+          </li>
+        </ol>
+        <p>
+          動画 1 本につき 1 行です。サムネイルとタイトルは同じアドレスにつながっているので、一覧には 1 回だけ、×2
+          の印付きで表示されます。一覧の上に出る、非表示のリンクや読み込まなかった埋め込みブロックについてのメッセージは、動画とは関係ありません。
+        </p>
+
+        <h3>動画の横にあるのはタイトルではなく再生時間</h3>
+        <p>
+          バージョン 1.1.0 では、動画の行のテキストは 1:49 のような再生時間で、タイトルではありません。<b>Excel 用の表</b>と CSV
+          ファイルのテキスト列も同じです。YouTube
+          ではサムネイルがタイトルより前にあり、そのテキストが再生時間のラベルで、私たちは最初のテキストを使っているためです。これは私たちのバグです。URL は正確で欠けもないので、動画の
+          URL を集める用途には使えますが、このバージョンではタイトルは取れません。
+        </p>
+
+        <h3>余分な行：全再生とシャッフル</h3>
+        <p>
+          再生リストのページでは、<code>watch?v=</code> で検索しても、YouTube の「すべて再生」や「シャッフル」にあたるボタンの行が 2〜3
+          行残ります。そのため、最初の動画と、シャッフルで選ばれた動画が 2 回出てきます。再生リストでは <code>&amp;index=</code>
+          が付いているのは動画のリンクだけなので、<code>index=</code> で検索すれば動画だけが残ります。チャンネルの「動画」タブには、こうしたボタンはありません。
+        </p>
+
+        <h3>リンクの末尾に &amp;list= や &amp;index= が付く理由</h3>
+        <p>
+          再生リストのページでは、動画が再生リストの中で開くように、YouTube が各動画のリンクに
+          <code>&amp;list=…&amp;index=N&amp;pp=…</code> を付けています。私たちはページにあるとおりのアドレスを使います。これは広告のトラッキング
+          パラメータではないので、<b>utm などのトラッキング パラメータを削除</b>のオプションでは消えません。このリンクでも同じ動画が開きます。
+        </p>
+        <p>
+          youtube.com/watch?v=ID という短い形が必要なら、URL を表計算ソフトに貼り付けて、最初の &amp; から後ろを削ります。Excel
+          では列を選び、「検索と置換」を開いて <code>&amp;*</code> を検索し、空欄に置き換えて、すべて置換します。Google
+          スプレッドシートでは、正規表現のオプションをオンにして <code>&amp;.*</code> で同じ操作をします。
+        </p>
+
+        <h2>動画が足りない、または多すぎるとき</h2>
+        <p>
+          <b>再生リストの見出しより動画が少ない。</b> さらにスクロールして<b>更新</b>を押します。また、YouTube
+          は削除された動画や非公開の動画など、再生できない動画を表示しません。そのリンクはページにまったくありません。
+        </p>
+        <p><b>同じタブで別の再生リストを開いた。</b> その再生リストも最後までスクロールして、<b>更新</b>を押します。</p>
+        <p>
+          <b>動画が何千本もあるチャンネル。</b> パネルは長い一覧でも問題なく扱えます。時間がかかるのは YouTube
+          自体のスクロールです。詳しくは<a href="../extract-links-from-large-pages/">巨大なページからすべてのリンクを取得する方法</a>をご覧ください。
+        </p>
+
+        <h2>よくある質問</h2>
+        <h3>YouTube チャンネルの全動画のリンクをコピーするには？</h3>
+        <p>
+          チャンネルの「動画」タブを開き、最後までスクロールして、アイコンをクリックし、<code>watch?v=</code>
+          で検索して<b>URL をコピー</b>をクリックします。ショート動画は専用の「ショート」タブにあり、アドレスには watch?v= ではなく /shorts/ が含まれます。
+        </p>
+
+        <h3>YouTube の再生リストを Excel や CSV に書き出せますか？</h3>
+        <p>
+          URL なら書き出せます。<b>CSV をダウンロード</b>か、<b>URL をコピー</b>の横のメニューにある<b>Excel 用の表</b>を使います。タイトルはバージョン
+          1.1.0 では取れず、テキスト列には動画の再生時間が入ります。詳しくは<a href="../export-links-to-csv/">Excel で正しく開ける CSV
+          にリンクを書き出す方法</a>をご覧ください。
+        </p>
+
+        <h3>非公開の再生リスト、「後で見る」、高く評価した動画でも使えますか？</h3>
+        <p>
+          はい。ログインした状態でブラウザで開ける再生リストなら使えます。拡張機能は、あなたに見えているとおりにページを読み取ります。リンクがブラウザの外に送られることはありません。
+        </p>
+
+        <h2>まとめ</h2>
+        <p>
+          再生リストのページを開き、最後までスクロールして、アイコン、<code>watch?v=</code>、<b>URL をコピー</b>。読み込まれた全動画の URL
+          が再生リストの順に手に入ります。このバージョンではタイトルは付きません。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加</a>できます。無料です。
+        </p>
+
+        <p class="more">
+          関連：<a href="../copy-all-links-from-a-web-page/">ウェブページのリンクをすべてコピーする方法</a>、<a href="../extract-links-from-large-pages/">巨大なページからすべてのリンクを取得する方法</a>
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-youtube-playlist-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-youtube-playlist-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-youtube-playlist-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-youtube-playlist-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-youtube-playlist-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-youtube-playlist-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-youtube-playlist-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-youtube-playlist-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-youtube-playlist-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-youtube-playlist-links/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-youtube-playlist-links/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/copy-youtube-playlist-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

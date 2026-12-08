@@ -1,0 +1,315 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-youtube-playlist-links/tr.md:
+  edit that file and run `npm run site:guide -- copy-youtube-playlist-links`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube oynatma listesindeki tüm linkler nasıl kopyalanır? — Link Extractor</title>
+    <meta
+      name="description"
+      content="Bir YouTube oynatma listesindeki veya kanaldaki her videonun URL'si, sırasıyla: kaydırın, toplayın, kopyalayın ya da CSV indirin. Chrome için ücretsiz."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/copy-youtube-playlist-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta
+      property="og:title"
+      content="YouTube oynatma listesindeki tüm linkler nasıl kopyalanır?"
+    />
+    <meta
+      property="og:description"
+      content="Bir YouTube oynatma listesindeki veya kanaldaki her videonun URL'si, sırasıyla: sonuna kadar kaydırın, toplayın, kopyalayın."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/copy-youtube-playlist-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "YouTube oynatma listesindeki tüm videoların linkleri nasıl kopyalanır?",
+            "description": "Bir YouTube oynatma listesindeki veya kanaldaki her videonun URL'si, sırasıyla: kaydırın, toplayın, kopyalayın ya da CSV indirin. Chrome için ücretsiz.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/copy-youtube-playlist-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/copy-youtube-playlist-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "YouTube oynatma listesindeki tüm videoların linkleri nasıl kopyalanır?",
+                "item": "https://link-extractor.com/tr/guides/copy-youtube-playlist-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>YouTube oynatma listesindeki tüm videoların linkleri nasıl kopyalanır?</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> oynatma listesinin kendi sayfasını açın (youtube.com/playlist?list=…)
+          ve yeni video yüklenmeyene kadar aşağı kaydırın. Link Extractor simgesine tıklayın ve
+          arama kutusuna <code>watch?v=</code> yazın: her video için bir satır kalır, liste
+          sırasıyla. <b>URL'leri kopyala</b> veya <b>CSV'yi indir</b> düğmesine tıklayın. Paneli
+          açtıktan sonra kaydırdıysanız önce <b>Yenile</b> (↻) düğmesine basın. 1.1.0 sürümünde her
+          videonun yanında başlığı değil süresi yazar.
+        </p>
+        <p>
+          YouTube'da bir oynatma listesindeki tüm videoların linklerini kopyalayan bir düğme yok.
+          Paylaş size listenin tamamı için tek bir link verir; oysa her video için ayrı link
+          gerekir: bir tablo, öğrenciler için bir liste ya da başka bir uygulama için.
+        </p>
+
+        <h2>Uzantı olmadan yapılabilir mi?</h2>
+        <p>
+          Elle: bir videonun başlığına sağ tıklayın ve "Bağlantı adresini kopyala"yı seçin. Beş on
+          video için yeter.
+        </p>
+        <p>
+          Oynatma listesi linkini yapıştırdığınız çevrimiçi dönüştürücüler herkese açık listelerde
+          çalışır. Özel bir liste, "Daha sonra izle" ya da beğendiğiniz videolar onların erişemediği
+          yerlerdir: site YouTube'u sizin oturumunuz olmadan açar.
+        </p>
+        <p>
+          Komut satırı kullanıyorsanız
+          <code>yt-dlp --flat-playlist --print url &lt;liste linki&gt;</code> komutu video
+          URL'lerini her satıra bir tane yazdırır; videoları indirmez, kaydırma da gerekmez. yt-dlp
+          zaten yüklüyse bu, bizim yoldan daha hızlıdır. Tek bir liste için kurmaksa çoğu kişi için
+          fazla.
+        </p>
+        <p>
+          Bizim görüşümüz: arada bir gereken herkese açık bir liste için dönüştürücü yeter. Özel
+          listelerde ve "Daha sonra izle"de, bir de listelerinizi başka bir siteye göndermek
+          istemediğinizde uzantı daha kullanışlıdır.
+        </p>
+
+        <h2>Önce listeyi sonuna kadar kaydırın</h2>
+        <p>
+          YouTube uzun bir oynatma listesini tek seferde yüklemez. Sayfa genellikle önce listenin
+          100 videosunu, kanalın "Videolar" sekmesinde ise 30 videoyu gösterir ve siz en alta
+          indikçe bir sonraki grubu ekler. YouTube bu sayıları değiştirebilir. Yüklenmeyen video
+          sayfada yoktur ve Link Extractor sayfayı sizin yerinize kaydırmaz.
+        </p>
+        <p>
+          Hızlıca aşağı inmek için sayfada boş bir yere tıklayın ve yeni video gelmeyene kadar End
+          tuşuna tekrar tekrar basın (Mac'te Fn + sağ ok). Listenin başlık kısmında kaç video olduğu
+          yazar; bunu paneldeki sayıyla karşılaştırın.
+        </p>
+        <p>
+          Paneli açtıktan sonra mı kaydırdınız? Panelin üstündeki <b>Yenile</b> (↻) düğmesine basın:
+          siz kaydırırken liste kendiliğinden güncellenmez. Yeniledikten sonra listede, sayfanın
+          yüklediği kadar video olur.
+        </p>
+
+        <h2>YouTube oynatma listesindeki tüm linkler nasıl kopyalanır?</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Store'dan</a> yükleyin. Ücretsizdir, hesap gerekmez.
+          </li>
+          <li>
+            Oynatma listesinin kendi sayfasını açın, youtube.com/playlist?list=…; listeden oynatılan
+            bir videoyu değil: video sayfasında önerilen videolar da vardır ve onlar da listeye
+            girer. Kanal için "Videolar" sekmesini açın: youtube.com/@kanal/videos.
+          </li>
+          <li>Sonuna kadar kaydırın.</li>
+          <li>
+            Chrome araç çubuğundaki Link Extractor simgesine tıklayın ya da Alt+Shift+L'ye basın
+            (Mac'te Control+Shift+L). Sayfanın yanında, sayfadaki tüm linkleri gösteren bir panel
+            açılır: videolar, YouTube menüsü, düğmeler.
+          </li>
+          <li>
+            <b>Metin veya URL ara</b> kutusuna <code>watch?v=</code> yazın. Yalnızca videolara giden
+            linkler kalır; sayaç kaç tanesinin eşleştiğini gösterir, örneğin 302 / 308.
+          </li>
+          <li>
+            Her satıra bir URL için <b>URL'leri kopyala</b>'ya, dosya için <b>CSV'yi indir</b>'e
+            tıklayın. İkisi de, arama uygulanmış hâliyle, o anda listede olanı alır.
+          </li>
+        </ol>
+        <p>
+          Bir video, bir satır: küçük resim ve başlık aynı adrese gider; bu yüzden adres listede bir
+          kez, yanında ×2 ile görünür. Listenin üstünde gizli bir link ya da atlanan yerleştirilmiş
+          bir içerik hakkındaki notlar videolarla ilgili değildir.
+        </p>
+
+        <h3>Her videonun yanında başlık değil, süre</h3>
+        <p>
+          1.1.0 sürümünde bir video satırının metni videonun süresidir, örneğin 1:49; başlığı değil.
+          <b>Excel için tablo</b> ve CSV dosyasındaki metin sütununda da durum aynıdır. YouTube'da
+          küçük resim başlıktan önce gelir, küçük resmin metni süre etiketidir ve biz ilk metni
+          alırız. Bu bizim hatamız. URL'ler doğru ve eksiksizdir: video URL'lerini toplamak için
+          uzantı işini görür, ama bu sürüm size başlıkları vermez.
+        </p>
+
+        <h3>Fazladan satırlar: tümünü oynatma ve karışık çalma</h3>
+        <p>
+          Oynatma listesi sayfasında <code>watch?v=</code> araması, YouTube'un listenin tamamını ya
+          da karışık sırayla oynatan düğmelerinden gelen iki üç satırı da bırakır. Bu yüzden ilk
+          video ve karışık çalmanın seçtiği video iki kez görünür. Bir oynatma listesinde yalnızca
+          video linklerinde <code>&amp;index=</code> bulunur: <code>index=</code> arayın, yalnızca
+          videolar kalsın. Kanalın "Videolar" sekmesinde böyle düğmeler yoktur.
+        </p>
+
+        <h3>Linkler neden &amp;list= ve &amp;index= ile bitiyor?</h3>
+        <p>
+          Oynatma listesi sayfasında YouTube her video linkine
+          <code>&amp;list=…&amp;index=N&amp;pp=…</code> ekler; böylece video listenin içinde açılır.
+          Biz adresi sayfada nasılsa öyle alırız. Bunlar reklam izleme parametreleri değildir; bu
+          yüzden <b>utm ve diğer izleme parametrelerini kaldır</b> seçeneği onlara dokunmaz. Link
+          aynı videoyu açar.
+        </p>
+        <p>
+          Kısa biçim, yani youtube.com/watch?v=ID gerekiyorsa URL'leri bir tabloya yapıştırın ve ilk
+          &amp; işaretinden sonrasını kesin. Excel'de sütunu seçin, "Bul ve Değiştir"i açın,
+          <code>&amp;*</code> arayın, boş bir şeyle değiştirin, tümünü değiştirin. Google
+          E-Tablolar'da da aynısı, <code>&amp;.*</code> ile ve normal ifadeler seçeneği açıkken.
+        </p>
+
+        <h2>Videolar eksik ya da fazla ise</h2>
+        <p>
+          <b>Listenin başlığında yazandan daha az video.</b> Biraz daha kaydırın ve <b>Yenile</b>'ye
+          basın. Ayrıca YouTube, silinmiş ya da özel gibi kullanılamayan videoları gizler: bunların
+          linkleri sayfada hiç yoktur.
+        </p>
+        <p>
+          <b>Aynı sekmede başka bir oynatma listesi.</b> Onu da sonuna kadar kaydırın ve
+          <b>Yenile</b>'ye basın.
+        </p>
+        <p>
+          <b>Binlerce videosu olan bir kanal.</b> Panel uzun listelerle rahatça başa çıkar; yavaş
+          olan, YouTube'un kendisinde kaydırmaktır. Ayrıntılar:
+          <a href="../extract-links-from-large-pages/">çok büyük bir sayfadaki tüm linkler nasıl
+          çıkarılır</a>.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Bir YouTube kanalındaki tüm videoların linklerini nasıl kopyalarım?</h3>
+        <p>
+          Kanalın "Videolar" sekmesini açın, sonuna kadar kaydırın, simgeye tıklayın,
+          <code>watch?v=</code> arayın ve <b>URL'leri kopyala</b>'ya tıklayın. Shorts videolarının
+          kendi sekmesi vardır ve adreslerinde watch?v= yerine /shorts/ bulunur.
+        </p>
+
+        <h3>Bir YouTube oynatma listesini Excel'e veya CSV'ye aktarabilir miyim?</h3>
+        <p>
+          URL'leri evet: <b>CSV'yi indir</b> ya da <b>URL'leri kopyala</b> düğmesinin yanındaki
+          menüden <b>Excel için tablo</b>. Başlıkları 1.1.0 sürümünde hayır: metin sütununda
+          videonun süresi yer alır. Ayrıntılar:
+          <a href="../export-links-to-csv/">linkleri Excel'de düzgün açılan bir CSV'ye aktarma</a>.
+        </p>
+
+        <h3>Özel bir listeyle, "Daha sonra izle" ya da beğenilen videolarla çalışır mı?</h3>
+        <p>
+          Evet, listeyi tarayıcınızda oturum açmış olarak açabiliyorsanız: uzantı sayfayı sizin
+          gördüğünüz gibi okur. Linkler tarayıcınızdan dışarı çıkmaz.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          Oynatma listesi sayfası, sonuna kadar kaydırma, simge, <code>watch?v=</code>,
+          <b>URL'leri kopyala</b>: yüklenen her videonun URL'si, liste sırasıyla, bu sürümde
+          başlıksız.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>; ücretsizdir.
+        </p>
+
+        <p class="more">
+          İlgili: <a href="../copy-all-links-from-a-web-page/">bir web sayfasındaki tüm linkleri
+          kopyalama</a> ve <a href="../extract-links-from-large-pages/">çok büyük bir sayfadaki tüm
+          linkleri çıkarma</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-youtube-playlist-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-youtube-playlist-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-youtube-playlist-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-youtube-playlist-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-youtube-playlist-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-youtube-playlist-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-youtube-playlist-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-youtube-playlist-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-youtube-playlist-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-youtube-playlist-links/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/copy-youtube-playlist-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-youtube-playlist-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

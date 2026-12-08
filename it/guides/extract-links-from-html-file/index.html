@@ -1,0 +1,340 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-html-file/it.md:
+  edit that file and run `npm run site:guide -- extract-links-from-html-file`, not this page.
+-->
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Estrarre i link da un file HTML senza codice — Link Extractor</title>
+    <meta
+      name="description"
+      content="Apri un file HTML locale in Chrome e ottieni tutti i link con il loro testo: elenco, tabella o CSV. Senza codice e senza caricare il file online."
+    />
+    <link rel="canonical" href="https://link-extractor.com/it/guides/extract-links-from-html-file/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-from-html-file/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Estrarre i link da un file HTML senza codice" />
+    <meta
+      property="og:description"
+      content="Apri il file in Chrome, consenti una volta l'accesso ai file e ottieni tutti i link con il loro testo. Il file resta sul tuo computer."
+    />
+    <meta property="og:url" content="https://link-extractor.com/it/guides/extract-links-from-html-file/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Come estrarre tutti i link da un file HTML senza codice",
+            "description": "Apri un file HTML locale in Chrome e ottieni tutti i link con il loro testo: elenco, tabella o CSV. Senza codice e senza caricare il file online.",
+            "inLanguage": "it",
+            "url": "https://link-extractor.com/it/guides/extract-links-from-html-file/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/it/guides/extract-links-from-html-file/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/it/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Come estrarre tutti i link da un file HTML senza codice",
+                "item": "https://link-extractor.com/it/guides/extract-links-from-html-file/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guide</p>
+      <h1>Come estrarre tutti i link da un file HTML senza codice</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Aggiungi a Chrome: è gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Risposta breve:</b> apri il file in Chrome (trascinalo nella finestra o premi Ctrl+O;
+          su Mac, Cmd+O). Una volta sola, consenti a Link Extractor l'accesso ai file nelle
+          impostazioni delle estensioni di Chrome. Clicca sull'icona dell'estensione: il pannello
+          mostra tutti i link del file nell'ordine del documento, con il loro testo, senza
+          duplicati. Poi <b>Copia URL</b> o <b>Scarica CSV</b>. Il file resta sul tuo computer.
+        </p>
+        <p>
+          I link sono in un file, non su un sito: preferiti esportati da Chrome
+          (<code>bookmarks.html</code>), una chat esportata da Telegram Desktop
+          (<code>messages.html</code>), una pagina salvata, un'email HTML o un modello di
+          newsletter, il report di qualche programma. Cercando "estrarre link da file HTML" escono
+          moduli Perl e pacchetti npm, pensati per chi programma. C'è una strada più corta: Chrome
+          apre un file HTML come una pagina, e da lì il lavoro è lo stesso che con un sito.
+        </p>
+
+        <h2>Tre modi per estrarre i link da un file HTML</h2>
+        <p>
+          <b>Codice.</b> Python con BeautifulSoup, il modulo Perl HTML::LinkExtor,
+          <code>grep</code>. Affidabile se programmi. Il consiglio diffuso
+          <code>grep -o 'href="[^"]*"'</code> perde gli <code>href</code> tra apici singoli o senza
+          virgolette e lascia gli indirizzi relativi così come sono. Per usare codice senza uscire
+          dal browser, vedi <a href="../get-all-links-javascript-console/">come ottenere tutti i
+          link con uno script nella console JavaScript</a>.
+        </p>
+        <p>
+          <b>Strumenti online "incolla il tuo HTML".</b> Funzionano, ma il tuo file finisce sul
+          server di qualcun altro. L'esportazione di una chat è la tua corrispondenza privata: non
+          vale la pena cederla per un elenco di link.
+        </p>
+        <p>
+          <b>Chrome più un'estensione.</b> Il file resta sul tuo computer. Chrome legge l'HTML come
+          qualsiasi sito, virgolette, indirizzi relativi e <code>&lt;base&gt;</code> compresi, e
+          l'estensione prende i link dalla pagina già visualizzata. L'unico passaggio in più:
+          consentire una volta l'accesso ai file locali. Se non programmi, è la strada che
+          consigliamo.
+        </p>
+
+        <h2>Passo 1: consenti all'estensione di leggere i file locali</h2>
+        <p>
+          Di default Chrome non lascia vedere a nessuna estensione i file del tuo computer, cioè gli
+          indirizzi che iniziano con <code>file://</code>. Il permesso si dà a ogni estensione
+          separatamente e si può togliere in qualsiasi momento.
+        </p>
+        <ol>
+          <li>
+            Installa
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor dal Chrome Web Store</a>, se non l'hai ancora fatto. È gratis e senza account.
+          </li>
+          <li>
+            Apri <code>chrome://extensions</code> (oppure <b>Altro</b> → <b>Estensioni</b> →
+            <b>Gestisci estensioni</b>) e su Link Extractor clicca <b>Dettagli</b>.
+          </li>
+          <li>
+            Attiva l'opzione di accesso ai file (nel Chrome in inglese si chiama Allow access to
+            file URLs).
+          </li>
+        </ol>
+        <p>
+          Se te ne dimentichi, te lo dice il pannello sul file stesso:
+          <b>Attiva l'accesso ai file</b>, oppure
+          <b>Chrome non permette alle estensioni di leggere questa pagina</b> con il suggerimento "È
+          un file del tuo computer (file://)?". In entrambi i casi c'è il pulsante
+          <b>Apri impostazioni estensione</b>, che apre la pagina giusta. Dopo aver attivato
+          l'opzione, ricarica la scheda del file e clicca di nuovo sull'icona dell'estensione.
+        </p>
+
+        <h2>Passo 2: apri il file e raccogli i link</h2>
+        <ol>
+          <li>
+            Apri il file in Chrome: trascinalo nella finestra o premi Ctrl+O (su Mac, Cmd+O). Ora
+            l'indirizzo inizia con <code>file:///</code>.
+          </li>
+          <li>
+            Clicca sull'icona di Link Extractor nella barra degli strumenti di Chrome (o premi
+            Alt+Shift+L; su Mac, Control+Shift+L). Accanto alla pagina si apre un pannello con tutti
+            i link del file, nell'ordine del documento, con il loro testo. I link ripetuti compaiono
+            una volta, con un contatore come ×3.
+          </li>
+          <li>
+            Per restringere l'elenco, scrivi in <b>Cerca testo o URL</b> o apri
+            <b>Filtri e impostazioni</b>. In <b>Domini</b> puoi tenere, per esempio, solo i link a
+            <code>youtube.com</code> dei tuoi preferiti; in <b>Tipo</b>, solo <b>Pagine</b>,
+            <b>File</b>, <b>Email</b>, <b>Telefoni</b> o <b>Altro</b>.
+          </li>
+          <li>
+            <b>Copia URL</b> dà un indirizzo per riga. Il menu accanto ha <b>Testo — URL</b> e
+            <b>Tabella per Excel</b>, per Excel o Fogli Google. <b>Scarica CSV</b> salva un file con
+            un nome come <code>links-2026-12-08.csv</code>.
+          </li>
+        </ol>
+        <p>
+          Per approfondire: <a href="../export-links-to-csv/">come esportare i link in CSV</a> e
+          <a href="../copy-link-text-and-url/">come copiare in Excel le coppie testo del link e
+          URL</a>.
+        </p>
+
+        <h3>Esempio: preferiti di Chrome e chat di Telegram</h3>
+        <p>
+          Preferiti: in Chrome clicca <b>Altro</b> → <b>Preferiti ed elenchi</b> →
+          <b>Gestione preferiti</b>, poi in alto nella pagina dei preferiti <b>Altro</b> →
+          <b>Esporta preferiti</b>. Chrome salva un file HTML. Aprilo, clicca sull'icona
+          dell'estensione e poi su <b>Scarica CSV</b>: ogni preferito diventa una riga con nome e
+          indirizzo.
+        </p>
+        <p>
+          Telegram Desktop: in una chat apri il menu (…), scegli l'esportazione della cronologia e
+          lascia il formato HTML. Poi apri <code>messages.html</code> dalla cartella esportata.
+        </p>
+
+        <h3>Hai solo codice HTML e non un file? Salvalo come .html</h3>
+        <p>
+          Hai copiato HTML dal sorgente di un'email, da un CMS o dalla risposta di un'API? Salvalo
+          in un file e apri quello in Chrome.
+        </p>
+        <ul>
+          <li>
+            Windows, Blocco note: incolla il codice e salvalo dal menu File con il nome
+            <code>links.html</code>, tipo: tutti i file, codifica UTF-8.
+          </li>
+          <li>
+            Mac, TextEdit: in un nuovo documento, prima passa al testo semplice (menu Formato),
+            altrimenti TextEdit salva testo formattato. Incolla il codice, salva con un nome che
+            finisce in <code>.html</code> e, se TextEdit lo chiede, scegli l'opzione
+            <code>.html</code>.
+          </li>
+        </ul>
+        <p>
+          Se il codice ha link relativi come <code>/about</code>, aggiungi proprio all'inizio una
+          riga con l'indirizzo del sito: <code>&lt;base href="https://example.com/"&gt;</code>. Così
+          gli indirizzi escono completi.
+        </p>
+
+        <h2>Problemi comuni e come risolverli</h2>
+        <p>
+          <b>I link iniziano con <code>file:///</code>.</b> Il file contiene indirizzi relativi
+          (<code>/about</code>, <code>page2.html</code>). Su un sito il browser aggiunge il dominio;
+          per un file, il "sito" è una cartella del tuo disco, quindi <code>page2.html</code>
+          diventa <code>file:///…/page2.html</code>. Chrome aprirebbe lo stesso indirizzo con un
+          clic, quindi non è un errore dell'estensione. Aggiungi
+          <code>&lt;base href="https://indirizzo-del-sito/"&gt;</code> all'inizio del file e
+          raccogli di nuovo, oppure sostituisci l'inizio degli indirizzi nel foglio di calcolo. In
+          <b>Tipo</b> questi link rientrano in <b>Altro</b>: scegli <b>Pagine</b> per escluderli.
+        </p>
+        <p>
+          <b>Link che dovrebbe creare uno script.</b> Se la pagina genera i link con JavaScript, lo
+          script dal disco può non funzionare: niente server, niente dati, a volte niente internet.
+          L'estensione vede ciò che mostra Chrome, quindi controlla che i link che ti servono siano
+          visibili nel file aperto.
+        </p>
+        <p>
+          <b>Una chat in più file.</b> Telegram Desktop può dividere una chat lunga in
+          <code>messages.html</code>, <code>messages2.html</code> e così via. Raccogli i link di
+          ogni file, poi unisci i CSV nel foglio di calcolo.
+        </p>
+        <p>
+          <b>Non è HTML.</b> PDF, documenti Word, fogli di calcolo ed email <code>.eml</code> non
+          funzionano così. Chrome mostra un PDF nel proprio visualizzatore, le estensioni non vedono
+          il contenuto e il pannello dice <b>Impossibile leggere i link dentro un PDF</b>.
+        </p>
+        <p><b>Un file grande.</b> L'elenco resta fluido anche con 10.000 link e oltre.</p>
+
+        <h2>Domande</h2>
+        <h3>Il mio file viene caricato da qualche parte?</h3>
+        <p>
+          No. Il tuo Chrome apre il file, l'estensione lo legge sul posto e i link restano nel tuo
+          browser.
+        </p>
+
+        <h3>Devo lasciare attivo l'accesso ai file?</h3>
+        <p>
+          No. Attivalo, raccogli i link e disattivalo se vuoi. La prossima volta il pannello ti
+          mostra come riattivarlo.
+        </p>
+
+        <h3>Posso estrarre i link da molti file HTML in una volta?</h3>
+        <p>
+          Per ora no: un file alla volta. Per centinaia di file uno script è lo strumento migliore.
+        </p>
+
+        <h3>Perché mancano alcuni link?</h3>
+        <p>
+          I link nei blocchi compressi e nei menu chiusi sono dietro <b>+N nascosti</b>, sopra
+          l'elenco; i link a un punto dello stesso file (#…) e i link <code>javascript:</code>,
+          dietro <b>+N link ad ancora</b>. Per i link che dovrebbe creare uno script, vedi sopra.
+        </p>
+
+        <h2>In breve</h2>
+        <p>
+          Un file HTML è una pagina: aprilo in Chrome, consenti una volta l'accesso ai file e
+          raccogli i link come su qualsiasi sito. Senza codice e senza caricare nulla online.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Aggiungi
+          Link Extractor a Chrome</a>: è gratis.
+        </p>
+
+        <p class="more">
+          Vedi anche: <a href="../copy-all-links-from-a-web-page/">tre modi per copiare tutti i link
+          di una pagina web</a> e <a href="../extract-email-phone-and-file-links/">come estrarre
+          email, numeri di telefono e link a file da una pagina</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Informativa sulla privacy</a> ·
+        <a href="../../../feedback/">Contatti</a>
+      </p>
+      <p>I link non escono mai dal tuo browser.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-from-html-file/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-from-html-file/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-from-html-file/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-from-html-file/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-from-html-file/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <span aria-current="page">Italiano</span> · <a href="../../../nl/guides/extract-links-from-html-file/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-from-html-file/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-from-html-file/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-from-html-file/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-from-html-file/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/extract-links-from-html-file/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-from-html-file/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

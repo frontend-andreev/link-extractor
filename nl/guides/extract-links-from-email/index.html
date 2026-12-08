@@ -1,0 +1,325 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-email/nl.md:
+  edit that file and run `npm run site:guide -- extract-links-from-email`, not this page.
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alle links uit een e-mail halen in Gmail of Outlook — Link Extractor</title>
+    <meta
+      name="description"
+      content="Alle links van een e-mail als schone lijst of tabel voor Excel, zonder macro's. Outlook Safe Links omgezet, utm-tags verwijderd. Gratis voor Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/nl/guides/extract-links-from-email/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Alle links uit een e-mail halen in Gmail of Outlook" />
+    <meta
+      property="og:description"
+      content="Selecteer een e-mail in Gmail of Outlook in Chrome en krijg de links als schone lijst, met hun tekst en Safe Links omgezet."
+    />
+    <meta property="og:url" content="https://link-extractor.com/nl/guides/extract-links-from-email/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Alle links uit een e-mail halen in Gmail of Outlook",
+            "description": "Alle links van een e-mail als schone lijst of tabel voor Excel, zonder macro's. Outlook Safe Links omgezet, utm-tags verwijderd. Gratis voor Chrome.",
+            "inLanguage": "nl",
+            "url": "https://link-extractor.com/nl/guides/extract-links-from-email/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/nl/guides/extract-links-from-email/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/nl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Alle links uit een e-mail halen in Gmail of Outlook",
+                "item": "https://link-extractor.com/nl/guides/extract-links-from-email/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
+      <h1>Alle links uit een e-mail halen in Gmail of Outlook</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Toevoegen aan Chrome — gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kort antwoord:</b> open de e-mail in Gmail of Outlook in Chrome, selecteer de tekst van
+          het bericht, klik er met de rechtermuisknop op en kies
+          <b>Extract links from the selection</b>. Link Extractor toont de links van die e-mail in
+          hun volgorde, elke link één keer, met de tekst erbij. Outlook Safe Links en redirectlinks
+          van Google tonen hun echte adres. Klik op <b>Copy URLs</b>, kies <b>Table for Excel</b> in
+          het menu ernaast of klik op <b>Download CSV</b>.
+        </p>
+        <p>
+          Een nieuwsbrief heeft al snel dertig knoppen en links, en waar elke link heen gaat, zie je
+          pas als je er met de muis overheen gaat. De tekst van de e-mail kopiëren helpt niet: je
+          krijgt de woorden, niet de adressen. Maar Gmail en Outlook tonen het bericht in de browser
+          als deel van een webpagina, dus de links ervan kun je verzamelen zoals de links van elke
+          website. Handig als je elke week de nieuwsbrieven van concurrenten doorneemt om hun
+          aanbiedingen te noteren.
+        </p>
+
+        <h2>Links uit een e-mail halen zonder extensie</h2>
+        <p>
+          <b>Met de muis over elke link gaan</b> en het adres onderin het venster lezen. Prima voor
+          drie links, niet voor dertig.
+        </p>
+        <p>
+          <b>De bron van het bericht bekijken.</b> Klik in Gmail naast <b>Beantwoorden</b> op
+          <b>Meer</b> (⋮) en kies <b>Origineel tonen</b>. De adressen staan erin, maar tussen de
+          HTML en vaak gecodeerd: <code>=3D</code> in plaats van <code>=</code>, lange regels
+          afgebroken met een <code>=</code>, soms midden in een adres. Daar met de hand de links uit
+          halen kost tijd.
+        </p>
+        <p>
+          <b>VBA-macro's of Power Automate</b> voor Outlook, als je code wilt schrijven of een
+          automatisering wilt instellen.
+        </p>
+        <p>
+          <b>Bekijken in de browser.</b> Veel nieuwsbrieven hebben bovenaan een link naar de
+          webversie van de e-mail. Dat is een gewone webpagina, en de links ervan verzamel je zoals
+          op elke website.
+        </p>
+
+        <h2>Alle links uit een e-mail halen in Gmail of Outlook</h2>
+        <ol>
+          <li>
+            Installeer
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor uit de Chrome Web Store</a>. Het is gratis.
+          </li>
+          <li>Open de e-mail in Chrome: in Gmail of in Outlook op het web.</li>
+          <li>
+            Selecteer de tekst van de e-mail, van de eerste regel tot de handtekening. Zo blijven de
+            links van de mailbox zelf buiten de lijst: mappen, menu's, knoppen.
+          </li>
+          <li>
+            Klik met de rechtermuisknop op de selectie en kies
+            <b>Extract links from the selection</b>. Staat dat item niet in het menu, klik dan op
+            het pictogram van Link Extractor in de werkbalk van Chrome (Alt+Shift+L; op een Mac
+            Control+Shift+L) en daarna boven de lijst op <b>Show only these</b>.
+          </li>
+          <li>
+            Het paneel toont <b>Links from the selection</b>: de links van de e-mail in hun
+            volgorde, elke link één keer, met de tekst van de link of knop. <b>Whole page (N)</b>
+            toont alle links van het tabblad.
+          </li>
+          <li>
+            Open zo nodig <b>Filters &amp; settings</b>. Zet
+            <b>Remove utm and other tracking tags</b> aan. Laat <b>Real URL instead of redirect</b>
+            aan staan (dat staat standaard aan). Onder <b>Domains</b> zie je naar welke sites de
+            e-mail verwijst. Onder <b>Type</b> laat je <b>Pages</b> staan of kies je <b>Email</b>
+            voor <code>mailto:</code>-adressen.
+          </li>
+          <li>
+            Klik op <b>Copy URLs</b>. Wil je ook de linktekst, open dan het menu naast de knop en
+            kies <b>Text — URL</b> of <b>Table for Excel</b>. Voor een bestand klik je op
+            <b>Download CSV</b>.
+          </li>
+        </ol>
+        <p>
+          De extensie logt niet in op je e-mail en leest je mailbox niet. Ze leest het open tabblad,
+          en pas nadat je op haar pictogram of menu-item klikt: zo werkt de Chrome-toestemming
+          <code>activeTab</code>. Bij de installatie vraagt ze geen toegang tot websites, en de
+          links verlaten je browser nooit.
+        </p>
+        <p>
+          Er wordt geen enkele link geopend: de extensie leest alleen de adressen. Dat helpt bij een
+          verdachte e-mail. Het is wel geen virusscanner: ze laat zien waar een link heen gaat, niet
+          of die site veilig is.
+        </p>
+
+        <h2>Trackinglinks, redirects en Outlook Safe Links</h2>
+        <p>
+          <b>Trackingtags</b> zijn parameters die aan een adres worden toegevoegd om klikken te
+          tellen: <code>utm_source</code>, <code>mc_cid</code> en <code>mc_eid</code> (Mailchimp),
+          <code>_hsenc</code> en <code>_hsmi</code> (HubSpot), <code>mkt_tok</code> (Marketo).
+          <b>Remove utm and other tracking tags</b> haalt ze weg, en links die alleen door deze tags
+          verschilden, worden één regel.
+        </p>
+        <p>
+          <b>Ingepakte links</b> dragen het echte adres in een ander adres. In e-mail is dat meestal
+          Outlook Safe Links: organisaties met Microsoft Defender voor Office 365 kunnen links laten
+          herschrijven naar adressen als
+          <code>https://nam01.safelinks.protection.outlook.com/?url=…</code>, en Outlook.com kan
+          hetzelfde doen voor abonnees van Microsoft 365 Personal en Family. Of jouw mail zulke
+          links heeft, hangt van die instellingen af. Een redirectlink van Google ziet er zo uit:
+          <code>google.com/url?q=…</code>. Bij zulke links toont de lijst het adres waar ze heen
+          gaan en markeert de regel met <b>from redirect</b>; ga met de muis over de markering om
+          het ingepakte adres te zien. In de CSV komt het in de kolom <code>original_url</code>.
+        </p>
+        <p>
+          <b>Kliktrackinglinks van nieuwsbriefdiensten</b> zijn een ander verhaal:
+          <code>https://…list-manage.com/track/click?…</code> van Mailchimp en vergelijkbare
+          adressen van andere diensten. Het echte adres staat er niet in. De dienst bewaart het op
+          zijn server en stuurt je erheen als je klikt. Link Extractor opent niets en doet geen
+          verzoeken, dus deze links blijven zoals ze zijn, net als korte links van bit.ly.
+        </p>
+        <p>
+          Let op één ding: trackinglinks en de afmeldlink bevatten vaak een ID dat aan jouw adres
+          hangt. Haal ze weg voordat je de lijst naar collega's stuurt of publiceert. En een van die
+          links openen kan als jouw klik tellen.
+        </p>
+
+        <h2>Wat er mis kan gaan</h2>
+        <p>
+          <b>Een lange e-mail is afgekapt.</b> Toont Gmail het begin van een nieuwsbrief met een
+          link om het hele bericht te bekijken, dan staan de links daaronder niet op de pagina en
+          kunnen ze niet in de lijst komen. Open het hele bericht en verzamel de links daar.
+        </p>
+        <p>
+          <b>Ingeklapte citaten in een gesprek.</b> Eerdere berichten kunnen achter een knop zitten
+          (drie puntjes in Gmail). Klap ze uit voordat je selecteert. Links uit de selectie die in
+          een verborgen blok staan, verschijnen als <b>+N hidden</b> boven de lijst; klik erop om ze
+          toe te voegen.
+        </p>
+        <p>
+          <b>Knoppen van afbeeldingen.</b> Een link die uit een afbeelding bestaat, krijgt de
+          alt-tekst van die afbeelding, als de afzender die heeft geschreven. Anders staat er
+          <b>(no text)</b> in de regel.
+        </p>
+        <p>
+          <b>E-mailadressen als gewone tekst.</b> <code>name@example.com</code> zonder link wordt
+          niet gevonden: de extensie verzamelt links, geen tekst.
+        </p>
+        <p>
+          <b>Mailprogramma's en telefoon.</b> Outlook voor desktop, Apple Mail en mail-apps op een
+          telefoon zijn geen Chrome, dus daar werkt de extensie niet. Open dezelfde mailbox in
+          Chrome op een computer, of de webversie van de nieuwsbrief.
+        </p>
+
+        <h2>Vragen</h2>
+        <h3>Leest de extensie mijn e-mail?</h3>
+        <p>
+          Nee. Alleen het open tabblad, en alleen na een klik op haar pictogram of menu-item. De
+          links blijven in je browser.
+        </p>
+
+        <h3>Kan ik de links uit al mijn e-mails tegelijk halen?</h3>
+        <p>Nee. Alleen uit de e-mail of pagina die open staat.</p>
+
+        <h3>Hoe decodeer ik Outlook Safe Links?</h3>
+        <p>
+          Verzamel de links van de e-mail: de lijst toont de echte adressen en de CSV houdt de
+          ingepakte in de kolom <code>original_url</code>. Meer in
+          <a href="../remove-tracking-and-redirects/">UTM-tags verwijderen en redirectlinks omzetten
+          naar het echte adres</a>.
+        </p>
+
+        <h3>Hoe haal ik de e-mailadressen uit een e-mail?</h3>
+        <p>
+          Open <b>Filters &amp; settings</b> en kies onder <b>Type</b> voor <b>Email</b>: de lijst
+          houdt de <code>mailto:</code>-links over. Meer in
+          <a href="../extract-email-phone-and-file-links/">e-mail-, telefoon- en pdf-links van een
+          pagina extraheren</a>.
+        </p>
+
+        <h2>Kort samengevat</h2>
+        <p>
+          Een e-mail die in de browser open staat, is een webpagina: selecteren, links verzamelen,
+          tags weghalen, naar een tabel kopiëren. Kliktrackinglinks van nieuwsbrieven blijven zoals
+          ze zijn, en dat zeggen we eerlijk in plaats van te gokken.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Voeg
+          Link Extractor toe aan Chrome</a>, het is gratis.
+        </p>
+
+        <p class="more">
+          Zie ook: <a href="../copy-links-from-selection/">links kopiëren uit een geselecteerd deel
+          van de pagina</a> en <a href="../export-links-to-csv/">alle links van een pagina
+          exporteren naar een CSV voor Excel</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Privacybeleid</a> ·
+        <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Links verlaten je browser nooit.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-from-email/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-from-email/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-from-email/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-from-email/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-from-email/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-from-email/" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">Nederlands</span> · <a href="../../../pl/guides/extract-links-from-email/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-from-email/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-from-email/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-from-email/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/extract-links-from-email/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-from-email/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

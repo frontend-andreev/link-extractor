@@ -1,0 +1,312 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-youtube-playlist-links/uk.md:
+  edit that file and run `npm run site:guide -- copy-youtube-playlist-links`, not this page.
+-->
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Як скопіювати всі посилання з плейлиста чи каналу YouTube — Link Extractor</title>
+    <meta
+      name="description"
+      content="Адреси всіх відео плейлиста чи каналу YouTube по порядку: прокрутити до кінця, зібрати, скопіювати або завантажити CSV. Безкоштовно в Chrome, без акаунта."
+    />
+    <link rel="canonical" href="https://link-extractor.com/uk/guides/copy-youtube-playlist-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Як скопіювати всі посилання з плейлиста чи каналу YouTube" />
+    <meta
+      property="og:description"
+      content="Адреси всіх відео плейлиста чи каналу YouTube по порядку: прокрутити до кінця, зібрати, скопіювати."
+    />
+    <meta property="og:url" content="https://link-extractor.com/uk/guides/copy-youtube-playlist-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Як скопіювати посилання на всі відео плейлиста YouTube",
+            "description": "Адреси всіх відео плейлиста чи каналу YouTube по порядку: прокрутити до кінця, зібрати, скопіювати або завантажити CSV. Безкоштовно в Chrome, без акаунта.",
+            "inLanguage": "uk",
+            "url": "https://link-extractor.com/uk/guides/copy-youtube-playlist-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/uk/guides/copy-youtube-playlist-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Як скопіювати посилання на всі відео плейлиста YouTube",
+                "item": "https://link-extractor.com/uk/guides/copy-youtube-playlist-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Інструкції</p>
+      <h1>Як скопіювати посилання на всі відео плейлиста YouTube</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Додати в Chrome — це безкоштовно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> відкрийте сторінку плейлиста (youtube.com/playlist?list=…) і прокручуйте
+          вниз, доки не перестануть з'являтися нові відео. Натисніть значок Link Extractor і введіть
+          у пошук <code>watch?v=</code>: у списку залишиться по рядку на відео, у порядку плейлиста.
+          Натисніть <b>Copy URLs</b> або <b>Download CSV</b>. Якщо прокручували вже після відкриття
+          панелі, спершу натисніть <b>Refresh</b> (↻). У версії 1.1.0 поруч із відео стоїть його
+          тривалість, а не назва.
+        </p>
+        <p>
+          YouTube не має кнопки, яка копіює посилання на всі відео плейлиста. «Поділитися» дає одне
+          посилання на весь плейлист, а потрібне посилання на кожне відео: для таблиці, для списку
+          студентам, для іншої програми.
+        </p>
+
+        <h2>Чи можна без розширення</h2>
+        <p>
+          Вручну: правою кнопкою на назві відео → «Копіювати адресу посилання». Годиться для
+          п'яти-десяти відео.
+        </p>
+        <p>
+          Онлайн-конвертери плейлистів, куди вставляють посилання, працюють із відкритими
+          плейлистами. Закритий плейлист, «Переглянути пізніше» чи вподобані відео їм недоступні:
+          сайт відкриває YouTube без вашого входу в акаунт.
+        </p>
+        <p>
+          Якщо ви працюєте в командному рядку, команда
+          <code>yt-dlp --flat-playlist --print url &lt;посилання на плейлист&gt;</code> виводить
+          адреси відео по одній на рядок, не завантажуючи самі відео й без прокрутки. Якщо yt-dlp у
+          вас уже встановлений, так швидше, ніж у нас. Ставити його заради одного списку більшості
+          не потрібно.
+        </p>
+        <p>
+          Наша думка: для відкритого плейлиста, який потрібен зрідка, вистачить конвертера.
+          Розширення зручніше для закритих плейлистів і «Переглянути пізніше» та коли не хочеться
+          віддавати свої списки чужому сайту.
+        </p>
+
+        <h2>Спершу прокрутіть плейлист до кінця</h2>
+        <p>
+          YouTube не завантажує довгий плейлист цілком. Зазвичай спершу на сторінці 100 відео
+          плейлиста або 30 на вкладці «Відео» каналу, а наступна порція додається, коли ви доходите
+          до низу. YouTube може ці числа змінювати. Чого не завантажилося, того на сторінці немає, а
+          Link Extractor сам сторінку не прокручує.
+        </p>
+        <p>
+          Швидкий спосіб догорнути: натисніть на порожнє місце сторінки й тисніть End (на Mac — Fn +
+          стрілка праворуч), доки не перестануть з'являтися нові відео. У шапці плейлиста написано,
+          скільки в ньому відео, — порівняйте з числом у панелі.
+        </p>
+        <p>
+          Прокрутили вже після відкриття панелі? Натисніть <b>Refresh</b> (↻) угорі панелі: під час
+          прокрутки список сам не оновлюється. Після Refresh у ньому стільки відео, скільки
+          завантажено на сторінці.
+        </p>
+
+        <h2>Як скопіювати всі посилання з плейлиста YouTube</h2>
+        <ol>
+          <li>
+            Установіть
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor із Chrome Web Store</a>. Це безкоштовно й без акаунта.
+          </li>
+          <li>
+            Відкрийте саму сторінку плейлиста, youtube.com/playlist?list=…, а не відео з нього: на
+            сторінці відео є ще й рекомендації, вони потраплять у список. Для каналу відкрийте
+            вкладку «Відео»: youtube.com/@канал/videos.
+          </li>
+          <li>Прокрутіть до кінця.</li>
+          <li>
+            Натисніть значок Link Extractor на панелі інструментів Chrome або Alt+Shift+L (на Mac —
+            Control+Shift+L). Поруч зі сторінкою відкриється панель з усіма її посиланнями: відео,
+            меню YouTube, кнопки.
+          </li>
+          <li>
+            У полі <b>Search text or URL</b> введіть <code>watch?v=</code>. Залишаться лише
+            посилання на відео; лічильник покаже, скільки знайшлося, наприклад «302 of 308».
+          </li>
+          <li>
+            Натисніть <b>Copy URLs</b> — по адресі на рядок — або <b>Download CSV</b>, якщо потрібен
+            файл. Береться те, що зараз у списку, з урахуванням пошуку.
+          </li>
+        </ol>
+        <p>
+          Одне відео — один рядок: прев'ю і назва ведуть на одну адресу, тому вона в списку один
+          раз, з позначкою ×2. Повідомлення над списком про приховане посилання чи пропущений
+          вбудований блок до відео стосунку не мають.
+        </p>
+
+        <h3>Поруч із відео — тривалість, а не назва</h3>
+        <p>
+          У версії 1.1.0 текст рядка відео — його тривалість, наприклад 1:49, а не назва. Те саме в
+          колонці тексту в <b>Table for Excel</b> і у файлі CSV. На YouTube прев'ю стоїть раніше за
+          назву, текст прев'ю — значок тривалості, а ми беремо перший текст. Це наша помилка. Адреси
+          правильні й повні: зібрати адреси відео розширення допомагає, а назв ця версія не дасть.
+        </p>
+
+        <h3>Зайві рядки: кнопки відтворення й перемішування</h3>
+        <p>
+          На сторінці плейлиста пошук <code>watch?v=</code> залишає ще два-три рядки від кнопок
+          YouTube, які відтворюють увесь плейлист або перемішують його. Тому перше відео і те, яке
+          вибрало перемішування, трапляються двічі. У плейлисті <code>&amp;index=</code> є лише в
+          посиланнях на відео: шукайте <code>index=</code>, і залишаться самі відео. На вкладці
+          «Відео» каналу таких кнопок немає.
+        </p>
+
+        <h3>Чому в посиланнях &amp;list= і &amp;index=</h3>
+        <p>
+          На сторінці плейлиста YouTube сам додає до посилання на відео
+          <code>&amp;list=…&amp;index=N&amp;pp=…</code>, щоб відео відкрилося всередині плейлиста.
+          Ми беремо адресу такою, як вона на сторінці. Це не рекламні мітки, тому опція
+          <b>Remove utm and other tracking tags</b> їх не чіпає. За таким посиланням відкривається
+          те саме відео.
+        </p>
+        <p>
+          Потрібне коротке посилання youtube.com/watch?v=ID — вставте адреси в таблицю й відріжте
+          все від першого &amp;. В Excel виділіть колонку, відкрийте «Знайти й замінити», знайдіть
+          <code>&amp;*</code>, замініть на порожнє, «Замінити все». У Google Таблицях — те саме з
+          <code>&amp;.*</code> і ввімкненими регулярними виразами.
+        </p>
+
+        <h2>Якщо відео не всі або зайві</h2>
+        <p>
+          <b>Відео менше, ніж у шапці плейлиста.</b> Догорніть далі й натисніть <b>Refresh</b>. Ще
+          YouTube приховує недоступні відео, наприклад видалені чи закриті: їхніх посилань на
+          сторінці немає взагалі.
+        </p>
+        <p>
+          <b>Інший плейлист у тій самій вкладці.</b> Прокрутіть його до кінця й натисніть
+          <b>Refresh</b>.
+        </p>
+        <p>
+          <b>Канал на тисячі відео.</b> Панель спокійно тримає довгі списки, довго буде лише
+          прокрутка самого YouTube. Докладніше — у статті
+          <a href="../extract-links-from-large-pages/">як зібрати всі посилання з великої
+          сторінки</a>.
+        </p>
+
+        <h2>Питання</h2>
+        <h3>Як скопіювати посилання на всі відео каналу YouTube?</h3>
+        <p>
+          Відкрийте вкладку «Відео» каналу, прокрутіть до кінця, натисніть значок, введіть у пошук
+          <code>watch?v=</code> і натисніть <b>Copy URLs</b>. У Shorts своя вкладка, і в їхніх
+          адресах /shorts/, а не watch?v=.
+        </p>
+
+        <h3>Чи можна вивантажити плейлист YouTube в Excel або CSV?</h3>
+        <p>
+          Адреси — так: <b>Download CSV</b> або <b>Table for Excel</b> у меню поруч із
+          <b>Copy URLs</b>. Назв у версії 1.1.0 немає: у колонці тексту — тривалість відео.
+          Докладніше — у статті <a href="../export-links-to-csv/">як вивантажити посилання в CSV,
+          який відкривається в Excel</a>.
+        </p>
+
+        <h3>Чи працює із закритим плейлистом, «Переглянути пізніше» чи вподобаними відео?</h3>
+        <p>
+          Так, якщо ви можете відкрити плейлист у своєму браузері, увійшовши в акаунт: розширення
+          читає сторінку так, як її бачите ви. Посилання нікуди з браузера не йдуть.
+        </p>
+
+        <h2>Підсумок</h2>
+        <p>
+          Сторінка плейлиста, прокрутка до кінця, значок, <code>watch?v=</code>, <b>Copy URLs</b> —
+          і у вас адреси всіх завантажених відео в порядку плейлиста, у цій версії без назв.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Установіть
+          Link Extractor у Chrome</a>, це безкоштовно.
+        </p>
+
+        <p class="more">
+          Дивіться також:
+          <a href="../copy-all-links-from-a-web-page/">як скопіювати всі посилання зі сторінки</a> і
+          <a href="../extract-links-from-large-pages/">як зібрати всі посилання з великої
+          сторінки</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Головна</a> · <a href="../../../privacy/">Політика конфіденційності</a> ·
+        <a href="../../../feedback/">Контакти</a>
+      </p>
+      <p>Посилання не залишають ваш браузер.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-youtube-playlist-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-youtube-playlist-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-youtube-playlist-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-youtube-playlist-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-youtube-playlist-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-youtube-playlist-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-youtube-playlist-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-youtube-playlist-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-youtube-playlist-links/" hreflang="ru" lang="ru">Русский</a> · <span aria-current="page">Українська</span> · <a href="../../../tr/guides/copy-youtube-playlist-links/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-youtube-playlist-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-youtube-playlist-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

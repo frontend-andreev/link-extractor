@@ -1,0 +1,323 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-email/es.md:
+  edit that file and run `npm run site:guide -- extract-links-from-email`, not this page.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extraer todos los enlaces de un correo en Gmail u Outlook — Link Extractor</title>
+    <meta
+      name="description"
+      content="Todos los enlaces de un correo en una lista limpia o una tabla para Excel, sin macros. Outlook Safe Links desenvueltos, sin utm. Gratis en Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/es/guides/extract-links-from-email/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Extraer todos los enlaces de un correo en Gmail u Outlook" />
+    <meta
+      property="og:description"
+      content="Selecciona un correo en Gmail u Outlook en Chrome y obtén sus enlaces en una lista limpia, con su texto y con Safe Links desenvueltos."
+    />
+    <meta property="og:url" content="https://link-extractor.com/es/guides/extract-links-from-email/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Cómo extraer todos los enlaces de un correo en Gmail u Outlook",
+            "description": "Todos los enlaces de un correo en una lista limpia o una tabla para Excel, sin macros. Outlook Safe Links desenvueltos, sin utm. Gratis en Chrome.",
+            "inLanguage": "es",
+            "url": "https://link-extractor.com/es/guides/extract-links-from-email/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/es/guides/extract-links-from-email/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/es/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Cómo extraer todos los enlaces de un correo en Gmail u Outlook",
+                "item": "https://link-extractor.com/es/guides/extract-links-from-email/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guías</p>
+      <h1>Cómo extraer todos los enlaces de un correo en Gmail u Outlook</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Añadir a Chrome: es gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Respuesta corta:</b> abre el correo en Gmail u Outlook en Chrome, selecciona el texto
+          del mensaje, haz clic derecho sobre la selección y elige
+          <b>Recopilar enlaces de la selección</b>. Link Extractor muestra los enlaces de ese correo
+          en su orden, cada uno una vez, con su texto. Los enlaces de Outlook Safe Links y las
+          redirecciones de Google muestran su dirección real. Haz clic en <b>Copiar URL</b>, elige
+          <b>Tabla para Excel</b> en el menú de al lado o haz clic en <b>Descargar CSV</b>.
+        </p>
+        <p>
+          Un boletín puede tener treinta botones y enlaces, y adónde lleva cada uno solo se ve al
+          pasar el ratón por encima. Copiar el texto del correo no sirve: obtienes las palabras, no
+          las direcciones. Pero Gmail y Outlook muestran el mensaje en el navegador como parte de
+          una página web, así que sus enlaces se pueden recopilar como los de cualquier sitio. Útil
+          si cada semana revisas los boletines de la competencia para apuntar sus ofertas.
+        </p>
+
+        <h2>Cómo sacar los enlaces de un correo sin extensión</h2>
+        <p>
+          <b>Pasar el ratón por cada enlace</b> y leer la dirección en la parte inferior de la
+          ventana. Sirve para tres enlaces, no para treinta.
+        </p>
+        <p>
+          <b>Ver el código fuente del mensaje.</b> En Gmail, al lado de <b>Responder</b>, haz clic
+          en <b>Más</b> (⋮) y luego en <b>Mostrar original</b>. Las direcciones están ahí, pero
+          mezcladas con HTML y a menudo codificadas: <code>=3D</code> en lugar de <code>=</code>,
+          líneas largas cortadas con un <code>=</code>, a veces en medio de una dirección. Sacar los
+          enlaces de ahí a mano lleva tiempo.
+        </p>
+        <p>
+          <b>Macros VBA o Power Automate</b> para Outlook, si estás dispuesto a escribir código o
+          configurar una automatización.
+        </p>
+        <p>
+          <b>Ver en el navegador.</b> Muchos boletines tienen arriba un enlace a la versión web del
+          correo. Es una página web normal, y sus enlaces se recopilan como en cualquier sitio.
+        </p>
+
+        <h2>Cómo extraer todos los enlaces de un correo en Gmail u Outlook</h2>
+        <ol>
+          <li>
+            Instala
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor desde Chrome Web Store</a>. Es gratis.
+          </li>
+          <li>Abre el correo en Chrome: en Gmail o en Outlook en la Web.</li>
+          <li>
+            Selecciona el texto del correo, desde la primera línea hasta la firma. Así los enlaces
+            del propio buzón quedan fuera de la lista: carpetas, menús, botones.
+          </li>
+          <li>
+            Haz clic derecho sobre la selección y elige <b>Recopilar enlaces de la selección</b>. Si
+            esa opción no aparece en el menú, haz clic en el icono de Link Extractor en la barra de
+            herramientas de Chrome (Alt+Shift+L; en Mac, Control+Shift+L) y luego en
+            <b>Mostrar solo estos</b> encima de la lista.
+          </li>
+          <li>
+            El panel muestra <b>Enlaces de la selección</b>: los enlaces del correo en su orden,
+            cada uno una vez, con el texto del enlace o del botón. <b>Toda la página (N)</b> muestra
+            todos los enlaces de la pestaña.
+          </li>
+          <li>
+            Si lo necesitas, abre <b>Filtros y configuración</b>. Activa
+            <b>Quitar utm y otros parámetros de seguimiento</b>. Deja activada
+            <b>URL real en vez de redirección</b> (viene activada por defecto). En <b>Dominios</b>
+            ves a qué sitios lleva el correo. En <b>Tipo</b>, deja <b>Páginas</b> o elige
+            <b>Correo</b> para las direcciones <code>mailto:</code>.
+          </li>
+          <li>
+            Haz clic en <b>Copiar URL</b>. Para tener también el texto de los enlaces, abre el menú
+            junto al botón y elige <b>Texto — URL</b> o <b>Tabla para Excel</b>. Para un archivo,
+            haz clic en <b>Descargar CSV</b>.
+          </li>
+        </ol>
+        <p>
+          La extensión no inicia sesión en tu correo ni lee tu buzón. Lee la pestaña abierta, y solo
+          después de que hagas clic en su icono o en su opción del menú: así funciona el permiso
+          <code>activeTab</code> de Chrome. Al instalarla no pide acceso a ningún sitio, y los
+          enlaces nunca salen de tu navegador.
+        </p>
+        <p>
+          No se abre ningún enlace: la extensión solo lee las direcciones. Eso ayuda con un correo
+          sospechoso. Aun así, no es un antivirus: muestra adónde lleva un enlace, no si el sitio es
+          seguro.
+        </p>
+
+        <h2>Enlaces de seguimiento, redirecciones y Outlook Safe Links</h2>
+        <p>
+          <b>Los parámetros de seguimiento</b> se añaden a una dirección para contar clics:
+          <code>utm_source</code>, <code>mc_cid</code> y <code>mc_eid</code> (Mailchimp),
+          <code>_hsenc</code> y <code>_hsmi</code> (HubSpot), <code>mkt_tok</code> (Marketo).
+          <b>Quitar utm y otros parámetros de seguimiento</b> los elimina, y los enlaces que solo se
+          diferenciaban por ellos quedan en una sola fila.
+        </p>
+        <p>
+          <b>Los enlaces envueltos</b> llevan la dirección real dentro de otra. En el correo, el
+          caso habitual es Outlook Safe Links: las organizaciones con Microsoft Defender para Office
+          365 pueden hacer que los enlaces se reescriban en direcciones como
+          <code>https://nam01.safelinks.protection.outlook.com/?url=…</code>, y Outlook.com puede
+          hacer lo mismo para los suscriptores de Microsoft 365 Personal y Familia. Que tu correo
+          tenga estos enlaces depende de esa configuración. Una redirección de Google se ve así:
+          <code>google.com/url?q=…</code>. Con estos enlaces, la lista muestra la dirección de
+          destino y marca la fila con <b>de redirección</b>; pasa el ratón por la marca para ver la
+          dirección envuelta. En el CSV va a la columna <code>original_url</code>.
+        </p>
+        <p>
+          <b>Los enlaces de seguimiento de clics de los servicios de email marketing</b> son otra
+          cosa: <code>https://…list-manage.com/track/click?…</code> de Mailchimp y direcciones
+          parecidas de otros servicios. La dirección real no está en ellos. El servicio la guarda en
+          su servidor y te envía allí cuando haces clic. Link Extractor no abre nada ni hace
+          peticiones, así que estos enlaces se quedan como están, igual que los enlaces cortos de
+          bit.ly.
+        </p>
+        <p>
+          Un detalle importante: los enlaces de seguimiento y el de darse de baja suelen llevar un
+          identificador ligado a tu dirección. Quítalos antes de enviar la lista a tus compañeros o
+          publicarla. Y abrir uno puede contar como tu clic.
+        </p>
+
+        <h2>Qué puede fallar</h2>
+        <p>
+          <b>Un correo largo aparece recortado.</b> Si Gmail muestra el principio de un boletín con
+          un enlace para ver el mensaje completo, los enlaces de más abajo no están en la página y
+          no pueden aparecer en la lista. Abre el mensaje completo y recopila los enlaces allí.
+        </p>
+        <p>
+          <b>Citas contraídas en una conversación.</b> Los mensajes anteriores pueden quedar ocultos
+          tras un botón (tres puntos en Gmail). Despliégalos antes de seleccionar. Los enlaces de la
+          selección que están en un bloque oculto aparecen como <b>+N ocultos</b> encima de la
+          lista; haz clic para añadirlos.
+        </p>
+        <p>
+          <b>Botones de imagen.</b> Un enlace hecho con una imagen toma el texto alternativo de la
+          imagen, si el remitente lo escribió. Si no, la fila dice <b>(sin texto)</b>.
+        </p>
+        <p>
+          <b>Direcciones de correo como texto.</b> <code>name@example.com</code> sin enlace no se
+          encuentra: la extensión recopila enlaces, no texto.
+        </p>
+        <p>
+          <b>Programas de correo y móvil.</b> Outlook para escritorio, Apple Mail y las apps de
+          correo del móvil no son Chrome, así que la extensión no funciona ahí. Abre el mismo buzón
+          en Chrome en un ordenador o la versión web del boletín.
+        </p>
+
+        <h2>Preguntas</h2>
+        <h3>¿La extensión lee mi correo?</h3>
+        <p>
+          No. Solo la pestaña abierta, y solo después de un clic en su icono o en su opción del
+          menú. Los enlaces se quedan en tu navegador.
+        </p>
+
+        <h3>¿Puedo extraer los enlaces de todos mis correos a la vez?</h3>
+        <p>No. Solo del correo o la página que tengas abiertos.</p>
+
+        <h3>¿Cómo decodifico Outlook Safe Links?</h3>
+        <p>
+          Recopila los enlaces del correo: la lista muestra las direcciones reales y el CSV guarda
+          las envueltas en la columna <code>original_url</code>. Más en
+          <a href="../remove-tracking-and-redirects/">cómo quitar las etiquetas UTM y desenvolver
+          los enlaces de redirección</a>.
+        </p>
+
+        <h3>¿Cómo saco las direcciones de correo de un mensaje?</h3>
+        <p>
+          Abre <b>Filtros y configuración</b> y en <b>Tipo</b> elige <b>Correo</b>: la lista se
+          queda con los enlaces <code>mailto:</code>. Más en
+          <a href="../extract-email-phone-and-file-links/">cómo extraer los enlaces de correo,
+          teléfono y PDF de una página</a>.
+        </p>
+
+        <h2>En resumen</h2>
+        <p>
+          Un correo abierto en el navegador es una página web: selecciónalo, recopila los enlaces,
+          quita los parámetros y cópialos a una tabla. Los enlaces de seguimiento de los boletines
+          se quedan como están, y lo decimos en lugar de adivinar.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Añade
+          Link Extractor a Chrome</a>, es gratis.
+        </p>
+
+        <p class="more">
+          Relacionado: <a href="../copy-links-from-selection/">copiar los enlaces de una parte
+          seleccionada de la página</a> y <a href="../export-links-to-csv/">exportar todos los
+          enlaces de una página a un CSV para Excel</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Inicio</a> · <a href="../../../privacy/">Política de privacidad</a> ·
+        <a href="../../../feedback/">Contacto</a>
+      </p>
+      <p>Los enlaces nunca salen de tu navegador.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-from-email/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-from-email/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-from-email/" hreflang="fr" lang="fr">Français</a> · <span aria-current="page">Español</span> · <a href="../../../pt-br/guides/extract-links-from-email/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-from-email/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-from-email/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-from-email/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-from-email/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-from-email/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-from-email/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/extract-links-from-email/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-from-email/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

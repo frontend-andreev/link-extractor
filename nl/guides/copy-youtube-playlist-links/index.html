@@ -1,0 +1,317 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-youtube-playlist-links/nl.md:
+  edit that file and run `npm run site:guide -- copy-youtube-playlist-links`, not this page.
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alle links van een YouTube-afspeellijst kopiëren — Link Extractor</title>
+    <meta
+      name="description"
+      content="De URL van elke video in een YouTube-afspeellijst of -kanaal, in volgorde: scrollen, verzamelen, kopiëren of als CSV downloaden. Gratis voor Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/nl/guides/copy-youtube-playlist-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Alle links van een YouTube-afspeellijst kopiëren" />
+    <meta
+      property="og:description"
+      content="De URL van elke video in een YouTube-afspeellijst of -kanaal, in volgorde: tot onderaan scrollen, verzamelen, kopiëren."
+    />
+    <meta property="og:url" content="https://link-extractor.com/nl/guides/copy-youtube-playlist-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "De links van alle video's in een YouTube-afspeellijst kopiëren",
+            "description": "De URL van elke video in een YouTube-afspeellijst of -kanaal, in volgorde: scrollen, verzamelen, kopiëren of als CSV downloaden. Gratis voor Chrome.",
+            "inLanguage": "nl",
+            "url": "https://link-extractor.com/nl/guides/copy-youtube-playlist-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/nl/guides/copy-youtube-playlist-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/nl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "De links van alle video's in een YouTube-afspeellijst kopiëren",
+                "item": "https://link-extractor.com/nl/guides/copy-youtube-playlist-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
+      <h1>De links van alle video's in een YouTube-afspeellijst kopiëren</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Toevoegen aan Chrome — gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kort antwoord:</b> open de pagina van de afspeellijst (youtube.com/playlist?list=…) en
+          scrol naar beneden tot er geen nieuwe video's meer laden. Klik op het pictogram van Link
+          Extractor en typ <code>watch?v=</code> in het zoekveld: één rij per video, in de volgorde
+          van de afspeellijst. Klik op <b>Copy URLs</b> of <b>Download CSV</b>. Heb je gescrold
+          nadat het paneel openging, klik dan eerst op <b>Refresh</b> (↻). In versie 1.1.0 staat
+          naast elke video de duur, niet de titel.
+        </p>
+        <p>
+          YouTube heeft geen knop die de links van alle video's in een afspeellijst kopieert. Met
+          delen krijg je één link naar de hele afspeellijst, terwijl je een link per video nodig
+          hebt: voor een spreadsheet, een lijst voor studenten, een andere app.
+        </p>
+
+        <h2>Kan het zonder extensie?</h2>
+        <p>
+          Met de hand: klik met de rechtermuisknop op de titel van een video en kies "Linkadres
+          kopiëren". Prima voor vijf of tien video's.
+        </p>
+        <p>
+          Online converters voor afspeellijsten, waar je de link van een afspeellijst in plakt,
+          werken met openbare afspeellijsten. Een privé-afspeellijst, "Later bekijken" of je
+          gelikete video's kunnen ze niet openen: de site opent YouTube zonder jouw aanmelding.
+        </p>
+        <p>
+          Werk je met de opdrachtregel, dan toont
+          <code>yt-dlp --flat-playlist --print url &lt;link van de afspeellijst&gt;</code> de URL's
+          van de video's, één per regel, zonder de video's te downloaden en zonder te scrollen. Heb
+          je yt-dlp al, dan is dat sneller dan onze manier. Het installeren voor één lijst is meer
+          dan de meeste mensen nodig hebben.
+        </p>
+        <p>
+          Onze mening: voor een openbare afspeellijst af en toe is een converter genoeg. De extensie
+          is handiger voor privé-afspeellijsten en "Later bekijken", en als je je lijsten liever
+          niet naar een andere site stuurt.
+        </p>
+
+        <h2>Scrol eerst tot onderaan de afspeellijst</h2>
+        <p>
+          YouTube laadt een lange afspeellijst niet in één keer. Meestal toont de pagina eerst 100
+          video's van een afspeellijst, of 30 op het tabblad "Video's" van een kanaal, en laadt het
+          de volgende portie telkens als je onderaan komt. YouTube kan deze aantallen veranderen.
+          Wat niet geladen is, staat niet op de pagina, en Link Extractor scrolt niet voor je.
+        </p>
+        <p>
+          Snel naar beneden: klik op een lege plek op de pagina en druk een paar keer op End (op een
+          Mac Fn + pijl-rechts) tot er geen nieuwe video's meer verschijnen. In de kop van de
+          afspeellijst staat hoeveel video's erin zitten; vergelijk dat met het aantal in het
+          paneel.
+        </p>
+        <p>
+          Gescrold nadat je het paneel opende? Klik bovenaan het paneel op <b>Refresh</b> (↻): de
+          lijst werkt zichzelf niet bij terwijl je scrolt. Daarna bevat ze evenveel video's als de
+          pagina heeft geladen.
+        </p>
+
+        <h2>Alle links van een YouTube-afspeellijst kopiëren</h2>
+        <ol>
+          <li>
+            Installeer
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor uit de Chrome Web Store</a>. Het is gratis en je hebt geen account nodig.
+          </li>
+          <li>
+            Open de pagina van de afspeellijst zelf, youtube.com/playlist?list=…, niet een video die
+            vanuit de afspeellijst speelt: een videopagina heeft ook aanbevolen video's, en die
+            zouden in de lijst belanden. Voor een kanaal open je het tabblad "Video's":
+            youtube.com/@naam/videos.
+          </li>
+          <li>Scrol tot onderaan.</li>
+          <li>
+            Klik op het pictogram van Link Extractor in de werkbalk van Chrome, of druk op
+            Alt+Shift+L (op een Mac Control+Shift+L). Naast de pagina opent een paneel met al haar
+            links: video's, het menu van YouTube, knoppen.
+          </li>
+          <li>
+            Typ <code>watch?v=</code> in het veld <b>Search text or URL</b>. Alleen links naar
+            video's blijven over; de teller toont hoeveel er overeenkomen, bijvoorbeeld 302 of 308.
+          </li>
+          <li>
+            Klik op <b>Copy URLs</b> voor één URL per regel, of op <b>Download CSV</b> voor een
+            bestand. Allebei nemen ze wat nu in de lijst staat, met de zoekopdracht erbij.
+          </li>
+        </ol>
+        <p>
+          Eén video, één rij: de miniatuur en de titel leiden naar hetzelfde adres, dus het staat
+          één keer in de lijst, met ×2 ernaast. Meldingen boven de lijst over een verborgen link of
+          een overgeslagen ingesloten blok gaan niet over de video's.
+        </p>
+
+        <h3>Naast elke video: de duur, niet de titel</h3>
+        <p>
+          In versie 1.1.0 is de tekst van een videorij de duur van de video, bijvoorbeeld 1:49, niet
+          de titel. Hetzelfde geldt voor de tekstkolom van <b>Table for Excel</b> en van het
+          CSV-bestand. Op YouTube staat de miniatuur vóór de titel, de tekst ervan is het label met
+          de duur, en wij nemen de eerste tekst. Dat is onze bug. De URL's zijn juist en volledig:
+          voor het verzamelen van video-URL's doet de extensie haar werk, maar titels krijg je met
+          deze versie niet.
+        </p>
+
+        <h3>Extra rijen: alles afspelen en shuffle</h3>
+        <p>
+          Op de pagina van een afspeellijst laat de zoekopdracht <code>watch?v=</code> ook twee of
+          drie rijen staan van de YouTube-knoppen die de hele afspeellijst of in willekeurige
+          volgorde afspelen. Daardoor staan de eerste video, en de video die shuffle koos, er twee
+          keer in. In een afspeellijst hebben alleen de videolinks <code>&amp;index=</code>: zoek op
+          <code>index=</code> en alleen de video's blijven over. Het tabblad "Video's" van een
+          kanaal heeft zulke knoppen niet.
+        </p>
+
+        <h3>Waarom de links eindigen op &amp;list= en &amp;index=</h3>
+        <p>
+          Op de pagina van een afspeellijst zet YouTube
+          <code>&amp;list=…&amp;index=N&amp;pp=…</code> achter elke videolink, zodat de video binnen
+          de afspeellijst opent. Wij nemen het adres over zoals het op de pagina staat. Dit zijn
+          geen trackingparameters voor advertenties, dus de optie
+          <b>Remove utm and other tracking tags</b> laat ze staan. De link opent dezelfde video.
+        </p>
+        <p>
+          Voor de korte vorm youtube.com/watch?v=ID plak je de URL's in een spreadsheet en knip je
+          alles vanaf de eerste &amp; weg. In Excel: selecteer de kolom, open "Zoeken en vervangen",
+          zoek <code>&amp;*</code>, vervang door niets, alles vervangen. In Google Spreadsheets
+          hetzelfde met <code>&amp;.*</code> en de optie voor reguliere expressies aan.
+        </p>
+
+        <h2>Als er video's ontbreken of te veel zijn</h2>
+        <p>
+          <b>Minder video's dan in de kop van de afspeellijst staat.</b> Scrol verder en klik op
+          <b>Refresh</b>. YouTube verbergt ook niet-beschikbare video's, zoals verwijderde of
+          privévideo's: hun links staan helemaal niet op de pagina.
+        </p>
+        <p>
+          <b>Een andere afspeellijst in hetzelfde tabblad.</b> Scrol die tot onderaan en klik op
+          <b>Refresh</b>.
+        </p>
+        <p>
+          <b>Een kanaal met duizenden video's.</b> Het paneel kan lange lijsten aan; traag is alleen
+          het scrollen door YouTube zelf. Meer in <a href="../extract-links-from-large-pages/">alle
+          links van een heel grote pagina halen</a>.
+        </p>
+
+        <h2>Vragen</h2>
+        <h3>Hoe kopieer ik de links van alle video's van een YouTube-kanaal?</h3>
+        <p>
+          Open het tabblad "Video's" van het kanaal, scrol tot onderaan, klik op het pictogram, zoek
+          op <code>watch?v=</code> en klik op <b>Copy URLs</b>. Shorts hebben een eigen tabblad, en
+          hun adressen bevatten /shorts/ in plaats van watch?v=.
+        </p>
+
+        <h3>Kan ik een YouTube-afspeellijst naar Excel of CSV exporteren?</h3>
+        <p>
+          De URL's wel: <b>Download CSV</b>, of <b>Table for Excel</b> in het menu naast
+          <b>Copy URLs</b>. De titels niet in versie 1.1.0: in de tekstkolom staat de duur van de
+          video. Meer in <a href="../export-links-to-csv/">links exporteren naar een CSV die goed
+          opent in Excel</a>.
+        </p>
+
+        <h3>Werkt het met een privé-afspeellijst, "Later bekijken" of gelikete video's?</h3>
+        <p>
+          Ja, als je de afspeellijst in je browser kunt openen, aangemeld: de extensie leest de
+          pagina zoals jij die ziet. De links verlaten je browser niet.
+        </p>
+
+        <h2>Kort samengevat</h2>
+        <p>
+          Pagina van de afspeellijst, tot onderaan scrollen, het pictogram, <code>watch?v=</code>,
+          <b>Copy URLs</b>: de URL van elke geladen video, in de volgorde van de afspeellijst, in
+          deze versie zonder titels.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Voeg
+          Link Extractor toe aan Chrome</a>; het is gratis.
+        </p>
+
+        <p class="more">
+          Zie ook:
+          <a href="../copy-all-links-from-a-web-page/">alle links van een webpagina kopiëren</a> en
+          <a href="../extract-links-from-large-pages/">alle links van een heel grote pagina
+          halen</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Privacybeleid</a> ·
+        <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Links verlaten je browser nooit.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-youtube-playlist-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-youtube-playlist-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-youtube-playlist-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-youtube-playlist-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-youtube-playlist-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-youtube-playlist-links/" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">Nederlands</span> · <a href="../../../pl/guides/copy-youtube-playlist-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-youtube-playlist-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-youtube-playlist-links/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-youtube-playlist-links/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-youtube-playlist-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-youtube-playlist-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

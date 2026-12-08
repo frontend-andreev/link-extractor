@@ -1,0 +1,242 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-youtube-playlist-links/zh-cn.md:
+  edit that file and run `npm run site:guide -- copy-youtube-playlist-links`, not this page.
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>如何复制 YouTube 播放列表中的所有链接 — Link Extractor</title>
+    <meta
+      name="description"
+      content="按顺序获取 YouTube 播放列表或频道中每个视频的网址：滚动到底，获取链接，复制或下载 CSV。免费的 Chrome 扩展，无需账号。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="如何复制 YouTube 播放列表中的所有链接" />
+    <meta property="og:description" content="按顺序获取 YouTube 播放列表或频道中每个视频的网址：滚动到底，获取，复制。" />
+    <meta property="og:url" content="https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "如何复制 YouTube 播放列表中所有视频的链接",
+            "description": "按顺序获取 YouTube 播放列表或频道中每个视频的网址：滚动到底，获取链接，复制或下载 CSV。免费的 Chrome 扩展，无需账号。",
+            "inLanguage": "zh-CN",
+            "url": "https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/zh-cn/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "如何复制 YouTube 播放列表中所有视频的链接",
+                "item": "https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · 使用指南</p>
+      <h1>如何复制 YouTube 播放列表中所有视频的链接</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >添加到 Chrome——免费</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>简短回答：</b>打开播放列表本身的页面（youtube.com/playlist?list=…），向下滚动，直到不再加载新视频。点击 Link Extractor
+          图标，在搜索框中输入 <code>watch?v=</code>：每个视频一行，按播放列表的顺序排列。点击 <b>复制网址</b> 或
+          <b>下载 CSV</b>。如果打开面板后又滚动过页面，请先点击 <b>刷新</b>（↻）。在 1.1.0 版中，每个视频旁边显示的是时长，而不是标题。
+        </p>
+        <p>YouTube 没有一键复制播放列表中所有视频链接的按钮。分享只能得到整个播放列表的一个链接，而你需要的是每个视频各自的链接：用于表格、发给学生的清单，或导入别的应用。</p>
+
+        <h2>不用扩展程序能做到吗？</h2>
+        <p>手动的话：在视频标题上点击右键，选择“复制链接地址”。五到十个视频还行。</p>
+        <p>粘贴播放列表链接的在线转换工具，适用于公开的播放列表。私享播放列表、“稍后观看”或你点过赞的视频，它们都拿不到：网站打开 YouTube 时没有你的登录状态。</p>
+        <p>
+          如果你会用命令行，<code>yt-dlp --flat-playlist --print url &lt;播放列表链接&gt;</code>
+          会逐行输出视频网址，不下载视频，也不用滚动页面。如果你已经装了 yt-dlp，这比我们的方法更快。只为一个列表去安装它，对大多数人来说没有必要。
+        </p>
+        <p>我们的看法：偶尔需要一个公开播放列表的链接，用在线转换工具就够了。私享播放列表、“稍后观看”，或者你不想把自己的列表交给别的网站时，扩展更方便。</p>
+
+        <h2>先把播放列表滚动到底</h2>
+        <p>
+          YouTube 不会一次加载完一个长播放列表。通常页面先显示播放列表的 100 个视频，频道的“视频”标签页则先显示 30 个，每次滚到底部时再加载下一批。这些数字 YouTube
+          可能会改。没加载出来的视频不在页面上，Link Extractor 也不会替你滚动页面。
+        </p>
+        <p>快速滚到底：点击页面上的空白处，反复按 End 键（Mac 上按 Fn + 右方向键），直到不再出现新视频。播放列表的标题区域会显示视频总数，可以和面板中的数量对比。</p>
+        <p>打开面板后又滚动了页面？点击面板顶部的 <b>刷新</b>（↻）：滚动时列表不会自动更新。刷新后，列表中的视频数与页面已加载的数量一致。</p>
+
+        <h2>如何复制 YouTube 播放列表中的所有链接</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">从
+            Chrome 应用商店安装 Link Extractor</a>。免费，无需账号。
+          </li>
+          <li>
+            打开播放列表本身的页面
+            youtube.com/playlist?list=…，而不是从播放列表中播放的某个视频：视频页面上还有推荐视频，它们会混进列表。如果是频道，打开它的“视频”标签页：youtube.com/@频道名/videos。
+          </li>
+          <li>滚动到底。</li>
+          <li>
+            点击 Chrome 工具栏中的 Link Extractor 图标，或按 Alt+Shift+L（Mac 上按
+            Control+Shift+L）。页面旁边会打开一个面板，列出页面上的所有链接：视频、YouTube 菜单、按钮。
+          </li>
+          <li>在 <b>搜索文本或网址</b> 框中输入 <code>watch?v=</code>。只剩下指向视频的链接；计数会显示匹配的数量，例如 302 / 308。</li>
+          <li>点击 <b>复制网址</b>，得到每行一个网址；需要文件就点击 <b>下载 CSV</b>。两者都按列表当前的内容来，已应用搜索条件。</li>
+        </ol>
+        <p>一个视频一行：缩略图和标题指向同一个地址，所以它在列表中只出现一次，旁边标着 ×2。列表上方关于隐藏链接或跳过的嵌入内容的提示，与视频无关。</p>
+
+        <h3>视频旁边是时长，不是标题</h3>
+        <p>
+          在 1.1.0 版中，视频那一行的文字是视频时长，例如 1:49，而不是标题。<b>Excel 表格</b> 和 CSV 文件中的文本列也是这样。在 YouTube
+          上，缩略图排在标题前面，缩略图上的文字是时长标签，而我们取的是第一个文字。这是我们的 bug。网址是正确、完整的：用来收集视频网址没问题，但这个版本拿不到标题。
+        </p>
+
+        <h3>多出来的行：全部播放和随机播放</h3>
+        <p>
+          在播放列表页面，搜索 <code>watch?v=</code> 后还会留下两三行，来自 YouTube
+          播放整个列表和随机播放的按钮。因此第一个视频和随机播放选中的那个视频会出现两次。在播放列表中，只有视频链接带有 <code>&amp;index=</code>：搜索
+          <code>index=</code>，就只剩下视频。频道的“视频”标签页没有这类按钮。
+        </p>
+
+        <h3>为什么链接末尾有 &amp;list= 和 &amp;index=</h3>
+        <p>
+          在播放列表页面，YouTube 会给每个视频链接加上
+          <code>&amp;list=…&amp;index=N&amp;pp=…</code>，让视频在播放列表中打开。我们按页面上的原样获取地址。这些不是广告跟踪参数，所以
+          <b>移除 utm 等跟踪参数</b> 选项不会去掉它们。用这样的链接打开的还是同一个视频。
+        </p>
+        <p>
+          如果需要 youtube.com/watch?v=ID 这样的短链接，把网址粘贴到表格里，删掉第一个 &amp; 及其后面的所有内容。在 Excel
+          中：选中这一列，打开“查找和替换”，查找 <code>&amp;*</code>，替换为空，全部替换。在 Google 表格中做法相同，查找
+          <code>&amp;.*</code>，并打开正则表达式选项。
+        </p>
+
+        <h2>视频缺少或多出来时</h2>
+        <p>
+          <b>视频比播放列表标题区域显示的少。</b> 继续滚动，然后点击 <b>刷新</b>。另外，YouTube
+          会隐藏无法观看的视频，例如已删除或私享的视频：它们的链接根本不在页面上。
+        </p>
+        <p><b>在同一个标签页中打开了另一个播放列表。</b> 把它也滚动到底，然后点击 <b>刷新</b>。</p>
+        <p>
+          <b>有几千个视频的频道。</b> 面板能轻松处理很长的列表，慢的是 YouTube
+          本身的滚动。详见<a href="../extract-links-from-large-pages/">如何获取超大网页上的所有链接</a>。
+        </p>
+
+        <h2>常见问题</h2>
+        <h3>如何复制 YouTube 频道中所有视频的链接？</h3>
+        <p>
+          打开频道的“视频”标签页，滚动到底，点击图标，搜索 <code>watch?v=</code>，然后点击 <b>复制网址</b>。Shorts 短视频有自己的标签页，它们的地址中是
+          /shorts/ 而不是 watch?v=。
+        </p>
+
+        <h3>能把 YouTube 播放列表导出到 Excel 或 CSV 吗？</h3>
+        <p>
+          网址可以：用 <b>下载 CSV</b>，或 <b>复制网址</b> 旁边菜单中的 <b>Excel 表格</b>。标题在 1.1.0
+          版中不行：文本列里是视频时长。详见<a href="../export-links-to-csv/">如何把链接导出为能在 Excel 中正常打开的 CSV</a>。
+        </p>
+
+        <h3>私享播放列表、“稍后观看”或点过赞的视频也能用吗？</h3>
+        <p>能，只要你登录后能在浏览器中打开这个播放列表：扩展按你看到的样子读取页面。链接不会离开你的浏览器。</p>
+
+        <h2>总结</h2>
+        <p>
+          打开播放列表页面，滚动到底，点击图标，搜索 <code>watch?v=</code>，点击
+          <b>复制网址</b>：按播放列表顺序得到所有已加载视频的网址，这个版本不含标题。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">把
+          Link Extractor 添加到 Chrome</a>，免费。
+        </p>
+
+        <p class="more">
+          相关阅读：<a href="../copy-all-links-from-a-web-page/">如何复制网页上的所有链接</a>，以及<a href="../extract-links-from-large-pages/">如何获取超大网页上的所有链接</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">首页</a> · <a href="../../../privacy/">隐私政策</a> ·
+        <a href="../../../feedback/">联系我们</a>
+      </p>
+      <p>链接不会离开你的浏览器。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-youtube-playlist-links/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-youtube-playlist-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-youtube-playlist-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-youtube-playlist-links/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-youtube-playlist-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-youtube-playlist-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-youtube-playlist-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-youtube-playlist-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-youtube-playlist-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-youtube-playlist-links/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-youtube-playlist-links/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-youtube-playlist-links/" hreflang="ja" lang="ja">日本語</a> · <span aria-current="page">简体中文</span></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

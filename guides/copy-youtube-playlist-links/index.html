@@ -1,0 +1,309 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-youtube-playlist-links/en.md:
+  edit that file and run `npm run site:guide -- copy-youtube-playlist-links`, not this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to copy all links from a YouTube playlist or channel — Link Extractor</title>
+    <meta
+      name="description"
+      content="Get the URL of every video in a YouTube playlist or channel, in playlist order: scroll, collect, copy or download a CSV. Free for Chrome, no account."
+    />
+    <link rel="canonical" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../home.css" />
+    <link rel="stylesheet" href="../guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="How to copy all links from a YouTube playlist or channel" />
+    <meta
+      property="og:description"
+      content="The URL of every video in a YouTube playlist or channel, in order: scroll to the end, collect, copy."
+    />
+    <meta property="og:url" content="https://link-extractor.com/guides/copy-youtube-playlist-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to copy the links of all videos in a YouTube playlist",
+            "description": "Get the URL of every video in a YouTube playlist or channel, in playlist order: scroll, collect, copy or download a CSV. Free for Chrome, no account.",
+            "inLanguage": "en",
+            "url": "https://link-extractor.com/guides/copy-youtube-playlist-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/guides/copy-youtube-playlist-links/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "How to copy the links of all videos in a YouTube playlist",
+                "item": "https://link-extractor.com/guides/copy-youtube-playlist-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guides</p>
+      <h1>How to copy the links of all videos in a YouTube playlist</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Add to Chrome — it's free</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Short answer:</b> open the playlist page (youtube.com/playlist?list=…) and scroll down
+          until no more videos load. Click the Link Extractor icon and type <code>watch?v=</code> in
+          the search box: one row per video, in playlist order. Click <b>Copy URLs</b> or
+          <b>Download CSV</b>. If you scrolled after opening the panel, press <b>Refresh</b> (↻)
+          first. In version 1.1.0 the text next to each video is its length, not its title.
+        </p>
+        <p>
+          YouTube has no button that copies the links of all videos in a playlist. Sharing gives you
+          one link to the whole playlist, and you need a link to each video: for a spreadsheet, a
+          list for students, another app.
+        </p>
+
+        <h2>Can you do it without an extension?</h2>
+        <p>
+          By hand: right-click a video title and choose "Copy link address". Fine for five or ten
+          videos.
+        </p>
+        <p>
+          Online playlist converters, where you paste a playlist link, work for public playlists. A
+          private playlist, Watch later or Liked videos is out of their reach: the site opens
+          YouTube without your sign-in.
+        </p>
+        <p>
+          If you use the command line,
+          <code>yt-dlp --flat-playlist --print url &lt;playlist link&gt;</code> prints the video
+          URLs one per line, without downloading the videos and without scrolling. If you already
+          have yt-dlp, that's faster than our way. Installing it for one list is more than most
+          people need.
+        </p>
+        <p>
+          Our take: for a public playlist once in a while, a converter will do. The extension is
+          handier for private playlists and Watch later, and when you'd rather not send your lists
+          to another site.
+        </p>
+
+        <h2>First, scroll the playlist to the end</h2>
+        <p>
+          YouTube doesn't load a long playlist at once. Usually the page starts with 100 videos of a
+          playlist, or 30 on a channel's Videos tab, and adds the next batch each time you reach the
+          bottom. YouTube can change these numbers. What hasn't loaded isn't on the page, and Link
+          Extractor doesn't scroll for you.
+        </p>
+        <p>
+          The quick way down: click an empty spot on the page and press End (on a Mac, Fn + Right
+          Arrow) again and again until new videos stop appearing. The playlist header shows how many
+          videos it has; compare that with the count in the panel.
+        </p>
+        <p>
+          Scrolled after opening the panel? Press <b>Refresh</b> (↻) at the top of the panel: the
+          list doesn't update by itself while you scroll. After Refresh it has as many videos as the
+          page has loaded.
+        </p>
+
+        <h2>How to copy all links from a YouTube playlist</h2>
+        <ol>
+          <li>
+            Install
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor from the Chrome Web Store</a>. It's free, no account needed.
+          </li>
+          <li>
+            Open the playlist page itself, youtube.com/playlist?list=…, not a video playing from it:
+            a video page also has recommendations, and they would end up in the list. For a channel,
+            open its Videos tab: youtube.com/@name/videos.
+          </li>
+          <li>Scroll to the end.</li>
+          <li>
+            Click the Link Extractor icon in the Chrome toolbar, or press Alt+Shift+L (on a Mac,
+            Control+Shift+L). A panel opens next to the page with all its links: videos, the YouTube
+            menu, buttons.
+          </li>
+          <li>
+            Type <code>watch?v=</code> in the <b>Search text or URL</b> box. Only links to videos
+            stay; the counter shows how many matched, for example 302 of 308.
+          </li>
+          <li>
+            Click <b>Copy URLs</b> for one URL per line, or <b>Download CSV</b> for a file. Both
+            take what is in the list now, with the search applied.
+          </li>
+        </ol>
+        <p>
+          Each video is one row: the thumbnail and the title lead to the same address, so it is
+          listed once, with ×2 next to it. Notes above the list about a hidden link or a skipped
+          embedded block don't concern the videos.
+        </p>
+
+        <h3>Next to each video: its length, not its title</h3>
+        <p>
+          In version 1.1.0 the text of a video row is its length, such as 1:49, not its title, and
+          so is the text column of <b>Table for Excel</b> and the CSV file. The thumbnail comes
+          before the title on YouTube, its text is the length badge, and we take the first text.
+          This is our bug. The URLs are correct and complete: the extension does the job of
+          collecting video URLs, but this version won't give you titles.
+        </p>
+
+        <h3>Extra rows: Play all and Shuffle</h3>
+        <p>
+          On a playlist page the <code>watch?v=</code> search also keeps two or three rows from
+          YouTube's Play all and Shuffle buttons, so the first video, and the one Shuffle picked,
+          appear twice. In a playlist only the video links have <code>&amp;index=</code>: search
+          <code>index=</code> instead to keep just the videos. A channel's Videos tab has no such
+          buttons.
+        </p>
+
+        <h3>Why the links end in &amp;list= and &amp;index=</h3>
+        <p>
+          On a playlist page YouTube adds <code>&amp;list=…&amp;index=N&amp;pp=…</code> to each
+          video link, so the video opens inside the playlist. We keep the address as it is on the
+          page. These are not ad tracking tags, so <b>Remove utm and other tracking tags</b> leaves
+          them in place. The link opens the same video.
+        </p>
+        <p>
+          For the short form, youtube.com/watch?v=ID, paste the URLs into a spreadsheet and cut
+          everything from the first &amp;. In Excel, select the column, open Find and Replace, find
+          <code>&amp;*</code>, replace with nothing, replace all. In Google Sheets, the same with
+          <code>&amp;.*</code> and the regular expressions option turned on.
+        </p>
+
+        <h2>If videos are missing or extra</h2>
+        <p>
+          <b>Fewer videos than the header says.</b> Scroll further and press <b>Refresh</b>. YouTube
+          also hides unavailable videos, such as deleted or private ones: their links aren't on the
+          page at all.
+        </p>
+        <p>
+          <b>Another playlist in the same tab.</b> Scroll it to the end and press <b>Refresh</b>.
+        </p>
+        <p>
+          <b>A channel with thousands of videos.</b> The panel handles long lists; the slow part is
+          scrolling YouTube. More in <a href="../extract-links-from-large-pages/">how to extract all
+          links from a large page</a>.
+        </p>
+
+        <h2>Questions</h2>
+        <h3>How do I copy the links of all videos on a YouTube channel?</h3>
+        <p>
+          Open the channel's Videos tab, scroll to the end, click the icon, search
+          <code>watch?v=</code> and click <b>Copy URLs</b>. Shorts have their own tab, and their
+          addresses contain /shorts/, not watch?v=.
+        </p>
+
+        <h3>Can I export a YouTube playlist to Excel or CSV?</h3>
+        <p>
+          The URLs, yes: <b>Download CSV</b>, or <b>Table for Excel</b> in the menu next to
+          <b>Copy URLs</b>. Titles, not in version 1.1.0: the text column holds the video length.
+          More in
+          <a href="../export-links-to-csv/">how to export links to a CSV that opens in Excel</a>.
+        </p>
+
+        <h3>Does it work with a private playlist, Watch later or Liked videos?</h3>
+        <p>
+          Yes, if you can open it in your browser, signed in: the extension reads the page as you
+          see it. The links don't leave your browser.
+        </p>
+
+        <h2>In short</h2>
+        <p>
+          Playlist page, scroll to the end, the icon, <code>watch?v=</code>, <b>Copy URLs</b>: the
+          URL of every loaded video in playlist order, without titles in this version.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Add
+          Link Extractor to Chrome</a>; it's free.
+        </p>
+
+        <p class="more">
+          Related:
+          <a href="../copy-all-links-from-a-web-page/">how to copy all links from a web page</a> and
+          <a href="../extract-links-from-large-pages/">how to extract all links from a large
+          page</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../privacy/">Privacy policy</a> ·
+        <a href="../../feedback/">Contact</a>
+      </p>
+      <p>Links never leave your browser.</p>
+      <!-- languages -->
+      <p class="langs"><span aria-current="page">English</span> · <a href="../../de/guides/copy-youtube-playlist-links/" hreflang="de" lang="de">Deutsch</a> · <a href="../../fr/guides/copy-youtube-playlist-links/" hreflang="fr" lang="fr">Français</a> · <a href="../../es/guides/copy-youtube-playlist-links/" hreflang="es" lang="es">Español</a> · <a href="../../pt-br/guides/copy-youtube-playlist-links/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../it/guides/copy-youtube-playlist-links/" hreflang="it" lang="it">Italiano</a> · <a href="../../nl/guides/copy-youtube-playlist-links/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../pl/guides/copy-youtube-playlist-links/" hreflang="pl" lang="pl">Polski</a> · <a href="../../ru/guides/copy-youtube-playlist-links/" hreflang="ru" lang="ru">Русский</a> · <a href="../../uk/guides/copy-youtube-playlist-links/" hreflang="uk" lang="uk">Українська</a> · <a href="../../tr/guides/copy-youtube-playlist-links/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../ja/guides/copy-youtube-playlist-links/" hreflang="ja" lang="ja">日本語</a> · <a href="../../zh-cn/guides/copy-youtube-playlist-links/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

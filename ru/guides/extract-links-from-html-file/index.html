@@ -1,0 +1,334 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-html-file/ru.md:
+  edit that file and run `npm run site:guide -- extract-links-from-html-file`, not this page.
+-->
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Как извлечь все ссылки из HTML-файла без кода — Link Extractor</title>
+    <meta
+      name="description"
+      content="Откройте HTML-файл в Chrome, один раз включите доступ к файлам — и получите все ссылки с текстом: списком, таблицей или CSV. Файл никуда не уходит."
+    />
+    <link rel="canonical" href="https://link-extractor.com/ru/guides/extract-links-from-html-file/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-from-html-file/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-from-html-file/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Как извлечь все ссылки из HTML-файла без кода" />
+    <meta
+      property="og:description"
+      content="Откройте файл в Chrome, один раз включите доступ к файлам и получите все ссылки с текстом. Файл остаётся на компьютере."
+    />
+    <meta property="og:url" content="https://link-extractor.com/ru/guides/extract-links-from-html-file/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Как извлечь все ссылки из HTML-файла без кода",
+            "description": "Откройте HTML-файл в Chrome, один раз включите доступ к файлам — и получите все ссылки с текстом: списком, таблицей или CSV. Файл никуда не уходит.",
+            "inLanguage": "ru",
+            "url": "https://link-extractor.com/ru/guides/extract-links-from-html-file/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ru/guides/extract-links-from-html-file/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ru/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Как извлечь все ссылки из HTML-файла без кода",
+                "item": "https://link-extractor.com/ru/guides/extract-links-from-html-file/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Инструкции</p>
+      <h1>Как извлечь все ссылки из HTML-файла без кода</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Добавить в Chrome — это бесплатно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> откройте файл в Chrome (перетащите его в окно или нажмите Ctrl+O, на Mac —
+          Cmd+O). Один раз включите для Link Extractor доступ к файлам в настройках расширений
+          Chrome. Нажмите значок расширения: в панели будут все ссылки файла в порядке документа, с
+          текстом, без дублей. Дальше — <b>Копировать адреса</b> или <b>Скачать CSV</b>. Файл
+          остаётся на компьютере.
+        </p>
+        <p>
+          Ссылки лежат в файле, а не на сайте: экспорт закладок Chrome
+          (<code>bookmarks.html</code>), выгрузка чата из Telegram Desktop
+          (<code>messages.html</code>), сохранённая страница, HTML-письмо или шаблон рассылки, отчёт
+          какой-нибудь программы. На запрос «извлечь ссылки из html файла» поиск выдаёт модули Perl
+          и пакеты npm — это для тех, кто пишет код. Путь короче: Chrome открывает HTML-файл как
+          страницу, а дальше задача та же, что и с сайтом.
+        </p>
+
+        <h2>Три способа извлечь ссылки из HTML-файла</h2>
+        <p>
+          <b>Код.</b> Python с BeautifulSoup, модуль Perl HTML::LinkExtor, <code>grep</code>.
+          Надёжно, если вы программист. Частый совет <code>grep -o 'href="[^"]*"'</code> пропускает
+          <code>href</code> в одинарных кавычках и без кавычек и оставляет относительные адреса как
+          есть. Если хотите кодом, но не выходя из браузера, — вот
+          <a href="../get-all-links-javascript-console/">как получить все ссылки скриптом в консоли
+          JavaScript</a>.
+        </p>
+        <p>
+          <b>Онлайн-сервисы «вставьте HTML».</b> Работают, но файл уходит на чужой сервер. Выгрузка
+          чата — это ваша переписка: отдавать её чужому сервису ради списка ссылок — так себе идея.
+        </p>
+        <p>
+          <b>Chrome и расширение.</b> Файл остаётся на компьютере. Chrome разбирает HTML так же, как
+          любой сайт, — с кавычками, относительными адресами и <code>&lt;base&gt;</code>, а
+          расширение берёт ссылки из готовой страницы. Лишний шаг один: один раз разрешить доступ к
+          локальным файлам. Если вы не пишете код, советуем этот путь.
+        </p>
+
+        <h2>Шаг 1: разрешите расширению читать файлы с компьютера</h2>
+        <p>
+          По умолчанию Chrome не даёт расширениям видеть файлы с компьютера — адреса, которые
+          начинаются с <code>file://</code>. Разрешение даётся каждому расширению отдельно,
+          выключить его можно в любой момент.
+        </p>
+        <ol>
+          <li>
+            Установите
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor из Chrome Web Store</a>, если ещё не установили. Это бесплатно и без аккаунта.
+          </li>
+          <li>
+            Откройте <code>chrome://extensions</code> (или значок с тремя точками →
+            <b>Расширения</b> → <b>Управление расширениями</b>) и у Link Extractor нажмите
+            <b>Сведения</b>.
+          </li>
+          <li>
+            Включите переключатель доступа к файлам (в английском Chrome он называется Allow access
+            to file URLs).
+          </li>
+        </ol>
+        <p>
+          Если забудете, панель подскажет сама: на открытом файле она покажет
+          <b>Включите доступ к файлам</b> или <b>Chrome не даёт расширениям читать эту страницу</b>
+          с подсказкой «Это файл с компьютера (file://)?». В обоих случаях есть кнопка
+          <b>Открыть настройки расширения</b> — она открывает нужную страницу. Включив
+          переключатель, обновите вкладку с файлом и снова нажмите значок расширения.
+        </p>
+
+        <h2>Шаг 2: откройте файл и соберите ссылки</h2>
+        <ol>
+          <li>
+            Откройте файл в Chrome: перетащите его в окно или нажмите Ctrl+O (на Mac — Cmd+O). Адрес
+            теперь начинается с <code>file:///</code>.
+          </li>
+          <li>
+            Нажмите значок Link Extractor на панели Chrome (или Alt+Shift+L, на Mac —
+            Control+Shift+L). Рядом со страницей откроется панель со всеми ссылками файла: в порядке
+            документа, с текстом. Повторы показаны один раз, со счётчиком вроде ×3.
+          </li>
+          <li>
+            Чтобы сузить список, введите запрос в поле <b>Поиск по тексту и адресу</b> или откройте
+            <b>Фильтры и настройки</b>. В блоке <b>Домены</b> можно оставить, например, только
+            ссылки на <code>youtube.com</code> из закладок, в блоке <b>Тип</b> — только
+            <b>Страницы</b>, <b>Файлы</b>, <b>Почта</b>, <b>Телефоны</b> или <b>Другие</b>.
+          </li>
+          <li>
+            <b>Копировать адреса</b> — адреса по одному в строке. В меню рядом с кнопкой —
+            <b>Текст — адрес</b> и <b>Таблица для Excel</b>, для Excel и Google Таблиц.
+            <b>Скачать CSV</b> сохранит файл с именем вида <code>links-2026-12-08.csv</code>.
+          </li>
+        </ol>
+        <p>
+          Подробнее — <a href="../export-links-to-csv/">как выгрузить ссылки в CSV</a> и
+          <a href="../copy-link-text-and-url/">как скопировать пары «текст ссылки — адрес» в
+          Excel</a>.
+        </p>
+
+        <h3>Пример: закладки Chrome и чаты Telegram</h3>
+        <p>
+          Закладки: в Chrome нажмите значок с тремя точками → <b>Закладки и списки</b> →
+          <b>Диспетчер закладок</b>, затем значок с тремя точками вверху диспетчера →
+          <b>Экспортировать закладки</b>. Chrome сохранит HTML-файл. Откройте его, нажмите значок
+          расширения, затем <b>Скачать CSV</b>: каждая закладка станет строкой с названием и
+          адресом.
+        </p>
+        <p>
+          Telegram Desktop: в чате откройте меню (…), выберите экспорт истории чата и оставьте
+          формат HTML. Потом откройте <code>messages.html</code> из папки выгрузки.
+        </p>
+
+        <h3>Есть только HTML-код, а не файл? Сохраните его как .html</h3>
+        <p>
+          Скопировали HTML из исходного кода письма, из CMS или из ответа API? Сохраните его в файл
+          и откройте в Chrome.
+        </p>
+        <ul>
+          <li>
+            Windows, Блокнот: вставьте код и сохраните через меню «Файл» под именем
+            <code>links.html</code>, тип файла — все файлы, кодировка — UTF-8.
+          </li>
+          <li>
+            Mac, TextEdit: в новом документе сначала переведите текст в простой (меню «Формат»),
+            иначе TextEdit сохранит форматированный текст. Вставьте код, сохраните с именем на
+            <code>.html</code> и, если TextEdit спросит, выберите вариант с <code>.html</code>.
+          </li>
+        </ul>
+        <p>
+          Если в коде относительные ссылки вроде <code>/about</code>, добавьте в самое начало строку
+          с адресом сайта: <code>&lt;base href="https://example.com/"&gt;</code>. Тогда адреса
+          получатся полными.
+        </p>
+
+        <h2>Что может пойти не так</h2>
+        <p>
+          <b>Ссылки начинаются с <code>file:///</code>.</b> В файле относительные адреса
+          (<code>/about</code>, <code>page2.html</code>). На сайте браузер дописал бы к ним домен, а
+          у файла «сайт» — папка на диске, поэтому <code>page2.html</code> превращается в
+          <code>file:///…/page2.html</code>. По клику Chrome открыл бы тот же адрес, так что это не
+          ошибка расширения. Добавьте <code>&lt;base href="https://адрес-сайта/"&gt;</code> в начало
+          файла и соберите ссылки заново или замените начало адресов в таблице. В фильтре <b>Тип</b>
+          такие ссылки попадают в <b>Другие</b>: выберите <b>Страницы</b>, чтобы их убрать.
+        </p>
+        <p>
+          <b>Ссылки, которые должен нарисовать скрипт.</b> Если страница строит ссылки
+          JavaScript-ом, с диска скрипт может не сработать: нет сервера, данных, иногда интернета.
+          Расширение видит то, что показал Chrome, поэтому проверьте, что нужные ссылки видны в
+          открытом файле.
+        </p>
+        <p>
+          <b>Чат в нескольких файлах.</b> Telegram Desktop может разбить длинный чат на
+          <code>messages.html</code>, <code>messages2.html</code> и так далее. Соберите ссылки из
+          каждого файла, а потом склейте CSV в таблице.
+        </p>
+        <p>
+          <b>Не HTML.</b> PDF, документы Word, таблицы и письма <code>.eml</code> так не прочитать.
+          PDF Chrome показывает в своём просмотрщике, расширения внутрь не видят, и панель так и
+          скажет: <b>Ссылки внутри PDF прочитать нельзя</b>.
+        </p>
+        <p><b>Большой файл.</b> Список не зависает и на 10 тысячах ссылок и больше.</p>
+
+        <h2>Вопросы</h2>
+        <h3>Файл куда-нибудь загружается?</h3>
+        <p>
+          Нет. Файл открывает ваш Chrome, расширение читает его на месте, ссылки остаются в
+          браузере.
+        </p>
+
+        <h3>Нужно ли держать доступ к файлам включённым?</h3>
+        <p>
+          Нет. Включили, собрали ссылки, можно выключить. В следующий раз панель снова подскажет,
+          как его включить.
+        </p>
+
+        <h3>Можно ли извлечь ссылки из многих HTML-файлов сразу?</h3>
+        <p>Сейчас нет: по одному файлу. Для сотен файлов честнее написать скрипт.</p>
+
+        <h3>Почему каких-то ссылок нет в списке?</h3>
+        <p>
+          Ссылки в свёрнутых блоках и закрытых меню — за кнопкой <b>+N скрытых</b> над списком,
+          ссылки на место в этом же файле (#…) и ссылки <code>javascript:</code> — за
+          <b>+N #якоря</b>. Про ссылки, которые должен был нарисовать скрипт, — выше.
+        </p>
+
+        <h2>Итог</h2>
+        <p>
+          HTML-файл — это страница: откройте его в Chrome, один раз включите доступ к файлам и
+          собирайте ссылки как с любого сайта. Без кода и без загрузки файла в интернет.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Установите
+          Link Extractor в Chrome</a> — это бесплатно.
+        </p>
+
+        <p class="more">
+          Смотрите также: <a href="../copy-all-links-from-a-web-page/">три способа скопировать все
+          ссылки со страницы</a> и <a href="../extract-email-phone-and-file-links/">как собрать со
+          страницы почту, телефоны и ссылки на файлы</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">На главную</a> ·
+        <a href="../../../privacy/">Политика конфиденциальности</a> ·
+        <a href="../../../feedback/">Связаться с нами</a>
+      </p>
+      <p>Ссылки не покидают ваш браузер.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-from-html-file/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-from-html-file/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-from-html-file/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-from-html-file/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-from-html-file/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-from-html-file/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-from-html-file/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-from-html-file/" hreflang="pl" lang="pl">Polski</a> · <span aria-current="page">Русский</span> · <a href="../../../uk/guides/extract-links-from-html-file/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-from-html-file/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/extract-links-from-html-file/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-from-html-file/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

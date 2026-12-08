@@ -1,0 +1,327 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-email/tr.md:
+  edit that file and run `npm run site:guide -- extract-links-from-email`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bir e-postadaki tüm linkler nasıl çıkarılır: Gmail, Outlook — Link Extractor</title>
+    <meta
+      name="description"
+      content="Bir e-postanın tüm linkleri temiz bir liste ya da Excel tablosu olarak, makro olmadan. Outlook Safe Links çözülür, utm kaldırılır. Chrome için ücretsiz."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/extract-links-from-email/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta
+      property="og:title"
+      content="Bir e-postadaki tüm linkler nasıl çıkarılır: Gmail, Outlook"
+    />
+    <meta
+      property="og:description"
+      content="Chrome'da Gmail veya Outlook'taki bir e-postayı seçin, linklerini metinleriyle ve Safe Links çözülmüş olarak temiz bir liste halinde alın."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/extract-links-from-email/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Gmail veya Outlook'ta bir e-postadaki tüm linkler nasıl çıkarılır",
+            "description": "Bir e-postanın tüm linkleri temiz bir liste ya da Excel tablosu olarak, makro olmadan. Outlook Safe Links çözülür, utm kaldırılır. Chrome için ücretsiz.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/extract-links-from-email/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/extract-links-from-email/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Gmail veya Outlook'ta bir e-postadaki tüm linkler nasıl çıkarılır",
+                "item": "https://link-extractor.com/tr/guides/extract-links-from-email/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>Gmail veya Outlook'ta bir e-postadaki tüm linkler nasıl çıkarılır</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> e-postayı Chrome'da Gmail veya Outlook'ta açın, iletinin metnini seçin,
+          seçimin üzerine sağ tıklayın ve <b>Seçimdeki bağlantıları topla</b> seçeneğini seçin. Link
+          Extractor bu e-postanın linklerini kendi sırasıyla, her birini bir kez ve metniyle
+          listeler. Outlook Safe Links ve Google yönlendirme linkleri gerçek adreslerini gösterir.
+          <b>URL'leri kopyala</b>'ya tıklayın, yanındaki menüden <b>Excel için tablo</b>'yu seçin ya
+          da <b>CSV'yi indir</b>'e tıklayın.
+        </p>
+        <p>
+          Bir bültende otuz düğme ve link olabilir; her birinin nereye gittiğini ancak fareyle
+          üzerine gelince görürsünüz. E-postanın metnini kopyalamak işe yaramaz: adresleri değil,
+          kelimeleri alırsınız. Ama Gmail ve Outlook, iletiyi tarayıcıda bir web sayfasının parçası
+          olarak gösterir; yani linkleri herhangi bir sitenin linkleri gibi toplanabilir. Her hafta
+          rakiplerin bültenlerini inceleyip kampanyalarını not ediyorsanız işinize yarar.
+        </p>
+
+        <h2>Uzantı olmadan bir e-postadaki linkleri çıkarmanın yolları</h2>
+        <p>
+          <b>Her linkin üzerine fareyle gelip</b> pencerenin altındaki adresi okumak. Üç link için
+          olur, otuz link için olmaz.
+        </p>
+        <p>
+          <b>İletinin kaynağına bakmak.</b> Gmail'de <b>Yanıtla</b>'nın yanındaki <b>Diğer</b> (⋮)
+          simgesine tıklayın ve <b>Orijinali göster</b>'i seçin. Adresler oradadır ama HTML'nin
+          arasına karışmış ve çoğu zaman kodlanmıştır: <code>=</code> yerine <code>=3D</code>, uzun
+          satırlar bir <code>=</code> ile bölünmüş, bazen bir adresin ortasından. Linkleri buradan
+          elle ayıklamak uzun sürer.
+        </p>
+        <p>
+          <b>VBA makroları veya Power Automate</b>, Outlook için; kod yazmaya ya da bir otomasyon
+          kurmaya hazırsanız.
+        </p>
+        <p>
+          <b>Tarayıcıda görüntüle.</b> Birçok bültenin en üstünde e-postanın web sürümüne giden bir
+          link bulunur. Bu sıradan bir web sayfasıdır ve linkleri herhangi bir sitedeki gibi
+          toplanır.
+        </p>
+
+        <h2>Gmail veya Outlook'ta bir e-postadaki tüm linkler nasıl çıkarılır</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Store'dan</a> yükleyin. Ücretsizdir.
+          </li>
+          <li>E-postayı Chrome'da açın: Gmail'de ya da web üzerinde Outlook'ta.</li>
+          <li>
+            E-postanın metnini ilk satırdan imzaya kadar seçin. Böylece posta kutusunun kendi
+            linkleri listeye girmez: klasörler, menüler, düğmeler.
+          </li>
+          <li>
+            Seçimin üzerine sağ tıklayın ve <b>Seçimdeki bağlantıları topla</b> seçeneğini seçin. Bu
+            seçenek menüde yoksa Chrome araç çubuğundaki Link Extractor simgesine tıklayın
+            (Alt+Shift+L; Mac'te Control+Shift+L), ardından listenin üstündeki
+            <b>Yalnızca bunları göster</b>'e tıklayın.
+          </li>
+          <li>
+            Panelde <b>Seçimdeki bağlantılar</b> görünür: e-postanın linkleri kendi sırasıyla, her
+            biri bir kez, linkin ya da düğmenin metniyle. <b>Tüm sayfa (N)</b> sekmedeki tüm
+            linkleri gösterir.
+          </li>
+          <li>
+            Gerekirse <b>Filtreler ve ayarlar</b>'ı açın.
+            <b>utm ve diğer izleme parametrelerini kaldır</b>'ı açın.
+            <b>Yönlendirme yerine gerçek URL</b> açık kalsın (varsayılan olarak açıktır).
+            <b>Alan adları</b> bölümünde e-postanın hangi sitelere gittiğini görürsünüz. <b>Tür</b>
+            bölümünde <b>Sayfalar</b>'ı bırakın ya da <code>mailto:</code> adresleri için
+            <b>E-posta</b>'yı seçin.
+          </li>
+          <li>
+            <b>URL'leri kopyala</b>'ya tıklayın. Link metinlerini de almak için düğmenin yanındaki
+            menüyü açıp <b>Metin — URL</b> veya <b>Excel için tablo</b>'yu seçin. Dosya için
+            <b>CSV'yi indir</b>'e tıklayın.
+          </li>
+        </ol>
+        <p>
+          Uzantı e-posta hesabınıza giriş yapmaz ve posta kutunuzu okumaz. Açık sekmeyi okur, o da
+          yalnızca siz simgesine ya da menü öğesine tıkladıktan sonra: Chrome'un
+          <code>activeTab</code> izni böyle çalışır. Yüklenirken hiçbir siteye erişim istemez ve
+          linkler tarayıcınızdan dışarı çıkmaz.
+        </p>
+        <p>
+          Bu sırada hiçbir link açılmaz: uzantı yalnızca adresleri okur. Şüpheli bir e-postada bu
+          işe yarar. Ama bir antivirüs değildir: bir linkin nereye gittiğini gösterir, sitenin
+          güvenli olup olmadığını değil.
+        </p>
+
+        <h2>İzleme linkleri, yönlendirmeler ve Outlook Safe Links</h2>
+        <p>
+          <b>İzleme parametreleri</b>, tıklamaları saymak için adrese eklenir:
+          <code>utm_source</code>, <code>mc_cid</code> ve <code>mc_eid</code> (Mailchimp),
+          <code>_hsenc</code> ve <code>_hsmi</code> (HubSpot), <code>mkt_tok</code> (Marketo).
+          <b>utm ve diğer izleme parametrelerini kaldır</b> bunları siler; yalnızca bu
+          parametrelerle ayrışan linkler tek satır olur.
+        </p>
+        <p>
+          <b>Sarmalanmış linkler</b> gerçek adresi başka bir adresin içinde taşır. E-postada en
+          yaygın örnek Outlook Safe Links'tir: Office 365 için Microsoft Defender kullanan
+          kuruluşlar linkleri <code>https://nam01.safelinks.protection.outlook.com/?url=…</code>
+          gibi adreslere yeniden yazdırabilir; Outlook.com da Microsoft 365 Bireysel ve Aile
+          aboneleri için aynısını yapabilir. Postanızda bu tür linklerin olup olmadığı bu ayarlara
+          bağlıdır. Google yönlendirme linki şöyle görünür: <code>google.com/url?q=…</code>. Bu tür
+          linklerde liste gittikleri adresi gösterir ve satırı <b>yönlendirmeden</b> olarak
+          işaretler; sarmalanmış adresi görmek için fareyle işaretin üzerine gelin. CSV'de bu adres
+          <code>original_url</code> sütununa yazılır.
+        </p>
+        <p>
+          <b>Bülten servislerinin tıklama izleme linkleri</b> ise başka bir durumdur: Mailchimp'in
+          <code>https://…list-manage.com/track/click?…</code> adresleri ve diğer servislerin
+          benzerleri. Gerçek adres bunların içinde yoktur. Servis onu kendi sunucusunda tutar ve siz
+          tıkladığınızda sizi oraya gönderir. Link Extractor hiçbir şey açmaz ve istek göndermez; bu
+          yüzden bu linkler olduğu gibi kalır, tıpkı bit.ly kısa linkleri gibi.
+        </p>
+        <p>
+          Dikkat edilecek bir nokta: izleme linkleri ve abonelikten çıkma linki çoğu zaman
+          adresinize bağlı bir kimlik taşır. Listeyi iş arkadaşlarınıza göndermeden ya da
+          yayımlamadan önce bunları çıkarın. Ayrıca bunlardan birini açmak sizin tıklamanız olarak
+          sayılabilir.
+        </p>
+
+        <h2>Neler ters gidebilir</h2>
+        <p>
+          <b>Uzun bir e-posta kesilmiş.</b> Gmail bir bültenin yalnızca başını, iletinin tamamını
+          görüntülemek için bir linkle gösteriyorsa, o noktanın altındaki linkler sayfada yoktur ve
+          listeye giremez. İletinin tamamını açın ve linkleri orada toplayın.
+        </p>
+        <p>
+          <b>Bir yazışmada daraltılmış alıntılar.</b> Önceki iletiler bir düğmenin arkasında gizli
+          olabilir (Gmail'de üç nokta). Seçmeden önce bunları genişletin. Seçimdeki linklerden gizli
+          bir blokta duranlar listenin üstünde <b>+N gizli</b> olarak görünür; eklemek için üzerine
+          tıklayın.
+        </p>
+        <p>
+          <b>Resimli düğmeler.</b> Bir resimden oluşan link, gönderen yazdıysa resmin alternatif
+          metnini alır. Yoksa satırda <b>(metin yok)</b> yazar.
+        </p>
+        <p>
+          <b>Düz metin olarak yazılmış e-posta adresleri.</b> Linki olmayan
+          <code>name@example.com</code> bulunmaz: uzantı metni değil, linkleri toplar.
+        </p>
+        <p>
+          <b>E-posta programları ve telefon.</b> Masaüstü Outlook, Apple Mail ve telefondaki e-posta
+          uygulamaları Chrome değildir; uzantı orada çalışmaz. Aynı posta kutusunu bilgisayarda
+          Chrome'da ya da bültenin web sürümünü açın.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Uzantı e-postalarımı okuyor mu?</h3>
+        <p>
+          Hayır. Yalnızca açık sekmeyi, o da yalnızca simgesine ya da menü öğesine tıkladıktan
+          sonra. Linkler tarayıcınızda kalır.
+        </p>
+
+        <h3>Tüm e-postalarımdaki linkleri tek seferde çıkarabilir miyim?</h3>
+        <p>Hayır. Yalnızca açık olan e-postadan ya da sayfadan.</p>
+
+        <h3>Outlook Safe Links nasıl çözülür?</h3>
+        <p>
+          E-postanın linklerini toplayın: liste gerçek adresleri gösterir, CSV ise sarmalanmış
+          adresleri <code>original_url</code> sütununda tutar. Ayrıntılar:
+          <a href="../remove-tracking-and-redirects/">UTM etiketleri nasıl kaldırılır, yönlendirme
+          linkleri nasıl çözülür</a>.
+        </p>
+
+        <h3>Bir iletideki e-posta adreslerini nasıl çıkarırım?</h3>
+        <p>
+          <b>Filtreler ve ayarlar</b>'ı açın ve <b>Tür</b> bölümünde <b>E-posta</b>'yı seçin:
+          listede <code>mailto:</code> linkleri kalır. Ayrıntılar:
+          <a href="../extract-email-phone-and-file-links/">sayfadaki e-posta, telefon ve PDF
+          linkleri nasıl çıkarılır</a>.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          Tarayıcıda açık bir e-posta bir web sayfasıdır: seçin, linkleri toplayın, parametreleri
+          kaldırın, bir tabloya kopyalayın. Bültenlerin tıklama izleme linkleri olduğu gibi kalır ve
+          bunu tahmin yürütmek yerine açıkça söylüyoruz.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>, ücretsizdir.
+        </p>
+
+        <p class="more">
+          İlgili: <a href="../copy-links-from-selection/">sayfanın seçili bir kısmındaki linkleri
+          kopyalama</a> ve
+          <a href="../export-links-to-csv/">sayfadaki tüm linkleri Excel için CSV'ye aktarma</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-from-email/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-from-email/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-from-email/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-from-email/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-from-email/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-from-email/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-from-email/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-from-email/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-from-email/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-from-email/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/extract-links-from-email/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-from-email/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-email/ja.md:
+  edit that file and run `npm run site:guide -- extract-links-from-email`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gmail や Outlook のメールからリンクをすべて抽出する方法 — Link Extractor</title>
+    <meta
+      name="description"
+      content="メールのリンクをすべて、きれいな一覧か Excel 用の表に。マクロは不要です。Outlook の Safe Links は実際の URL に戻し、utm は削除。無料の Chrome 拡張機能です。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/extract-links-from-email/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-from-email/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-from-email/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Gmail や Outlook のメールからリンクをすべて抽出する方法" />
+    <meta
+      property="og:description"
+      content="Chrome で開いた Gmail や Outlook のメールを選択するだけで、リンクをテキスト付きの一覧に。Safe Links は実際の URL で表示します。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/extract-links-from-email/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Gmail や Outlook のメールからすべてのリンクを抽出する方法",
+            "description": "メールのリンクをすべて、きれいな一覧か Excel 用の表に。マクロは不要です。Outlook の Safe Links は実際の URL に戻し、utm は削除。無料の Chrome 拡張機能です。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/extract-links-from-email/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/extract-links-from-email/"
+            },
+            "datePublished": "2026-12-08",
+            "dateModified": "2026-12-08",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Gmail や Outlook のメールからすべてのリンクを抽出する方法",
+                "item": "https://link-extractor.com/ja/guides/extract-links-from-email/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>Gmail や Outlook のメールからすべてのリンクを抽出する方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>Chrome で Gmail か Outlook のメールを開き、本文のテキストを選択して右クリックし、<b>選択範囲のリンクを取得</b>を選びます。Link
+          Extractor が、そのメールのリンクをメール内の順序どおり、重複なし、テキスト付きで一覧にします。Outlook の Safe Links や Google
+          のリダイレクトリンクは、実際の URL で表示されます。<b>URL をコピー</b>をクリックするか、横のメニューで
+          <b>Excel 用の表</b>を選ぶか、<b>CSV をダウンロード</b>をクリックします。
+        </p>
+        <p>
+          メールマガジンにはボタンやリンクが 30
+          個あることも珍しくなく、どこにつながるかはマウスを重ねるまで分かりません。メールの本文をコピーしても役に立ちません。コピーされるのは文字で、URL
+          ではないからです。ただ、ブラウザで開いた Gmail や Outlook
+          は、メールをウェブページの一部として表示しています。つまり、どのサイトとも同じようにリンクを集められます。競合のメールマガジンを毎週チェックしてキャンペーンを書き出している人には便利です。
+        </p>
+
+        <h2>拡張機能なしでメールからリンクを取り出す方法</h2>
+        <p><b>リンクに一つずつマウスを重ねて</b>、ウィンドウの下に出る URL を読む。3 個なら十分ですが、30 個では大変です。</p>
+        <p>
+          <b>メッセージのソースを見る。</b>Gmail なら、返信アイコンの横にある<b>その他</b>（⋮）をクリックし、<b>メッセージのソースを表示</b>を選びます。URL
+          は載っていますが、HTML と混ざっていて、エンコードされていることもよくあります。<code>=</code> が <code>=3D</code> になり、長い行は
+          <code>=</code> で折り返され、URL の途中で切れることもあります。ここから手作業でリンクを抜き出すのは時間がかかります。
+        </p>
+        <p><b>VBA マクロや Power Automate</b>（Outlook 向け）。コードを書いたり自動化を設定したりできる人向けです。</p>
+        <p>
+          <b>ブラウザで表示。</b>多くのメールマガジンには、冒頭にウェブ版へのリンクがあります。ウェブ版は普通のウェブページなので、どのサイトとも同じようにリンクを集められます。
+        </p>
+
+        <h2>Gmail や Outlook のメールからすべてのリンクを抽出する方法</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor</a> をインストールします。無料です。
+          </li>
+          <li>Chrome でメールを開きます。Gmail でも Outlook on the web でもかまいません。</li>
+          <li>メールの本文を、最初の行から署名まで選択します。こうすると、フォルダ、メニュー、ボタンなど、メールサービス自体のリンクが一覧に入りません。</li>
+          <li>
+            選択した部分を右クリックし、<b>選択範囲のリンクを取得</b>を選びます。メニューにこの項目がない場合は、Chrome のツールバーにある Link Extractor
+            のアイコンをクリックし（Alt+Shift+L、Mac では Control+Shift+L）、一覧の上の<b>これだけを表示</b>をクリックします。
+          </li>
+          <li>
+            パネルに<b>選択範囲のリンク</b>が表示されます。メールのリンクが順序どおり、重複なしで、リンクやボタンのテキスト付きで並びます。<b>ページ全体 (N)</b>
+            を押すと、タブのすべてのリンクを表示します。
+          </li>
+          <li>
+            必要なら<b>フィルタと設定</b>を開きます。<b>utm などのトラッキング パラメータを削除</b>をオンにします。<b>リダイレクトではなく実際の URL</b>
+            はオンのままにします（初期設定でオンです）。<b>ドメイン</b>では、メールがどのサイトにつながっているかが分かります。<b>種類</b>は<b>ページ</b>のままにするか、<code>mailto:</code>
+            のアドレスなら<b>メール</b>を選びます。
+          </li>
+          <li>
+            <b>URL をコピー</b>をクリックします。リンクのテキストも必要なら、ボタンの横のメニューを開いて<b>テキスト — URL</b> か
+            <b>Excel 用の表</b>を選びます。ファイルにするなら <b>CSV をダウンロード</b>をクリックします。
+          </li>
+        </ol>
+        <p>
+          拡張機能がメールアカウントにログインしたり、受信トレイを読んだりすることはありません。読むのは開いているタブだけで、それもアイコンかメニュー項目をクリックしたあとです。これが
+          Chrome の <code>activeTab</code> 権限の仕組みです。インストール時にサイトへのアクセスを求めることはなく、リンクがブラウザの外に出ることもありません。
+        </p>
+        <p>
+          この間、リンクは一つも開きません。拡張機能は URL
+          を読むだけです。怪しいメールを確かめたいときにも役立ちます。ただし、ウイルス対策ソフトではありません。リンクの行き先は分かりますが、そのサイトが安全かどうかは判定しません。
+        </p>
+
+        <h2>トラッキングリンク、リダイレクト、Outlook の Safe Links</h2>
+        <p>
+          <b>トラッキング パラメータ</b>は、クリック数を数えるために URL
+          に付け加えられるものです。<code>utm_source</code>、<code>mc_cid</code> と
+          <code>mc_eid</code>（Mailchimp）、<code>_hsenc</code> と
+          <code>_hsmi</code>（HubSpot）、<code>mkt_tok</code>（Marketo）などがあります。<b>utm などのトラッキング
+          パラメータを削除</b>をオンにすると取り除かれ、これらだけが違うリンクは 1 行にまとまります。
+        </p>
+        <p>
+          <b>ラップされたリンク</b>は、実際の URL を別の URL の中に入れています。メールでよくあるのは Outlook の Safe Links です。Microsoft
+          Defender for Office 365 を使う組織では、リンクが
+          <code>https://nam01.safelinks.protection.outlook.com/?url=…</code> のような URL
+          に書き換えられることがあります。Outlook.com でも、Microsoft 365 Personal や Family
+          の契約者には同じことが起こる場合があります。こうしたリンクが届くかどうかは、これらの設定次第です。Google のリダイレクトリンクは
+          <code>google.com/url?q=…</code> のような形です。こうしたリンクについて、一覧には行き先の URL
+          が表示され、行に<b>リダイレクト経由</b>の印が付きます。印にマウスを重ねると、ラップされた元の URL が見えます。CSV では、元の URL が
+          <code>original_url</code> 列に入ります。
+        </p>
+        <p>
+          <b>メール配信サービスのクリック計測リンク</b>は別物です。Mailchimp の
+          <code>https://…list-manage.com/track/click?…</code> や、ほかのサービスの似た URL がそうです。この中に実際の URL
+          は入っていません。行き先はサービスのサーバーに保存されていて、クリックしたときにそこへ転送されます。Link Extractor
+          は何も開かず、リクエストも送らないため、こうしたリンクはそのまま残ります。bit.ly の短縮リンクと同じです。
+        </p>
+        <p>
+          一つ注意があります。計測リンクや配信停止リンクには、あなたのアドレスにひも付いた ID
+          が入っていることがよくあります。一覧を同僚に送ったり公開したりする前に、こうしたリンクは削除してください。また、開くとあなたのクリックとして記録されることがあります。
+        </p>
+
+        <h2>うまくいかないときは</h2>
+        <p>
+          <b>長いメールが途中で切れている。</b>Gmail
+          がメールマガジンの冒頭だけを表示し、メッセージ全体を表示するためのリンクを出している場合、そこから下のリンクはページ上にないため、一覧にも入りません。メッセージ全体を開いて、そこでリンクを集めてください。
+        </p>
+        <p>
+          <b>スレッドで引用が折りたたまれている。</b>以前のメッセージがボタンの奥に隠れていることがあります（Gmail
+          では三点のボタン）。選択する前に展開してください。選択範囲のリンクのうち非表示のブロックにあるものは、一覧の上に
+          <b>+N 件非表示</b>として表示されます。クリックすると一覧に加わります。
+        </p>
+        <p>
+          <b>画像のボタン。</b>画像でできたリンクには、送信者が代替テキストを書いていればそれがテキストとして入ります。なければ、行には<b>（テキストなし）</b>と表示されます。
+        </p>
+        <p>
+          <b>テキストとして書かれたメールアドレス。</b>リンクになっていない <code>name@example.com</code>
+          は見つかりません。拡張機能が集めるのはリンクで、テキストではありません。
+        </p>
+        <p>
+          <b>メールソフトとスマートフォン。</b>デスクトップ版の Outlook、Apple Mail、スマートフォンのメールアプリは Chrome
+          ではないため、拡張機能は動きません。同じメールボックスをパソコンの Chrome で開くか、メールマガジンのウェブ版を開いてください。
+        </p>
+
+        <h2>よくある質問</h2>
+        <h3>拡張機能はメールを読みますか？</h3>
+        <p>いいえ。読むのは開いているタブだけで、それもアイコンかメニュー項目をクリックしたあとです。リンクはブラウザの中にとどまります。</p>
+
+        <h3>すべてのメールからリンクを一度に抽出できますか？</h3>
+        <p>いいえ。開いているメールまたはページからだけです。</p>
+
+        <h3>Outlook の Safe Links をデコードするには？</h3>
+        <p>
+          メールのリンクを集めてください。一覧には実際の URL が表示され、CSV ではラップされた URL が <code>original_url</code> 列に残ります。詳しくは
+          <a href="../remove-tracking-and-redirects/">UTM タグを削除し、リダイレクトリンクを実際の URL に戻す方法</a>をご覧ください。
+        </p>
+
+        <h3>メールからメールアドレスを取り出すには？</h3>
+        <p>
+          <b>フィルタと設定</b>を開き、<b>種類</b>で<b>メール</b>を選びます。一覧には <code>mailto:</code> のリンクが残ります。詳しくは
+          <a href="../extract-email-phone-and-file-links/">ページからメール、電話、PDF のリンクを抽出する方法</a>をご覧ください。
+        </p>
+
+        <h2>まとめ</h2>
+        <p>
+          ブラウザで開いたメールはウェブページです。選択して、リンクを集め、パラメータを外し、表にコピーする。メール配信サービスの計測リンクはそのまま残ります。推測で埋めず、そう正直にお伝えしています。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加</a>してください。無料です。
+        </p>
+
+        <p class="more">
+          関連：<a href="../copy-links-from-selection/">ページの選択した部分からリンクをコピーする方法</a>、<a href="../export-links-to-csv/">ページのすべてのリンクを
+          Excel 用の CSV に出力する方法</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-from-email/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-from-email/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-from-email/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-from-email/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-from-email/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-from-email/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-from-email/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-from-email/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-from-email/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-from-email/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-from-email/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/extract-links-from-email/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>
