@@ -1,0 +1,423 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-in-page-order/ja.md:
+  edit that file and run `npm run site:guide -- extract-links-in-page-order`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>リンクをページの順番どおりにテキスト付きで抽出する方法 — Link Extractor</title>
+    <meta
+      name="description"
+      content="ページのリンクを、表示されている順番どおりに、URL の横にリンクテキストを付けて取り出します。重複は件数付きの 1 行にまとめます。コンソール、オンラインツール、Chrome 拡張機能を比較します。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/extract-links-in-page-order/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="リンクをページの順番どおりにテキスト付きで抽出する方法" />
+    <meta property="og:description" content="ページのリンクを表示順のまま、テキストと重複の件数付きで。Excel や CSV にそのまま使えます。" />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/extract-links-in-page-order/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "リンクをページの順番どおりに、テキスト付きで抽出する方法",
+            "description": "ページのリンクを、表示されている順番どおりに、URL の横にリンクテキストを付けて取り出します。重複は件数付きの 1 行にまとめます。コンソール、オンラインツール、Chrome 拡張機能を比較します。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/extract-links-in-page-order/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/extract-links-in-page-order/"
+            },
+            "datePublished": "2026-12-09",
+            "dateModified": "2026-12-09",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "リンクをページの順番どおりに、テキスト付きで抽出する方法",
+                "item": "https://link-extractor.com/ja/guides/extract-links-in-page-order/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>リンクをページの順番どおりに、テキスト付きで抽出する方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>無料の Chrome 拡張機能 Link Extractor は、ページのリンクをページに表示されている順番どおりに、URL
+          の横にリンクテキストを付けて一覧にします。同じリンクが何度も出てくる場合は、最初に出てきた位置に <b>×3</b> のような件数付きの 1
+          行にまとめます。<b>URL をコピー</b>、<b>Excel 用の表</b>、<b>CSV をダウンロード</b>もこの順番を保ちます。Chrome のコンソールで使う
+          <code>document.links</code> もページの順番どおりですが、重複はすべて残り、Web コンポーネントと iframe の中は読めません。URL
+          を入力するオンラインツールは、あなたが見ているページではなく、自分のサーバーがダウンロードした HTML を読みます。
+        </p>
+        <p>
+          レポートや参考文献の一覧、SEO の監査では、リンクそのものと同じくらいリンクの順番が大切です。1
+          行目は記事の最初のリンク、参考文献は著者が挙げた順番であってほしいはずです。ところが、多くのリンク抽出ツールは一覧を A から Z
+          に並べ替えたり、ドメインごとにまとめたりします。そうなると、リンクがページのどこにあったのかはもう分かりません。このガイドでは、どの方法がページの順番を保つのか、リンクテキストと重複の件数が付いた一覧をどう取り出すのか、それでも順番がずれるのはどんなときかを説明します。
+        </p>
+
+        <h2>「ページの順番」とは</h2>
+        <p>
+          ページのコードに書かれているリンクの順番のことです。たいていのページでは、読む順番と同じになります。メニュー、記事、フッターの順です。ツールが本当にこの順番を保つかどうかは、次の
+          3 点で決まります。
+        </p>
+        <p><b>重複。</b> 同じリンクがメニューにもフッターにもあります。一覧に 2 回出るのか、消えるのか、1 行にまとまるのか。まとまるなら、その行はどこに置かれるのか。</p>
+        <p>
+          <b>Web コンポーネントと埋め込みブロック。</b> ページの一部は Web コンポーネント（shadow
+          DOM）や、ほかのサイトから埋め込まれたブロック（iframe）かもしれません。その中のリンクは、一覧の最後ではなく、ブロックがある位置に入るべきです。
+        </p>
+        <p>
+          <b>レイアウト。</b> CSS
+          は、コード上の位置を変えずにブロックを画面上で動かせます。以下の方法はすべてコードを読むので、右側に表示されるサイドバーが一覧では記事より前に来ることがあります。
+        </p>
+
+        <h2>リンクをページの順番どおりに保つツールは？</h2>
+        <h3>Chrome のコンソールと document.links</h3>
+        <p>
+          <code>document.links</code> には、<code>href</code> を持つすべての <code>&lt;a&gt;</code> と
+          <code>&lt;area&gt;</code> がドキュメントの順番で入っています。次のコードは、番号、テキスト、URL、その URL
+          が出てきた回数をコピーし、重複は最初の行にまとめます。
+        </p>
+        <pre><code>// 番号、テキスト、URL、回数：ページの順番、重複はまとめる
+const rows = new Map();
+for (const a of document.links) {
+  const text = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
+  const row = rows.get(a.href);
+  if (row) { row.count++; if (!row.text) row.text = text; }
+  else rows.set(a.href, { n: rows.size + 1, text, count: 1 });
+}
+const lines = [...rows].map(([url, r]) =&gt; [r.n, r.text, url, r.count].join('\t'));
+copy(['n\ttext\turl\tcount', ...lines].join('\n'));
+console.log(`${rows.size} 件のリンクをコピーしました`);</code></pre>
+        <p>
+          Ctrl+Shift+J（Mac では Cmd+Option+J）でコンソールを開き、コードを貼り付けて Enter を押し、結果を Excel に貼り付けます。列は 4
+          つです。Web コンポーネントと iframe の中のリンクは <code>document.links</code>
+          に入りません。逆に、<code>javascript:</code> や <code>mailto:</code> のリンク、<code>#top</code>
+          のようなページ内リンク、見えていないメニューのリンクは一覧に残ります。対処法は
+          <a href="../get-all-links-javascript-console/">JavaScript でページのすべてのリンクを取得する</a> にまとめています。
+        </p>
+
+        <h3>オンラインのリンク抽出ツール</h3>
+        <p>
+          ページのアドレスを貼り付けると、サービスがページをダウンロードしてリンクを一覧にします。うまくいった場合でも、一覧の順番はあなたが見ているページではなく、サーバーが受け取った
+          HTML
+          の順番です。シンプルな公開ページなら両者はほぼ同じです。スクリプトがあとから追加したリンクは抜けることが多く、ログインが必要なページは読めません。重複をまとめるかどうかはサービス次第です。
+        </p>
+
+        <h3>拡張機能</h3>
+        <p>
+          拡張機能は、ページのスクリプトが動いたあとのページを、あなた自身のタブで読みます。順番の扱いはそれぞれ違います。たとえば Link Gopher
+          は、ストアの説明にリンクを並べ替えて重複を削除すると書いています。私たちの拡張機能はページの順番を保ちます。どれを試す場合も、長い記事を開いて最初の 10
+          行をページと見比べてください。6 つの拡張機能の比較は
+          <a href="../best-link-extractor-extensions/">Chrome のおすすめリンク抽出拡張機能</a> にあります。
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>確認すること</th>
+                <th>コンソール（<code>document.links</code>）</th>
+                <th>オンラインツール</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>順番</td>
+                <td>ドキュメントの順番</td>
+                <td>よくてサーバー上の HTML の順番</td>
+                <td>ページの順番、ブロックはその位置に</td>
+              </tr>
+              <tr>
+                <td>重複したリンク</td>
+                <td>コードでまとめないとすべて残る</td>
+                <td>ツール次第</td>
+                <td>最初に出てきた位置に 1 行、<b>×N</b> 付き</td>
+              </tr>
+              <tr>
+                <td>URL の横のテキスト</td>
+                <td>追加のコードで</td>
+                <td>ツール次第</td>
+                <td>あり</td>
+              </tr>
+              <tr>
+                <td>Web コンポーネント、iframe</td>
+                <td>なし</td>
+                <td>たいていなし</td>
+                <td>あり。ほかのサイトのブロックは<b>許可する</b>のあと</td>
+              </tr>
+              <tr>
+                <td>スクリプトが追加したリンク</td>
+                <td>すでにページにあればあり</td>
+                <td>たいていなし</td>
+                <td>あり。あとから読み込まれたら<b>更新</b></td>
+              </tr>
+              <tr>
+                <td>ログインが必要なページ</td>
+                <td>あり</td>
+                <td>なし</td>
+                <td>あり</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Link Extractor でリンクをページの順番どおりに抽出する方法</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor をインストール</a>します。無料で、アカウントも不要です。
+          </li>
+          <li>
+            ページを開きます。スクロールすると新しいリンクが読み込まれるページなら、必要なところまで先にスクロールしてください。拡張機能が代わりにスクロールすることはありません。
+          </li>
+          <li>
+            Chrome のツールバーにある拡張機能のアイコンをクリックします（または Alt+Shift+L、Mac では Ctrl+Shift+L
+            を押します）。サイドパネルが開きます。1 行目はページの最初のリンクで、どの行にもテキストと完全な URL があります。
+          </li>
+          <li>リンクがページのどこにあるかを見るには、その行をクリックします。ページがリンクまでスクロールし、2 秒間リンクを枠で囲みます。</li>
+          <li>
+            アドレスだけなら <b>URL をコピー</b>をクリックします。1 行に 1 つのアドレスが入ります。横のメニューには<b>テキスト — URL</b> と
+            <b>Excel 用の表</b>があります。ファイルにするなら <b>CSV をダウンロード</b>をクリックします（パネルの幅が狭いとボタンには <b>CSV</b>
+            とだけ表示されます）。
+          </li>
+        </ol>
+        <p>
+          記事の本文や参考文献のリンクだけが必要ですか？その部分を選択して右クリックし、<b>選択範囲のリンクを取得</b>を選びます。選択範囲の中でも一覧はページの順番どおりです。詳しくは
+          <a href="../copy-links-from-selection/">選択した範囲のリンクをコピーする</a> をご覧ください。
+        </p>
+
+        <h3>重複：件数付きの 1 行</h3>
+        <p>
+          ページに何度も出てくるリンクは、最初に出てきた位置の 1 行になります。行には件数が付きます。<b>×3</b> は 3 回という意味で、マウスを合わせると「ページに 3
+          回含まれています。リストには 1
+          回だけ表示します。」と表示されます。テキストは、表示されているリンクのうち最初の空でないテキストです。そのため、ページの上のほうに代替テキストのない画像リンクがあっても、行のテキストは空になりません。
+        </p>
+        <p>
+          <b>フィルタと設定</b>の <b>重複</b> グループでは、<code>#</code> 以降だけが違うリンク（<b>#
+          以降を無視</b>）や末尾のスラッシュだけが違うリンク（<b>末尾の / を無視</b>）もまとめられます。まとめた行も、最初に出てきた位置に置かれます。
+        </p>
+
+        <h3>エクスポートの中身</h3>
+        <p>
+          <b>URL をコピー</b>は 1 行に 1 つの URL です。<b>テキスト — URL</b> は
+          <code>料金 — https://example.com/pricing</code> のような行になります。<b>Excel 用の表</b>と CSV
+          ファイルは見出しの行から始まり、そのあとにページの順番でリンクごとに 1 行が続きます。
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>列</th>
+                <th>内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>完全なアドレス</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>リンクテキスト</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>リンク先のサイト</td>
+              </tr>
+              <tr>
+                <td><code>scope</code></td>
+                <td><code>internal</code>（内部）または <code>external</code>（外部）</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td><code>web</code>、<code>file</code>、<code>email</code>、<code>phone</code> など</td>
+              </tr>
+              <tr>
+                <td><code>rel</code></td>
+                <td><code>nofollow</code>、<code>sponsored</code>、<code>ugc</code></td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>ページに出てきた回数</td>
+              </tr>
+              <tr>
+                <td><code>hidden</code></td>
+                <td>ページに表示されていないリンクなら <code>true</code></td>
+              </tr>
+              <tr>
+                <td><code>source</code></td>
+                <td>リンクがあった埋め込みブロック。ページ自体のリンクなら空</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <b>リダイレクトではなく実際の URL</b> がオンの間（初期設定でオンです）、CSV には <code>original_url</code>
+          の列も入ります。アドレスを取り出す前の、<code>google.com/url?q=…</code> のようなリダイレクトリンクです。
+        </p>
+        <p>
+          番号の列はありませんが、行はすでにページの順番に並んでいるので、番号は数秒で付けられます。左に列を 1 つ挿入し、見出しのすぐ下の 2 行に 1 と 2 を入力し、2
+          つのセルを選択して下までドラッグします。<code>=ROW()</code> のような数式ではなく、数値をそのまま使ってください。数式は並べ替えのあとで変わってしまいます。これで
+          <code>domain</code> や <code>count</code> で並べ替えても、番号で並べ替えればページの順番に戻せます。Excel で CSV がすべて 1
+          列に入ってしまう場合は、<a href="../export-links-to-csv/">リンクを Excel 用の CSV に出力する</a> をご覧ください。
+        </p>
+
+        <h2>順番がずれるとき</h2>
+        <p>
+          <b>スクロールで読み込まれるリンク。</b>
+          一覧には、クリックした時点でページにあるものが入ります。さらにスクロールして<b>更新</b>をクリックすると、ページの順番でリンクを集め直します。通り過ぎた投稿を削除するフィードでは、その時点でページにある分しか取れません。
+        </p>
+        <p>
+          <b>閉じたメニューのリンク。</b> 閉じたメニューや閉じたタブの中など、見えていないリンクは、初期設定では一覧に入りません。パネルに <b>+N 件非表示</b>
+          と表示され、1 回クリックするとそれぞれの位置に追加されます。ページ内リンク（<code>#…</code>）と <code>javascript:</code> のリンクは
+          <b>+N 件のページ内リンク</b> にまとめられています。
+        </p>
+        <p>
+          <b>最初の 1 つが見えていない重複。</b>
+          まとめた行は、そのリンクがコードに最初に出てきた位置に置かれます。それがページ上部の閉じたメニューの中でも同じです。行をクリックすると、最初に見えているリンクを表示します。
+        </p>
+        <p>
+          <b>ほかのサイトから埋め込まれたブロック。</b> 同じサイトのブロックと Web
+          コンポーネントは、その位置に残ります。ほかのサイトのブロックについては、パネルがサイト名を示して<b>許可する</b>ボタンを表示します。アクセスを許可すると、そのリンクがブロックの位置に入ります。読めなかったブロックはパネルに一覧で表示されます。まれに、ブロックが別のアドレスを開いたなどの理由で、拡張機能がそのブロックの位置を特定できないことがあります。その場合、リンクは一覧の最後に入り、<code>source</code>
+          列でどのブロックから来たかが分かります。
+        </p>
+        <p>
+          <b>検索とフィルタ。</b> 行を隠すだけで、順番は変えません。バージョン 1.1.0 には並べ替えの機能がありません。<b>フィルタをリセット</b>で一覧全体に戻ります。
+        </p>
+
+        <h2>よくある質問</h2>
+        <h3>抽出したリンクをページに表示されている順番どおりに一覧にできるツールは？</h3>
+        <p>
+          Chrome のコンソール（<code>document.links</code>）と Link Extractor
+          は、ドキュメントの順番を保ちます。オンラインツールは、よくてもサーバーがダウンロードした HTML
+          の順番です。一覧を並べ替える拡張機能もあるので、インストールする前にストアの説明を読んでください。
+        </p>
+
+        <h3>各 URL の横にリンクテキストを付けるには？</h3>
+        <p>
+          Link Extractor で <b>URL をコピー</b>の横のメニューを開き、テキストとアドレスを 1 行にするなら<b>テキスト — URL</b>、別々の列にするなら
+          <b>Excel 用の表</b>を選びます。どちらもページの順番を保ちます。
+        </p>
+
+        <h3>重複の件数を見ながら、順番も保てますか？</h3>
+        <p>
+          はい。重複したリンクは、最初に出てきた位置に <b>×3</b> のような件数付きの 1 行になります。表と CSV の <code>count</code>
+          列にも同じ数が入ります。
+        </p>
+
+        <h3>リンクにページ上の位置で番号を付けるには？</h3>
+        <p>
+          <b>Excel 用の表</b>または <b>CSV をダウンロード</b>でエクスポートし、最初の列を挿入して、最後の行まで 1、2、3
+          と入力します。行はページの順番なので、番号がそのまま位置になります。まとめた重複には、最初に出てきた位置の番号が付きます。
+        </p>
+
+        <h3>Link Extractor はリンクをアルファベット順に並べ替えますか？</h3>
+        <p>いいえ。バージョン 1.1.0 では、一覧は常にページの順番です。A から Z の順が必要なら Excel で表を並べ替えてください。番号の列があれば元の順番に戻せます。</p>
+
+        <h2>まとめ</h2>
+        <p>
+          リンクをページの順番どおりに、テキスト付きで取り出すには、Link Extractor のアイコンをクリックし、<b>テキスト — URL</b> か
+          <b>Excel 用の表</b>でコピーします。重複したリンクは、最初に出てきた位置に <b>×N</b> 付きの 1
+          行でまとまります。何もインストールせずにさっと確認したいなら、コンソールの <code>document.links</code> も順番を保ちますが、Web コンポーネントと
+          iframe
+          の中は取れません。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加する</a>（無料）。
+        </p>
+
+        <p class="more">
+          関連：<a href="../copy-link-text-and-url/">リンクのテキストと URL
+          をまとめてコピーする</a>、<a href="../copy-all-links-from-a-web-page/">Web ページのすべてのリンクをコピーする 3
+          つの方法</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-in-page-order/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-in-page-order/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-in-page-order/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-in-page-order/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-in-page-order/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-in-page-order/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-in-page-order/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-in-page-order/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-in-page-order/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-in-page-order/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-in-page-order/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/extract-links-in-page-order/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

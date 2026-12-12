@@ -1,0 +1,490 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-in-page-order/de.md:
+  edit that file and run `npm run site:guide -- extract-links-in-page-order`, not this page.
+-->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Links in der Reihenfolge der Seite extrahieren — Link Extractor</title>
+    <meta
+      name="description"
+      content="Alle Links einer Seite in ihrer Reihenfolge, mit Linktext neben der URL und Duplikaten als eine Zeile mit Zähler. Konsole, Online-Tools, Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/de/guides/extract-links-in-page-order/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Links in der Reihenfolge der Seite extrahieren" />
+    <meta
+      property="og:description"
+      content="Die Links einer Seite in der Reihenfolge, in der sie stehen, mit Linktext und Zähler für Wiederholungen, bereit für Excel oder CSV."
+    />
+    <meta property="og:url" content="https://link-extractor.com/de/guides/extract-links-in-page-order/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Links in der Reihenfolge der Seite extrahieren, mit Linktext",
+            "description": "Alle Links einer Seite in ihrer Reihenfolge, mit Linktext neben der URL und Duplikaten als eine Zeile mit Zähler. Konsole, Online-Tools, Chrome.",
+            "inLanguage": "de",
+            "url": "https://link-extractor.com/de/guides/extract-links-in-page-order/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/de/guides/extract-links-in-page-order/"
+            },
+            "datePublished": "2026-12-09",
+            "dateModified": "2026-12-09",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/de/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Links in der Reihenfolge der Seite extrahieren, mit Linktext",
+                "item": "https://link-extractor.com/de/guides/extract-links-in-page-order/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Anleitungen</p>
+      <h1>Links in der Reihenfolge der Seite extrahieren, mit Linktext</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Zu Chrome hinzufügen — kostenlos</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kurz gesagt:</b> Unsere kostenlose Chrome-Erweiterung Link Extractor listet die Links
+          einer Seite in der Reihenfolge, in der sie auf der Seite stehen, mit dem Linktext neben
+          jeder URL. Ein wiederholter Link wird eine Zeile an der Stelle seines ersten Vorkommens,
+          mit einem Zähler wie <b>×3</b>. <b>URLs kopieren</b>, <b>Tabelle für Excel</b> und
+          <b>CSV herunterladen</b> behalten diese Reihenfolge. In der Chrome-Konsole ist
+          <code>document.links</code> ebenfalls in Seitenreihenfolge, behält aber jede Wiederholung
+          und sieht keine Webkomponenten und iframes. Online-Tools, denen man eine URL gibt, lesen
+          das HTML, das ihr Server geladen hat, nicht die Seite, die Sie sehen.
+        </p>
+        <p>
+          Für einen Bericht, eine Quellenliste oder ein SEO-Audit ist die Reihenfolge der Links so
+          wichtig wie die Links selbst. Zeile 1 soll der erste Link des Artikels sein, und die
+          Quellen sollen in der Reihenfolge folgen, in der der Autor sie zitiert. Viele
+          Link-Extraktoren sortieren die Liste von A bis Z oder gruppieren sie nach Domain, und
+          danach sieht man nicht mehr, wo ein Link stand. Hier steht, welche Methoden die
+          Reihenfolge der Seite behalten, wie Sie eine Liste mit Linktext und Anzahl der Duplikate
+          bekommen und wo die Reihenfolge trotzdem verrutschen kann.
+        </p>
+
+        <h2>Was „Reihenfolge der Seite“ bedeutet</h2>
+        <p>
+          Gemeint ist die Reihenfolge der Links im Code der Seite. Auf den meisten Seiten ist das
+          die Lesereihenfolge: Menü, Artikel, Fußzeile. Ob ein Tool sie wirklich behält, entscheiden
+          drei Dinge.
+        </p>
+        <p>
+          <b>Wiederholungen.</b> Ein Link steht im Menü und noch einmal in der Fußzeile. Erscheint
+          er zweimal, verschwindet er, oder wird er zu einer Zeile zusammengeführt? Und wenn ja, wo
+          steht diese Zeile?
+        </p>
+        <p>
+          <b>Webkomponenten und eingebettete Inhalte.</b> Teile einer Seite können Webkomponenten
+          (Shadow DOM) oder eingebettete Inhalte anderer Websites (iframes) sein. Ihre Links gehören
+          an die Stelle des Blocks, nicht ans Ende der Liste.
+        </p>
+        <p>
+          <b>Layout.</b> CSS kann einen Block auf dem Bildschirm verschieben, ohne ihn im Code zu
+          verschieben. Alle Methoden unten lesen den Code, daher kann eine Seitenleiste, die rechts
+          steht, in der Liste vor dem Artikel kommen.
+        </p>
+
+        <h2>Welche Tools die Reihenfolge der Links behalten</h2>
+        <h3>Die Chrome-Konsole und document.links</h3>
+        <p>
+          <code>document.links</code> enthält jedes <code>&lt;a&gt;</code> und
+          <code>&lt;area&gt;</code> mit <code>href</code>, in der Reihenfolge des Dokuments. Dieses
+          Snippet kopiert eine Positionsnummer, den Text, die URL und wie oft die URL vorkommt;
+          Wiederholungen werden in die erste zusammengeführt:
+        </p>
+        <pre><code>// Position, Text, URL, Anzahl: Seitenreihenfolge, Duplikate zusammengeführt
+const rows = new Map();
+for (const a of document.links) {
+  const text = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
+  const row = rows.get(a.href);
+  if (row) { row.count++; if (!row.text) row.text = text; }
+  else rows.set(a.href, { n: rows.size + 1, text, count: 1 });
+}
+const lines = [...rows].map(([url, r]) =&gt; [r.n, r.text, url, r.count].join('\t'));
+copy(['n\ttext\turl\tcount', ...lines].join('\n'));
+console.log(`${rows.size} Links kopiert`);</code></pre>
+        <p>
+          Öffnen Sie die Konsole mit Strg+Umschalt+J (auf dem Mac Cmd+Option+J), fügen Sie das
+          Snippet ein, drücken Sie Enter und fügen Sie das Ergebnis in Excel ein: vier Spalten.
+          Links in Webkomponenten und iframes sind nicht in <code>document.links</code>. Dafür
+          bleiben Links mit <code>javascript:</code> und <code>mailto:</code>, Ankerlinks wie
+          <code>#top</code> und Links aus Menüs, die Sie nicht sehen. Wie man das behebt, steht in
+          <a href="../get-all-links-javascript-console/">alle Links einer Seite mit JavaScript
+          auslesen</a>.
+        </p>
+
+        <h3>Online-Link-Extraktoren</h3>
+        <p>
+          Sie geben die Adresse einer Seite ein, der Dienst lädt die Seite und listet ihre Links.
+          Bestenfalls folgt die Liste dem HTML, das sein Server bekommen hat, nicht der Seite, die
+          Sie sehen. Bei einer einfachen öffentlichen Seite liegt beides nah beieinander. Links, die
+          Skripte später hinzufügen, fehlen oft, Seiten hinter Ihrem Login sind nicht erreichbar,
+          und ob Wiederholungen zusammengeführt werden, entscheidet der Dienst.
+        </p>
+
+        <h3>Erweiterungen</h3>
+        <p>
+          Eine Erweiterung liest die Seite in Ihrem eigenen Tab, nachdem ihre Skripte gelaufen sind.
+          Mit der Reihenfolge gehen sie unterschiedlich um: Link Gopher zum Beispiel schreibt in
+          seiner Store-Beschreibung, dass es die Links sortiert und Duplikate entfernt. Unsere
+          Erweiterung behält die Reihenfolge der Seite. Welche Sie auch testen: Öffnen Sie einen
+          langen Artikel und vergleichen Sie die ersten 10 Zeilen mit der Seite. Sechs Erweiterungen
+          im Vergleich: <a href="../best-link-extractor-extensions/">die besten
+          Link-Extractor-Erweiterungen für Chrome</a>.
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Worauf es ankommt</th>
+                <th>Konsole (<code>document.links</code>)</th>
+                <th>Online-Tool</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Reihenfolge</td>
+                <td>Reihenfolge des Dokuments</td>
+                <td>Bestenfalls die Reihenfolge des Server-HTML</td>
+                <td>Reihenfolge der Seite, Blöcke an ihrem Platz</td>
+              </tr>
+              <tr>
+                <td>Wiederholte Links</td>
+                <td>Jede Kopie, außer Ihr Code führt sie zusammen</td>
+                <td>Je nach Tool</td>
+                <td>Eine Zeile beim ersten Vorkommen, mit <b>×N</b></td>
+              </tr>
+              <tr>
+                <td>Text neben der URL</td>
+                <td>Mit zusätzlichem Code</td>
+                <td>Je nach Tool</td>
+                <td>Ja</td>
+              </tr>
+              <tr>
+                <td>Webkomponenten, iframes</td>
+                <td>Nein</td>
+                <td>Meist nein</td>
+                <td>Ja; Inhalte anderer Websites nach <b>Zulassen</b></td>
+              </tr>
+              <tr>
+                <td>Von Skripten hinzugefügte Links</td>
+                <td>Ja, wenn schon auf der Seite</td>
+                <td>Oft nein</td>
+                <td>Ja; später geladen: <b>Aktualisieren</b></td>
+              </tr>
+              <tr>
+                <td>Seiten hinter Ihrem Login</td>
+                <td>Ja</td>
+                <td>Nein</td>
+                <td>Ja</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Links in der Reihenfolge der Seite mit Link Extractor extrahieren</h2>
+        <ol>
+          <li>
+            Installieren Sie
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor aus dem Chrome Web Store</a>. Kostenlos, ohne Konto.
+          </li>
+          <li>
+            Öffnen Sie die Seite. Lädt sie beim Scrollen weitere Links nach, scrollen Sie zuerst bis
+            zu der Stelle, die Sie brauchen: Die Erweiterung scrollt nicht selbst.
+          </li>
+          <li>
+            Klicken Sie auf das Symbol der Erweiterung in der Chrome-Symbolleiste (oder Alt+Shift+L,
+            auf dem Mac Ctrl+Shift+L). Eine Seitenleiste öffnet sich: Die erste Zeile ist der erste
+            Link der Seite, jeder mit Text und vollständiger URL.
+          </li>
+          <li>
+            Um zu sehen, wo ein Link steht, klicken Sie auf seine Zeile. Die Seite scrollt zum Link
+            und rahmt ihn zwei Sekunden lang ein.
+          </li>
+          <li>
+            Klicken Sie auf <b>URLs kopieren</b> für die Adressen, eine pro Zeile. Das Menü daneben
+            hat <b>Linktext — URL</b> und <b>Tabelle für Excel</b>. Für eine Datei klicken Sie auf
+            <b>CSV herunterladen</b> (in einer schmalen Leiste heißt der Button nur <b>CSV</b>).
+          </li>
+        </ol>
+        <p>
+          Sie brauchen nur den Artikeltext oder die Quellenliste? Markieren Sie diesen Teil, klicken
+          Sie mit der rechten Maustaste und wählen Sie <b>Links aus der Auswahl sammeln</b>.
+          Innerhalb der Auswahl bleibt die Reihenfolge der Seite erhalten. Mehr dazu:
+          <a href="../copy-links-from-selection/">Links nur aus einer Auswahl kopieren</a>.
+        </p>
+
+        <h3>Duplikate: eine Zeile mit Zähler</h3>
+        <p>
+          Ein Link, der mehrmals auf der Seite vorkommt, ist eine Zeile an der Stelle seines ersten
+          Vorkommens. Die Zeile zeigt einen Zähler: <b>×3</b> heißt dreimal, und beim Darüberfahren
+          erscheint „Kommt auf der Seite 3-mal vor. In der Liste nur einmal.“ Der Text ist der erste
+          nicht leere unter den sichtbaren Kopien, daher bleibt die Zeile nicht leer, wenn weiter
+          oben ein Bildlink ohne Alt-Text steht.
+        </p>
+        <p>
+          Unter <b>Filter &amp; Einstellungen</b> kann die Gruppe <b>Duplikate</b> auch Links
+          zusammenführen, die sich nur nach <code>#</code> (<b>Teil nach # ignorieren</b>) oder
+          durch einen Schrägstrich am Ende (<b>/ am Ende ignorieren</b>) unterscheiden. Die
+          zusammengeführte Zeile steht weiter beim ersten Vorkommen.
+        </p>
+
+        <h3>Wie der Export aussieht</h3>
+        <p>
+          <b>URLs kopieren</b> liefert eine URL pro Zeile. <b>Linktext — URL</b> liefert Zeilen wie
+          <code>Preise — https://example.com/pricing</code>. <b>Tabelle für Excel</b> und die
+          CSV-Datei haben eine Kopfzeile, dann eine Zeile pro Link, in der Reihenfolge der Seite:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Spalte</th>
+                <th>Inhalt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>die vollständige Adresse</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>der Linktext</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>die Website, zu der der Link führt</td>
+              </tr>
+              <tr>
+                <td><code>scope</code></td>
+                <td><code>internal</code> (intern) oder <code>external</code> (extern)</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code>, <code>file</code>, <code>email</code>, <code>phone</code> und
+                  andere
+                </td>
+              </tr>
+              <tr>
+                <td><code>rel</code></td>
+                <td><code>nofollow</code>, <code>sponsored</code>, <code>ugc</code></td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>wie oft der Link auf der Seite vorkommt</td>
+              </tr>
+              <tr>
+                <td><code>hidden</code></td>
+                <td><code>true</code> für einen Link, den man auf der Seite nicht sieht</td>
+              </tr>
+              <tr>
+                <td><code>source</code></td>
+                <td>
+                  der eingebettete Inhalt, aus dem der Link stammt; leer bei Links der Seite selbst
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Solange <b>Echte URL statt Weiterleitung</b> an ist (standardmäßig ja), hat die CSV
+          zusätzlich <code>original_url</code>: den Weiterleitungslink wie
+          <code>google.com/url?q=…</code>, aus dem die Adresse entpackt wurde.
+        </p>
+        <p>
+          Eine Positionsspalte gibt es nicht, aber die Zeilen stehen schon in der Reihenfolge der
+          Seite, also ist eine Nummer schnell ergänzt. Fügen Sie links eine Spalte ein, tippen Sie 1
+          und 2 in die ersten beiden Zeilen unter der Kopfzeile, markieren Sie beide Zellen und
+          ziehen Sie nach unten. Nehmen Sie feste Zahlen, keine Formel wie <code>=ZEILE()</code>:
+          Sie ändert sich beim Sortieren. Dann können Sie nach <code>domain</code> oder
+          <code>count</code> sortieren und über die Nummer zur Reihenfolge der Seite zurückkehren.
+          Zeigt Excel die ganze CSV in einer Spalte, lesen Sie
+          <a href="../export-links-to-csv/">Links als CSV für Excel exportieren</a>.
+        </p>
+
+        <h2>Wo die Reihenfolge verrutschen kann</h2>
+        <p>
+          <b>Links, die beim Scrollen nachladen.</b> Die Liste enthält, was beim Klick auf der Seite
+          war. Scrollen Sie weiter und klicken Sie auf <b>Aktualisieren</b>: Die Links werden neu
+          gesammelt, in der Reihenfolge der Seite. Feeds, die bereits gescrollte Beiträge entfernen,
+          liefern nur, was gerade auf der Seite ist.
+        </p>
+        <p>
+          <b>Links in geschlossenen Menüs.</b> Links, die man nicht sieht, etwa in einem
+          eingeklappten Menü oder einem geschlossenen Tab, sind standardmäßig nicht in der Liste.
+          Die Leiste zeigt <b>+N ausgeblendet</b>, und ein Klick fügt sie an ihren Stellen ein.
+          Ankerlinks (<code>#…</code>) und <code>javascript:</code>-Links liegen hinter
+          <b>+N Ankerlinks</b>.
+        </p>
+        <p>
+          <b>Eine Wiederholung, deren erste Kopie versteckt ist.</b> Eine zusammengeführte Zeile
+          steht dort, wo der Link zuerst im Code vorkommt, auch wenn diese Kopie in einem
+          geschlossenen Menü oben auf der Seite steckt. Ein Klick auf die Zeile zeigt die erste
+          sichtbare Kopie.
+        </p>
+        <p>
+          <b>Eingebettete Inhalte anderer Websites.</b> Inhalte derselben Website und Webkomponenten
+          bleiben an ihrem Platz. Bei einem Inhalt einer anderen Website nennt die Leiste die
+          Website und zeigt <b>Zulassen</b>; sobald Sie den Zugriff erlauben, nehmen seine Links den
+          Platz des Blocks ein. Was nicht gelesen werden konnte, listet die Leiste auf. Selten
+          erkennt die Erweiterung nicht, wo ein solcher Block steht, etwa wenn er eine andere
+          Adresse geöffnet hat. Seine Links stehen dann am Ende, und die Spalte <code>source</code>
+          sagt, aus welchem Block sie stammen.
+        </p>
+        <p>
+          <b>Suche und Filter.</b> Sie blenden Zeilen aus, ändern aber nie die Reihenfolge. Version
+          1.1.0 kann überhaupt nicht sortieren. <b>Filter zurücksetzen</b> bringt die ganze Liste
+          zurück.
+        </p>
+
+        <h2>Fragen</h2>
+        <h3>Welche Tools listen Links in der Reihenfolge, in der sie auf der Seite stehen?</h3>
+        <p>
+          Die Chrome-Konsole (<code>document.links</code>) und Link Extractor behalten die
+          Reihenfolge des Dokuments. Online-Tools können nur dem HTML folgen, das ihr Server geladen
+          hat. Manche Erweiterungen sortieren die Liste, lesen Sie also vor der Installation die
+          Store-Beschreibung.
+        </p>
+
+        <h3>Wie behalte ich den Linktext neben jeder URL?</h3>
+        <p>
+          Öffnen Sie in Link Extractor das Menü neben <b>URLs kopieren</b> und wählen Sie
+          <b>Linktext — URL</b> für Zeilen aus Text und Adresse oder <b>Tabelle für Excel</b> für
+          getrennte Spalten. Beide behalten die Reihenfolge der Seite.
+        </p>
+
+        <h3>Kann ich die Anzahl der Duplikate sehen und trotzdem die Reihenfolge behalten?</h3>
+        <p>
+          Ja. Jeder wiederholte Link ist eine Zeile beim ersten Vorkommen, mit einem Zähler wie
+          <b>×3</b>, und die Spalte <code>count</code> in Tabelle und CSV enthält dieselbe Zahl.
+        </p>
+
+        <h3>Wie nummeriere ich Links nach ihrer Position auf der Seite?</h3>
+        <p>
+          Exportieren Sie mit <b>Tabelle für Excel</b> oder <b>CSV herunterladen</b>, fügen Sie eine
+          erste Spalte ein und füllen Sie sie mit 1, 2, 3 bis zur letzten Zeile. Die Zeilen stehen
+          in der Reihenfolge der Seite, also ist die Nummer die Position. Ein zusammengeführter Link
+          bekommt die Position seines ersten Vorkommens.
+        </p>
+
+        <h3>Sortiert Link Extractor Links alphabetisch?</h3>
+        <p>
+          Nein. In Version 1.1.0 ist die Liste immer in der Reihenfolge der Seite. Für A bis Z
+          sortieren Sie die Tabelle in Excel; eine Positionsspalte bringt Sie zurück.
+        </p>
+
+        <h2>Kurz zusammengefasst</h2>
+        <p>
+          Für Links in der Reihenfolge der Seite mit Linktext klicken Sie auf das Symbol von Link
+          Extractor und kopieren mit <b>Linktext — URL</b> oder <b>Tabelle für Excel</b>. Ein
+          wiederholter Link ist eine Zeile beim ersten Vorkommen, mit <b>×N</b>. Für einen schnellen
+          Test ohne Installation behält <code>document.links</code> in der Konsole die Reihenfolge,
+          übersieht aber Webkomponenten und iframes.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor zu Chrome hinzufügen</a>, kostenlos.
+        </p>
+
+        <p class="more">
+          Siehe auch: <a href="../copy-link-text-and-url/">Linktext und URL zusammen kopieren</a>
+          und <a href="../copy-all-links-from-a-web-page/">alle Links einer Webseite kopieren: 3
+          Wege</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Startseite</a> · <a href="../../../privacy/">Datenschutzerklärung</a> ·
+        <a href="../../../feedback/">Kontakt</a>
+      </p>
+      <p>Links verlassen Ihren Browser nie.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-in-page-order/" hreflang="en" lang="en">English</a> · <span aria-current="page">Deutsch</span> · <a href="../../../fr/guides/extract-links-in-page-order/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-in-page-order/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-in-page-order/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-in-page-order/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-in-page-order/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-in-page-order/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-in-page-order/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-in-page-order/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-in-page-order/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/extract-links-in-page-order/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-in-page-order/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

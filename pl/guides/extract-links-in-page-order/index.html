@@ -1,0 +1,476 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-in-page-order/pl.md:
+  edit that file and run `npm run site:guide -- extract-links-in-page-order`, not this page.
+-->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jak wyciągnąć linki w kolejności ze strony, z tekstem — Link Extractor</title>
+    <meta
+      name="description"
+      content="Wszystkie linki strony w kolejności, w jakiej stoją, z tekstem obok adresu i duplikatami w jednym wierszu z licznikiem. Konsola, narzędzia online, Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/pl/guides/extract-links-in-page-order/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Jak wyciągnąć linki w kolejności ze strony, z tekstem" />
+    <meta
+      property="og:description"
+      content="Linki strony w kolejności, w jakiej się pojawiają, z tekstem i licznikiem powtórzeń, gotowe do Excela lub CSV."
+    />
+    <meta property="og:url" content="https://link-extractor.com/pl/guides/extract-links-in-page-order/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Jak wyciągnąć linki w kolejności ze strony, razem z tekstem",
+            "description": "Wszystkie linki strony w kolejności, w jakiej stoją, z tekstem obok adresu i duplikatami w jednym wierszu z licznikiem. Konsola, narzędzia online, Chrome.",
+            "inLanguage": "pl",
+            "url": "https://link-extractor.com/pl/guides/extract-links-in-page-order/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/pl/guides/extract-links-in-page-order/"
+            },
+            "datePublished": "2026-12-09",
+            "dateModified": "2026-12-09",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/pl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Jak wyciągnąć linki w kolejności ze strony, razem z tekstem",
+                "item": "https://link-extractor.com/pl/guides/extract-links-in-page-order/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Poradniki</p>
+      <h1>Jak wyciągnąć linki w kolejności ze strony, razem z tekstem</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Dodaj do Chrome — za darmo</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Krótko:</b> nasze darmowe rozszerzenie do Chrome, Link Extractor, pokazuje linki strony
+          w kolejności, w jakiej stoją na stronie, z tekstem linku obok każdego adresu URL.
+          Powtórzony link to jeden wiersz w miejscu, gdzie pojawia się po raz pierwszy, z
+          licznikiem, np. <b>×3</b>. <b>Kopiuj adresy</b>, <b>Tabela do Excela</b> i
+          <b>Pobierz CSV</b> zachowują tę kolejność. W konsoli Chrome <code>document.links</code>
+          też idzie w kolejności strony, ale zostawia każde powtórzenie i nie widzi komponentów
+          webowych ani ramek iframe. Narzędzia online, którym podajesz adres URL, czytają HTML
+          pobrany przez ich serwer, a nie stronę, którą widzisz.
+        </p>
+        <p>
+          W raporcie, liście źródeł czy audycie SEO kolejność linków jest tak samo ważna jak same
+          linki. Wiersz 1 ma być pierwszym linkiem artykułu, a źródła mają iść w kolejności, w
+          jakiej cytuje je autor. Wiele narzędzi sortuje listę od A do Z albo grupuje ją według
+          domen i potem nic już nie mówi, gdzie link stał. Poniżej: które metody zachowują kolejność
+          strony, jak dostać listę z tekstem linków i liczbą duplikatów oraz gdzie kolejność może
+          się jednak rozjechać.
+        </p>
+
+        <h2>Co znaczy „kolejność strony”</h2>
+        <p>
+          To kolejność linków w kodzie strony. Na większości stron to po prostu kolejność czytania:
+          menu, artykuł, stopka. O tym, czy narzędzie naprawdę ją zachowuje, decydują trzy rzeczy.
+        </p>
+        <p>
+          <b>Powtórzenia.</b> Link jest w menu i drugi raz w stopce. Trafi na listę dwa razy,
+          zniknie czy zostanie scalony w jeden wiersz? A jeśli scalony, to gdzie ten wiersz stanie?
+        </p>
+        <p>
+          <b>Komponenty webowe i osadzone treści.</b> Części strony bywają komponentami webowymi
+          (shadow DOM) albo treściami osadzonymi z innych stron (iframe). Ich linki powinny stać
+          tam, gdzie jest blok, a nie na końcu listy.
+        </p>
+        <p>
+          <b>Układ.</b> CSS może przesunąć blok na ekranie, nie ruszając go w kodzie. Wszystkie
+          metody poniżej czytają kod, więc pasek boczny widoczny po prawej może trafić na listę
+          przed artykułem.
+        </p>
+
+        <h2>Które narzędzia zachowują kolejność linków ze strony</h2>
+        <h3>Konsola Chrome i document.links</h3>
+        <p>
+          <code>document.links</code> zawiera każdy element <code>&lt;a&gt;</code> i
+          <code>&lt;area&gt;</code> z <code>href</code>, w kolejności dokumentu. Ten kod kopiuje
+          numer pozycji, tekst, adres URL i liczbę wystąpień adresu, a powtórzenia scala z
+          pierwszym:
+        </p>
+        <pre><code>// Pozycja, tekst, URL, liczba: kolejność strony, duplikaty scalone
+const rows = new Map();
+for (const a of document.links) {
+  const text = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
+  const row = rows.get(a.href);
+  if (row) { row.count++; if (!row.text) row.text = text; }
+  else rows.set(a.href, { n: rows.size + 1, text, count: 1 });
+}
+const lines = [...rows].map(([url, r]) =&gt; [r.n, r.text, url, r.count].join('\t'));
+copy(['n\ttext\turl\tcount', ...lines].join('\n'));
+console.log(`Skopiowano linków: ${rows.size}`);</code></pre>
+        <p>
+          Otwórz konsolę skrótem Ctrl+Shift+J (na Macu Cmd+Option+J), wklej kod, naciśnij Enter i
+          wklej wynik do Excela: cztery kolumny. Linków z komponentów webowych i ramek iframe nie ma
+          w <code>document.links</code>. Za to na liście zostają linki <code>javascript:</code> i
+          <code>mailto:</code>, linki do kotwic, np. <code>#top</code>, oraz linki z menu, których
+          nie widzisz. Jak to poprawić: <a href="../get-all-links-javascript-console/">jak pobrać
+          wszystkie linki ze strony przez JavaScript</a>.
+        </p>
+
+        <h3>Narzędzia online do wyciągania linków</h3>
+        <p>
+          Wklejasz adres strony, serwis ją pobiera i wypisuje linki. W najlepszym razie lista idzie
+          za HTML-em, który dostał jego serwer, a nie za stroną, którą widzisz. Przy prostej
+          publicznej stronie różnica jest niewielka. Linków dodawanych później przez skrypty często
+          brakuje, strony za Twoim logowaniem są niedostępne, a to, czy duplikaty zostaną scalone,
+          zależy od serwisu.
+        </p>
+
+        <h3>Rozszerzenia</h3>
+        <p>
+          Rozszerzenie czyta stronę w Twojej karcie, po tym jak wykonały się jej skrypty. Z
+          kolejnością każde radzi sobie inaczej: Link Gopher na przykład pisze w opisie w sklepie,
+          że sortuje linki i usuwa duplikaty. Nasze zachowuje kolejność strony. Cokolwiek testujesz,
+          otwórz długi artykuł i porównaj pierwsze 10 wierszy ze stroną. Sześć rozszerzeń obok
+          siebie: <a href="../best-link-extractor-extensions/">najlepsze rozszerzenia do wyciągania
+          linków w Chrome</a>.
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Co ma znaczenie</th>
+                <th>Konsola (<code>document.links</code>)</th>
+                <th>Narzędzie online</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Kolejność</td>
+                <td>Kolejność dokumentu</td>
+                <td>W najlepszym razie kolejność HTML-a z serwera</td>
+                <td>Kolejność strony, bloki na swoich miejscach</td>
+              </tr>
+              <tr>
+                <td>Powtórzone linki</td>
+                <td>Każda kopia, chyba że Twój kod je scali</td>
+                <td>Zależy od narzędzia</td>
+                <td>Jeden wiersz przy pierwszym wystąpieniu, z <b>×N</b></td>
+              </tr>
+              <tr>
+                <td>Tekst obok adresu</td>
+                <td>Z dodatkowym kodem</td>
+                <td>Zależy od narzędzia</td>
+                <td>Tak</td>
+              </tr>
+              <tr>
+                <td>Komponenty webowe, iframe</td>
+                <td>Nie</td>
+                <td>Zwykle nie</td>
+                <td>Tak; treści z innych stron po <b>Zezwalaj</b></td>
+              </tr>
+              <tr>
+                <td>Linki dodawane przez skrypty</td>
+                <td>Tak, jeśli już są na stronie</td>
+                <td>Często nie</td>
+                <td>Tak; doładowane później — <b>Odśwież</b></td>
+              </tr>
+              <tr>
+                <td>Strony za Twoim logowaniem</td>
+                <td>Tak</td>
+                <td>Nie</td>
+                <td>Tak</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Jak wyciągnąć linki w kolejności ze strony w Link Extractor</h2>
+        <ol>
+          <li>
+            Zainstaluj
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor z Chrome Web Store</a>. Za darmo, bez konta.
+          </li>
+          <li>
+            Otwórz stronę. Jeśli doładowuje linki przy przewijaniu, najpierw przewiń do miejsca,
+            którego potrzebujesz: rozszerzenie samo nie przewija strony.
+          </li>
+          <li>
+            Kliknij ikonę rozszerzenia na pasku narzędzi Chrome (albo naciśnij Alt+Shift+L; na Macu
+            Ctrl+Shift+L). Otworzy się panel boczny: pierwszy wiersz to pierwszy link strony, każdy
+            z tekstem i pełnym adresem URL.
+          </li>
+          <li>
+            Żeby zobaczyć, gdzie stoi link, kliknij jego wiersz. Strona przewinie się do linku i na
+            dwie sekundy obrysuje go ramką.
+          </li>
+          <li>
+            Kliknij <b>Kopiuj adresy</b>, żeby dostać adresy, po jednym w wierszu. Menu obok ma
+            <b>Tekst — URL</b> i <b>Tabela do Excela</b>. Po plik kliknij <b>Pobierz CSV</b> (w
+            wąskim panelu przycisk nazywa się po prostu <b>CSV</b>).
+          </li>
+        </ol>
+        <p>
+          Potrzebujesz tylko treści artykułu albo listy źródeł? Zaznacz ten fragment, kliknij prawym
+          przyciskiem i wybierz <b>Zbierz linki z zaznaczenia</b>. W obrębie zaznaczenia lista
+          zachowuje kolejność strony. Więcej w
+          <a href="../copy-links-from-selection/">jak skopiować linki z zaznaczonego fragmentu</a>.
+        </p>
+
+        <h3>Duplikaty: jeden wiersz z licznikiem</h3>
+        <p>
+          Link, który występuje na stronie kilka razy, to jeden wiersz w miejscu pierwszego
+          wystąpienia. Wiersz pokazuje licznik: <b>×3</b> znaczy trzy razy, a po najechaniu myszą
+          widać „Występuje na stronie 3 razy. Na liście jest jeden raz.” Tekst to pierwszy niepusty
+          tekst spośród widocznych kopii, więc link-obrazek bez tekstu alternatywnego wyżej na
+          stronie nie zostawi pustego wiersza.
+        </p>
+        <p>
+          W <b>Filtry i ustawienia</b> grupa <b>Duplikaty</b> może też scalić linki, które różnią
+          się tylko częścią po <code>#</code> (<b>Pomijaj część po #</b>) albo ukośnikiem na końcu
+          (<b>Pomijaj / na końcu</b>). Scalony wiersz nadal stoi przy pierwszym wystąpieniu.
+        </p>
+
+        <h3>Jak wygląda eksport</h3>
+        <p>
+          <b>Kopiuj adresy</b> daje jeden adres URL w wierszu. <b>Tekst — URL</b> daje wiersze w
+          rodzaju <code>Cennik — https://example.com/pricing</code>. <b>Tabela do Excela</b> i plik
+          CSV mają wiersz nagłówka, a potem po jednym wierszu na link, w kolejności strony:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Kolumna</th>
+                <th>Co zawiera</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>pełny adres</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>tekst linku</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>strona, do której prowadzi link</td>
+              </tr>
+              <tr>
+                <td><code>scope</code></td>
+                <td><code>internal</code> (wewnętrzny) lub <code>external</code> (zewnętrzny)</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code>, <code>file</code>, <code>email</code>, <code>phone</code> i inne
+                </td>
+              </tr>
+              <tr>
+                <td><code>rel</code></td>
+                <td><code>nofollow</code>, <code>sponsored</code>, <code>ugc</code></td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>ile razy link występuje na stronie</td>
+              </tr>
+              <tr>
+                <td><code>hidden</code></td>
+                <td><code>true</code> dla linku, którego na stronie nie widać</td>
+              </tr>
+              <tr>
+                <td><code>source</code></td>
+                <td>osadzona treść, z której pochodzi link; puste dla linków samej strony</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Dopóki włączone jest <b>Prawdziwy adres URL zamiast przekierowania</b> (domyślnie jest),
+          CSV ma też <code>original_url</code>: link przekierowujący, np.
+          <code>google.com/url?q=…</code>, z którego wyciągnięto adres.
+        </p>
+        <p>
+          Kolumny z pozycją nie ma, ale wiersze już stoją w kolejności strony, więc numer dodasz w
+          kilka sekund. Wstaw kolumnę po lewej, wpisz 1 i 2 w pierwsze dwa wiersze pod nagłówkiem,
+          zaznacz obie komórki i przeciągnij w dół. Wpisz stałe liczby, nie formułę w rodzaju
+          <code>=WIERSZ()</code>, bo po sortowaniu się przeliczy. Potem możesz sortować według
+          <code>domain</code> lub <code>count</code>, a sortując według numeru, wrócić do kolejności
+          strony. Jeśli Excel pokazuje cały CSV w jednej kolumnie, zajrzyj do
+          <a href="../export-links-to-csv/">jak wyeksportować linki do CSV dla Excela</a>.
+        </p>
+
+        <h2>Gdzie kolejność może się rozjechać</h2>
+        <p>
+          <b>Linki doładowywane przy przewijaniu.</b> Lista zawiera to, co było na stronie w chwili
+          kliknięcia. Przewiń dalej i kliknij <b>Odśwież</b>: linki zostaną zebrane od nowa, w
+          kolejności strony. Kanały, które usuwają przewinięte już posty, oddają tylko to, co jest
+          na stronie w tej chwili.
+        </p>
+        <p>
+          <b>Linki w zamkniętych menu.</b> Linki, których nie widać, w zwiniętym menu albo
+          zamkniętej zakładce, domyślnie nie trafiają na listę. Panel pokazuje <b>+N ukrytych</b>, a
+          jedno kliknięcie dodaje je w ich miejscach. Linki do kotwic (<code>#…</code>) i
+          <code>javascript:</code> są za <b>+N linków do kotwic</b>.
+        </p>
+        <p>
+          <b>Powtórzenie, którego pierwsza kopia jest ukryta.</b> Scalony wiersz stoi tam, gdzie
+          link po raz pierwszy pojawia się w kodzie, nawet jeśli ta kopia siedzi w zamkniętym menu
+          na górze strony. Kliknięcie wiersza pokaże pierwszą widoczną kopię.
+        </p>
+        <p>
+          <b>Treści osadzone z innych stron.</b> Treści z tej samej strony i komponenty webowe
+          zostają na swoich miejscach. Dla treści z innej strony panel podaje jej nazwę i pokazuje
+          <b>Zezwalaj</b>; gdy dasz dostęp, jej linki zajmą miejsce bloku. Treści, których nie udało
+          się odczytać, panel wymienia. Rzadko rozszerzenie nie potrafi ustalić, gdzie stoi taki
+          blok, np. gdy otworzył on inny adres. Wtedy jego linki trafiają na koniec, a kolumna
+          <code>source</code> mówi, z którego bloku pochodzą.
+        </p>
+        <p>
+          <b>Wyszukiwanie i filtry.</b> Ukrywają wiersze, ale nigdy nie zmieniają kolejności. Wersja
+          1.1.0 w ogóle nie sortuje. <b>Wyczyść filtry</b> przywraca całą listę.
+        </p>
+
+        <h2>Pytania</h2>
+        <h3>Które narzędzia wypisują linki w tej samej kolejności, w jakiej są na stronie?</h3>
+        <p>
+          Konsola Chrome (<code>document.links</code>) i Link Extractor zachowują kolejność
+          dokumentu. Narzędzia online mogą iść tylko za HTML-em, który pobrał ich serwer. Niektóre
+          rozszerzenia sortują listę, więc przed instalacją przeczytaj opis w sklepie.
+        </p>
+
+        <h3>Jak zachować tekst linku obok każdego adresu URL?</h3>
+        <p>
+          W Link Extractor otwórz menu obok <b>Kopiuj adresy</b> i wybierz <b>Tekst — URL</b>, żeby
+          dostać wiersze z tekstem i adresem, albo <b>Tabela do Excela</b>, żeby dostać osobne
+          kolumny. Obie opcje zachowują kolejność strony.
+        </p>
+
+        <h3>Czy da się widzieć liczbę duplikatów i nie stracić kolejności?</h3>
+        <p>
+          Tak. Każdy powtórzony link to jeden wiersz przy pierwszym wystąpieniu, z licznikiem, np.
+          <b>×3</b>, a kolumna <code>count</code> w tabeli i w CSV ma tę samą liczbę.
+        </p>
+
+        <h3>Jak ponumerować linki według ich pozycji na stronie?</h3>
+        <p>
+          Wyeksportuj przez <b>Tabela do Excela</b> albo <b>Pobierz CSV</b>, dodaj pierwszą kolumnę
+          i wypełnij ją liczbami 1, 2, 3 aż do ostatniego wiersza. Wiersze stoją w kolejności
+          strony, więc numer to pozycja. Scalony duplikat dostaje pozycję swojego pierwszego
+          wystąpienia.
+        </p>
+
+        <h3>Czy Link Extractor sortuje linki alfabetycznie?</h3>
+        <p>
+          Nie. W wersji 1.1.0 lista zawsze idzie w kolejności strony. Jeśli potrzebujesz od A do Z,
+          posortuj tabelę w Excelu; kolumna z pozycją przywróci pierwotną kolejność.
+        </p>
+
+        <h2>Podsumowanie</h2>
+        <p>
+          Żeby dostać linki w kolejności strony razem z tekstem, kliknij ikonę Link Extractor i
+          skopiuj przez <b>Tekst — URL</b> albo <b>Tabela do Excela</b>. Powtórzony link to jeden
+          wiersz przy pierwszym wystąpieniu, z <b>×N</b>. Do szybkiego sprawdzenia bez instalacji
+          wystarczy <code>document.links</code> w konsoli: zachowuje kolejność, ale nie widzi
+          komponentów webowych i ramek iframe.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Dodaj
+          Link Extractor do Chrome</a>, jest darmowy.
+        </p>
+
+        <p class="more">
+          Zobacz też:
+          <a href="../copy-link-text-and-url/">jak skopiować tekst linku i adres URL razem</a> i
+          <a href="../copy-all-links-from-a-web-page/">jak skopiować wszystkie linki ze strony: 3
+          sposoby</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Strona główna</a> · <a href="../../../privacy/">Polityka prywatności</a> ·
+        <a href="../../../feedback/">Kontakt</a>
+      </p>
+      <p>Linki nie opuszczają Twojej przeglądarki.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-in-page-order/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-in-page-order/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-in-page-order/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-in-page-order/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-in-page-order/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-in-page-order/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-in-page-order/" hreflang="nl" lang="nl">Nederlands</a> · <span aria-current="page">Polski</span> · <a href="../../../ru/guides/extract-links-in-page-order/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-in-page-order/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-in-page-order/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/extract-links-in-page-order/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-in-page-order/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

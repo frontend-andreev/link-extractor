@@ -89,9 +89,10 @@
    * of the site marks this browser, `?team=0` takes the mark away, and the parameter leaves
    * the address before anything is counted. While the mark is there, every event says
    * `team: true`, so the owner's own installs, removals and checks can be left out of the
-   * counts. Without `?team=1` nothing is written; the mark is only read. The same block is in
-   * count.js and visit.js (tests/unit/welcome-site.test.ts keeps them equal): a page loads
-   * one or the other.
+   * counts. Without `?team=1` nothing is written; the mark is only read. Since 1.2.0 the
+   * parameter is also told to the extension (tellExtension), so its usage events carry the
+   * mark too. The same block is in count.js and visit.js
+   * (tests/unit/site-usage-team.test.ts keeps them equal): a page loads one or the other.
    * @returns {boolean}
    */
   function teamMark() {
@@ -99,6 +100,7 @@
     const query = new URLSearchParams(location.search);
     const asked = query.get('team');
     if (asked !== null) {
+      if (asked === '1' || asked === '0') tellExtension(asked === '1', query.get('id'));
       try {
         if (asked === '1') localStorage.setItem(key, '1');
         else if (asked === '0') localStorage.removeItem(key);
@@ -118,6 +120,34 @@
       return localStorage.getItem(key) === '1';
     } catch {
       return false;
+    }
+  }
+  /**
+   * `{type: 'teamMark', team}` to the extension (docs/analytics-events.md). chrome.runtime is
+   * on this page only when an installed extension lists the site in externally_connectable;
+   * without one, or if the extension is not there, nothing happens and nothing is logged.
+   * Sent to the store's ID and to the link's `id` (a developer-mode install has its own).
+   * @param {boolean} team
+   * @param {string | null} fromLink
+   */
+  function tellExtension(team, fromLink) {
+    try {
+      const chromeObject = /** @type {{ chrome?: { runtime?: Record<string, unknown> } }} */ (
+        /** @type {unknown} */ (window)
+      ).chrome;
+      const runtime = chromeObject && chromeObject.runtime;
+      const sendMessage = runtime && runtime.sendMessage;
+      if (!runtime || typeof sendMessage !== 'function') return;
+      const ids = ['jhkaajdkjhnfgllboflfppkhaaclfagg'];
+      if (fromLink !== null && /^[a-p]{32}$/.test(fromLink) && !ids.includes(fromLink)) {
+        ids.push(fromLink);
+      }
+      for (const id of ids) {
+        // Reading lastError keeps Chrome from logging "Unchecked runtime.lastError".
+        sendMessage.call(runtime, id, { type: 'teamMark', team }, () => void runtime.lastError);
+      }
+    } catch {
+      // an old Chrome or a refused ID: the mark on the site holds anyway
     }
   }
   // team mark: end

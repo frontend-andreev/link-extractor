@@ -1,0 +1,484 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-in-page-order/nl.md:
+  edit that file and run `npm run site:guide -- extract-links-in-page-order`, not this page.
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Links extraheren in de volgorde van de pagina, met tekst — Link Extractor</title>
+    <meta
+      name="description"
+      content="Alle links van een pagina in hun volgorde, met de linktekst naast de URL en dubbele links in één rij met teller. Console, online tools, Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/nl/guides/extract-links-in-page-order/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Links extraheren in de volgorde van de pagina, met tekst" />
+    <meta
+      property="og:description"
+      content="De links van een pagina in de volgorde waarin ze staan, met linktekst en een teller voor herhalingen, klaar voor Excel of CSV."
+    />
+    <meta property="og:url" content="https://link-extractor.com/nl/guides/extract-links-in-page-order/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Links extraheren in de volgorde van de pagina, met hun tekst",
+            "description": "Alle links van een pagina in hun volgorde, met de linktekst naast de URL en dubbele links in één rij met teller. Console, online tools, Chrome.",
+            "inLanguage": "nl",
+            "url": "https://link-extractor.com/nl/guides/extract-links-in-page-order/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/nl/guides/extract-links-in-page-order/"
+            },
+            "datePublished": "2026-12-09",
+            "dateModified": "2026-12-09",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/nl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Links extraheren in de volgorde van de pagina, met hun tekst",
+                "item": "https://link-extractor.com/nl/guides/extract-links-in-page-order/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
+      <h1>Links extraheren in de volgorde van de pagina, met hun tekst</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Toevoegen aan Chrome — gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kort antwoord:</b> onze gratis Chrome-extensie Link Extractor toont de links van een
+          pagina in de volgorde waarin ze op de pagina staan, met de linktekst naast elke URL. Een
+          herhaalde link wordt één rij, op de plek waar hij het eerst staat, met een teller zoals
+          <b>×3</b>. <b>Copy URLs</b>, <b>Table for Excel</b> en <b>Download CSV</b> houden die
+          volgorde aan. In de Chrome-console volgt <code>document.links</code> ook de volgorde van
+          de pagina, maar houdt het elke herhaling en ziet het geen webcomponenten en iframes.
+          Online tools waaraan je een URL geeft, lezen de HTML die hun server binnenkreeg, niet de
+          pagina die jij ziet.
+        </p>
+        <p>
+          Voor een rapport, een bronnenlijst of een SEO-audit is de volgorde van de links net zo
+          belangrijk als de links zelf. Rij 1 moet de eerste link van het artikel zijn, en de
+          bronnen moeten volgen in de volgorde waarin de auteur ze aanhaalt. Veel link-extractors
+          sorteren de lijst van A tot Z of groeperen hem per domein, en daarna zie je niet meer waar
+          een link stond. Hieronder: welke methoden de volgorde van de pagina bewaren, hoe je een
+          lijst krijgt met linktekst en het aantal dubbele links, en waar de volgorde toch kan
+          verschuiven.
+        </p>
+
+        <h2>Wat "de volgorde van de pagina" betekent</h2>
+        <p>
+          Het is de volgorde van de links in de code van de pagina. Op de meeste pagina's is dat de
+          leesvolgorde: het menu, het artikel, de footer. Drie dingen bepalen of een tool die echt
+          bewaart.
+        </p>
+        <p>
+          <b>Herhalingen.</b> Een link staat in het menu en nog eens in de footer. Komt hij twee
+          keer in de lijst, verdwijnt hij, of wordt hij samengevoegd tot één rij? En zo ja, waar
+          staat die rij?
+        </p>
+        <p>
+          <b>Webcomponenten en ingesloten inhoud.</b> Delen van een pagina kunnen webcomponenten
+          zijn (shadow DOM) of ingesloten blokken van andere sites (iframes). Hun links horen op de
+          plek van het blok, niet onderaan de lijst.
+        </p>
+        <p>
+          <b>Opmaak.</b> CSS kan een blok op het scherm verplaatsen zonder het in de code te
+          verplaatsen. Alle methoden hieronder lezen de code, dus een zijbalk die rechts staat, kan
+          in de lijst vóór het artikel komen.
+        </p>
+
+        <h2>Welke tools links in de volgorde van de pagina houden</h2>
+        <h3>De Chrome-console en document.links</h3>
+        <p>
+          <code>document.links</code> bevat elke <code>&lt;a&gt;</code> en <code>&lt;area&gt;</code>
+          met een <code>href</code>, in de volgorde van het document. Deze code kopieert een
+          positienummer, de tekst, de URL en hoe vaak de URL voorkomt; herhalingen worden
+          samengevoegd met de eerste:
+        </p>
+        <pre><code>// Positie, tekst, URL, aantal: volgorde van de pagina, dubbele links samengevoegd
+const rows = new Map();
+for (const a of document.links) {
+  const text = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
+  const row = rows.get(a.href);
+  if (row) { row.count++; if (!row.text) row.text = text; }
+  else rows.set(a.href, { n: rows.size + 1, text, count: 1 });
+}
+const lines = [...rows].map(([url, r]) =&gt; [r.n, r.text, url, r.count].join('\t'));
+copy(['n\ttext\turl\tcount', ...lines].join('\n'));
+console.log(`${rows.size} links gekopieerd`);</code></pre>
+        <p>
+          Open de console met Ctrl+Shift+J (op een Mac Cmd+Option+J), plak de code, druk op Enter en
+          plak het resultaat in Excel: vier kolommen. Links in webcomponenten en iframes zitten niet
+          in <code>document.links</code>. Wel houdt de lijst links met <code>javascript:</code> en
+          <code>mailto:</code>, ankerlinks zoals <code>#top</code> en links uit menu's die je niet
+          ziet. Hoe je dat oplost: <a href="../get-all-links-javascript-console/">alle links van een
+          pagina ophalen met JavaScript</a>.
+        </p>
+
+        <h3>Online link-extractors</h3>
+        <p>
+          Je plakt het adres van een pagina, de dienst downloadt de pagina en toont de links. In het
+          beste geval volgt de lijst de HTML die de server van de dienst kreeg, niet de pagina die
+          jij ziet. Bij een eenvoudige openbare pagina liggen die dicht bij elkaar. Links die
+          scripts later toevoegen, ontbreken vaak, pagina's achter jouw login zijn niet bereikbaar,
+          en of dubbele links worden samengevoegd, hangt van de dienst af.
+        </p>
+
+        <h3>Extensies</h3>
+        <p>
+          Een extensie leest de pagina in je eigen tabblad, nadat de scripts van de pagina zijn
+          uitgevoerd. Met de volgorde gaan ze verschillend om: Link Gopher schrijft bijvoorbeeld in
+          zijn beschrijving in de store dat het de links sorteert en dubbele verwijdert. Die van ons
+          houdt de volgorde van de pagina aan. Welke je ook probeert: open een lang artikel en
+          vergelijk de eerste 10 rijen met de pagina. Zes extensies naast elkaar:
+          <a href="../best-link-extractor-extensions/">de beste link-extractor-extensies voor
+          Chrome</a>.
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Waar het om gaat</th>
+                <th>Console (<code>document.links</code>)</th>
+                <th>Online tool</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Volgorde</td>
+                <td>Volgorde van het document</td>
+                <td>Hooguit de volgorde van de HTML van de server</td>
+                <td>Volgorde van de pagina, blokken op hun plek</td>
+              </tr>
+              <tr>
+                <td>Herhaalde links</td>
+                <td>Elke kopie, tenzij je code ze samenvoegt</td>
+                <td>Hangt van de tool af</td>
+                <td>Eén rij bij de eerste keer, met <b>×N</b></td>
+              </tr>
+              <tr>
+                <td>Tekst naast de URL</td>
+                <td>Met extra code</td>
+                <td>Hangt van de tool af</td>
+                <td>Ja</td>
+              </tr>
+              <tr>
+                <td>Webcomponenten, iframes</td>
+                <td>Nee</td>
+                <td>Meestal niet</td>
+                <td>Ja; inhoud van andere sites na <b>Allow</b></td>
+              </tr>
+              <tr>
+                <td>Links die scripts toevoegen</td>
+                <td>Ja, als ze al op de pagina staan</td>
+                <td>Vaak niet</td>
+                <td>Ja; later geladen: <b>Refresh</b></td>
+              </tr>
+              <tr>
+                <td>Pagina's achter je login</td>
+                <td>Ja</td>
+                <td>Nee</td>
+                <td>Ja</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Links extraheren in de volgorde van de pagina met Link Extractor</h2>
+        <ol>
+          <li>
+            Installeer
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor uit de Chrome Web Store</a>. Gratis, zonder account.
+          </li>
+          <li>
+            Open de pagina. Laadt ze meer links bij het scrollen, scrol dan eerst naar wat je nodig
+            hebt: de extensie scrolt niet voor je.
+          </li>
+          <li>
+            Klik op het pictogram van de extensie in de werkbalk van Chrome (of druk op Alt+Shift+L;
+            op een Mac Ctrl+Shift+L). Er opent een zijpaneel: de eerste rij is de eerste link van de
+            pagina, elk met tekst en volledige URL.
+          </li>
+          <li>
+            Wil je zien waar een link staat, klik dan op zijn rij. De pagina scrolt naar de link en
+            zet er twee seconden een kader omheen.
+          </li>
+          <li>
+            Klik op <b>Copy URLs</b> voor de adressen, één per regel. Het menu ernaast heeft
+            <b>Text — URL</b> en <b>Table for Excel</b>. Voor een bestand klik je op
+            <b>Download CSV</b> (in een smal paneel staat er alleen <b>CSV</b>).
+          </li>
+        </ol>
+        <p>
+          Heb je alleen de tekst van het artikel of de bronnenlijst nodig? Selecteer dat deel, klik
+          met de rechtermuisknop en kies <b>Extract links from the selection</b>. Binnen de selectie
+          houdt de lijst de volgorde van de pagina aan. Meer in
+          <a href="../copy-links-from-selection/">links kopiëren uit een selectie</a>.
+        </p>
+
+        <h3>Dubbele links: één rij met een teller</h3>
+        <p>
+          Een link die meerdere keren op de pagina staat, is één rij, op de plek waar hij het eerst
+          voorkomt. De rij toont een teller: <b>×3</b> betekent drie keer, en als je erover beweegt,
+          staat er "Appears 3 times on the page. Listed once." De tekst is de eerste niet-lege tekst
+          van de zichtbare kopieën, dus een afbeeldingslink zonder alt-tekst hoger op de pagina laat
+          de rij niet leeg.
+        </p>
+        <p>
+          Onder <b>Filters &amp; settings</b> kan de groep <b>Duplicates</b> ook links samenvoegen
+          die alleen verschillen na <code>#</code> (<b>Ignore the part after #</b>) of door een
+          slash aan het eind (<b>Ignore / at the end</b>). De samengevoegde rij blijft staan op de
+          plek van de eerste keer.
+        </p>
+
+        <h3>Hoe de export eruitziet</h3>
+        <p>
+          <b>Copy URLs</b> geeft één URL per regel. <b>Text — URL</b> geeft regels zoals
+          <code>Prijzen — https://example.com/pricing</code>. <b>Table for Excel</b> en het
+          CSV-bestand beginnen met een kopregel en hebben dan één rij per link, in de volgorde van
+          de pagina:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Kolom</th>
+                <th>Wat erin staat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>het volledige adres</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>de linktekst</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>de site waar de link naartoe gaat</td>
+              </tr>
+              <tr>
+                <td><code>scope</code></td>
+                <td><code>internal</code> (intern) of <code>external</code> (extern)</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code>, <code>file</code>, <code>email</code>, <code>phone</code>
+                  enzovoort
+                </td>
+              </tr>
+              <tr>
+                <td><code>rel</code></td>
+                <td><code>nofollow</code>, <code>sponsored</code>, <code>ugc</code></td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>hoe vaak de link op de pagina voorkomt</td>
+              </tr>
+              <tr>
+                <td><code>hidden</code></td>
+                <td><code>true</code> voor een link die je op de pagina niet ziet</td>
+              </tr>
+              <tr>
+                <td><code>source</code></td>
+                <td>
+                  het ingesloten blok waar de link vandaan komt; leeg voor links van de pagina zelf
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Zolang <b>Real URL instead of redirect</b> aan staat (standaard is dat zo), heeft de CSV
+          ook <code>original_url</code>: de doorverwijslink, zoals <code>google.com/url?q=…</code>,
+          waaruit het adres is gehaald.
+        </p>
+        <p>
+          Een positiekolom is er niet, maar de rijen staan al in de volgorde van de pagina, dus een
+          nummer is zo toegevoegd. Voeg links een kolom in, typ 1 en 2 in de eerste twee rijen onder
+          de kopregel, selecteer beide cellen en sleep naar beneden. Gebruik vaste getallen, geen
+          formule zoals <code>=RIJ()</code>: die verandert bij sorteren. Daarna kun je sorteren op
+          <code>domain</code> of <code>count</code> en via het nummer terug naar de volgorde van de
+          pagina. Zet Excel de hele CSV in één kolom, kijk dan bij
+          <a href="../export-links-to-csv/">links exporteren naar een CSV voor Excel</a>.
+        </p>
+
+        <h2>Waar de volgorde kan verschuiven</h2>
+        <p>
+          <b>Links die laden tijdens het scrollen.</b> De lijst bevat wat er bij je klik op de
+          pagina stond. Scrol verder en klik op <b>Refresh</b>: de links worden opnieuw verzameld,
+          in de volgorde van de pagina. Feeds die al gescrolde berichten weghalen, geven alleen wat
+          er op dat moment op de pagina staat.
+        </p>
+        <p>
+          <b>Links in gesloten menu's.</b> Links die je niet ziet, in een ingeklapt menu of een
+          gesloten tabblad, blijven standaard buiten de lijst. Het paneel toont <b>+N hidden</b>, en
+          één klik zet ze op hun plek. Ankerlinks (<code>#…</code>) en
+          <code>javascript:</code>-links zitten achter <b>+N jump links</b>.
+        </p>
+        <p>
+          <b>Een herhaling waarvan de eerste kopie verborgen is.</b> Een samengevoegde rij staat
+          waar de link voor het eerst in de code voorkomt, ook als die kopie in een gesloten menu
+          bovenaan de pagina zit. Een klik op de rij toont de eerste zichtbare kopie.
+        </p>
+        <p>
+          <b>Ingesloten inhoud van andere sites.</b> Blokken van dezelfde site en webcomponenten
+          blijven op hun plek. Bij een blok van een andere site noemt het paneel die site en toont
+          het <b>Allow</b>; zodra je toegang geeft, nemen de links de plaats van het blok in.
+          Blokken die het niet kon lezen, somt het paneel op. Een enkele keer kan de extensie niet
+          bepalen waar zo'n blok staat, bijvoorbeeld als het een ander adres heeft geopend. De links
+          komen dan aan het eind, en de kolom <code>source</code> zegt uit welk blok ze komen.
+        </p>
+        <p>
+          <b>Zoeken en filters.</b> Ze verbergen rijen, maar veranderen de volgorde nooit. Versie
+          1.1.0 sorteert helemaal niet. <b>Reset filters</b> brengt de hele lijst terug.
+        </p>
+
+        <h2>Vragen</h2>
+        <h3>Welke tools tonen links in dezelfde volgorde als op de pagina?</h3>
+        <p>
+          De Chrome-console (<code>document.links</code>) en Link Extractor houden de volgorde van
+          het document aan. Online tools kunnen alleen de HTML volgen die hun server downloadde.
+          Sommige extensies sorteren de lijst, lees dus de beschrijving in de store voordat je
+          installeert.
+        </p>
+
+        <h3>Hoe houd ik de linktekst naast elke URL?</h3>
+        <p>
+          Open in Link Extractor het menu naast <b>Copy URLs</b> en kies <b>Text — URL</b> voor
+          regels met tekst en adres, of <b>Table for Excel</b> voor aparte kolommen. Beide houden de
+          volgorde van de pagina aan.
+        </p>
+
+        <h3>Kan ik het aantal dubbele links zien en toch de volgorde houden?</h3>
+        <p>
+          Ja. Elke herhaalde link is één rij op de plek van de eerste keer, met een teller zoals
+          <b>×3</b>, en de kolom <code>count</code> in de tabel en de CSV bevat hetzelfde getal.
+        </p>
+
+        <h3>Hoe nummer ik links naar hun positie op de pagina?</h3>
+        <p>
+          Exporteer met <b>Table for Excel</b> of <b>Download CSV</b>, voeg een eerste kolom toe en
+          vul die met 1, 2, 3 tot de laatste rij. De rijen staan in de volgorde van de pagina, dus
+          het nummer is de positie. Een samengevoegde link krijgt de positie van de eerste keer.
+        </p>
+
+        <h3>Sorteert Link Extractor links alfabetisch?</h3>
+        <p>
+          Nee. In versie 1.1.0 staat de lijst altijd in de volgorde van de pagina. Wil je A tot Z,
+          sorteer dan de tabel in Excel; een positiekolom brengt je terug.
+        </p>
+
+        <h2>Kort samengevat</h2>
+        <p>
+          Voor links in de volgorde van de pagina met hun tekst klik je op het pictogram van Link
+          Extractor en kopieer je met <b>Text — URL</b> of <b>Table for Excel</b>. Een herhaalde
+          link is één rij op de plek van de eerste keer, met <b>×N</b>. Voor een snelle test zonder
+          iets te installeren houdt <code>document.links</code> in de console de volgorde aan, maar
+          mist het webcomponenten en iframes.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Voeg
+          Link Extractor toe aan Chrome</a>, het is gratis.
+        </p>
+
+        <p class="more">
+          Zie ook: <a href="../copy-link-text-and-url/">linktekst en URL samen kopiëren</a> en
+          <a href="../copy-all-links-from-a-web-page/">alle links van een webpagina kopiëren: 3
+          manieren</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Privacybeleid</a> ·
+        <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Links verlaten je browser nooit.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-in-page-order/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-in-page-order/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-in-page-order/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-in-page-order/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-in-page-order/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-in-page-order/" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">Nederlands</span> · <a href="../../../pl/guides/extract-links-in-page-order/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-in-page-order/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-in-page-order/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/extract-links-in-page-order/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/extract-links-in-page-order/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-in-page-order/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

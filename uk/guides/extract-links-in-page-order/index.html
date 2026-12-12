@@ -1,0 +1,476 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-in-page-order/uk.md:
+  edit that file and run `npm run site:guide -- extract-links-in-page-order`, not this page.
+-->
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Як зібрати посилання в порядку сторінки, з текстом — Link Extractor</title>
+    <meta
+      name="description"
+      content="Усі посилання сторінки в тому порядку, у якому вони стоять: текст поруч з адресою, повтори — один рядок із лічильником. Консоль, онлайн-сервіси, Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/uk/guides/extract-links-in-page-order/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Як зібрати посилання в порядку сторінки, з текстом" />
+    <meta
+      property="og:description"
+      content="Посилання сторінки в тому порядку, у якому вони стоять, з текстом і лічильником повторів — для Excel або CSV."
+    />
+    <meta property="og:url" content="https://link-extractor.com/uk/guides/extract-links-in-page-order/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Як зібрати посилання в порядку сторінки разом із текстом",
+            "description": "Усі посилання сторінки в тому порядку, у якому вони стоять: текст поруч з адресою, повтори — один рядок із лічильником. Консоль, онлайн-сервіси, Chrome.",
+            "inLanguage": "uk",
+            "url": "https://link-extractor.com/uk/guides/extract-links-in-page-order/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/uk/guides/extract-links-in-page-order/"
+            },
+            "datePublished": "2026-12-09",
+            "dateModified": "2026-12-09",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Як зібрати посилання в порядку сторінки разом із текстом",
+                "item": "https://link-extractor.com/uk/guides/extract-links-in-page-order/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Інструкції</p>
+      <h1>Як зібрати посилання в порядку сторінки разом із текстом</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Додати в Chrome — це безкоштовно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> наше безкоштовне розширення для Chrome, Link Extractor, показує посилання
+          сторінки в тому порядку, у якому вони стоять на сторінці, і поруч із кожною адресою —
+          текст посилання. Посилання, що повторюється, — один рядок на місці першої появи з
+          лічильником, наприклад <b>×3</b>. <b>Copy URLs</b>, <b>Table for Excel</b> і
+          <b>Download CSV</b> цей порядок зберігають. У консолі Chrome <code>document.links</code>
+          теж іде в порядку сторінки, але лишає всі повтори й не бачить вебкомпонентів і фреймів.
+          Онлайн-сервіси, яким дають адресу, читають HTML, який отримав їхній сервер, а не сторінку,
+          яку бачите ви.
+        </p>
+        <p>
+          Для звіту, списку джерел чи SEO-аудиту порядок посилань важить не менше за самі посилання.
+          Перший рядок має бути першим посиланням статті, а джерела — йти в тому порядку, у якому їх
+          цитує автор. Багато збирачів сортують список за абеткою або групують за доменами, і після
+          цього вже не видно, де посилання стояло. Нижче — які способи тримають порядок сторінки, як
+          отримати список із текстом посилань і кількістю повторів і де порядок усе ж може збитися.
+        </p>
+
+        <h2>Що таке порядок сторінки</h2>
+        <p>
+          Це порядок посилань у коді сторінки. На більшості сторінок він збігається з тим, як ви
+          читаєте: меню, стаття, футер. Чи справді інструмент тримає цей порядок, вирішують три
+          речі.
+        </p>
+        <p>
+          <b>Повтори.</b> Посилання є в меню і ще раз у футері. Воно потрапить у список двічі,
+          зникне чи склеїться в один рядок? І якщо склеїться — де цей рядок стане?
+        </p>
+        <p>
+          <b>Вебкомпоненти й вбудовані блоки.</b> Частини сторінки бувають вебкомпонентами (shadow
+          DOM) або блоками з інших сайтів (iframe). Їхнім посиланням місце там, де стоїть блок, а не
+          в кінці списку.
+        </p>
+        <p>
+          <b>Верстка.</b> CSS може пересунути блок на екрані, не змінюючи його місця в коді. Усі
+          способи нижче читають код, тож бічна колонка праворуч може опинитися в списку раніше за
+          статтю.
+        </p>
+
+        <h2>Які інструменти зберігають порядок посилань</h2>
+        <h3>Консоль Chrome і document.links</h3>
+        <p>
+          <code>document.links</code> містить усі <code>&lt;a&gt;</code> і <code>&lt;area&gt;</code>
+          з атрибутом <code>href</code> у порядку документа. Цей код копіює номер, текст, адресу й
+          кількість повторів адреси, а повтори склеює в першу появу:
+        </p>
+        <pre><code>// Номер, текст, адреса, кількість: порядок сторінки, повтори склеєні
+const rows = new Map();
+for (const a of document.links) {
+  const text = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
+  const row = rows.get(a.href);
+  if (row) { row.count++; if (!row.text) row.text = text; }
+  else rows.set(a.href, { n: rows.size + 1, text, count: 1 });
+}
+const lines = [...rows].map(([url, r]) =&gt; [r.n, r.text, url, r.count].join('\t'));
+copy(['n\ttext\turl\tcount', ...lines].join('\n'));
+console.log(`Скопійовано посилань: ${rows.size}`);</code></pre>
+        <p>
+          Відкрийте консоль (Ctrl+Shift+J, на Mac Cmd+Option+J), вставте код, натисніть Enter і
+          вставте результат в Excel: вийде чотири стовпці. Посилань із вебкомпонентів і фреймів у
+          <code>document.links</code> немає. Натомість у ньому лишаються посилання
+          <code>javascript:</code> і <code>mailto:</code>, якорі на кшталт <code>#top</code> і
+          посилання з меню, яких ви не бачите. Як це виправити — у статті
+          <a href="../get-all-links-javascript-console/">як отримати всі посилання сторінки через
+          JavaScript</a>.
+        </p>
+
+        <h3>Онлайн-сервіси</h3>
+        <p>
+          Ви вставляєте адресу сторінки, сервіс завантажує її й видає посилання. У кращому разі
+          список іде за HTML, який отримав його сервер, а не за сторінкою, яку бачите ви. Для
+          простої відкритої сторінки різниця невелика. Посилань, які скрипти додають пізніше, часто
+          немає, сторінки за вашим логіном недоступні, а чи склеювати повтори — вирішує сам сервіс.
+        </p>
+
+        <h3>Розширення</h3>
+        <p>
+          Розширення читає сторінку просто у вашій вкладці, після того як відпрацювали її скрипти. З
+          порядком у різних розширень по-різному: Link Gopher, наприклад, в описі в магазині пише,
+          що сортує посилання й прибирає дублікати. Наше тримає порядок сторінки. Хоч би яке ви
+          вибрали, відкрийте довгу статтю й звірте перші 10 рядків зі сторінкою. Шість розширень
+          поруч — у <a href="../best-link-extractor-extensions/">порівнянні розширень для збирання
+          посилань</a>.
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Що важливо</th>
+                <th>Консоль (<code>document.links</code>)</th>
+                <th>Онлайн-сервіс</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Порядок</td>
+                <td>Порядок документа</td>
+                <td>У кращому разі порядок HTML із сервера</td>
+                <td>Порядок сторінки, блоки на своїх місцях</td>
+              </tr>
+              <tr>
+                <td>Повтори</td>
+                <td>Кожна копія, якщо код їх не склеїть</td>
+                <td>Залежить від сервісу</td>
+                <td>Один рядок на місці першої появи, <b>×N</b></td>
+              </tr>
+              <tr>
+                <td>Текст поруч з адресою</td>
+                <td>Потрібен додатковий код</td>
+                <td>Залежить від сервісу</td>
+                <td>Так</td>
+              </tr>
+              <tr>
+                <td>Вебкомпоненти, фрейми</td>
+                <td>Ні</td>
+                <td>Зазвичай ні</td>
+                <td>Так; блоки з інших сайтів — після <b>Allow</b></td>
+              </tr>
+              <tr>
+                <td>Посилання, які додають скрипти</td>
+                <td>Так, якщо вже на сторінці</td>
+                <td>Часто ні</td>
+                <td>Так; підвантажились пізніше — <b>Refresh</b></td>
+              </tr>
+              <tr>
+                <td>Сторінки за логіном</td>
+                <td>Так</td>
+                <td>Ні</td>
+                <td>Так</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Як зібрати посилання в порядку сторінки в Link Extractor</h2>
+        <ol>
+          <li>
+            Установіть
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor із Chrome Web Store</a>. Безкоштовно, без облікового запису.
+          </li>
+          <li>
+            Відкрийте сторінку. Якщо посилання підвантажуються під час прокручування, спершу
+            догорніть до потрібного місця: розширення саме сторінку не прокручує.
+          </li>
+          <li>
+            Натисніть значок розширення на панелі інструментів Chrome (або Alt+Shift+L; на Mac —
+            Ctrl+Shift+L). Відкриється бічна панель: перший рядок — перше посилання сторінки, у
+            кожного текст і повна адреса.
+          </li>
+          <li>
+            Щоб побачити, де стоїть посилання, клацніть його рядок. Сторінка прокрутиться до
+            посилання й на дві секунди обведе його рамкою.
+          </li>
+          <li>
+            Натисніть <b>Copy URLs</b>: у буфері буде по одній адресі на рядок. У меню поруч є
+            <b>Text — URL</b> і <b>Table for Excel</b>. Потрібен файл — <b>Download CSV</b> (у
+            вузькій панелі кнопка називається просто <b>CSV</b>).
+          </li>
+        </ol>
+        <p>
+          Потрібні лише посилання з тексту статті чи зі списку джерел? Виділіть цю частину, клацніть
+          правою кнопкою й виберіть <b>Extract links from the selection</b>. Усередині виділення
+          порядок сторінки зберігається. Докладніше — у статті
+          <a href="../copy-links-from-selection/">як скопіювати посилання з виділеного
+          фрагмента</a>.
+        </p>
+
+        <h3>Дублікати: один рядок із лічильником</h3>
+        <p>
+          Посилання, яке трапляється на сторінці кілька разів, — один рядок на місці першої появи. У
+          рядка є лічильник: <b>×3</b> означає три рази, а коли навести на нього курсор, панель пише
+          "Appears 3 times on the page. Listed once." Текст рядка — перший непорожній текст серед
+          видимих копій, тож посилання-картинка без alt вище на сторінці не лишить рядок порожнім.
+        </p>
+        <p>
+          У <b>Filters &amp; settings</b> група <b>Duplicates</b> може склеїти й посилання, що
+          відрізняються лише частиною після <code>#</code> (<b>Ignore the part after #</b>) або
+          скісною рискою в кінці (<b>Ignore / at the end</b>). Склеєний рядок однаково стоїть там,
+          де посилання трапилося вперше.
+        </p>
+
+        <h3>Що буде у вивантаженні</h3>
+        <p>
+          <b>Copy URLs</b> дає по адресі на рядок. <b>Text — URL</b> — рядки на кшталт
+          <code>Ціни — https://example.com/pricing</code>. У <b>Table for Excel</b> і в CSV-файлі
+          спершу рядок заголовків, потім по рядку на посилання, у порядку сторінки:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Стовпець</th>
+                <th>Що в ньому</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>повна адреса</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>текст посилання</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>сайт, куди веде посилання</td>
+              </tr>
+              <tr>
+                <td><code>scope</code></td>
+                <td><code>internal</code> (внутрішнє) або <code>external</code> (зовнішнє)</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code>, <code>file</code>, <code>email</code>, <code>phone</code> та
+                  інші
+                </td>
+              </tr>
+              <tr>
+                <td><code>rel</code></td>
+                <td><code>nofollow</code>, <code>sponsored</code>, <code>ugc</code></td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>скільки разів посилання трапляється на сторінці</td>
+              </tr>
+              <tr>
+                <td><code>hidden</code></td>
+                <td><code>true</code>, якщо посилання на сторінці не видно</td>
+              </tr>
+              <tr>
+                <td><code>source</code></td>
+                <td>вбудований блок, з якого посилання; порожньо для посилань самої сторінки</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Поки ввімкнено <b>Real URL instead of redirect</b> (за замовчуванням увімкнено), у CSV є
+          ще <code>original_url</code> — посилання-редирект на кшталт
+          <code>google.com/url?q=…</code>, з якого розгорнуто адресу.
+        </p>
+        <p>
+          Стовпця з номером позиції немає, але рядки вже йдуть у порядку сторінки, тож номер
+          додається за кілька секунд. Вставте стовпець ліворуч, введіть 1 і 2 у перші два рядки під
+          заголовком, виділіть обидві клітинки й протягніть униз. Потрібні саме числа, а не формула
+          на кшталт <code>=ROW()</code>: формула після сортування перерахується. Тепер можна
+          сортувати за <code>domain</code> чи <code>count</code>, а потім за номером — і повернути
+          порядок сторінки. Якщо Excel показав увесь CSV в одному стовпці, дивіться
+          <a href="../export-links-to-csv/">як вивантажити посилання в CSV для Excel</a>.
+        </p>
+
+        <h2>Де порядок може збитися</h2>
+        <p>
+          <b>Посилання, що підвантажуються під час прокручування.</b> У списку те, що було на
+          сторінці в момент натискання. Прокрутіть далі й натисніть <b>Refresh</b>: посилання
+          зберуться заново, у порядку сторінки. Стрічки, які видаляють уже прогорнуті дописи,
+          віддають лише те, що є на сторінці зараз.
+        </p>
+        <p>
+          <b>Посилання в закритих меню.</b> Посилання, яких не видно, — у згорнутому меню чи
+          закритій вкладці — за замовчуванням у список не входять. Панель показує <b>+N hidden</b>,
+          і одне натискання додає їх на свої місця. Якорі (<code>#…</code>) і посилання
+          <code>javascript:</code> — за кнопкою <b>+N jump links</b>.
+        </p>
+        <p>
+          <b>Повтор, у якого перша копія прихована.</b> Склеєний рядок стоїть там, де посилання
+          вперше трапилося в коді, навіть якщо ця копія — у закритому меню вгорі сторінки. Клацання
+          по рядку покаже першу видиму копію.
+        </p>
+        <p>
+          <b>Вбудовані блоки з інших сайтів.</b> Блоки того самого сайту й вебкомпоненти лишаються
+          на своїх місцях. Для блока з іншого сайту панель називає сайт і показує <b>Allow</b>; коли
+          ви дасте доступ, його посилання стануть на місце блока. Блоки, які прочитати не вдалося,
+          панель перелічує. Зрідка розширення не може визначити, де стоїть такий блок, наприклад
+          якщо він відкрив іншу адресу. Тоді його посилання йдуть у кінці, а стовпець
+          <code>source</code> каже, з якого вони блока.
+        </p>
+        <p>
+          <b>Пошук і фільтри.</b> Вони ховають рядки, але порядку не змінюють. Сортування у версії
+          1.1.0 немає взагалі. <b>Reset filters</b> повертає весь список.
+        </p>
+
+        <h2>Питання</h2>
+        <h3>Які інструменти видають посилання в тому самому порядку, що на сторінці?</h3>
+        <p>
+          Консоль Chrome (<code>document.links</code>) і Link Extractor тримають порядок документа.
+          Онлайн-сервіси можуть іти лише за HTML, який завантажив їхній сервер. Деякі розширення
+          сортують список, тож перед установленням прочитайте опис у магазині.
+        </p>
+
+        <h3>Як зберегти текст посилання поруч з адресою?</h3>
+        <p>
+          У Link Extractor відкрийте меню поруч із <b>Copy URLs</b> і виберіть <b>Text — URL</b>,
+          щоб отримати рядки «текст — адреса», або <b>Table for Excel</b>, щоб отримати окремі
+          стовпці. Обидва варіанти зберігають порядок сторінки.
+        </p>
+
+        <h3>Чи можна бачити кількість повторів і не втратити порядок?</h3>
+        <p>
+          Так. Кожне посилання, що повторюється, — один рядок на місці першої появи з лічильником,
+          наприклад <b>×3</b>, а стовпець <code>count</code> у таблиці й CSV містить те саме число.
+        </p>
+
+        <h3>Як пронумерувати посилання за їхнім місцем на сторінці?</h3>
+        <p>
+          Вивантажте <b>Table for Excel</b> або <b>Download CSV</b>, додайте перший стовпець і
+          заповніть його числами 1, 2, 3 до останнього рядка. Рядки йдуть у порядку сторінки, тож
+          номер і є позицією. Склеєний повтор отримує позицію своєї першої появи.
+        </p>
+
+        <h3>Чи сортує Link Extractor посилання за абеткою?</h3>
+        <p>
+          Ні. У версії 1.1.0 список завжди йде в порядку сторінки. Потрібна абетка — відсортуйте
+          таблицю в Excel, а стовпець із номером поверне початковий порядок.
+        </p>
+
+        <h2>Підсумок</h2>
+        <p>
+          Щоб отримати посилання в порядку сторінки з текстом, натисніть значок Link Extractor і
+          скопіюйте через <b>Text — URL</b> або <b>Table for Excel</b>. Посилання, що повторюється,
+          — один рядок на місці першої появи з лічильником <b>×N</b>. Для разової перевірки без
+          установлення підійде <code>document.links</code> у консолі: порядок він тримає, але
+          вебкомпонентів і фреймів не бачить.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Установіть
+          Link Extractor</a> — це безкоштовно.
+        </p>
+
+        <p class="more">
+          Дивіться також:
+          <a href="../copy-link-text-and-url/">як скопіювати текст посилання й адресу разом</a> і
+          <a href="../copy-all-links-from-a-web-page/">як скопіювати всі посилання зі сторінки: 3
+          способи</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Головна</a> · <a href="../../../privacy/">Політика конфіденційності</a> ·
+        <a href="../../../feedback/">Контакти</a>
+      </p>
+      <p>Посилання не залишають ваш браузер.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-in-page-order/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-in-page-order/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-in-page-order/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-in-page-order/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-in-page-order/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-in-page-order/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-in-page-order/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-in-page-order/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-in-page-order/" hreflang="ru" lang="ru">Русский</a> · <span aria-current="page">Українська</span> · <a href="../../../tr/guides/extract-links-in-page-order/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/extract-links-in-page-order/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-in-page-order/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

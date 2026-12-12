@@ -1,0 +1,473 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-in-page-order/tr.md:
+  edit that file and run `npm run site:guide -- extract-links-in-page-order`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linkleri sayfadaki sırayla, metinleriyle çıkarma — Link Extractor</title>
+    <meta
+      name="description"
+      content="Bir sayfadaki tüm linkler sayfadaki sırayla, URL'nin yanında link metniyle ve tekrarlar sayaçlı tek satırda. Konsol, çevrimiçi araçlar ve Chrome."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/extract-links-in-page-order/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/extract-links-in-page-order/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/extract-links-in-page-order/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Linkleri sayfadaki sırayla, metinleriyle çıkarma" />
+    <meta
+      property="og:description"
+      content="Bir sayfanın linkleri göründükleri sırayla, metinleri ve tekrar sayacıyla, Excel'e veya CSV'ye hazır."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/extract-links-in-page-order/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Linkler sayfadaki sırayla, metinleriyle birlikte nasıl çıkarılır?",
+            "description": "Bir sayfadaki tüm linkler sayfadaki sırayla, URL'nin yanında link metniyle ve tekrarlar sayaçlı tek satırda. Konsol, çevrimiçi araçlar ve Chrome.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/extract-links-in-page-order/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/extract-links-in-page-order/"
+            },
+            "datePublished": "2026-12-09",
+            "dateModified": "2026-12-09",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Linkler sayfadaki sırayla, metinleriyle birlikte nasıl çıkarılır?",
+                "item": "https://link-extractor.com/tr/guides/extract-links-in-page-order/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>Linkler sayfadaki sırayla, metinleriyle birlikte nasıl çıkarılır?</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> ücretsiz Chrome uzantımız Link Extractor, bir sayfanın linklerini
+          sayfada göründükleri sırayla, her URL'nin yanında link metniyle listeler. Tekrarlanan bir
+          link, ilk göründüğü yerde <b>×3</b> gibi bir sayaçla tek satır olur.
+          <b>URL'leri kopyala</b>, <b>Excel için tablo</b> ve <b>CSV'yi indir</b> bu sırayı korur.
+          Chrome konsolunda <code>document.links</code> de sayfa sırasını izler, ama her tekrarı
+          tutar ve web bileşenlerini ve iframe'leri görmez. URL verdiğiniz çevrimiçi araçlar, sizin
+          gördüğünüz sayfayı değil, sunucularının indirdiği HTML'i okur.
+        </p>
+        <p>
+          Bir rapor, kaynak listesi veya SEO denetimi için linklerin sırası, linklerin kendisi kadar
+          önemlidir. 1. satır makaledeki ilk link olmalı, kaynaklar da yazarın andığı sırayla
+          gelmeli. Birçok link çıkarıcı listeyi A'dan Z'ye sıralar ya da alan adına göre gruplar;
+          bundan sonra bir linkin nerede durduğunu hiçbir şey söylemez. Aşağıda hangi yöntemlerin
+          sayfa sırasını koruduğunu, link metni ve tekrar sayısıyla bir listeyi nasıl alacağınızı ve
+          sıranın yine de nerede kayabileceğini bulacaksınız.
+        </p>
+
+        <h2>"Sayfa sırası" ne demek?</h2>
+        <p>
+          Sayfanın kodundaki linklerin sırasıdır. Çoğu sayfada bu okuma sırasıyla aynıdır: menü,
+          makale, alt bilgi. Bir aracın bu sırayı gerçekten koruyup korumadığını üç şey belirler.
+        </p>
+        <p>
+          <b>Tekrarlar.</b> Bir link menüde ve bir kez de alt bilgide var. Listede iki kez mi çıkar,
+          kaybolur mu, yoksa tek satırda mı birleşir? Birleşirse o satır nerede durur?
+        </p>
+        <p>
+          <b>Web bileşenleri ve yerleştirilmiş içerik.</b> Sayfanın bazı bölümleri web bileşeni
+          (shadow DOM) ya da başka sitelerden yerleştirilmiş içerik (iframe) olabilir. Bunların
+          linkleri listenin sonunda değil, bloğun durduğu yerde olmalı.
+        </p>
+        <p>
+          <b>Yerleşim.</b> CSS bir bloğu koddaki yerini değiştirmeden ekranda taşıyabilir. Aşağıdaki
+          tüm yöntemler kodu okur; bu yüzden sağda görünen bir kenar çubuğu listede makaleden önce
+          gelebilir.
+        </p>
+
+        <h2>Hangi araçlar linkleri sayfadaki sırayla tutar?</h2>
+        <h3>Chrome konsolu ve document.links</h3>
+        <p>
+          <code>document.links</code>, <code>href</code> içeren her <code>&lt;a&gt;</code> ve
+          <code>&lt;area&gt;</code> öğesini belge sırasıyla tutar. Bu kod bir sıra numarası, metni,
+          URL'yi ve URL'nin kaç kez geçtiğini kopyalar; tekrarları ilkine katar:
+        </p>
+        <pre><code>// Sıra, metin, URL, sayı: sayfa sırası, tekrarlar birleşik
+const rows = new Map();
+for (const a of document.links) {
+  const text = (a.innerText || a.textContent || '').replace(/\s+/g, ' ').trim();
+  const row = rows.get(a.href);
+  if (row) { row.count++; if (!row.text) row.text = text; }
+  else rows.set(a.href, { n: rows.size + 1, text, count: 1 });
+}
+const lines = [...rows].map(([url, r]) =&gt; [r.n, r.text, url, r.count].join('\t'));
+copy(['n\ttext\turl\tcount', ...lines].join('\n'));
+console.log(`${rows.size} link kopyalandı`);</code></pre>
+        <p>
+          Konsolu Ctrl+Shift+J ile açın (Mac'te Cmd+Option+J), kodu yapıştırın, Enter'a basın ve
+          sonucu Excel'e yapıştırın: dört sütun. Web bileşenlerindeki ve iframe'lerdeki linkler
+          <code>document.links</code> içinde yoktur. Buna karşılık liste <code>javascript:</code> ve
+          <code>mailto:</code> linklerini, <code>#top</code> gibi sayfa içi linkleri ve
+          göremediğiniz menülerdeki linkleri tutar. Çözümleri:
+          <a href="../get-all-links-javascript-console/">JavaScript ile bir sayfadaki tüm linkleri
+          alma</a>.
+        </p>
+
+        <h3>Çevrimiçi link çıkarıcılar</h3>
+        <p>
+          Bir sayfa adresini yapıştırırsınız, servis sayfayı indirir ve linklerini listeler. En iyi
+          durumda liste, sizin gördüğünüz sayfayı değil, sunucusunun aldığı HTML'i izler. Basit,
+          herkese açık bir sayfada ikisi birbirine yakındır. Betiklerin sonradan eklediği linkler
+          çoğu zaman eksiktir, oturum açmanız gereken sayfalar okunamaz, tekrarların birleşip
+          birleşmeyeceği de servise bağlıdır.
+        </p>
+
+        <h3>Uzantılar</h3>
+        <p>
+          Bir uzantı sayfayı kendi sekmenizde, sayfanın betikleri çalıştıktan sonra okur. Sıraya
+          yaklaşımları farklıdır: örneğin Link Gopher, mağaza açıklamasında linkleri sıraladığını ve
+          tekrarları kaldırdığını yazıyor. Bizimki sayfa sırasını korur. Hangisini denerseniz
+          deneyin, uzun bir makale açın ve ilk 10 satırı sayfayla karşılaştırın. Altı uzantı yan
+          yana: <a href="../best-link-extractor-extensions/">Chrome için en iyi link çıkarıcı
+          uzantılar</a>.
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Önemli olan</th>
+                <th>Konsol (<code>document.links</code>)</th>
+                <th>Çevrimiçi araç</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sıra</td>
+                <td>Belge sırası</td>
+                <td>En iyi ihtimalle sunucudaki HTML'in sırası</td>
+                <td>Sayfa sırası, bloklar yerinde</td>
+              </tr>
+              <tr>
+                <td>Tekrarlanan linkler</td>
+                <td>Kodunuz birleştirmezse her kopya</td>
+                <td>Araca bağlı</td>
+                <td>İlk göründüğü yerde tek satır, <b>×N</b> ile</td>
+              </tr>
+              <tr>
+                <td>URL'nin yanında metin</td>
+                <td>Ek kodla</td>
+                <td>Araca bağlı</td>
+                <td>Evet</td>
+              </tr>
+              <tr>
+                <td>Web bileşenleri, iframe'ler</td>
+                <td>Hayır</td>
+                <td>Genelde hayır</td>
+                <td>Evet; başka sitelerin içeriği <b>İzin ver</b> sonrası</td>
+              </tr>
+              <tr>
+                <td>Betiklerin eklediği linkler</td>
+                <td>Sayfada zaten varsa evet</td>
+                <td>Çoğu zaman hayır</td>
+                <td>Evet; sonradan yüklenirse <b>Yenile</b></td>
+              </tr>
+              <tr>
+                <td>Oturum gerektiren sayfalar</td>
+                <td>Evet</td>
+                <td>Hayır</td>
+                <td>Evet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Link Extractor ile linkleri sayfadaki sırayla çıkarma</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Store'dan</a> yükleyin. Ücretsizdir, hesap gerekmez.
+          </li>
+          <li>
+            Sayfayı açın. Kaydırdıkça yeni linkler yükleniyorsa önce ihtiyacınız olan yere kadar
+            kaydırın: uzantı sayfayı sizin yerinize kaydırmaz.
+          </li>
+          <li>
+            Chrome araç çubuğundaki uzantı simgesine tıklayın (veya Alt+Shift+L'ye basın; Mac'te
+            Ctrl+Shift+L). Bir yan panel açılır: ilk satır sayfadaki ilk linktir, her biri metni ve
+            tam URL'siyle.
+          </li>
+          <li>
+            Bir linkin nerede olduğunu görmek için satırına tıklayın. Sayfa linke kayar ve onu iki
+            saniye boyunca çerçeveler.
+          </li>
+          <li>
+            Adresler için <b>URL'leri kopyala</b>'ya tıklayın: her satırda bir adres. Yanındaki
+            menüde <b>Metin — URL</b> ve <b>Excel için tablo</b> var. Dosya için
+            <b>CSV'yi indir</b>'e tıklayın (dar panelde düğmede yalnızca <b>CSV</b> yazar).
+          </li>
+        </ol>
+        <p>
+          Yalnızca makale metni veya kaynakları mı lazım? O bölümü seçin, sağ tıklayın ve
+          <b>Seçimdeki bağlantıları topla</b>'yı seçin. Seçimin içinde liste sayfa sırasını korur.
+          Ayrıntılar:
+          <a href="../copy-links-from-selection/">seçili bölümdeki linkleri kopyalama</a>.
+        </p>
+
+        <h3>Tekrarlar: sayaçlı tek satır</h3>
+        <p>
+          Sayfada birkaç kez geçen bir link, ilk göründüğü yerde tek satırdır. Satırda bir sayaç
+          vardır: <b>×3</b> üç kez demektir; fareyle üzerine gelince "Sayfada 3 kez geçiyor. Listede
+          bir kez." yazar. Metin, görünür kopyalar arasındaki boş olmayan ilk metindir; yani sayfada
+          daha yukarıda alt metni olmayan bir görsel link, satırı boş bırakmaz.
+        </p>
+        <p>
+          <b>Filtreler ve ayarlar</b> altındaki <b>Yinelenenler</b> grubu, yalnızca <code>#</code>
+          sonrasında (<b># sonrasını yok say</b>) veya sondaki eğik çizgide
+          (<b>Sondaki / işaretini yok say</b>) farklı olan linkleri de birleştirebilir. Birleşen
+          satır yine ilk göründüğü yerde durur.
+        </p>
+
+        <h3>Dışa aktarma neye benzer?</h3>
+        <p>
+          <b>URL'leri kopyala</b> her satıra bir URL verir. <b>Metin — URL</b>,
+          <code>Fiyatlar — https://example.com/pricing</code> gibi satırlar verir.
+          <b>Excel için tablo</b> ve CSV dosyası bir başlık satırıyla başlar, ardından sayfa
+          sırasıyla her link için bir satır gelir:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Sütun</th>
+                <th>İçeriği</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>tam adres</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>link metni</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>linkin gittiği site</td>
+              </tr>
+              <tr>
+                <td><code>scope</code></td>
+                <td><code>internal</code> (iç) veya <code>external</code> (dış)</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code>, <code>file</code>, <code>email</code>, <code>phone</code> ve
+                  diğerleri
+                </td>
+              </tr>
+              <tr>
+                <td><code>rel</code></td>
+                <td><code>nofollow</code>, <code>sponsored</code>, <code>ugc</code></td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>linkin sayfada kaç kez geçtiği</td>
+              </tr>
+              <tr>
+                <td><code>hidden</code></td>
+                <td>sayfada görünmeyen bir link için <code>true</code></td>
+              </tr>
+              <tr>
+                <td><code>source</code></td>
+                <td>linkin geldiği yerleştirilmiş içerik; sayfanın kendi linklerinde boş</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <b>Yönlendirme yerine gerçek URL</b> açık olduğu sürece (varsayılan olarak açıktır),
+          CSV'de ayrıca <code>original_url</code> vardır: adresin içinden çıkarıldığı
+          <code>google.com/url?q=…</code> gibi yönlendirme linki.
+        </p>
+        <p>
+          Sıra numarası sütunu yok, ama satırlar zaten sayfa sırasında; numara eklemek birkaç saniye
+          sürer. Sola bir sütun ekleyin, başlığın altındaki ilk iki satıra 1 ve 2 yazın, iki hücreyi
+          seçip aşağı sürükleyin. <code>=SATIR()</code> gibi bir formül değil, sabit sayılar
+          kullanın: formül sıralamadan sonra değişir. Artık <code>domain</code> veya
+          <code>count</code>'a göre sıralayıp numaraya göre sıralayarak sayfa sırasına
+          dönebilirsiniz. Excel CSV'nin tamamını tek sütunda gösteriyorsa
+          <a href="../export-links-to-csv/">linkleri Excel için CSV'ye aktarma</a> yazısına bakın.
+        </p>
+
+        <h2>Sıra nerede kayabilir?</h2>
+        <p>
+          <b>Kaydırdıkça yüklenen linkler.</b> Liste, tıkladığınız anda sayfada olanı tutar. Biraz
+          daha kaydırıp <b>Yenile</b>'ye tıklayın: linkler sayfa sırasıyla yeniden toplanır.
+          Geçtiğiniz gönderileri kaldıran akışlar yalnızca o anda sayfada olanı verir.
+        </p>
+        <p>
+          <b>Kapalı menülerdeki linkler.</b> Göremediğiniz linkler, örneğin daraltılmış bir menüde
+          veya kapalı bir sekmede olanlar, varsayılan olarak listeye girmez. Panel <b>+N gizli</b>
+          gösterir, tek tıklama onları kendi yerlerine ekler. Sayfa içi linkler (<code>#…</code>) ve
+          <code>javascript:</code> linkleri <b>+N sayfa içi</b> arkasındadır.
+        </p>
+        <p>
+          <b>İlk kopyası gizli olan bir tekrar.</b> Birleşen satır, linkin kodda ilk geçtiği yerde
+          durur; o kopya sayfanın üstündeki kapalı bir menüde olsa bile. Satıra tıklamak ilk görünür
+          kopyayı gösterir.
+        </p>
+        <p>
+          <b>Başka sitelerden yerleştirilmiş içerik.</b> Aynı sitenin içerikleri ve web bileşenleri
+          yerinde kalır. Başka bir sitenin içeriği için panel siteyi adlandırır ve <b>İzin ver</b>
+          düğmesini gösterir; erişim verdiğinizde linkleri bloğun yerine geçer. Okuyamadığı
+          içerikleri panel listeler. Nadiren uzantı böyle bir bloğun nerede olduğunu bilemez,
+          örneğin blok başka bir adres açtıysa. O zaman linkleri sona gelir ve <code>source</code>
+          sütunu hangi bloktan geldiklerini söyler.
+        </p>
+        <p>
+          <b>Arama ve filtreler.</b> Satırları gizler, sırayı asla değiştirmez. 1.1.0 sürümünde hiç
+          sıralama yok. <b>Filtreleri sıfırla</b> tüm listeyi geri getirir.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Hangi araçlar çıkarılan linkleri sayfada göründükleri sırayla listeler?</h3>
+        <p>
+          Chrome konsolu (<code>document.links</code>) ve Link Extractor belge sırasını korur.
+          Çevrimiçi araçlar ancak sunucularının indirdiği HTML'i izleyebilir. Bazı uzantılar listeyi
+          sıralar; yüklemeden önce mağaza açıklamasını okuyun.
+        </p>
+
+        <h3>Link metnini her URL'nin yanında nasıl tutarım?</h3>
+        <p>
+          Link Extractor'da <b>URL'leri kopyala</b>'nın yanındaki menüyü açın; metin ve adres
+          satırları için <b>Metin — URL</b>'yi, ayrı sütunlar için <b>Excel için tablo</b>'yu seçin.
+          İkisi de sayfa sırasını korur.
+        </p>
+
+        <h3>Tekrar sayısını görüp sırayı koruyabilir miyim?</h3>
+        <p>
+          Evet. Tekrarlanan her link, ilk göründüğü yerde <b>×3</b> gibi bir sayaçla tek satırdır;
+          tablodaki ve CSV'deki <code>count</code> sütunu da aynı sayıyı tutar.
+        </p>
+
+        <h3>Linkleri sayfadaki konumlarına göre nasıl numaralarım?</h3>
+        <p>
+          <b>Excel için tablo</b> veya <b>CSV'yi indir</b> ile dışa aktarın, ilk sütun ekleyin ve
+          son satıra kadar 1, 2, 3 diye doldurun. Satırlar sayfa sırasında olduğu için numara
+          konumdur. Birleşen bir tekrar, ilk göründüğü konumu alır.
+        </p>
+
+        <h3>Link Extractor linkleri alfabetik sıralar mı?</h3>
+        <p>
+          Hayır. 1.1.0 sürümünde liste her zaman sayfa sırasındadır. A'dan Z'ye gerekiyorsa tabloyu
+          Excel'de sıralayın; sıra numarası sütunu sizi geri getirir.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          Linkleri sayfa sırasıyla ve metinleriyle almak için Link Extractor simgesine tıklayın ve
+          <b>Metin — URL</b> ya da <b>Excel için tablo</b> ile kopyalayın. Tekrarlanan bir link, ilk
+          göründüğü yerde <b>×N</b> ile tek satırdır. Hiçbir şey yüklemeden hızlı bir kontrol için
+          konsoldaki <code>document.links</code> sırayı korur, ama web bileşenlerini ve iframe'leri
+          kaçırır.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>; ücretsizdir.
+        </p>
+
+        <p class="more">
+          İlgili: <a href="../copy-link-text-and-url/">link metnini ve URL'yi birlikte kopyalama</a>
+          ve <a href="../copy-all-links-from-a-web-page/">bir web sayfasındaki tüm linkleri
+          kopyalama: 3 yol</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/extract-links-in-page-order/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/extract-links-in-page-order/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/extract-links-in-page-order/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/extract-links-in-page-order/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/extract-links-in-page-order/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/extract-links-in-page-order/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/extract-links-in-page-order/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/extract-links-in-page-order/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/extract-links-in-page-order/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/extract-links-in-page-order/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/extract-links-in-page-order/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/extract-links-in-page-order/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

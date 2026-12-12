@@ -5,8 +5,12 @@
  *
  * The counter: one anonymous event per call, a fetch with keepalive to PostHog's capture
  * endpoint, like the install counter of the welcome page. distinct_id is a random UUID kept in
- * this site's localStorage ('le_id'), so the pages of one person in one profile share it; it
- * is never in a link and never in the extension. Silent — no request, nothing stored — unless
+ * this site's localStorage ('le_id'), so the pages of one person in one profile share it.
+ * Since 1.2.0 the extension opens /welcome/ and /uninstall/ with its own anonymous ID
+ * (`aid=<uuid>`, docs/analytics-events.md); a valid one is the distinct_id of that page's
+ * events, so the install, the extension's usage events and the removal are one chain in
+ * PostHog. It is taken from the current address only and never saved: with the statistics
+ * off the extension sends no aid, and a saved one would join the removal to it anyway. Silent — no request, nothing stored — unless
  * all of these hold:
  * - the page is on the published site (COUNTED_ORIGIN): a local copy, a dev server or a file
  *   opened by hand counts nothing;
@@ -94,9 +98,10 @@
    * of the site marks this browser, `?team=0` takes the mark away, and the parameter leaves
    * the address before anything is counted. While the mark is there, every event says
    * `team: true`, so the owner's own installs, removals and checks can be left out of the
-   * counts. Without `?team=1` nothing is written; the mark is only read. The same block is in
-   * count.js and visit.js (tests/unit/welcome-site.test.ts keeps them equal): a page loads
-   * one or the other.
+   * counts. Without `?team=1` nothing is written; the mark is only read. Since 1.2.0 the
+   * parameter is also told to the extension (tellExtension), so its usage events carry the
+   * mark too. The same block is in count.js and visit.js
+   * (tests/unit/site-usage-team.test.ts keeps them equal): a page loads one or the other.
    * @returns {boolean}
    */
   function teamMark() {
@@ -104,6 +109,7 @@
     const query = new URLSearchParams(location.search);
     const asked = query.get('team');
     if (asked !== null) {
+      if (asked === '1' || asked === '0') tellExtension(asked === '1', query.get('id'));
       try {
         if (asked === '1') localStorage.setItem(key, '1');
         else if (asked === '0') localStorage.removeItem(key);
@@ -125,17 +131,57 @@
       return false;
     }
   }
+  /**
+   * `{type: 'teamMark', team}` to the extension (docs/analytics-events.md). chrome.runtime is
+   * on this page only when an installed extension lists the site in externally_connectable;
+   * without one, or if the extension is not there, nothing happens and nothing is logged.
+   * Sent to the store's ID and to the link's `id` (a developer-mode install has its own).
+   * @param {boolean} team
+   * @param {string | null} fromLink
+   */
+  function tellExtension(team, fromLink) {
+    try {
+      const chromeObject = /** @type {{ chrome?: { runtime?: Record<string, unknown> } }} */ (
+        /** @type {unknown} */ (window)
+      ).chrome;
+      const runtime = chromeObject && chromeObject.runtime;
+      const sendMessage = runtime && runtime.sendMessage;
+      if (!runtime || typeof sendMessage !== 'function') return;
+      const ids = ['jhkaajdkjhnfgllboflfppkhaaclfagg'];
+      if (fromLink !== null && /^[a-p]{32}$/.test(fromLink) && !ids.includes(fromLink)) {
+        ids.push(fromLink);
+      }
+      for (const id of ids) {
+        // Reading lastError keeps Chrome from logging "Unchecked runtime.lastError".
+        sendMessage.call(runtime, id, { type: 'teamMark', team }, () => void runtime.lastError);
+      }
+    } catch {
+      // an old Chrome or a refused ID: the mark on the site holds anyway
+    }
+  }
   // team mark: end
 
   /** Read once, before the page's own script sends anything. */
   const team = teamMark();
 
   /**
+   * The extension's anonymous ID from the link (`aid`), when it is a UUID; else null. The
+   * extension leaves it out when its statistics are off, and then the site's own ID is used.
+   */
+  const fromExtension = (function () {
+    const aid = new URLSearchParams(location.search).get('aid');
+    return aid !== null && UUID.test(aid) ? aid : null;
+  })();
+
+  /**
    * The browser's random ID on this site (pseudonymous, not anonymous: docs/PRIVACY.md).
-   * Missing or not a UUID — a new one, saved. Storage closed — a new one on every call: the
-   * event still counts, only unlinked (U5).
+   * The extension's ID from this page's link wins, and is not saved (review RA-1): a page
+   * opened without it (statistics off) must not be joined to the extension's events. Else
+   * the saved le_id, missing or not a UUID — a new one, saved. Storage closed — a new one on
+   * every call: the event still counts, only unlinked (U5).
    */
   function anonId() {
+    if (fromExtension !== null) return fromExtension;
     try {
       const saved = localStorage.getItem(ID_KEY);
       if (saved !== null && UUID.test(saved)) return saved;

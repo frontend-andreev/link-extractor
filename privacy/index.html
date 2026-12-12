@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Link Extractor privacy policy: the extension collects no personal data and your links never leave your browser. Our website counts installs, low ratings and removals with PostHog, using a random ID; its home page and guides count visits without one."
+      content="Link Extractor privacy policy: your links and page addresses never leave your browser. The extension sends anonymous usage statistics to PostHog, which you can turn off; our website counts installs, low ratings and removals with a random ID."
     />
     <title>Privacy Policy — Link Extractor</title>
     <link rel="canonical" href="https://link-extractor.com/privacy/" />
@@ -28,7 +28,7 @@
       <header class="hero">
         <img src="../welcome/img/icon-128.png" width="56" height="56" alt="" />
         <h1>Privacy Policy — Link Extractor</h1>
-        <p><em>Last updated: December 8, 2026</em></p>
+        <p><em>Last updated: December 12, 2026</em></p>
       </header>
 
       <article class="card">
@@ -39,16 +39,22 @@
 
         <h2>The short version</h2>
         <ul>
-          <li>The extension itself collects no personal data and makes no network requests.</li>
           <li>
-            The links you extract never leave your browser. They go only where you send them
-            yourself: your clipboard or a file you download.
+            The links you extract, the addresses and titles of the pages you read and anything you
+            type never leave your browser. The links go only where you send them yourself: your
+            clipboard or a file you download.
           </li>
           <li>
-            The extension does not track you, shows no ads and sends nothing while you use it. It
-            keeps three yes/no marks on your computer (whether you have opened its panel, seen links
-            in it, and copied them or started saving them to a file); they leave it only when you
-            remove the extension, in the address of our uninstall page.
+            The extension sends anonymous usage statistics: which features are used, the kind of
+            page and screen, numbers such as how many links were found, and yes/no answers. They
+            never contain links, page addresses, sites, page titles or anything you type. They help
+            us see what does not work and why people remove the extension. You can turn them off in
+            the extension's settings; then the extension sends nothing at all. See "Usage
+            statistics" below.
+          </li>
+          <li>
+            The extension does not track your browsing, shows no ads and asks for no account, name
+            or email.
           </li>
           <li>
             Our website, link-extractor.com, counts the install, a 1–3 star rating and the removal
@@ -119,8 +125,10 @@
           <li>
             your settings: how duplicates are handled, address options (unwrapping redirect links,
             removing tracking parameters, readable addresses), the CSV separator, the copy format,
-            whether the list updates automatically, and whether you declined access to all sites;
+            whether the list updates automatically, whether you declined access to all sites, and
+            whether usage statistics are on;
           </li>
+          <li>the random ID that the usage statistics carry (see "Usage statistics" below);</li>
           <li>
             whether the extension has already asked you to rate it and whether you have rated it.
             The number of stars is not stored;
@@ -129,8 +137,8 @@
             three yes/no marks: whether you have ever opened its side panel, whether the panel has
             ever shown a list with at least one link, and whether you have ever copied links or
             started saving them to a file. Once a mark is "yes", it stays "yes". They hold no links,
-            addresses, sites, numbers, dates or IDs, and they are sent nowhere except in the address
-            of the uninstall page (see "Our website" below);
+            addresses, sites, numbers, dates or IDs. They go in the address of the uninstall page
+            (see "Our website" below), unless the usage statistics are off;
           </li>
           <li>
             for a moment, while the side panel opens: which tab to read and whether to read the
@@ -139,16 +147,93 @@
         </ul>
         <p>
           Your filters and the links themselves are never stored. Removing the extension deletes
-          everything listed here. It does not delete the random ID that our website keeps in its own
-          storage in your browser (see "The random ID" below); to delete that too, clear the site
-          data of link-extractor.com in Chrome's settings.
+          everything listed here; statistics already sent stay with PostHog for the period described
+          in "Where the data goes". It does not delete the random ID that our website keeps in its
+          own storage in your browser (see "The random ID" below); to delete that too, clear the
+          site data of link-extractor.com in Chrome's settings.
         </p>
 
         <h2>Network requests</h2>
         <p>
-          None. The extension does not contact any server, ours or anyone else's. Unwrapping
-          redirect links and removing tracking parameters are done by reading the address itself,
-          without opening the link.
+          The extension sends only the usage statistics described below, and only while they are on.
+          It contacts no other server and loads no code from the internet. Unwrapping redirect links
+          and removing tracking parameters are done by reading the address itself, without opening
+          the link.
+        </p>
+
+        <h2>Usage statistics</h2>
+        <p>
+          The extension sends anonymous usage statistics to PostHog, an analytics service. They help
+          us see which features people use, what does not work and why people remove the extension.
+          They are on for everyone by default, and you can turn them off at any time (see "How to
+          turn the statistics off" below).
+        </p>
+
+        <h3>What the statistics contain</h3>
+        <p>Only fixed categories, numbers and yes/no answers:</p>
+        <ul>
+          <li>
+            which features you use: for example, opening the panel and how (the icon, the shortcut
+            or the right-click menu), reading the whole page or the selection, filtering, copying,
+            saving to a file and in which format, showing a link on the page, changing a setting and
+            its new value (a fixed choice such as "on" or "CSV"), the stars you give when you rate
+            the extension;
+          </li>
+          <li>
+            the kind of page and screen: for example, an ordinary web page, a search results page, a
+            PDF file or a page Chrome does not let extensions read, and which screen the panel shows
+            (a list, an empty list, an error);
+          </li>
+          <li>
+            numbers: for example, how many links were found, copied or saved, and how long reading
+            the page took;
+          </li>
+          <li>
+            yes/no answers and kinds of problems: for example, whether part of the page could not be
+            read;
+          </li>
+          <li>
+            installing and updating the extension (and from which version), whether its icon is
+            pinned to the toolbar, the extension's version and your Chrome interface language.
+          </li>
+        </ul>
+
+        <h3>What the statistics never contain</h3>
+        <p>
+          No links and no link text; no page addresses, domain names or page titles; no list of the
+          sites you visit; nothing you type into the filter or anywhere else; nothing from your
+          clipboard or your files; no name, email or account. The links you extract never leave your
+          browser.
+        </p>
+
+        <h3>The anonymous ID</h3>
+        <p>
+          Each statistics event carries a random ID of your installation, so that we count
+          installations rather than clicks. The extension makes it the first time it needs it and
+          keeps it in its storage on your computer; removing the extension deletes it. It is not
+          derived from anything about you or your computer, and we do not try to connect it to a
+          person. The extension also puts it in the address of the welcome page and the uninstall
+          page (<code>aid</code>), so that the install and the removal counted by our website can be
+          matched with the statistics of the same installation. The website uses it only for the
+          events of that page and does not store it. With the IP address PostHog receives, this ID
+          may count as pseudonymous personal data under laws such as the GDPR.
+        </p>
+
+        <h3>How the statistics are sent</h3>
+        <p>
+          The extension gathers events for a short while and sends them in small batches straight to
+          PostHog's US cloud (us.i.posthog.com), with an ordinary request from the extension itself,
+          without cookies. Events waiting to be sent are kept on your computer until then. Where
+          they go and how long they are kept: see "Where the data goes" below.
+        </p>
+
+        <h3>How to turn the statistics off</h3>
+        <p>
+          In the extension's side panel, open "Filters &amp; settings" and, under "Statistics", turn
+          off "Send anonymous usage statistics". The events waiting to be sent are deleted, and from
+          then on the extension sends nothing at all: no statistics, and neither the yes/no marks
+          nor the random ID in the address of the welcome or uninstall page. You can turn the
+          statistics back on at any time.
         </p>
 
         <h2>Our website</h2>
@@ -161,9 +246,10 @@
             <strong>Welcome page</strong>, once, right after you install the extension:
             <strong>https://link-extractor.com/welcome/</strong>. The address includes the
             extension's ID, your Chrome interface language and whether the extension icon is pinned
-            to the toolbar, so the page can show the right instructions. The page can ask the
-            extension one thing: whether its icon is pinned. It does not open on updates, and does
-            not open when your organization installs the extension for you.
+            to the toolbar, so the page can show the right instructions, and the random ID of the
+            usage statistics (<code>aid</code>), unless they are off. The page can ask the extension
+            one thing: whether its icon is pinned. It does not open on updates, and does not open
+            when your organization installs the extension for you.
           </li>
           <li>
             <strong>"What went wrong?" page</strong>, when you rate the extension 1 to 3 stars in
@@ -179,8 +265,10 @@
             <strong>https://link-extractor.com/uninstall/</strong>. The address includes the
             extension's version, your Chrome interface language, the three yes/no marks described in
             "What is stored on your device" (<code>opened</code>, <code>listed</code>,
-            <code>copied</code>, each 0 or 1) and two fixed labels that show the extension opened
-            the page (<code>utm_source=extension</code>, <code>utm_medium=uninstall</code>).
+            <code>copied</code>, each 0 or 1), the random ID of the usage statistics
+            (<code>aid</code>; neither the marks nor the ID when the statistics are off) and two
+            fixed labels that show the extension opened the page (<code>utm_source=extension</code>,
+            <code>utm_medium=uninstall</code>).
           </li>
         </ul>
 
@@ -228,8 +316,10 @@
           the website keeps a random ID ("le_id") in its own storage in your browser (the website's
           local storage on link-extractor.com, not in the extension), created the first time one of
           these pages sends an event. The same ID goes with each event from that browser profile. It
-          is not derived from anything about you or your computer, it is never put in an address and
-          the extension never sees it. Removing the extension does not delete it, because it belongs
+          is not derived from anything about you or your computer. The extension's usage statistics
+          have a random ID of their own, which the extension gives to the welcome and uninstall
+          pages in their address; the events of such a page carry that ID instead of this one (see
+          "Usage statistics" above). Removing the extension does not delete it, because it belongs
           to the website. Clearing the site data of link-extractor.com in Chrome's settings deletes
           it; then the next event gets a new one and is no longer linked to the earlier ones.
           Besides this ID, the pages store only a mark in the tab's session storage, so that
@@ -240,6 +330,7 @@
           "le-team" in the website's local storage of the browser that opened it, so that our own
           installs, removals and checks are labelled and can be left out of the counts;
           <code>?team=0</code> removes it. While it is there, every event from that browser says so.
+          The page also tells the extension, if it is installed, so that its statistics say so too.
           Unless you open such a link, the website does not store it in your browser.
         </p>
 
@@ -279,20 +370,27 @@
 
         <h3>Where the data goes</h3>
         <p>
-          All the events go to PostHog's US cloud (us.i.posthog.com), so they are processed in the
-          United States. PostHog receives your IP address and may use it to estimate an approximate
-          location (<a href="https://posthog.com/privacy">PostHog's privacy policy</a>). Events are
-          not tied to a person profile. The website is hosted on GitHub Pages, which, like any web
-          host, may keep standard server logs such as IP addresses and the addresses of the pages
-          requested (<a
+          All the events, from the extension and from our website, go to PostHog's US cloud
+          (us.i.posthog.com), so they are processed in the United States. PostHog receives your IP
+          address, as any server does when your browser connects to it. Our PostHog project is set
+          to discard it, so it is not stored with the events. Events from the extension ask PostHog
+          not to estimate a location from it. For events from our website, PostHog estimates the
+          country and an approximate city from the IP address when it receives them and keeps that,
+          not the address (<a href="https://posthog.com/privacy">PostHog's privacy policy</a>).
+          Because the install and removal events carry the same random ID as the extension's
+          statistics, this country is linked to them. Events are not tied to a person profile.
+          PostHog keeps events for its standard retention period, one year on its free plan, and
+          then deletes them. The website is hosted on GitHub Pages, which, like any web host, may
+          keep standard server logs such as IP addresses and the addresses of the pages requested
+          (<a
             href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
             >GitHub's privacy statement</a
           >).
         </p>
         <p>
-          The extension itself still sends nothing: it only tells Chrome which page to open, with
-          the three yes/no marks in the address of the uninstall page, and the links you extract
-          never leave your browser.
+          We use these events only to see how the extension and the website are used and to make
+          them better. We do not sell them, use them for ads or share them with anyone except
+          PostHog, which processes them for us. The links you extract never leave your browser.
         </p>
 
         <h2>Payments</h2>
@@ -300,9 +398,8 @@
 
         <h2>Children</h2>
         <p>
-          The extension collects no data from anyone, including children. The counters on our
-          website do not ask for anyone's age, name or email. Link Extractor is not intended for
-          children.
+          Neither the extension nor our website asks for anyone's age, name or email, and the
+          statistics contain none of them. Link Extractor is not intended for children.
         </p>
 
         <h2>Changes</h2>
