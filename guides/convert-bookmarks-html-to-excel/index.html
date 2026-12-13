@@ -1,0 +1,426 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/convert-bookmarks-html-to-excel/en.md:
+  edit that file and run `npm run site:guide -- convert-bookmarks-html-to-excel`, not this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Convert a bookmarks HTML file to Excel or CSV — Link Extractor</title>
+    <meta
+      name="description"
+      content="Export Chrome bookmarks to an HTML file, open it in Chrome and turn it into an Excel or CSV table of names and URLs. No upload, no code."
+    />
+    <link rel="canonical" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../home.css" />
+    <link rel="stylesheet" href="../guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Convert a bookmarks HTML file to Excel or CSV" />
+    <meta
+      property="og:description"
+      content="Your exported bookmarks as a table with the name, URL and domain in columns, ready for Excel or Google Sheets. The file stays on your computer."
+    />
+    <meta property="og:url" content="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to convert a bookmarks HTML file to Excel",
+            "description": "Export Chrome bookmarks to an HTML file, open it in Chrome and turn it into an Excel or CSV table of names and URLs. No upload, no code.",
+            "inLanguage": "en",
+            "url": "https://link-extractor.com/guides/convert-bookmarks-html-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/guides/convert-bookmarks-html-to-excel/"
+            },
+            "image": "https://link-extractor.com/guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "How to convert a bookmarks HTML file to Excel",
+                "item": "https://link-extractor.com/guides/convert-bookmarks-html-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guides</p>
+      <h1>How to convert a bookmarks HTML file to Excel</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Add to Chrome — it's free</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Short answer:</b> Chrome exports bookmarks only as an HTML file. Open that file in
+          Chrome, turn on <b>Allow access to file URLs</b> for Link Extractor once, and click the
+          extension icon: every bookmark becomes a row with its name and URL. Open the menu next to
+          the download button and choose <b>Excel</b> for an .xlsx file, or copy with
+          <b>Table for Excel</b> and paste. Folders don't become a column, but you can take one
+          folder at a time by selecting it in the file. Nothing is uploaded.
+        </p>
+        <p>
+          You want your bookmarks in a spreadsheet: to clean up years of saved pages, hand a list of
+          tools to a colleague, or sort reading material by site. Chrome's Bookmark Manager has an
+          export, but it saves a <code>.html</code> file, not a table. Here is how to turn that file
+          into Excel or CSV, what each way costs you, and what the table can't hold.
+        </p>
+
+        <h2>Why the export is an HTML file</h2>
+        <p>
+          Chrome writes bookmarks in an old format: a web page with one link per bookmark. Folder
+          names are headings, and each folder's bookmarks are a list under its heading.
+        </p>
+        <p>
+          That's the useful part. The file is a page full of links, so anything that reads links
+          from a page can read your bookmarks.
+        </p>
+
+        <h2>Ways to turn it into a table</h2>
+        <p>
+          <b>Open the file in Excel.</b> It's the first thing many people try, since Excel opens
+          HTML files. We haven't tested what it does with a bookmarks file, so we won't promise you
+          get the addresses in a column of their own. Look at the result before you rely on it.
+        </p>
+        <p>
+          <b>An online converter.</b> You upload the file and download a CSV. It works, but think
+          about what's in it: work tools, internal company addresses, links to private documents. A
+          list of bookmarks says a lot about you.
+        </p>
+        <p>
+          <b>A script.</b> Python with BeautifulSoup reads the file in a few lines. Chrome also
+          keeps bookmarks as a JSON file named <code>Bookmarks</code> in its profile folder, which a
+          script can read with folders intact. Good if you write code.
+        </p>
+        <p>
+          <b>Copy from the Bookmark Manager.</b> Select bookmarks there, press Ctrl+C (on a Mac,
+          Cmd+C) and paste. You get the addresses one per line, without the names, and a selected
+          folder gives only its name. Fine when you need just the URLs of one small folder.
+        </p>
+        <p>
+          <b>Chrome and an extension.</b> Chrome opens the file like any page, and Link Extractor
+          turns its links into a table with names, without code and without sending the file
+          anywhere. This is the way we describe below.
+        </p>
+
+        <h2>Step 1: export your bookmarks from Chrome</h2>
+        <ol>
+          <li>
+            Open the Bookmark Manager: press Ctrl+Shift+O (on a Mac, Cmd+Option+B), or click ⋮
+            (More) → <b>Bookmarks and lists</b> and choose the bookmark manager there.
+          </li>
+          <li>
+            In the Bookmark Manager, click ⋮ (More) at the top right → <b>Export bookmarks</b>.
+          </li>
+          <li>
+            Save the file. Chrome names it with the date, like <code>bookmarks_12_13_26.html</code>
+            (the date is written the way your language settings write it).
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="img/en/1-export-bookmarks-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="img/en/1-export-bookmarks-light.webp"
+              width="800"
+              height="420"
+              alt="The Bookmark Manager with its ⋮ menu open and Export bookmarks highlighted"
+            />
+          </picture>
+        </figure>
+
+        <h2>Step 2: let Link Extractor read local files</h2>
+        <p>
+          Chrome doesn't let extensions read files on your computer (addresses that start with
+          <code>file://</code>) until you allow it, for each extension separately. You do this once
+          and can turn it off later.
+        </p>
+        <ol>
+          <li>
+            Install
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor from the Chrome Web Store</a>. It's free, no account needed.
+          </li>
+          <li>Open <code>chrome://extensions</code> and click <b>Details</b> on Link Extractor.</li>
+          <li>Turn on <b>Allow access to file URLs</b>.</li>
+        </ol>
+        <p>
+          If you skip this step, the panel tells you on the file: <b>Turn on access to files</b>, or
+          <b>Chrome doesn't let extensions read this page</b> with a hint about
+          <code>file://</code>. Both have an <b>Open extension settings</b> button. After you turn
+          the switch on, reload the tab with the file and click the icon again.
+        </p>
+        <figure>
+          <picture>
+            <source srcset="img/en/2-file-access-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="img/en/2-file-access-light.webp"
+              width="900"
+              height="65"
+              alt="Allow access to file URLs turned on in the extension's details"
+            />
+          </picture>
+        </figure>
+
+        <h2>Step 3: open the file and download the table</h2>
+        <ol>
+          <li>
+            Open the file in Chrome: drag it into the window, or press Ctrl+O (on a Mac, Cmd+O) and
+            pick it. The address now starts with <code>file:///</code>.
+          </li>
+          <li>
+            Click the Link Extractor icon in the toolbar (or press Alt+Shift+L; on a Mac,
+            Ctrl+Shift+L). A panel opens next to the page with every bookmark as a row: its name as
+            the link text, its full URL, in the order of the file.
+          </li>
+          <li>
+            For an Excel file, click the arrow next to <b>Download CSV</b> and choose <b>Excel</b>
+            under <b>Download as</b>. You get <code>links-2026-12-13.xlsx</code> (with the day's
+            date): one sheet, a header row that stays on top as you scroll. <b>CSV</b> in the same
+            menu gives a <code>.csv</code> file.
+          </li>
+          <li>
+            To paste instead, click the arrow next to <b>Copy URLs</b> and choose
+            <b>Table for Excel</b>, then paste into Excel or Google Sheets.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source srcset="img/en/3-download-as-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="img/en/3-download-as-light.webp"
+              width="360"
+              height="560"
+              alt="The panel on a bookmarks file: 608 bookmarks as rows, and the Download as menu with CSV, Excel, Markdown and JSON"
+            />
+          </picture>
+        </figure>
+
+        <h2>What the table holds</h2>
+        <p>The columns that matter for bookmarks:</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Column</th>
+                <th>For a bookmark</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>the full address</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>the bookmark's name</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>the site, handy for sorting bookmarks by site</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code> for pages, <code>file</code> for a PDF or another file,
+                  <code>other</code> for <code>chrome://</code> and <code>file://</code> bookmarks
+                </td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>how many times this address is in your bookmarks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The other columns (<code>scope</code>, <code>rel</code>, <code>hidden</code>,
+          <code>source</code> and, while <b>Real URL instead of redirect</b> is on,
+          <code>original_url</code>) are for web pages and say little about bookmarks. Delete them.
+          In the .xlsx file addresses are plain text, not clickable. If you want clicks, add a
+          column with <code>=HYPERLINK(A2)</code> and fill it down.
+        </p>
+
+        <h3>Duplicate bookmarks</h3>
+        <p>
+          The same address saved in two folders becomes one row, placed where it first appears, and
+          <code>count</code> says 2. Sort by <code>count</code> and you have your duplicate
+          bookmarks at the top. There is no switch to list each copy separately.
+        </p>
+        <p>
+          In <b>Filters &amp; settings</b> → <b>Duplicates</b> you can also merge addresses that
+          differ only after <code>#</code> (<b>Ignore the part after #</b>) or by a slash at the end
+          (<b>Ignore / at the end</b>). <b>Remove utm and other tracking tags</b> cleans
+          <code>utm_source</code> and the like out of the addresses, and bookmarks that differ only
+          by those tags become one row.
+        </p>
+
+        <h3>One folder at a time</h3>
+        <p>
+          Folders are not a column. But in the open file they are headings, with the folder's
+          bookmarks listed under each, so you can take one folder: select from the folder name down
+          to its last bookmark and click the Link Extractor icon. The panel says how many links are
+          in the selection; click <b>Show only these</b>, and the list has just that folder.
+          Download, type the folder name into a new column, then do the next folder. For a hundred
+          folders a script is faster, honestly.
+        </p>
+
+        <h2>What gets left out</h2>
+        <p>
+          <b>Folders and dates.</b> The file stores when each bookmark was added, but the table has
+          no date column. Folder names stay out too, except with the folder-by-folder trick above.
+        </p>
+        <p>
+          <b>Bookmarklets.</b> Bookmarks that run code (<code>javascript:…</code>) are not in the
+          list at first. The panel shows them behind <b>+N jump links</b>, one click away.
+        </p>
+        <p>
+          <b>Chrome pages and local files.</b> <code>chrome://settings</code> and
+          <code>file:///</code> bookmarks are in the list with the type <code>other</code>. To keep
+          only websites, open <b>Filters &amp; settings</b> → <b>Type</b> and choose <b>Pages</b>
+          and <b>Files</b>.
+        </p>
+        <p>
+          <b>Very large files.</b> The list stays responsive at 10,000 links and more, so a big
+          bookmarks file isn't a problem.
+        </p>
+
+        <h2>Questions</h2>
+        <h3>How do I export Chrome bookmarks to Excel?</h3>
+        <p>
+          Export them in the Bookmark Manager (⋮ → <b>Export bookmarks</b>), open the HTML file in
+          Chrome, and click the Link Extractor icon. Then choose <b>Excel</b> in the
+          <b>Download as</b> menu. The extension needs <b>Allow access to file URLs</b> turned on
+          once.
+        </p>
+
+        <h3>Can I keep my bookmark folders in Excel?</h3>
+        <p>
+          Not as a column. Take one folder at a time: select it in the open file, click the Link
+          Extractor icon, then <b>Show only these</b>, and add the folder name yourself. To keep the
+          whole tree, a script that reads Chrome's <code>Bookmarks</code> file is the better tool.
+        </p>
+
+        <h3>Can I convert the bookmarks HTML file to CSV instead?</h3>
+        <p>
+          Yes. Click <b>Download CSV</b>. If Excel puts everything in one column, the panel offers
+          to download the file again with the other separator.
+        </p>
+
+        <h3>Does this work with Firefox, Edge or Safari bookmarks?</h3>
+        <p>
+          We've tested these steps only with files exported from Chrome. If your browser saves
+          bookmarks to an HTML file, open it in Chrome and click the icon the same way, then check
+          that the number of rows matches your bookmarks before you rely on the list.
+        </p>
+
+        <h3>Is my bookmarks file uploaded anywhere?</h3>
+        <p>
+          No. Chrome opens the file from your disk, the extension reads it there, and the links stay
+          in your browser.
+        </p>
+
+        <h2>In short</h2>
+        <p>
+          Export bookmarks from the Bookmark Manager, open the file in Chrome, allow file access
+          once, and click the Link Extractor icon. <b>Excel</b> in the download menu gives you names
+          and URLs in columns, and the <code>count</code> column shows duplicates.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Add
+          Link Extractor to Chrome</a>; it's free.
+        </p>
+
+        <p class="more">
+          Related:
+          <a href="../extract-links-from-html-file/">extract all links from an HTML file</a> and
+          <a href="../export-links-to-csv/">export links to a CSV for Excel</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../privacy/">Privacy policy</a> ·
+        <a href="../../feedback/">Contact</a>
+      </p>
+      <p>Links never leave your browser.</p>
+      <!-- languages -->
+      <p class="langs"><span aria-current="page">English</span> · <a href="../../de/guides/convert-bookmarks-html-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../fr/guides/convert-bookmarks-html-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../es/guides/convert-bookmarks-html-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../pt-br/guides/convert-bookmarks-html-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../it/guides/convert-bookmarks-html-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../nl/guides/convert-bookmarks-html-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../pl/guides/convert-bookmarks-html-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../ru/guides/convert-bookmarks-html-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../uk/guides/convert-bookmarks-html-to-excel/" hreflang="uk" lang="uk">Українська</a> · <a href="../../tr/guides/convert-bookmarks-html-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../ja/guides/convert-bookmarks-html-to-excel/" hreflang="ja" lang="ja">日本語</a> · <a href="../../zh-cn/guides/convert-bookmarks-html-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

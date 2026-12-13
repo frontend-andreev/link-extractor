@@ -1,0 +1,462 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/convert-bookmarks-html-to-excel/de.md:
+  edit that file and run `npm run site:guide -- convert-bookmarks-html-to-excel`, not this page.
+-->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome-Lesezeichen in Excel exportieren (HTML-Datei umwandeln) — Link Extractor</title>
+    <meta
+      name="description"
+      content="Chrome-Lesezeichen als HTML-Datei exportieren, in Chrome öffnen und daraus eine Excel- oder CSV-Tabelle mit Namen und URLs machen. Ohne Upload, ohne Code."
+    />
+    <link rel="canonical" href="https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta
+      property="og:title"
+      content="Chrome-Lesezeichen in Excel exportieren (HTML-Datei umwandeln)"
+    />
+    <meta
+      property="og:description"
+      content="Ihre exportierten Lesezeichen als Tabelle mit Name, URL und Domain in Spalten, bereit für Excel oder Google Tabellen. Die Datei bleibt auf Ihrem Computer."
+    />
+    <meta property="og:url" content="https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "So exportieren Sie Chrome-Lesezeichen in Excel (HTML-Datei umwandeln)",
+            "description": "Chrome-Lesezeichen als HTML-Datei exportieren, in Chrome öffnen und daraus eine Excel- oder CSV-Tabelle mit Namen und URLs machen. Ohne Upload, ohne Code.",
+            "inLanguage": "de",
+            "url": "https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/"
+            },
+            "image": "https://link-extractor.com/guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/de/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "So exportieren Sie Chrome-Lesezeichen in Excel (HTML-Datei umwandeln)",
+                "item": "https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Anleitungen</p>
+      <h1>So exportieren Sie Chrome-Lesezeichen in Excel (HTML-Datei umwandeln)</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Zu Chrome hinzufügen — kostenlos</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kurz gesagt:</b> Chrome exportiert Lesezeichen nur als HTML-Datei. Öffnen Sie diese
+          Datei in Chrome, schalten Sie für Link Extractor einmal
+          <b>Zugriff auf Datei-URLs zulassen</b> ein und klicken Sie auf das Symbol der Erweiterung:
+          Jedes Lesezeichen wird eine Zeile mit Name und URL. Öffnen Sie das Menü neben der
+          Download-Schaltfläche und wählen Sie <b>Excel</b> für eine .xlsx-Datei, oder kopieren Sie
+          mit <b>Tabelle für Excel</b> und fügen Sie ein. Ordner werden keine Spalte, aber Sie
+          können einen Ordner nach dem anderen nehmen, indem Sie ihn in der Datei markieren. Nichts
+          wird hochgeladen.
+        </p>
+        <p>
+          Sie möchten Ihre Lesezeichen in einer Tabelle haben: um Jahre gesammelter Seiten
+          aufzuräumen, einem Kollegen eine Liste von Tools zu geben oder Lesestoff nach Website zu
+          sortieren. Der Lesezeichenmanager von Chrome hat einen Export, aber der speichert eine
+          <code>.html</code>-Datei, keine Tabelle. Hier steht, wie Sie diese Datei in Excel oder CSV
+          umwandeln, was jeder Weg kostet und was die Tabelle nicht enthalten kann.
+        </p>
+
+        <h2>Warum der Export eine HTML-Datei ist</h2>
+        <p>
+          Chrome schreibt Lesezeichen in einem alten Format: eine Webseite mit einem Link pro
+          Lesezeichen. Ordnernamen sind Überschriften, und die Lesezeichen eines Ordners stehen als
+          Liste unter seiner Überschrift.
+        </p>
+        <p>
+          Genau das ist nützlich. Die Datei ist eine Seite voller Links, also kann alles, was Links
+          aus einer Seite liest, auch Ihre Lesezeichen lesen.
+        </p>
+
+        <h2>Wege zur Tabelle</h2>
+        <p>
+          <b>Die Datei in Excel öffnen.</b> Das probieren viele zuerst, weil Excel HTML-Dateien
+          öffnet. Wir haben nicht getestet, was Excel mit einer Lesezeichendatei macht, und
+          versprechen daher nicht, dass die Adressen in einer eigenen Spalte landen. Sehen Sie sich
+          das Ergebnis an, bevor Sie sich darauf verlassen.
+        </p>
+        <p>
+          <b>Ein Online-Konverter.</b> Sie laden die Datei hoch und eine CSV herunter. Das
+          funktioniert, aber denken Sie daran, was darin steht: Arbeitstools, interne Adressen Ihrer
+          Firma, Links zu privaten Dokumenten. Eine Liste von Lesezeichen sagt viel über Sie.
+        </p>
+        <p>
+          <b>Ein Skript.</b> Python mit BeautifulSoup liest die Datei in wenigen Zeilen. Chrome
+          speichert Lesezeichen außerdem als JSON-Datei namens <code>Bookmarks</code> im
+          Profilordner, und ein Skript kann sie samt Ordnern lesen. Gut, wenn Sie programmieren.
+        </p>
+        <p>
+          <b>Aus dem Lesezeichenmanager kopieren.</b> Markieren Sie dort Lesezeichen, drücken Sie
+          Ctrl+C (auf dem Mac Cmd+C) und fügen Sie ein. Sie bekommen die Adressen, eine pro Zeile,
+          ohne Namen, und ein markierter Ordner liefert nur seinen Namen. Reicht, wenn Sie nur die
+          URLs eines kleinen Ordners brauchen.
+        </p>
+        <p>
+          <b>Chrome und eine Erweiterung.</b> Chrome öffnet die Datei wie jede Seite, und Link
+          Extractor macht aus ihren Links eine Tabelle mit Namen, ohne Code und ohne die Datei
+          irgendwohin zu senden. Diesen Weg beschreiben wir unten.
+        </p>
+
+        <h2>Schritt 1: Lesezeichen aus Chrome exportieren</h2>
+        <ol>
+          <li>
+            Öffnen Sie den Lesezeichenmanager: Drücken Sie Ctrl+Shift+O (auf dem Mac Cmd+Option+B)
+            oder klicken Sie auf das Dreipunktmenü ⋮ → <b>Lesezeichen und Listen</b> und wählen Sie
+            dort „Lesezeichenmanager öffnen“.
+          </li>
+          <li>
+            Klicken Sie im Lesezeichenmanager oben rechts auf das Dreipunktmenü ⋮ →
+            <b>Lesezeichen exportieren</b>.
+          </li>
+          <li>
+            Speichern Sie die Datei. Chrome nennt sie <code>bookmarks_</code> plus Datum, und das
+            Datum ist so geschrieben, wie es Ihre Spracheinstellungen schreiben.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp"
+              width="800"
+              height="420"
+              alt="Der Lesezeichenmanager mit geöffnetem Menü ⋮ und hervorgehobenem Lesezeichen exportieren"
+            />
+          </picture>
+        </figure>
+
+        <h2>Schritt 2: Link Extractor lokale Dateien lesen lassen</h2>
+        <p>
+          Chrome lässt Erweiterungen keine Dateien auf Ihrem Computer lesen (Adressen, die mit
+          <code>file://</code> beginnen), bis Sie es erlauben, und zwar für jede Erweiterung
+          einzeln. Das machen Sie einmal und können es später wieder ausschalten.
+        </p>
+        <ol>
+          <li>
+            Installieren Sie
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor aus dem Chrome Web Store</a>. Kostenlos, ohne Konto.
+          </li>
+          <li>
+            Öffnen Sie <code>chrome://extensions</code> und klicken Sie bei Link Extractor auf
+            <b>Details</b>.
+          </li>
+          <li>Schalten Sie <b>Zugriff auf Datei-URLs zulassen</b> ein.</li>
+        </ol>
+        <p>
+          Wenn Sie diesen Schritt auslassen, sagt das Panel es Ihnen auf der Datei:
+          <b>Zugriff auf Dateien einschalten</b> oder
+          <b>Chrome lässt Erweiterungen diese Seite nicht lesen</b> mit einem Hinweis auf
+          <code>file://</code>. Beide haben eine Schaltfläche
+          <b>Erweiterungseinstellungen öffnen</b>. Wenn Sie den Schalter eingeschaltet haben, laden
+          Sie den Tab mit der Datei neu und klicken Sie wieder auf das Symbol.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-light.webp"
+              width="900"
+              height="65"
+              alt="Zugriff auf Datei-URLs zulassen eingeschaltet in den Details der Erweiterung"
+            />
+          </picture>
+        </figure>
+
+        <h2>Schritt 3: Datei öffnen und Tabelle herunterladen</h2>
+        <ol>
+          <li>
+            Öffnen Sie die Datei in Chrome: Ziehen Sie sie ins Fenster oder drücken Sie Ctrl+O (auf
+            dem Mac Cmd+O) und wählen Sie sie aus. Die Adresse beginnt jetzt mit
+            <code>file:///</code>.
+          </li>
+          <li>
+            Klicken Sie in der Symbolleiste auf das Symbol von Link Extractor (oder drücken Sie
+            Alt+Shift+L, auf dem Mac Ctrl+Shift+L). Neben der Seite öffnet sich ein Panel, in dem
+            jedes Lesezeichen eine Zeile ist: sein Name als Linktext, seine vollständige URL, in der
+            Reihenfolge der Datei.
+          </li>
+          <li>
+            Für eine Excel-Datei klicken Sie auf den Pfeil neben <b>CSV herunterladen</b> und wählen
+            unter <b>Herunterladen als</b> den Punkt <b>Excel</b>. Sie bekommen
+            <code>links-2026-12-13.xlsx</code> (mit dem Datum des Tages): ein Blatt, mit einer
+            Kopfzeile, die beim Scrollen oben bleibt. <b>CSV</b> im selben Menü liefert eine
+            <code>.csv</code>-Datei.
+          </li>
+          <li>
+            Zum Einfügen klicken Sie stattdessen auf den Pfeil neben <b>URLs kopieren</b>, wählen
+            <b>Tabelle für Excel</b> und fügen in Excel oder Google Tabellen ein.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-light.webp"
+              width="360"
+              height="560"
+              alt="Das Panel auf einer Lesezeichendatei: 608 Lesezeichen als Zeilen und das Menü Herunterladen als mit CSV, Excel, Markdown und JSON"
+            />
+          </picture>
+        </figure>
+
+        <h2>Was in der Tabelle steht</h2>
+        <p>Die Spalten, die für Lesezeichen zählen:</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Spalte</th>
+                <th>Bei einem Lesezeichen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>die vollständige Adresse</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>der Name des Lesezeichens</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>die Website, praktisch zum Sortieren der Lesezeichen nach Website</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code> für Seiten, <code>file</code> für ein PDF oder eine andere Datei,
+                  <code>other</code> für <code>chrome://</code>- und
+                  <code>file://</code>-Lesezeichen
+                </td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>wie oft diese Adresse in Ihren Lesezeichen vorkommt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Die übrigen Spalten (<code>scope</code>, <code>rel</code>, <code>hidden</code>,
+          <code>source</code> und, solange <b>Echte URL statt Weiterleitung</b> eingeschaltet ist,
+          <code>original_url</code>) sind für Webseiten gedacht und sagen über Lesezeichen wenig.
+          Löschen Sie sie. In der .xlsx-Datei sind Adressen einfacher Text, nicht anklickbar. Wenn
+          Sie klicken wollen, fügen Sie eine Spalte mit <code>=HYPERLINK(A2)</code> hinzu und ziehen
+          Sie sie nach unten.
+        </p>
+
+        <h3>Doppelte Lesezeichen</h3>
+        <p>
+          Dieselbe Adresse, in zwei Ordnern gespeichert, wird eine Zeile, an der Stelle ihres ersten
+          Vorkommens, und <code>count</code> zeigt 2. Sortieren Sie nach <code>count</code>, und
+          Ihre doppelten Lesezeichen stehen oben. Einen Schalter, der jede Kopie einzeln auflistet,
+          gibt es nicht.
+        </p>
+        <p>
+          Unter <b>Filter &amp; Einstellungen</b> → <b>Duplikate</b> können Sie außerdem Adressen
+          zusammenführen, die sich nur nach <code>#</code> unterscheiden
+          (<b>Teil nach # ignorieren</b>) oder durch einen Schrägstrich am Ende
+          (<b>/ am Ende ignorieren</b>). <b>utm und andere Tracking-Parameter entfernen</b> entfernt
+          <code>utm_source</code> und Ähnliches aus den Adressen, und Lesezeichen, die sich nur
+          durch diese Parameter unterscheiden, werden eine Zeile.
+        </p>
+
+        <h3>Ein Ordner nach dem anderen</h3>
+        <p>
+          Ordner sind keine Spalte. Aber in der geöffneten Datei sind sie Überschriften, unter denen
+          jeweils die Lesezeichen des Ordners stehen, also können Sie einen Ordner nehmen: Markieren
+          Sie vom Ordnernamen bis zu seinem letzten Lesezeichen und klicken Sie auf das Symbol von
+          Link Extractor. Das Panel sagt, wie viele Links in der Auswahl sind; klicken Sie auf
+          <b>Nur diese anzeigen</b>, und die Liste enthält nur diesen Ordner. Herunterladen, den
+          Ordnernamen in eine neue Spalte tippen, dann der nächste Ordner. Bei hundert Ordnern ist
+          ein Skript ehrlich gesagt schneller.
+        </p>
+
+        <h2>Was fehlt</h2>
+        <p>
+          <b>Ordner und Datum.</b> Die Datei speichert, wann jedes Lesezeichen angelegt wurde, aber
+          die Tabelle hat keine Datumsspalte. Ordnernamen fehlen auch, außer mit dem Trick Ordner
+          für Ordner von oben.
+        </p>
+        <p>
+          <b>Bookmarklets.</b> Lesezeichen, die Code ausführen (<code>javascript:…</code>), stehen
+          zunächst nicht in der Liste. Das Panel zeigt sie hinter <b>+N Ankerlinks</b>, einen Klick
+          entfernt.
+        </p>
+        <p>
+          <b>Chrome-Seiten und lokale Dateien.</b> Lesezeichen auf <code>chrome://settings</code>
+          und <code>file:///</code> stehen in der Liste mit dem Typ <code>other</code>. Um nur
+          Websites zu behalten, öffnen Sie <b>Filter &amp; Einstellungen</b> → <b>Typ</b> und wählen
+          Sie <b>Seiten</b> und <b>Dateien</b>.
+        </p>
+        <p>
+          <b>Sehr große Dateien.</b> Die Liste reagiert auch bei 10.000 Links und mehr flüssig, eine
+          große Lesezeichendatei ist also kein Problem.
+        </p>
+
+        <h2>Fragen</h2>
+        <h3>Wie exportiere ich Chrome-Lesezeichen nach Excel?</h3>
+        <p>
+          Exportieren Sie sie im Lesezeichenmanager (⋮ → <b>Lesezeichen exportieren</b>), öffnen Sie
+          die HTML-Datei in Chrome und klicken Sie auf das Symbol von Link Extractor. Dann wählen
+          Sie <b>Excel</b> im Menü <b>Herunterladen als</b>. Die Erweiterung braucht einmal
+          eingeschaltetes <b>Zugriff auf Datei-URLs zulassen</b>.
+        </p>
+
+        <h3>Kann ich meine Lesezeichenordner in Excel behalten?</h3>
+        <p>
+          Nicht als Spalte. Nehmen Sie einen Ordner nach dem anderen: Markieren Sie ihn in der
+          geöffneten Datei, klicken Sie auf das Symbol von Link Extractor, dann auf
+          <b>Nur diese anzeigen</b>, und tragen Sie den Ordnernamen selbst ein. Für den ganzen Baum
+          ist ein Skript, das die Datei <code>Bookmarks</code> von Chrome liest, das bessere
+          Werkzeug.
+        </p>
+
+        <h3>Kann ich die Lesezeichen-HTML-Datei auch in CSV umwandeln?</h3>
+        <p>
+          Ja. Klicken Sie auf <b>CSV herunterladen</b>. Wenn Excel alles in eine Spalte packt,
+          bietet das Panel an, die Datei noch einmal mit dem anderen Trennzeichen herunterzuladen.
+        </p>
+
+        <h3>Funktioniert das mit Lesezeichen aus Firefox, Edge oder Safari?</h3>
+        <p>
+          Wir haben diese Schritte nur mit Dateien getestet, die aus Chrome exportiert wurden. Wenn
+          Ihr Browser Lesezeichen als HTML-Datei speichert, öffnen Sie sie in Chrome und klicken Sie
+          genauso auf das Symbol. Prüfen Sie dann, ob die Zahl der Zeilen zu Ihren Lesezeichen
+          passt, bevor Sie sich auf die Liste verlassen.
+        </p>
+
+        <h3>Wird meine Lesezeichendatei irgendwo hochgeladen?</h3>
+        <p>
+          Nein. Chrome öffnet die Datei von Ihrer Festplatte, die Erweiterung liest sie dort, und
+          die Links bleiben in Ihrem Browser.
+        </p>
+
+        <h2>Kurz zusammengefasst</h2>
+        <p>
+          Lesezeichen im Lesezeichenmanager exportieren, Datei in Chrome öffnen, einmal den
+          Dateizugriff erlauben und auf das Symbol von Link Extractor klicken. <b>Excel</b> im
+          Download-Menü liefert Namen und URLs in Spalten, und die Spalte <code>count</code> zeigt
+          Duplikate.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor zu Chrome hinzufügen</a>; kostenlos.
+        </p>
+
+        <p class="more">
+          Siehe auch: <a href="../extract-links-from-html-file/">So extrahieren Sie alle Links aus
+          einer HTML-Datei ohne Code</a> und <a href="../export-links-to-csv/">So exportieren Sie
+          alle Links einer Seite in eine CSV, die sich in Excel öffnet</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Startseite</a> · <a href="../../../privacy/">Datenschutzerklärung</a> ·
+        <a href="../../../feedback/">Kontakt</a>
+      </p>
+      <p>Links verlassen Ihren Browser nie.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/convert-bookmarks-html-to-excel/" hreflang="en" lang="en">English</a> · <span aria-current="page">Deutsch</span> · <a href="../../../fr/guides/convert-bookmarks-html-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/convert-bookmarks-html-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/convert-bookmarks-html-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/convert-bookmarks-html-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/convert-bookmarks-html-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/convert-bookmarks-html-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/convert-bookmarks-html-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/convert-bookmarks-html-to-excel/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/convert-bookmarks-html-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/convert-bookmarks-html-to-excel/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/convert-bookmarks-html-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

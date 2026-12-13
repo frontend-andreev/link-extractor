@@ -1,0 +1,392 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-hyperlinks-from-website-to-excel/ja.md:
+  edit that file and run `npm run site:guide -- copy-hyperlinks-from-website-to-excel`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Webページのリンクを抽出してExcelに貼り付ける方法 — Link Extractor</title>
+    <meta
+      name="description"
+      content="Web ページを Excel にコピーすると、入るのはリンクのテキストで URL ではありません。完全な URL とリンクテキストを別々の列に抽出する方法を、Chrome、Power Query、VBA で比べます。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Webページのリンクを抽出してExcelに貼り付ける方法" />
+    <meta
+      property="og:description"
+      content="開いている任意のページから、各リンクの完全な URL と、隣の列にそのテキストが並んだ表を作れます。Excel にも Google スプレッドシートにもそのまま使えます。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Webページのリンクを抽出してExcelに貼り付ける方法",
+            "description": "Web ページを Excel にコピーすると、入るのはリンクのテキストで URL ではありません。完全な URL とリンクテキストを別々の列に抽出する方法を、Chrome、Power Query、VBA で比べます。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/"
+            },
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Webページのリンクを抽出してExcelに貼り付ける方法",
+                "item": "https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>Webページのリンクを抽出してExcelに貼り付ける方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>Web ページを Excel にコピーすると、コピーされるのは目に見えているもの、つまりリンクのテキストで、URL
+          の列ではありません。アドレスをデータとして取り出すには、無料の Chrome 拡張機能 Link Extractor
+          を使います。ページでアイコンをクリックし、<b>Excel 用の表</b>を選んで貼り付けるだけです。リンクごとに 1 行、完全な URL
+          とリンクテキストが別々の列に入ります。ファイルが必要なら、<b>Excel</b>（.xlsx）か <b>CSV</b> でダウンロードします。
+        </p>
+        <p>
+          サイトからリンクの一覧をコピーして Excel に貼り付けたら、「詳しく見る」「料金」「ダウンロード」と並んだだけ。欲しかった URL
+          はどの列にもありません。このガイドでは、Excel に元からある機能で URL を取り出す方法と、ブラウザを使ったもっと速い方法を紹介します。
+        </p>
+
+        <h2>貼り付けると URL が消える理由</h2>
+        <p>
+          Web
+          ページはリンクのテキストを表示し、アドレスはコードの中に持っています。ページの一部をコピーすると、コピーされるのは目に見えている文字です。貼り付け方によって、アドレスはハイパーリンクとしてセルの中に隠れたまま残るか（その場合は
+          1 つずつ開いて確認することになります）、失われるかのどちらかです。いずれにしても、並べ替えたり、フィルタしたり、チェックしたりできる URL の列にはなりません。Excel
+          にはハイパーリンクのアドレスを返す既製の関数がないため、多くの人が最終的にマクロを書くことになります。
+        </p>
+
+        <h2>よく紹介される方法</h2>
+        <p>
+          <b>VBA の関数。</b>VBA エディター（Alt+F11）でこの関数を書いたモジュールを挿入し、貼り付けたリンクの横に <code>=GetURL(A2)</code>
+          と入力します。
+        </p>
+        <pre><code>Function GetURL(c As Range) As String
+    If c.Hyperlinks.Count &gt; 0 Then GetURL = c.Hyperlinks(1).Address
+End Function</code></pre>
+        <p>
+          ただし、貼り付けたセルにハイパーリンクが残っている場合しか使えません。さらに、ファイルは .xlsm で保存する必要があり、Excel for the web
+          ではマクロが動かず、マクロを禁止している会社も少なくありません。1 回だけなら使えますが、毎日の作業には手間がかかりすぎます。
+        </p>
+        <p>
+          <b>Power Query（データ &gt; データの取得 &gt; その他のソースから &gt; Web から。英語版では Data &gt; Get Data &gt;
+          From Other Sources &gt; From Web）。</b>Excel
+          が自分でページをダウンロードします。表を取り込むための機能なので、リンクの一覧にするにはクエリを手作業で編集する必要があります。しかも読み込むのはサーバーが送ってくる HTML
+          で、あなたが見ているページではありません。スクリプトがあとから追加するリンクは抜けることが多く、ログインが必要なページは読めません。
+        </p>
+        <p>
+          <b>Google スプレッドシートと <code>IMPORTXML</code>。</b><code>=IMPORTXML("https://example.com",
+          "//a/@href")</code> でリンクのアドレスが 1 列に並びます。制限は Power Query
+          と同じで、さらにアドレスはコードに書かれたままの形で入るため、<code>/pricing</code> は完全な URL にならず <code>/pricing</code>
+          のままです。2 つ目の数式を書かない限り、横にリンクテキストも付きません。
+        </p>
+        <p>
+          <b>拡張機能。</b>自分のタブでページを読むので、スクリプトの実行後の状態を、ログインしたまま読めます。すべてのリンクは完全な URL に変換されます。2
+          回以上繰り返す作業なら、私たちはこの方法を選びます。
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>VBA</th>
+                <th>Power Query、IMPORTXML</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>完全な URL</td>
+                <td>貼り付けたセルにリンクが残っていれば</td>
+                <td>相対パスのことが多い（<code>/pricing</code>）</td>
+                <td>はい</td>
+              </tr>
+              <tr>
+                <td>リンクテキストを別の列に</td>
+                <td>先に貼り付けが必要</td>
+                <td>追加の手間</td>
+                <td>はい</td>
+              </tr>
+              <tr>
+                <td>スクリプトが追加するリンク</td>
+                <td>貼り付けてあれば</td>
+                <td>抜けることが多い</td>
+                <td>はい</td>
+              </tr>
+              <tr>
+                <td>ログインが必要なページ</td>
+                <td>貼り付けてあれば</td>
+                <td>いいえ</td>
+                <td>はい</td>
+              </tr>
+              <tr>
+                <td>準備</td>
+                <td>マクロ、.xlsm ファイル</td>
+                <td>サイトごとにクエリ</td>
+                <td>1 回インストールするだけ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Link Extractor で Web ページのリンクを抽出して Excel に貼り付ける</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor をインストール</a>します。無料で、アカウントも不要です。
+          </li>
+          <li>ページを開きます。スクロールすると項目が追加で読み込まれるページでは、先に必要なところまでスクロールしておきます。</li>
+          <li>
+            Chrome のツールバーにある拡張機能のアイコンをクリックします（Alt+Shift+L でも開きます。Mac では
+            Ctrl+Shift+L）。パネルにリンクがページの順番どおりに、それぞれテキストと完全な URL
+            付きで表示されます。ページの一部だけでいい場合は、その部分を選択して右クリックし、<b>選択範囲のリンクを取得</b>を選びます。
+          </li>
+          <li><b>URL をコピー</b>の横の矢印を開き、<b>Excel 用の表</b>を選びます。</li>
+          <li>Excel か Google スプレッドシートでセル A1 をクリックし、貼り付けます。</li>
+        </ol>
+        <p>
+          ファイルにしたい場合は、<b>CSV をダウンロード</b>の横の矢印を開いて <b>Excel</b> を選びます。.xlsx ファイルは、インポートや設定なしでそのまま
+          Excel で開けます。以後、ボタンはその形式のままになります。
+        </p>
+
+        <h3>表の中身</h3>
+        <p>貼り付けた表にもファイルにも、まず見出しの行があり、そのあとにリンクごとに 1 行、ページに並んでいる順番で入ります。</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>列</th>
+                <th>内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>完全なアドレス</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>リンクテキスト。画像リンクの場合は画像の代替テキストかタイトル</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>リンク先のサイト</td>
+              </tr>
+              <tr>
+                <td><code>scope</code></td>
+                <td><code>internal</code>（同じサイト）または <code>external</code></td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td><code>web</code>、<code>file</code>、<code>email</code>、<code>phone</code> など</td>
+              </tr>
+              <tr>
+                <td><code>rel</code></td>
+                <td><code>nofollow</code>、<code>sponsored</code>、<code>ugc</code></td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>そのリンクがページに出てくる回数</td>
+              </tr>
+              <tr>
+                <td><code>hidden</code></td>
+                <td>ページ上で見えないリンクなら <code>true</code></td>
+              </tr>
+              <tr>
+                <td><code>source</code></td>
+                <td>リンクがあった埋め込みブロック。ページそのものなら空</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          メニューとフッターの両方にあるリンクは 1 行にまとまり、<code>count</code> に出現回数が入ります。.xlsx
+          ファイルでは、テキストはテキストのまま保存されます。「+81
+          3-1234-5678」や「=SUM(A1:A3)」というテキストのリンクも、数値や数式ではなく文字列として保存され、<code>count</code>
+          は並べ替えに使える本物の数値です。URL とテキストだけでいいなら、ほかの列を削除してください。
+        </p>
+
+        <h3>URL をクリックできるようにする</h3>
+        <p>
+          アドレスがプレーンテキストで入るのは意図的です。Excel では 1 シートに入れられるハイパーリンクが約 65,000
+          個までで、アドレスの長さにも制限があります。クリックできるようにしたいときは、<code>=HYPERLINK(A2)</code> の列を追加して下までコピーします。
+        </p>
+
+        <h3>Excel の代わりに CSV</h3>
+        <p>
+          <b>CSV をダウンロード</b>で作られるのはシンプルな表形式のファイルで、Excel、Google スプレッドシート、そのほかほとんどのソフトで開けます。UTF-8
+          で、そのことを Excel に知らせる印を付けて保存されるので、日本語やほかの言語の文字も文字化けしません。国によって Excel
+          が列の区切りにカンマを想定するかセミコロンを想定するかが違うため、拡張機能は Chrome の言語に合わせて選びます。それでも Excel ですべてが 1
+          列に表示された場合は、ダウンロード直後にパネルが
+          <b>「;」区切りでダウンロード</b>を提案します。固定の設定は<b>フィルタと設定 &gt; CSV の区切り文字</b>にあります。詳しくは
+          <a href="../export-links-to-csv/">Excel 用にリンクを CSV にエクスポートする方法</a>をご覧ください。
+        </p>
+
+        <h2>Mac の場合</h2>
+        <p>手順は同じです。パネルを開くショートカットは Ctrl+Shift+L、表の貼り付けは Cmd+V です。</p>
+
+        <h2>注意したい点</h2>
+        <p>
+          <b>リダイレクト リンク。</b>Google の検索結果、Facebook、Outlook など一部のサイトは、<code>google.com/url?q=…</code>
+          のようなリダイレクトでリンクを包んでいます。<b>リダイレクトではなく実際の URL</b>
+          がオンなら（初期設定でオンです）、表には実際のアドレスが入り、ファイルにはさらに元のリダイレクト リンクを入れた <code>original_url</code> 列が付きます。
+        </p>
+        <p>
+          <b>utm パラメータ。</b>パネルの<b>フィルタと設定 &gt; コピーとファイル</b>で <b>utm などのトラッキング
+          パラメータを削除</b>をオンにすると、<code>utm_source</code>、<code>fbclid</code>、<code>gclid</code> などが URL
+          から取り除かれます。これらのパラメータだけが違っていたリンクは 1 行にまとまります。
+        </p>
+        <p>
+          <b>閉じたメニューの中のリンク。</b>ページ上で見えないリンクは、最初は一覧に入りません。一覧の上の <b>+N 件非表示</b>で追加され、その行の
+          <code>hidden</code> 列は <code>true</code> になります。
+        </p>
+        <p>
+          <b>サイト全体。</b>拡張機能が読むのは開いているページです。サイトをページごとに巡回することはしません。複数のページが必要なら、1
+          ページずつ取得して表を下に続けて貼り付けてください。
+        </p>
+        <p>
+          <b>とても長いセル。</b>Excel の 1 セルに入るのは最大 32,767 文字です。.xlsx ファイルでは、それより長いテキストや URL
+          は収まるように切り詰められ、いくつのセルを切り詰めたかをパネルが知らせます。CSV ではテキストがすべて残ります。
+        </p>
+
+        <h2>よくある質問</h2>
+        <h3>Web ページのリンクを Excel に抽出するには？</h3>
+        <p>
+          Chrome でページを開き、Link Extractor のアイコンをクリックし、<b>URL をコピー</b>の横のメニューから
+          <b>Excel 用の表</b>を選んで、Excel に貼り付けます。リンクごとに、完全な URL とテキストの入った 1 行ができます。
+        </p>
+
+        <h3>Excel でハイパーリンクから URL を取り出すには？</h3>
+        <p>
+          数セルなら、右クリックして <b>リンクの編集</b> を選べば（Excel for the web や一部のバージョンでは
+          <b>ハイパーリンクの編集</b>）、アドレスが表示されます。多い場合は、上で紹介した VBA の <code>GetURL</code> 関数を使います。リンクの出どころが
+          Web ページなら、ページから URL ごとコピーし直したほうが速いです。
+        </p>
+
+        <h3>Excel だけでサイトのリンクをすべて取得できますか？</h3>
+        <p>
+          一部はできます。Power Query の
+          <b>Web から</b>でページをダウンロードできますが、表を取り込むための機能なので、スクリプトが追加するリンクは見えず、ログインが必要なページも開けません。
+        </p>
+
+        <h3>CSV が 1 列で開いてしまうのはなぜ？</h3>
+        <p>
+          お使いの Excel が別の区切り文字を想定しているためです。もう一方の区切り文字でダウンロードし直すか（<b>「;」区切りでダウンロード</b>、または「,」）、区切り文字のない
+          <b>Excel</b>（.xlsx）でダウンロードしてください。
+        </p>
+
+        <h3>サイトの全ページのリンクを一度に Excel にコピーできますか？</h3>
+        <p>Link Extractor ではできません。一度に読むのは 1 ページで、サイトの巡回はしません。1 ページずつ取得して、表を下に続けて貼り付けてください。</p>
+
+        <h2>まとめ</h2>
+        <p>
+          ページを Excel に貼り付けても URL は手に入りません。Link Extractor
+          のアイコンをクリックし、<b>Excel 用の表</b>を選んで貼り付けるか、.xlsx ファイルをダウンロードすれば、完全な URL が 1
+          つの列に、リンクテキストが隣の列に並びます。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加する</a>（無料）。
+        </p>
+
+        <p class="more">
+          関連：<a href="../export-links-to-csv/">Excel 用にリンクを CSV
+          にエクスポートする方法</a>、<a href="../copy-link-text-and-url/">リンクのテキストと URL を一緒にコピーする方法</a>
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-hyperlinks-from-website-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-hyperlinks-from-website-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-hyperlinks-from-website-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-hyperlinks-from-website-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-hyperlinks-from-website-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-hyperlinks-from-website-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-hyperlinks-from-website-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-hyperlinks-from-website-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-hyperlinks-from-website-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-hyperlinks-from-website-to-excel/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-hyperlinks-from-website-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/copy-hyperlinks-from-website-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,433 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-hyperlinks-from-website-to-excel/pt-br.md:
+  edit that file and run `npm run site:guide -- copy-hyperlinks-from-website-to-excel`, not this page.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Como extrair links de uma página web para o Excel — Link Extractor</title>
+    <meta
+      name="description"
+      content="Se você copia uma página web para o Excel, vem o texto dos links, não as URLs. Como extrair links com a URL completa e o texto em colunas separadas: Chrome, Power Query, VBA."
+    />
+    <link rel="canonical" href="https://link-extractor.com/pt-br/guides/copy-hyperlinks-from-website-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Como extrair links de uma página web para o Excel" />
+    <meta
+      property="og:description"
+      content="Uma tabela com a URL completa de cada link e o texto dele na coluna ao lado, pronta para o Excel ou o Planilhas Google, a partir de qualquer página aberta."
+    />
+    <meta property="og:url" content="https://link-extractor.com/pt-br/guides/copy-hyperlinks-from-website-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Como extrair links de uma página web para o Excel",
+            "description": "Se você copia uma página web para o Excel, vem o texto dos links, não as URLs. Como extrair links com a URL completa e o texto em colunas separadas: Chrome, Power Query, VBA.",
+            "inLanguage": "pt-BR",
+            "url": "https://link-extractor.com/pt-br/guides/copy-hyperlinks-from-website-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/pt-br/guides/copy-hyperlinks-from-website-to-excel/"
+            },
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/pt-br/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Como extrair links de uma página web para o Excel",
+                "item": "https://link-extractor.com/pt-br/guides/copy-hyperlinks-from-website-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guias</p>
+      <h1>Como extrair links de uma página web para o Excel</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Adicionar ao Chrome — é grátis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Resposta curta:</b> copiar uma página web para o Excel copia o que você vê, o texto dos
+          links, e não uma coluna de URLs. Para ter os endereços como dados, use nossa extensão
+          gratuita para Chrome, Link Extractor: clique no ícone dela na página, escolha
+          <b>Tabela para Excel</b> e cole. Você recebe uma linha por link, com a URL completa e o
+          texto do link em colunas separadas. Se preferir um arquivo, baixe <b>Excel</b> (.xlsx) ou
+          <b>CSV</b>.
+        </p>
+        <p>
+          Você copia uma lista de links de um site, cola no Excel e dá de cara com "Saiba mais",
+          "Preços", "Baixar". As URLs, que eram o que você queria, não estão em coluna nenhuma. Veja
+          abaixo como tirá-las com o que o Excel já tem e o caminho mais rápido, pelo navegador.
+        </p>
+
+        <h2>Por que as URLs somem quando você cola</h2>
+        <p>
+          Uma página web mostra o texto do link e guarda o endereço no código. Ao copiar um trecho
+          da página, você copia o que vê: as palavras. Dependendo de como você cola, os endereços
+          ficam escondidos nas células como hiperlinks, que você abre um por um, ou se perdem. De
+          todo jeito, não há uma coluna de URLs para ordenar, filtrar ou conferir. O Excel não tem
+          nenhuma função pronta que devolva o endereço de um hiperlink, então muita gente acaba
+          escrevendo uma macro.
+        </p>
+
+        <h2>O que costumam recomendar</h2>
+        <p>
+          <b>Uma função VBA.</b> No editor do VBA (Alt+F11), insira um módulo com esta função e
+          digite <code>=GetURL(A2)</code> ao lado de um link colado:
+        </p>
+        <pre><code>Function GetURL(c As Range) As String
+    If c.Hyperlinks.Count &gt; 0 Then GetURL = c.Hyperlinks(1).Address
+End Function</code></pre>
+        <p>
+          Só funciona se as células coladas mantiveram os hiperlinks. Depois o arquivo precisa ser
+          salvo como .xlsm, o Excel para a Web não roda macros e muitas empresas as bloqueiam. Serve
+          para uma vez; para uma tarefa diária é trabalho demais.
+        </p>
+        <p>
+          <b>Power Query (Dados &gt; Obter Dados &gt; De Outras Fontes &gt; Da Web).</b> O Excel
+          baixa a página sozinho. A ferramenta foi feita para tabelas, então, para uma lista de
+          links, é preciso editar a consulta à mão. E ela lê o HTML que o servidor envia, não a
+          página que você vê: links que os scripts adicionam depois costumam faltar, e páginas que
+          exigem o seu login ela não consegue ler.
+        </p>
+        <p>
+          <b>Planilhas Google e <code>IMPORTXML</code>.</b>
+          <code>=IMPORTXML("https://example.com"; "//a/@href")</code> traz uma coluna de endereços.
+          Os mesmos limites do Power Query, e os endereços vêm como estão escritos no código:
+          <code>/pricing</code> continua <code>/pricing</code> em vez da URL completa. O texto do
+          link também não vem ao lado, a não ser com uma segunda fórmula.
+        </p>
+        <p>
+          <b>Uma extensão.</b> Ela lê a página na sua própria aba, depois que os scripts rodaram e
+          com o seu login, e transforma cada link numa URL completa. É o caminho que a gente
+          escolheria para qualquer coisa que você faz mais de uma vez.
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>VBA</th>
+                <th>Power Query, IMPORTXML</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>URLs completas</td>
+                <td>Se as células coladas mantiveram os links</td>
+                <td>Muitas vezes relativas (<code>/pricing</code>)</td>
+                <td>Sim</td>
+              </tr>
+              <tr>
+                <td>Texto do link em coluna própria</td>
+                <td>Precisa colar antes</td>
+                <td>Trabalho extra</td>
+                <td>Sim</td>
+              </tr>
+              <tr>
+                <td>Links adicionados por scripts</td>
+                <td>Se foram colados</td>
+                <td>Muitas vezes faltam</td>
+                <td>Sim</td>
+              </tr>
+              <tr>
+                <td>Páginas que exigem login</td>
+                <td>Se foram coladas</td>
+                <td>Não</td>
+                <td>Sim</td>
+              </tr>
+              <tr>
+                <td>Preparação</td>
+                <td>Uma macro, um arquivo .xlsm</td>
+                <td>Uma consulta por site</td>
+                <td>Instalar uma vez</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Como extrair links de uma página web para o Excel com o Link Extractor</h2>
+        <ol>
+          <li>
+            Instale o
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor pela Chrome Web Store</a>. É grátis e não precisa de conta.
+          </li>
+          <li>
+            Abra a página. Se ela carrega mais itens conforme você rola, role primeiro até onde você
+            precisa.
+          </li>
+          <li>
+            Clique no ícone da extensão na barra de ferramentas do Chrome (ou aperte Alt+Shift+L; no
+            Mac, Ctrl+Shift+L). Um painel lista os links na ordem da página, cada um com o texto e a
+            URL completa. Precisa só de uma parte da página? Selecione-a, clique com o botão direito
+            e escolha <b>Coletar links da seleção</b>.
+          </li>
+          <li>Abra a seta ao lado de <b>Copiar URLs</b> e escolha <b>Tabela para Excel</b>.</li>
+          <li>Clique na célula A1 no Excel ou no Planilhas Google e cole.</li>
+        </ol>
+        <p>
+          Se preferir um arquivo, abra a seta ao lado de <b>Baixar CSV</b> e escolha <b>Excel</b>. O
+          arquivo .xlsx abre no Excel do jeito que está: sem importação, sem configurações. Depois
+          disso, o botão continua nesse formato.
+        </p>
+
+        <h3>O que tem na tabela</h3>
+        <p>
+          Tanto a tabela colada quanto o arquivo têm uma linha de cabeçalho e, depois, uma linha por
+          link, na ordem em que os links aparecem na página:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Coluna</th>
+                <th>O que contém</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>o endereço completo</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>o texto do link; num link de imagem, o texto alternativo ou o título dela</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>o site para onde o link leva</td>
+              </tr>
+              <tr>
+                <td><code>scope</code></td>
+                <td><code>internal</code> (o mesmo site) ou <code>external</code></td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code>, <code>file</code>, <code>email</code>, <code>phone</code> e
+                  assim por diante
+                </td>
+              </tr>
+              <tr>
+                <td><code>rel</code></td>
+                <td><code>nofollow</code>, <code>sponsored</code>, <code>ugc</code></td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>quantas vezes o link aparece na página</td>
+              </tr>
+              <tr>
+                <td><code>hidden</code></td>
+                <td><code>true</code> para um link que não aparece na página</td>
+              </tr>
+              <tr>
+                <td><code>source</code></td>
+                <td>o bloco incorporado de onde veio o link; vazio para a própria página</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Um link repetido no menu e no rodapé é uma linha só, e <code>count</code> diz quantas
+          vezes ele aparece. No arquivo .xlsx, texto continua texto: um link chamado "+1 (555)
+          010-0199" ou "=SUM(A1:A3)" é salvo como texto, não como número nem como fórmula, e
+          <code>count</code> é um número de verdade, que dá para ordenar. Quer só URL e texto?
+          Apague as outras colunas.
+        </p>
+
+        <h3>Deixar as URLs clicáveis</h3>
+        <p>
+          Os endereços vêm como texto simples de propósito: o Excel aceita só uns 65.000 hiperlinks
+          por planilha e limita o tamanho dos endereços deles. Para poder clicar, adicione uma
+          coluna com <code>=HIPERLINK(A2)</code> e arraste para baixo.
+        </p>
+
+        <h3>CSV em vez de Excel</h3>
+        <p>
+          <b>Baixar CSV</b> gera um arquivo de tabela simples, que o Excel, o Planilhas Google e a
+          maioria dos outros programas abrem. Ele é salvo em UTF-8 com uma marca que avisa o Excel
+          disso, para que acentos, cedilha, cirílico e chinês continuem legíveis. Dependendo do
+          país, o Excel espera vírgula ou ponto e vírgula entre as colunas, e a extensão escolhe
+          pelo idioma do seu Chrome. Se mesmo assim o Excel mostrar tudo numa coluna só, o painel
+          oferece <b>Baixar com “;”</b> logo depois do download, e a escolha fixa fica em
+          <b>Filtros e configurações &gt; Separador do CSV</b>. O resto está no nosso guia
+          <a href="../export-links-to-csv/">como exportar links para um CSV para o Excel</a>.
+        </p>
+
+        <h2>No Mac</h2>
+        <p>
+          Os passos são os mesmos. O atalho para abrir o painel é Ctrl+Shift+L, e você cola a tabela
+          com Cmd+V.
+        </p>
+
+        <h2>No que prestar atenção</h2>
+        <p>
+          <b>Links de redirecionamento.</b> Resultados do Google, Facebook, Outlook e alguns outros
+          sites embrulham os links em redirecionamentos do tipo <code>google.com/url?q=…</code>. Com
+          <b>URL real em vez do redirecionamento</b> ligado (ele vem ligado por padrão), a tabela
+          recebe o endereço real, e o arquivo ganha ainda uma coluna <code>original_url</code> com o
+          link de redirecionamento original.
+        </p>
+        <p>
+          <b>Parâmetros utm.</b> Ligue <b>Remover utm e outros parâmetros de rastreamento</b> em
+          <b>Filtros e configurações &gt; Cópia e arquivos</b>, e <code>utm_source</code>,
+          <code>fbclid</code>, <code>gclid</code> e parecidos somem das URLs. Links que só diferiam
+          por esses parâmetros viram uma linha só.
+        </p>
+        <p>
+          <b>Links em menus fechados.</b> Links que não aparecem na página ficam de fora no começo.
+          <b>+N ocultos</b> acima da lista os adiciona, e a coluna <code>hidden</code> deles diz
+          <code>true</code>.
+        </p>
+        <p>
+          <b>Um site inteiro.</b> A extensão lê a página que você tem aberta. Ela não percorre um
+          site página por página: para várias páginas, colete cada uma e cole as tabelas uma embaixo
+          da outra.
+        </p>
+        <p>
+          <b>Células muito longas.</b> Uma célula do Excel comporta no máximo 32.767 caracteres. No
+          arquivo .xlsx, um texto ou uma URL mais longa é cortada para caber, e o painel diz quantas
+          células foram cortadas. Um CSV mantém o texto inteiro.
+        </p>
+
+        <h2>Perguntas</h2>
+        <h3>Como extrair os links de uma página web para o Excel?</h3>
+        <p>
+          Abra a página no Chrome, clique no ícone do Link Extractor, escolha
+          <b>Tabela para Excel</b> no menu ao lado de <b>Copiar URLs</b> e cole no Excel. Cada link
+          ganha uma linha com a URL completa e o texto.
+        </p>
+
+        <h3>Como tirar a URL de um hiperlink no Excel?</h3>
+        <p>
+          Para poucas células, clique com o botão direito e escolha a edição do link
+          (<b>Editar Hiperlink</b> no Excel para a Web; no Excel em inglês, Edit Link): o endereço
+          está lá. Para muitas, use a função VBA <code>GetURL</code> lá de cima. Se os links vieram
+          de uma página web, é mais rápido copiá-los de novo da página, já com as URLs.
+        </p>
+
+        <h3>O Excel consegue puxar sozinho todos os links de um site?</h3>
+        <p>
+          Em parte. O <b>Da Web</b> do Power Query baixa uma página, mas foi feito para tabelas, não
+          vê os links que os scripts adicionam e não abre páginas que exigem login.
+        </p>
+
+        <h3>Por que meu CSV abre numa coluna só?</h3>
+        <p>
+          Seu Excel espera outro separador. Baixe de novo com o outro (<b>Baixar com “;”</b> ou com
+          ","), ou baixe <b>Excel</b> (.xlsx), que não tem separador nenhum.
+        </p>
+
+        <h3>Dá para copiar para o Excel os links de todas as páginas de um site de uma vez?</h3>
+        <p>
+          Com o Link Extractor, não: ele lê uma página por vez e não percorre sites. Colete página
+          por página e cole as tabelas uma embaixo da outra.
+        </p>
+
+        <h2>Resumindo</h2>
+        <p>
+          Colar uma página no Excel não traz as URLs. Clique no ícone do Link Extractor, escolha
+          <b>Tabela para Excel</b> e cole, ou baixe o arquivo .xlsx: URLs completas numa coluna,
+          texto dos links na seguinte.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Adicione
+          o Link Extractor ao Chrome</a>, é grátis.
+        </p>
+
+        <p class="more">
+          Relacionado:
+          <a href="../export-links-to-csv/">como exportar links para um CSV para o Excel</a> e
+          <a href="../copy-link-text-and-url/">como copiar o texto e a URL de um link juntos</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Início</a> · <a href="../../../privacy/">Política de privacidade</a> ·
+        <a href="../../../feedback/">Contato</a>
+      </p>
+      <p>Os links nunca saem do seu navegador.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-hyperlinks-from-website-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-hyperlinks-from-website-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-hyperlinks-from-website-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-hyperlinks-from-website-to-excel/" hreflang="es" lang="es">Español</a> · <span aria-current="page">Português (Brasil)</span> · <a href="../../../it/guides/copy-hyperlinks-from-website-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-hyperlinks-from-website-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-hyperlinks-from-website-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-hyperlinks-from-website-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-hyperlinks-from-website-to-excel/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-hyperlinks-from-website-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-hyperlinks-from-website-to-excel/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-hyperlinks-from-website-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

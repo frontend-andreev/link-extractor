@@ -1,0 +1,432 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-hyperlinks-from-website-to-excel/ru.md:
+  edit that file and run `npm run site:guide -- copy-hyperlinks-from-website-to-excel`, not this page.
+-->
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Как выгрузить ссылки с сайта в Excel — Link Extractor</title>
+    <meta
+      name="description"
+      content="Если скопировать страницу в Excel, придёт текст ссылок, а не адреса. Как получить таблицу: полный адрес и текст ссылки в разных колонках. Chrome, Power Query, VBA."
+    />
+    <link rel="canonical" href="https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Как выгрузить ссылки с сайта в Excel" />
+    <meta
+      property="og:description"
+      content="Таблица с полным адресом каждой ссылки и её текстом в соседней колонке — для Excel или Google Таблиц, с любой открытой страницы."
+    />
+    <meta property="og:url" content="https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Как выгрузить ссылки с сайта в Excel с полными адресами",
+            "description": "Если скопировать страницу в Excel, придёт текст ссылок, а не адреса. Как получить таблицу: полный адрес и текст ссылки в разных колонках. Chrome, Power Query, VBA.",
+            "inLanguage": "ru",
+            "url": "https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/"
+            },
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ru/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Как выгрузить ссылки с сайта в Excel с полными адресами",
+                "item": "https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Инструкции</p>
+      <h1>Как выгрузить ссылки с сайта в Excel с полными адресами</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Добавить в Chrome — это бесплатно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> если скопировать веб-страницу в Excel, скопируется то, что видно, — текст
+          ссылок, а не колонка адресов. Чтобы получить адреса как данные, поставьте наше бесплатное
+          расширение для Chrome Link Extractor: нажмите его значок на странице, выберите
+          <b>Таблица для Excel</b> и вставьте. Получится строка на каждую ссылку, полный адрес и
+          текст — в разных колонках. Если нужен файл, скачайте <b>Excel</b> (.xlsx) или <b>CSV</b>.
+        </p>
+        <p>
+          Копируете с сайта список ссылок, вставляете в Excel, а там «Подробнее», «Цены», «Скачать».
+          Адресов, ради которых всё затевалось, нет ни в одной колонке. Ниже — как достать их
+          средствами самого Excel и как быстрее через браузер.
+        </p>
+
+        <h2>Почему при вставке пропадают адреса</h2>
+        <p>
+          На веб-странице виден текст ссылки, а адрес хранится в её коде. Копируя кусок страницы, вы
+          копируете то, что видно, — слова. В зависимости от того, как вставить, адреса либо
+          остаются внутри ячеек гиперссылками, которые приходится открывать по одной, либо теряются.
+          В любом случае колонки адресов, которую можно отсортировать, отфильтровать или проверить,
+          не будет. Готовой функции, которая вернула бы адрес гиперссылки, в Excel нет, поэтому
+          обычно пишут макрос.
+        </p>
+
+        <h2>Что обычно советуют</h2>
+        <p>
+          <b>Функция на VBA.</b> В редакторе VBA (Alt+F11) вставьте модуль с этой функцией и
+          напишите <code>=GetURL(A2)</code> рядом со вставленной ссылкой:
+        </p>
+        <pre><code>Function GetURL(c As Range) As String
+    If c.Hyperlinks.Count &gt; 0 Then GetURL = c.Hyperlinks(1).Address
+End Function</code></pre>
+        <p>
+          Работает, только если во вставленных ячейках сохранились гиперссылки. Но файл придётся
+          сохранять как .xlsm, в Excel в браузере макросы не запускаются, а во многих компаниях они
+          вообще запрещены. Для одного раза сойдёт, для ежедневной задачи слишком много возни.
+        </p>
+        <p>
+          <b>Power Query («Данные» → «Получить данные» → «Из других источников» → «Из
+          Интернета»).</b> Excel сам скачивает страницу. Он заточен под таблицы, так что для списка
+          ссылок запрос придётся править руками. И читает он HTML, который отдаёт сервер, а не
+          страницу, которую видите вы: ссылок, которые добавляют скрипты, часто не будет, а страницы
+          за вашим логином ему недоступны.
+        </p>
+        <p>
+          <b>Google Таблицы и <code>IMPORTXML</code>.</b>
+          <code>=IMPORTXML("https://example.com"; "//a/@href")</code> даёт колонку адресов.
+          Ограничения те же, что у Power Query, плюс адреса приходят такими, как записаны в коде:
+          <code>/pricing</code> так и останется <code>/pricing</code>, без сайта. Текста ссылки
+          рядом тоже нет, разве что второй формулой.
+        </p>
+        <p>
+          <b>Расширение.</b> Оно читает страницу в вашей вкладке — уже после скриптов и с вашим
+          логином — и превращает каждую ссылку в полный адрес. Для всего, что делается чаще одного
+          раза, мы бы выбрали этот путь.
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>VBA</th>
+                <th>Power Query, IMPORTXML</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Полные адреса</td>
+                <td>Если во вставленных ячейках сохранились ссылки</td>
+                <td>Часто относительные (<code>/pricing</code>)</td>
+                <td>Да</td>
+              </tr>
+              <tr>
+                <td>Текст ссылки отдельной колонкой</td>
+                <td>Сначала вставить</td>
+                <td>Лишняя работа</td>
+                <td>Да</td>
+              </tr>
+              <tr>
+                <td>Ссылки, которые добавляют скрипты</td>
+                <td>Если их вставили</td>
+                <td>Часто нет</td>
+                <td>Да</td>
+              </tr>
+              <tr>
+                <td>Страницы за вашим логином</td>
+                <td>Если их вставили</td>
+                <td>Нет</td>
+                <td>Да</td>
+              </tr>
+              <tr>
+                <td>Подготовка</td>
+                <td>Макрос, файл .xlsm</td>
+                <td>Запрос под каждый сайт</td>
+                <td>Один раз установить</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Как выгрузить ссылки с сайта в Excel через Link Extractor</h2>
+        <ol>
+          <li>
+            Установите
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor из Chrome Web Store</a>. Это бесплатно, аккаунт не нужен.
+          </li>
+          <li>
+            Откройте страницу. Если она подгружает новое при прокрутке, сначала долистайте до
+            нужного места.
+          </li>
+          <li>
+            Нажмите значок расширения на панели Chrome (или Alt+Shift+L; на Mac — Ctrl+Shift+L). В
+            панели ссылки в порядке страницы, у каждой текст и полный адрес. Нужна только часть
+            страницы? Выделите её, щёлкните правой кнопкой и выберите
+            <b>Собрать ссылки из выделенного</b>.
+          </li>
+          <li>
+            Откройте стрелку рядом с <b>Копировать адреса</b> и выберите <b>Таблица для Excel</b>.
+          </li>
+          <li>Щёлкните по ячейке A1 в Excel или Google Таблицах и вставьте.</li>
+        </ol>
+        <p>
+          Если нужен файл, откройте стрелку рядом со <b>Скачать CSV</b> и выберите <b>Excel</b>.
+          Файл .xlsx открывается в Excel как есть: без импорта и настроек. Кнопка потом так и
+          останется на этом формате.
+        </p>
+
+        <h3>Что в таблице</h3>
+        <p>
+          И во вставленной таблице, и в файле сначала строка заголовков, потом по строке на ссылку,
+          в том порядке, в каком ссылки стоят на странице:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Колонка</th>
+                <th>Что в ней</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>полный адрес</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>текст ссылки; у ссылки-картинки — её alt или title</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>сайт, куда ведёт ссылка</td>
+              </tr>
+              <tr>
+                <td><code>scope</code></td>
+                <td><code>internal</code> (тот же сайт) или <code>external</code></td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code>, <code>file</code>, <code>email</code>, <code>phone</code> и так
+                  далее
+                </td>
+              </tr>
+              <tr>
+                <td><code>rel</code></td>
+                <td><code>nofollow</code>, <code>sponsored</code>, <code>ugc</code></td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>сколько раз ссылка встречается на странице</td>
+              </tr>
+              <tr>
+                <td><code>hidden</code></td>
+                <td><code>true</code>, если ссылку не видно на странице</td>
+              </tr>
+              <tr>
+                <td><code>source</code></td>
+                <td>встроенный блок, откуда ссылка; пусто, если с самой страницы</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Ссылка, которая есть и в меню, и в подвале, — одна строка, а <code>count</code>
+          показывает, сколько раз она встречается. В файле .xlsx текст остаётся текстом: ссылка с
+          текстом «+7 (495) 123-45-67» или «=СУММ(A1:A3)» сохраняется строкой, а не числом и не
+          формулой, а <code>count</code> — настоящее число, по нему можно сортировать. Нужны только
+          адрес и текст? Удалите остальные колонки.
+        </p>
+
+        <h3>Как сделать адреса кликабельными</h3>
+        <p>
+          Адреса приходят обычным текстом намеренно: на листе Excel допускается только около 65
+          тысяч гиперссылок, и длина их адресов тоже ограничена. Чтобы по ним можно было щёлкать,
+          добавьте колонку с <code>=ГИПЕРССЫЛКА(A2)</code> и протяните вниз.
+        </p>
+
+        <h3>CSV вместо Excel</h3>
+        <p>
+          <b>Скачать CSV</b> даёт простой табличный файл, который открывают Excel, Google Таблицы и
+          большинство других программ. Он сохраняется в UTF-8 с пометкой для Excel, поэтому
+          кириллица, иероглифы и буквы с ударениями не превращаются в кракозябры. В одних странах
+          Excel ждёт между колонками запятую, в других точку с запятой; расширение выбирает по языку
+          вашего Chrome. Если Excel всё равно показал всё в одной колонке, сразу после скачивания
+          панель предложит <b>Скачать с «;»</b>, а постоянный выбор — в <b>Фильтрах и настройках</b>
+          → <b>Разделитель в CSV</b>. Остальное — в статье
+          <a href="../export-links-to-csv/">как выгрузить ссылки в CSV для Excel</a>.
+        </p>
+
+        <h2>На Mac</h2>
+        <p>
+          Всё так же. Панель открывается сочетанием Ctrl+Shift+L, а таблица вставляется через Cmd+V.
+        </p>
+
+        <h2>На что обратить внимание</h2>
+        <p>
+          <b>Ссылки-редиректы.</b> Выдача Google, Facebook, Outlook и некоторые другие сайты
+          заворачивают ссылки в редиректы вида <code>google.com/url?q=…</code>. Пока включено
+          <b>Настоящий адрес вместо редиректа</b> (а оно включено по умолчанию), в таблицу идёт
+          настоящий адрес, а в файле есть ещё колонка <code>original_url</code> с исходной
+          ссылкой-редиректом.
+        </p>
+        <p>
+          <b>Метки utm.</b> Включите <b>Убирать utm и другие метки</b> в
+          <b>Фильтрах и настройках</b> → <b>Копирование и файлы</b>, и из адресов уйдут
+          <code>utm_source</code>, <code>fbclid</code>, <code>gclid</code> и похожие метки. Ссылки,
+          которые отличались только метками, станут одной строкой.
+        </p>
+        <p>
+          <b>Ссылки в свёрнутых меню.</b> Ссылки, которых не видно на странице, сначала в список не
+          попадают. <b>+N скрытых</b> над списком добавляет их, а в колонке <code>hidden</code> у
+          них будет <code>true</code>.
+        </p>
+        <p>
+          <b>Весь сайт целиком.</b> Расширение читает открытую страницу. По сайту оно не ходит: если
+          страниц несколько, соберите каждую и вставьте таблицы одну под другой.
+        </p>
+        <p>
+          <b>Очень длинные ячейки.</b> В ячейке Excel не больше 32 767 символов. В файле .xlsx более
+          длинный текст или адрес обрезается, и панель пишет, сколько ячеек обрезано. В CSV текст
+          уходит целиком.
+        </p>
+
+        <h2>Вопросы</h2>
+        <h3>Как выгрузить ссылки с сайта в Excel?</h3>
+        <p>
+          Откройте страницу в Chrome, нажмите значок Link Extractor, в меню рядом с
+          <b>Копировать адреса</b> выберите <b>Таблица для Excel</b> и вставьте в Excel. У каждой
+          ссылки будет строка с полным адресом и текстом.
+        </p>
+
+        <h3>Как достать адрес из гиперссылки в Excel?</h3>
+        <p>
+          Если ячеек немного — правая кнопка, <b>Изменить ссылку</b> (в Excel в Интернете и
+          некоторых версиях — <b>Изменить гиперссылку</b>). Если много — функция <code>GetURL</code>
+          на VBA выше. А если ссылки пришли с веб-страницы, быстрее заново скопировать их со
+          страницы сразу с адресами.
+        </p>
+
+        <h3>Может ли Excel сам забрать все ссылки с сайта?</h3>
+        <p>
+          Отчасти. Power Query <b>Из Интернета</b> скачивает страницу, но он сделан для таблиц, не
+          видит ссылок, которые добавляют скрипты, и не открывает страницы за логином.
+        </p>
+
+        <h3>Почему CSV открывается в одну колонку?</h3>
+        <p>
+          Ваш Excel ждёт другой разделитель. Скачайте заново с другим (<b>Скачать с «;»</b> или
+          «,»), или скачайте <b>Excel</b> (.xlsx) — там разделителей нет вовсе.
+        </p>
+
+        <h3>Можно выгрузить в Excel ссылки со всех страниц сайта разом?</h3>
+        <p>
+          Через Link Extractor — нет: он читает по одной странице и по сайту не ходит. Собирайте
+          постранично и вставляйте таблицы одну под другой.
+        </p>
+
+        <h2>Итого</h2>
+        <p>
+          Вставка страницы в Excel не даёт адресов. Нажмите значок Link Extractor, выберите
+          <b>Таблица для Excel</b> и вставьте или скачайте файл .xlsx: полные адреса в одной
+          колонке, текст ссылок в соседней.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Установить
+          Link Extractor в Chrome</a> можно бесплатно.
+        </p>
+
+        <p class="more">
+          Смотрите также: <a href="../export-links-to-csv/">как выгрузить ссылки в CSV для Excel</a>
+          и <a href="../copy-link-text-and-url/">как скопировать текст ссылки и адрес вместе</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">На главную</a> ·
+        <a href="../../../privacy/">Политика конфиденциальности</a> ·
+        <a href="../../../feedback/">Связаться с нами</a>
+      </p>
+      <p>Ссылки не покидают ваш браузер.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-hyperlinks-from-website-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-hyperlinks-from-website-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-hyperlinks-from-website-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-hyperlinks-from-website-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-hyperlinks-from-website-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-hyperlinks-from-website-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-hyperlinks-from-website-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-hyperlinks-from-website-to-excel/" hreflang="pl" lang="pl">Polski</a> · <span aria-current="page">Русский</span> · <a href="../../../uk/guides/copy-hyperlinks-from-website-to-excel/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-hyperlinks-from-website-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-hyperlinks-from-website-to-excel/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-hyperlinks-from-website-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

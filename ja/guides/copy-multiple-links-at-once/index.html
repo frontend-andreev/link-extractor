@@ -1,0 +1,367 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-multiple-links-at-once/ja.md:
+  edit that file and run `npm run site:guide -- copy-multiple-links-at-once`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ページ内のリンクを一括コピーする方法（Chrome） — Link Extractor</title>
+    <meta
+      name="description"
+      content="複数のリンク、またはページ内のすべてのリンクを一括コピーする方法。一部を選択するかページ全体を対象にして、絞り込んでコピーします。開いているタブとクリップボード履歴の方法も紹介します。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/copy-multiple-links-at-once/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="ページ内のリンクを一括コピーする方法（Chrome）" />
+    <meta
+      property="og:description"
+      content="ページにリンクがたくさんあっても、1 つずつ右クリックでコピーする必要はありません。ページの一部か全体を対象に、必要なリンクだけ残して一度にコピーできます。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/copy-multiple-links-at-once/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "ページ内のリンクを一括コピーする方法（Chrome）",
+            "description": "複数のリンク、またはページ内のすべてのリンクを一括コピーする方法。一部を選択するかページ全体を対象にして、絞り込んでコピーします。開いているタブとクリップボード履歴の方法も紹介します。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/copy-multiple-links-at-once/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/copy-multiple-links-at-once/"
+            },
+            "image": "https://link-extractor.com/guides/copy-multiple-links-at-once/img/en/1-copy-menu-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ページ内のリンクを一括コピーする方法（Chrome）",
+                "item": "https://link-extractor.com/ja/guides/copy-multiple-links-at-once/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>ページ内のリンクを一括コピーする方法（Chrome）</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>Chrome には「すべてのリンクをコピー」というコマンドがなく、Ctrl+C でコピーされるのはページのテキストで、アドレスではありません。無料の拡張機能
+          Link Extractor を使うと、ページ全体または選択した部分のリンクを、ページ上の順番どおりに一覧にできます。検索とフィルタで絞り込み、ワンクリックでコピーします。形式は
+          URL だけ、テキストと URL、Excel 用の表、Markdown から選べます。
+        </p>
+        <p>
+          「複数のリンクをまとめてコピーしたい」という悩みには 3 つのパターンがあります。いちばん多いのは、リンクがたくさん載った 1 つのページから、いくつか、またはすべてを、1
+          つずつ右クリックせずに取りたいというケースです。このガイドの大部分はこの話です。開いているすべてのタブのアドレスが必要なら、「開いているすべてのタブの URL
+          をコピーする」を見てください。いろいろなページからリンクを 1 つずつ集めているなら、終わりのほうで紹介するクリップボード履歴が役に立ちます。
+        </p>
+
+        <h2>Ctrl+C でリンクがコピーできない理由</h2>
+        <p>
+          ページの一部を選択して Ctrl+C
+          を押すと、クリップボードに入るのは目に見えているもの、つまりテキストです。文書に貼り付けると、うまくいってもリンクはクリックできる文字として残るだけで、アドレスはそれぞれの文字の裏に隠れたままです。メモ帳やチャットに貼り付けると、文字しか残りません。リンクを右クリックして「リンクのアドレスをコピー」を選べば本当の
+          URL が取れますが、1 回に 1 つだけです。5 つなら何とかなります。50 となると午後がつぶれます。
+        </p>
+        <p>Chrome 自体には、その中間の方法がありません。だからこの作業のための拡張機能があるのです。</p>
+
+        <h2>ページのリンクを複数またはすべてコピーする</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor をインストール</a>します。無料で、アカウントも不要です。
+          </li>
+          <li>ページを開きます。スクロールすると項目が追加で読み込まれるページ（フィード、検索結果、カタログなど）では、先に必要なところまでスクロールしておきます。</li>
+          <li>
+            ページ全体なら、Chrome のツールバーにある拡張機能のアイコンをクリックするか、Alt+Shift+L（Mac では
+            Ctrl+Shift+L）を押します。ページの一部なら、その部分をマウスで選択して右クリックし、<b>選択範囲のリンクを取得</b>を選びます。
+          </li>
+          <li>
+            ページの横にパネルが開きます。リンクはページに並んでいる順番どおりに、それぞれテキストと完全な URL 付きで表示されます。何度も出てくるリンクは、<b>×3</b>
+            のような件数付きの 1 行にまとまります。
+          </li>
+          <li>必要なら一覧を絞り込みます（検索とフィルタは後述）。</li>
+          <li>
+            <b>URL をコピー</b>をクリックします。横の矢印を開くと<b>コピー形式</b>があり、<b>URL</b>、<b>テキスト — URL</b>、<b>Excel
+            用の表</b>、<b>Markdown</b> を選べます。選んだ形式はボタンが覚えておきます。ファイルにするなら
+            <b>CSV をダウンロード</b>をクリックするか、横の矢印を開いて <b>Excel</b> を選びます。
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/1-copy-menu-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/1-copy-menu-light.webp"
+              width="360"
+              height="560"
+              alt="「ベスト 10」ページでの Link Extractor のパネル：21 件のリンクと、URL、テキスト — URL、Excel 用の表、Markdown が並ぶコピー形式のメニュー"
+            />
+          </picture>
+        </figure>
+        <p>アイコンが見当たらないときは、アドレスバーの右にあるパズルのピースのアイコンをクリックし、Link Extractor を固定してください。</p>
+        <p>
+          コピーされるのは、その時点で画面に出ている一覧です。検索やフィルタで隠れている行は含まれません。長い一覧でも途中で切れることはなく、10,000 件のリンクも 10
+          件と同じようにコピーできます。
+        </p>
+
+        <h3>ページの一部だけを対象にする</h3>
+        <p>
+          選択は「これだけ」と伝えるいちばん速い方法です。選択がリンクに少しでもかかっていれば、そのリンクは対象になるので、文字の端をきっちり狙う必要はありません。メニューや目次のようにリンクだけでできた部分を選ぶときは、すぐ横の普通のテキストからドラッグを始めてください。リンクの上から始めると、Chrome
+          がリンクそのものをドラッグしてしまいます。
+        </p>
+        <p>
+          先に選択してからアイコンをクリックすることもできます。この場合、パネルにはページ全体が表示され、一覧の上に<b>選択範囲のリンク: N
+          件</b>という行が出ます。<b>これだけを表示</b>を押すと、そのリンクだけに切り替わります。別の部分を取りたいときは、その部分を選択してパネル上部の<b>更新</b>をクリックします。<b>ページ全体
+          (N)</b>
+          ですべてに戻ります。長いセクションや表を選ぶコツは、<a href="../copy-links-from-selection/">ページの選択した部分からリンクをコピーする方法</a>で紹介しています。
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/2-selection-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/2-selection-light.webp"
+              width="360"
+              height="560"
+              alt="選択範囲のリンク：選択した部分の 7 件だけが表示され、残りに戻すためのページ全体 (21)"
+            />
+          </picture>
+        </figure>
+
+        <h3>必要なリンクだけを残す</h3>
+        <p>
+          検索ボックス（<b>テキストまたは URL
+          を検索</b>）に入力すると、入力した語をすべて含むテキストまたはアドレスの行だけが残ります。「pdf」ならファイルへのリンク、ブランド名ならそのブランドのリンク、「/blog/」のようなフォルダ名ならサイトの
+          1 つのセクションが見つかります。
+        </p>
+        <p>検索ボックスの横の<b>フィルタと設定</b>には、さらに次の項目があります。</p>
+        <ul>
+          <li>
+            <b>種類</b>：<b>ページ</b>、<b>ファイル</b>（PDF、ZIP、画像などのファイル）、<b>メール</b>、<b>電話</b>、<b>その他</b>。ページ内の文書、アーカイブ、メディア
+            ファイルをまとめて取るなら、<b>ファイル</b>を選ぶのがいちばん速い方法です。
+          </li>
+          <li>
+            <b>リンク先</b>：<b>内部</b>は同じサイトへのリンク、<b>外部</b>は別のサイトへのリンクを残します。被リンク営業（アウトリーチ）なら、記事の本文を選択して<b>外部</b>を選べば、メニューやフッターを除いた、著者がリンクしているサイトだけが手に入ります。
+          </li>
+          <li><b>ドメイン</b>：サイトを 1 つまたは複数チェックすると、そのサイトのリンクだけが残ります。</li>
+        </ul>
+        <p>ヘッダーには残っている行数が、たとえば <b>12 / 240 件</b>のように表示されます。<b>フィルタをリセット</b>で一覧全体に戻ります。</p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/3-filters-files-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/3-filters-files-light.webp"
+              width="360"
+              height="560"
+              alt="フィルタと設定で、種類の「ファイル」を選んだ状態"
+            />
+          </picture>
+        </figure>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/4-files-only-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/4-files-only-light.webp"
+              width="360"
+              height="560"
+              alt="フィルタ後の一覧：2 / 21 件、PDF と ZIP だけ"
+            />
+          </picture>
+        </figure>
+
+        <h3>スクロールするたびに読み込まれるページ</h3>
+        <p>
+          一覧に入るのは、クリックした時点でページにあるリンクです。終わりのないフィードなら、スクロールしてから<b>更新</b>をクリックすれば取り直せます。あるいは<b>更新</b>の横の矢印（<b>取得元</b>）を開いて<b>スクロールしながら取得</b>を選びます。あとはスクロールするだけで、新しいリンクが本来の位置に一覧へ加わり、古いリンクも残ります。サイトがスクロール済みの投稿を消しても同じです。<b>停止</b>で終了します。その間はパネルを閉じないでください。閉じるとその一覧は消えます。
+        </p>
+
+        <h2>開いているすべてのタブの URL をコピーする</h2>
+        <p>
+          Link Extractor が読むのは一度に 1
+          つのタブ、つまりアイコンをクリックしたタブです。現在のバージョンは複数のタブからまとめてリンクを集めることができないので、タブについては Chrome
+          だけでできる方法を紹介します。
+        </p>
+        <ol>
+          <li>
+            Ctrl+Shift+D（Mac では Cmd+Shift+D）を押します。ウィンドウのすべてのタブを新しいフォルダにブックマークするよう Chrome
+            が提案します。フォルダに名前を付けて保存します。
+          </li>
+          <li><b>ブックマーク マネージャ</b>を開きます。Ctrl+Shift+O（Mac では Cmd+Option+B）です。新しいフォルダを開きます。</li>
+          <li>
+            最初のブックマークをクリックし、Ctrl+A（Cmd+A）、続けて Ctrl+C（Cmd+C）を押して、必要な場所に貼り付けます。1 行に 1 つずつ URL が並びます。
+          </li>
+        </ol>
+        <p>
+          URL の横にタブのタイトルも欲しい場合は、ブックマーク マネージャでメニュー（⋮）を開き、<b>ブックマークをエクスポート</b>を選びます。保存された .html ファイルを
+          Chrome で開き、Link Extractor のアイコンをクリックします。<b>テキスト — URL</b> か
+          <b>Excel 用の表</b>で、タイトルとアドレスをセットで取れます。初回は、拡張機能の設定でファイルへのアクセスをオンにするようパネルが案内します（英語版の Chrome
+          では Allow access to file URLs
+          という名前です）。パネルの<b>拡張機能の設定を開く</b>ボタンからその画面に移動できます。詳しくは<a href="../extract-links-from-html-file/">HTML
+          ファイルからリンクを抽出する方法</a>をご覧ください。
+        </p>
+
+        <h2>いろいろなページからリンクを 1 つずつ集める</h2>
+        <p>
+          リンクが多くのページに散らばっていて、見つけるたびにコピーしているなら、問題はクリップボードです。コピーするたびに前の内容が上書きされます。Windows 10 と 11
+          では、Win+V でクリップボードの履歴が開きます（初回はオンにするよう Windows が求めます）。最近コピーしたものが残っているので、順番に貼り付けられます。macOS
+          Tahoe 26 以降の Mac では、クリップボード履歴は Spotlight にあります。Cmd+Space を押してから Cmd+4
+          です。それより古いバージョンでは、クリップボード管理アプリが必要です。
+        </p>
+
+        <h2>うまくいかないとき</h2>
+        <p>
+          <b>「リンク」が足りない。</b>リンクのように見えても、アドレスを持たないボタンがあります。行き先を知っているのはサイトのスクリプトだけです。パネルには、そうしたボタンをいくつ飛ばしたか、その理由が表示されます。
+        </p>
+        <p>
+          <b>閉じたメニューの中のリンク。</b>閉じたメニューやタブの中など、ページ上で見えていないリンクは、最初は一覧に入りません。一覧の上の
+          <b>+N 件非表示</b>を押すと、本来の位置に追加されます。
+        </p>
+        <p>
+          <b>他のサイトから埋め込まれたブロック。</b>別のサイトのウィジェットやプレーヤーがあると、パネルはそのサイト名を示し、<b>許可する</b>ボタンを表示します。Chrome
+          はそのサイトだけへのアクセスを求め、そのリンクがブロックの位置に一覧へ加わります。
+        </p>
+        <p>
+          <b>どの拡張機能も読めないページ。</b>Chrome 自身のページ（設定、新しいタブ）、Chrome ウェブストア、Chrome のビューアで開いた PDF
+          は、すべての拡張機能に対して閉じられています。パネルは空の一覧を出す代わりに、そのことを伝えます。
+        </p>
+        <p><b>パネルが閉じた。</b>アイコンをもう一度クリックするとパネルは閉じます。開いている間に取り直すには、<b>更新</b>を使います。</p>
+
+        <h2>よくある質問</h2>
+        <h3>Chrome で複数のリンクを一括コピーするには？</h3>
+        <p>
+          リンクのある部分を選択して右クリックし、<b>選択範囲のリンクを取得</b>を選んでから、<b>URL
+          をコピー</b>をクリックします。ページのすべてのリンクが必要なら、選択せずに Link Extractor のアイコンをクリックします。
+        </p>
+
+        <h3>Mac で複数のリンクを一括コピーするには？</h3>
+        <p>やり方は同じです。パネルを開くショートカットは Ctrl+Shift+L で、Cmd+C は不要です。<b>URL をコピー</b>で一覧がクリップボードに入ります。</p>
+
+        <h3>テキストを選択する代わりに、リンクを枠で囲んで選べますか？</h3>
+        <p>今の Link Extractor ではできません。ほとんどのページでは、テキストの選択で同じことができます。選択がかかったリンクはすべて一覧に入ります。</p>
+
+        <h3>ページのリンクをすべて Excel にコピーするには？</h3>
+        <p>
+          <b>URL をコピー</b>の横の矢印を開いて <b>Excel 用の表</b>を選び、Excel か Google
+          スプレッドシートに貼り付けます。URL、テキスト、ほかにいくつかの列が、リンクごとに 1 行で入ります。ファイルにするなら、<b>CSV をダウンロード</b>の横で
+          <b>Excel</b> を選びます。
+        </p>
+
+        <h3>開いているすべてのタブの URL をコピーするには？</h3>
+        <p>
+          Ctrl+Shift+D（Mac では Cmd+Shift+D）ですべてのタブをブックマークし、ブックマーク マネージャでそのフォルダを開いて、すべて選択してコピーします。Link
+          Extractor が扱うのは一度に 1 つのタブです。
+        </p>
+
+        <h2>まとめ</h2>
+        <p>
+          1 つのページにたくさんのリンクがあるなら、必要な部分を選択するかページ全体を対象にして、絞り込んでコピーします。開いているタブは、すべてブックマークしてブックマーク
+          マネージャからコピーします。いろいろなページのリンクには、クリップボード履歴が使えます。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加する</a>（無料）。
+        </p>
+
+        <p class="more">
+          関連：<a href="../copy-all-links-from-a-web-page/">Web
+          ページのリンクをすべてコピーする方法</a>、<a href="../copy-links-from-selection/">ページの選択した部分からリンクをコピーする方法</a>
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-multiple-links-at-once/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-multiple-links-at-once/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-multiple-links-at-once/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-multiple-links-at-once/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-multiple-links-at-once/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-multiple-links-at-once/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-multiple-links-at-once/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-multiple-links-at-once/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-multiple-links-at-once/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-multiple-links-at-once/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-multiple-links-at-once/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/copy-multiple-links-at-once/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

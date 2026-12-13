@@ -1,0 +1,432 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-hyperlinks-from-website-to-excel/tr.md:
+  edit that file and run `npm run site:guide -- copy-hyperlinks-from-website-to-excel`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web sitesindeki linkleri Excel'e aktarma — Link Extractor</title>
+    <meta
+      name="description"
+      content="Bir web sayfasını Excel'e kopyalarsanız linklerin metni gelir, URL'ler gelmez. Web sitesindeki linkleri tam URL ve metin ayrı sütunlarda olacak şekilde Excel'e aktarma: Chrome, Power Query, VBA."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Web sitesindeki linkleri Excel'e aktarma" />
+    <meta
+      property="og:description"
+      content="Açık olan herhangi bir sayfadan, her linkin tam URL'si ve yanındaki sütunda metniyle Excel'e ya da Google E-Tablolar'a hazır bir tablo."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Web sitesindeki linkleri Excel'e aktarma",
+            "description": "Bir web sayfasını Excel'e kopyalarsanız linklerin metni gelir, URL'ler gelmez. Web sitesindeki linkleri tam URL ve metin ayrı sütunlarda olacak şekilde Excel'e aktarma: Chrome, Power Query, VBA.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/copy-hyperlinks-from-website-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/copy-hyperlinks-from-website-to-excel/"
+            },
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Web sitesindeki linkleri Excel'e aktarma",
+                "item": "https://link-extractor.com/tr/guides/copy-hyperlinks-from-website-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>Web sitesindeki linkleri Excel'e aktarma</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> bir web sayfasını Excel'e kopyaladığınızda gördüğünüz şeyi, yani
+          linklerin metnini kopyalarsınız, bir URL sütunu değil. Adresleri veri olarak almak için
+          ücretsiz Chrome uzantımız Link Extractor'ı kullanın: sayfada simgesine tıklayın,
+          <b>Excel için tablo</b>'yu seçin ve yapıştırın. Her link için, tam URL'si ve link metni
+          ayrı sütunlarda olan bir satır alırsınız. Dosya isterseniz <b>Excel</b> (.xlsx) ya da
+          <b>CSV</b> indirin.
+        </p>
+        <p>
+          Bir siteden link listesini kopyalayıp Excel'e yapıştırıyorsunuz ve karşınıza "Devamını
+          oku", "Fiyatlar", "İndir" çıkıyor. Asıl istediğiniz URL'ler hiçbir sütunda yok. Aşağıda
+          onları Excel'in kendi araçlarıyla nasıl çıkaracağınızı ve tarayıcı üzerinden daha hızlı
+          yolu bulacaksınız.
+        </p>
+
+        <h2>Yapıştırınca URL'ler neden kayboluyor</h2>
+        <p>
+          Web sayfası link metnini gösterir, adresi ise kodunda tutar. Sayfadan bir bölüm
+          kopyaladığınızda gördüğünüzü kopyalarsınız: kelimeleri. Nasıl yapıştırdığınıza bağlı
+          olarak adresler ya hücrelerin içinde köprü olarak saklı kalır ve onları tek tek açmanız
+          gerekir ya da kaybolur. Her iki durumda da sıralayabileceğiniz, filtreleyebileceğiniz ya
+          da kontrol edebileceğiniz bir URL sütunu olmaz. Excel'de bir köprünün adresini döndüren
+          hazır bir işlev yok, bu yüzden çoğu kişi sonunda bir makro yazıyor.
+        </p>
+
+        <h2>Genelde önerilen yollar</h2>
+        <p>
+          <b>Bir VBA işlevi.</b> VBA düzenleyicisinde (Alt+F11) bu işlevle bir modül ekleyin, sonra
+          yapıştırılmış bir linkin yanına <code>=GetURL(A2)</code> yazın:
+        </p>
+        <pre><code>Function GetURL(c As Range) As String
+    If c.Hyperlinks.Count &gt; 0 Then GetURL = c.Hyperlinks(1).Address
+End Function</code></pre>
+        <p>
+          Bu yalnızca yapıştırılan hücreler köprülerini koruduysa işe yarar. Dosyanın ayrıca .xlsm
+          olarak kaydedilmesi gerekir, web için Excel makro çalıştırmaz ve birçok şirket makroları
+          engeller. Bir kerelik iş için olur, günlük bir iş için fazla zahmetli.
+        </p>
+        <p>
+          <b>Power Query (Veri &gt; Veri Al &gt; Diğer Kaynaklardan &gt; Web'den).</b> Excel sayfayı
+          kendisi indirir. Araç tablolar için yapılmıştır, bu yüzden link listesi için sorguyu elle
+          düzenlemek gerekir. Üstelik sunucunun gönderdiği HTML'i okur, sizin gördüğünüz sayfayı
+          değil: betiklerin sonradan eklediği linkler çoğu zaman eksik olur, oturum açmanızı
+          gerektiren sayfaları da okuyamaz.
+        </p>
+        <p>
+          <b>Google E-Tablolar ve <code>IMPORTXML</code>.</b>
+          <code>=IMPORTXML("https://example.com"; "//a/@href")</code> bir link adresleri sütunu
+          verir. Power Query ile aynı sınırlar geçerli, üstelik adresler kodda nasıl yazıldıysa öyle
+          gelir: <code>/pricing</code>, tam URL yerine <code>/pricing</code> olarak kalır. Yanında
+          link metni de olmaz, ikinci bir formül yazmazsanız.
+        </p>
+        <p>
+          <b>Bir uzantı.</b> Sayfayı kendi sekmenizde, betikler çalıştıktan sonra ve oturumunuz
+          açıkken okur, her linki tam bir URL'ye çevirir. Bir kereden fazla yaptığınız her iş için
+          bu yolu seçerdik.
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>VBA</th>
+                <th>Power Query, IMPORTXML</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tam URL'ler</td>
+                <td>Yapıştırılan hücreler linklerini koruduysa</td>
+                <td>Çoğu zaman göreli (<code>/pricing</code>)</td>
+                <td>Evet</td>
+              </tr>
+              <tr>
+                <td>Link metni ayrı sütunda</td>
+                <td>Önce yapıştırmak gerekir</td>
+                <td>Ek iş</td>
+                <td>Evet</td>
+              </tr>
+              <tr>
+                <td>Betiklerin eklediği linkler</td>
+                <td>Yapıştırıldılarsa</td>
+                <td>Çoğu zaman eksik</td>
+                <td>Evet</td>
+              </tr>
+              <tr>
+                <td>Oturum gerektiren sayfalar</td>
+                <td>Yapıştırıldılarsa</td>
+                <td>Hayır</td>
+                <td>Evet</td>
+              </tr>
+              <tr>
+                <td>Hazırlık</td>
+                <td>Bir makro, bir .xlsm dosyası</td>
+                <td>Her site için bir sorgu</td>
+                <td>Bir kez yüklemek</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Link Extractor ile web sitesindeki linkleri Excel'e aktarma</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Store'dan</a> yükleyin. Ücretsiz, hesap gerekmez.
+          </li>
+          <li>
+            Sayfayı açın. Kaydırdıkça yeni öğeler yükleniyorsa önce ihtiyacınız olan yere kadar
+            kaydırın.
+          </li>
+          <li>
+            Chrome araç çubuğundaki uzantı simgesine tıklayın (ya da Alt+Shift+L'ye basın; Mac'te
+            Ctrl+Shift+L). Bir panel linkleri sayfadaki sırasıyla, her birini metni ve tam URL'siyle
+            listeler. Sayfanın yalnızca bir bölümü mü gerekiyor? O bölümü seçin, sağ tıklayın ve
+            <b>Seçimdeki bağlantıları topla</b>'yı seçin.
+          </li>
+          <li>
+            <b>URL'leri kopyala</b>'nın yanındaki oku açın ve <b>Excel için tablo</b>'yu seçin.
+          </li>
+          <li>Excel'de ya da Google E-Tablolar'da A1 hücresine tıklayıp yapıştırın.</li>
+        </ol>
+        <p>
+          Dosya isterseniz <b>CSV indir</b>'in yanındaki oku açın ve <b>Excel</b>'i seçin. .xlsx
+          dosyası Excel'de olduğu gibi açılır: içe aktarma yok, ayar yok. Düğme bundan sonra bu
+          biçimde kalır.
+        </p>
+
+        <h3>Tabloda neler var</h3>
+        <p>
+          Hem yapıştırılan tabloda hem de dosyada önce bir başlık satırı, ardından linklerin
+          sayfadaki sırasıyla her link için bir satır bulunur:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Sütun</th>
+                <th>İçeriği</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>tam adres</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>link metni; görsel linklerde görselin alternatif metni ya da başlığı</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>linkin gittiği site</td>
+              </tr>
+              <tr>
+                <td><code>scope</code></td>
+                <td><code>internal</code> (aynı site) ya da <code>external</code></td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code>, <code>file</code>, <code>email</code>, <code>phone</code> vb.
+                </td>
+              </tr>
+              <tr>
+                <td><code>rel</code></td>
+                <td><code>nofollow</code>, <code>sponsored</code>, <code>ugc</code></td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>linkin sayfada kaç kez geçtiği</td>
+              </tr>
+              <tr>
+                <td><code>hidden</code></td>
+                <td>sayfada görünmeyen bir link için <code>true</code></td>
+              </tr>
+              <tr>
+                <td><code>source</code></td>
+                <td>linkin geldiği gömülü blok; sayfanın kendisi için boş</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Menüde ve alt bilgide tekrar eden bir link tek satırdır, <code>count</code> da kaç kez
+          geçtiğini söyler. .xlsx dosyasında metin metin olarak kalır: "+1 (555) 010-0199" ya da
+          "=SUM(A1:A3)" metinli bir link, sayı ya da formül olarak değil, metin olarak kaydedilir;
+          <code>count</code> ise sıralama yapabileceğiniz gerçek bir sayıdır. Yalnızca URL ve metin
+          mi gerekiyor? Diğer sütunları silin.
+        </p>
+
+        <h3>URL'leri tıklanabilir yapma</h3>
+        <p>
+          Adresler bilerek düz metin olarak gelir: Excel bir sayfada yalnızca 65.000 civarında
+          köprüye izin verir ve adreslerinin uzunluğunu sınırlar. Tıklamak için
+          <code>=KÖPRÜ(A2)</code> içeren bir sütun ekleyip aşağı doğru doldurun.
+        </p>
+
+        <h3>Excel yerine CSV</h3>
+        <p>
+          <b>CSV indir</b>, Excel'in, Google E-Tablolar'ın ve diğer programların çoğunun açabildiği
+          sade bir tablo dosyası verir. Dosya, Excel'e bunu bildiren bir işaretle UTF-8 olarak
+          kaydedilir; böylece Türkçe karakterler, Kiril ve Çince okunur kalır. Excel ülkeye göre
+          sütunlar arasında virgül ya da noktalı virgül bekler, uzantı da Chrome'unuzun diline göre
+          birini seçer. Excel yine de her şeyi tek sütunda gösterirse, panel indirmenin hemen
+          ardından <b>“;” ile indir</b> seçeneğini sunar; kalıcı ayar ise
+          <b>Filtreler ve ayarlar &gt; CSV ayırıcısı</b> altındadır. Gerisi
+          <a href="../export-links-to-csv/">linkleri Excel için CSV'ye aktarma</a> rehberimizde.
+        </p>
+
+        <h2>Mac'te</h2>
+        <p>
+          Adımlar aynı. Paneli açma kısayolu Ctrl+Shift+L, tabloyu da Cmd+V ile yapıştırırsınız.
+        </p>
+
+        <h2>Nelere dikkat etmeli</h2>
+        <p>
+          <b>Yönlendirme linkleri.</b> Google sonuçları, Facebook, Outlook ve bazı başka siteler
+          linkleri <code>google.com/url?q=…</code> gibi yönlendirmelere sarar.
+          <b>Yönlendirme yerine gerçek URL</b> açıkken (varsayılan olarak açıktır) tabloya gerçek
+          adres gelir, dosyada ayrıca asıl yönlendirme linkini içeren bir <code>original_url</code>
+          sütunu olur.
+        </p>
+        <p>
+          <b>utm parametreleri.</b> <b>Filtreler ve ayarlar &gt; Kopyalama ve dosyalar</b> altında
+          <b>utm ve diğer izleme parametrelerini kaldır</b>'ı açın; <code>utm_source</code>,
+          <code>fbclid</code>, <code>gclid</code> ve benzerleri URL'lerden çıkar. Yalnızca bu
+          parametrelerle ayrışan linkler tek satıra iner.
+        </p>
+        <p>
+          <b>Kapalı menülerdeki linkler.</b> Sayfada görünmeyen linkler başta listeye girmez.
+          Listenin üstündeki <b>+N gizli</b> onları ekler, <code>hidden</code> sütunlarında da
+          <code>true</code> yazar.
+        </p>
+        <p>
+          <b>Bütün bir site.</b> Uzantı açık olan sayfayı okur. Siteyi sayfa sayfa taramaz: birden
+          fazla sayfa için her birini ayrı toplayıp tabloları alt alta yapıştırın.
+        </p>
+        <p>
+          <b>Çok uzun hücreler.</b> Bir Excel hücresi en fazla 32.767 karakter alır. .xlsx
+          dosyasında daha uzun bir metin ya da URL sığacak şekilde kesilir ve panel kaç hücrenin
+          kesildiğini söyler. CSV ise metnin tamamını tutar.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Bir web sayfasındaki linkler Excel'e nasıl aktarılır?</h3>
+        <p>
+          Sayfayı Chrome'da açın, Link Extractor simgesine tıklayın, <b>URL'leri kopyala</b>'nın
+          yanındaki menüden <b>Excel için tablo</b>'yu seçin ve Excel'e yapıştırın. Her link, tam
+          URL'si ve metniyle bir satır alır.
+        </p>
+
+        <h3>Excel'de bir köprünün URL'sini nasıl alırım?</h3>
+        <p>
+          Birkaç hücre için hücreye sağ tıklayıp <b>Bağlantıyı Düzenle</b>'yi seçin: adres açılan
+          <b>Köprüyü Düzenle</b> penceresinde yazar. Çok sayıda hücre için yukarıdaki
+          <code>GetURL</code> VBA işlevini kullanın. Linkler bir web sayfasından geldiyse onları
+          sayfadan URL'leriyle birlikte yeniden kopyalamak daha hızlıdır.
+        </p>
+
+        <h3>Excel bir sitedeki tüm linkleri kendisi çekebilir mi?</h3>
+        <p>
+          Kısmen. Power Query'deki <b>Web'den</b> bir sayfayı indirir, ama tablolar için
+          yapılmıştır, betiklerin eklediği linkleri görmez ve oturum gerektiren sayfaları açamaz.
+        </p>
+
+        <h3>CSV dosyam neden tek sütunda açılıyor?</h3>
+        <p>
+          Excel'iniz başka bir ayırıcı bekliyor. Dosyayı diğer ayırıcıyla yeniden indirin
+          (<b>“;” ile indir</b> ya da “,”) veya hiç ayırıcısı olmayan <b>Excel</b> (.xlsx) dosyasını
+          indirin.
+        </p>
+
+        <h3>Bir sitenin tüm sayfalarındaki linkleri tek seferde Excel'e kopyalayabilir miyim?</h3>
+        <p>
+          Link Extractor ile hayır: her seferinde tek sayfayı okur ve siteleri taramaz. Sayfa sayfa
+          toplayıp tabloları alt alta yapıştırın.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          Bir sayfayı Excel'e yapıştırmak size URL'leri vermez. Link Extractor simgesine tıklayın,
+          <b>Excel için tablo</b>'yu seçip yapıştırın ya da .xlsx dosyasını indirin: tam URL'ler bir
+          sütunda, link metni yanındakinde.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>, ücretsiz.
+        </p>
+
+        <p class="more">
+          İlgili: <a href="../export-links-to-csv/">linkleri Excel için CSV'ye aktarma</a> ve
+          <a href="../copy-link-text-and-url/">link metnini ve URL'yi birlikte kopyalama</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-hyperlinks-from-website-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-hyperlinks-from-website-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-hyperlinks-from-website-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-hyperlinks-from-website-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-hyperlinks-from-website-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-hyperlinks-from-website-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-hyperlinks-from-website-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-hyperlinks-from-website-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-hyperlinks-from-website-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-hyperlinks-from-website-to-excel/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/copy-hyperlinks-from-website-to-excel/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-hyperlinks-from-website-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,370 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/linkclump-link-klipper-alternative/tr.md:
+  edit that file and run `npm run site:guide -- linkclump-link-klipper-alternative`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome için Linkclump ve Link Klipper alternatifi — Link Extractor</title>
+    <meta
+      name="description"
+      content="Linkclump ve Link Klipper artık Chrome Web Store'da yok. Her biri ne yapıyordu, yerine ne kullanılabilir ve sayfanın bir kısmındaki linkler çerçeve çizmeden nasıl kopyalanır."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/linkclump-link-klipper-alternative/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/linkclump-link-klipper-alternative/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Chrome için Linkclump ve Link Klipper alternatifi" />
+    <meta
+      property="og:description"
+      content="İkisi de Chrome Web Store'dan kaldırıldı. Bunun yerine tüm sayfanın ya da seçili bir kısmın linkleri nasıl kopyalanır veya dışa aktarılır."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/linkclump-link-klipper-alternative/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Linkclump ve Link Klipper alternatifi: Chrome'da birden çok linki aynı anda kopyalama",
+            "description": "Linkclump ve Link Klipper artık Chrome Web Store'da yok. Her biri ne yapıyordu, yerine ne kullanılabilir ve sayfanın bir kısmındaki linkler çerçeve çizmeden nasıl kopyalanır.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/linkclump-link-klipper-alternative/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/linkclump-link-klipper-alternative/"
+            },
+            "image": "https://link-extractor.com/guides/linkclump-link-klipper-alternative/img/en/1-selection-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Linkclump ve Link Klipper alternatifi: Chrome'da birden çok linki aynı anda kopyalama",
+                "item": "https://link-extractor.com/tr/guides/linkclump-link-klipper-alternative/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>Linkclump ve Link Klipper alternatifi: Chrome'da birden çok linki aynı anda kopyalama</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> Aralık 2026 itibarıyla orijinal Linkclump ve Link Klipper Chrome Web
+          Store'da yok: sayfaları boş açılıyor. Bunları bir link listesini kopyalamak veya kaydetmek
+          için kullanıyorduysanız, bu kısmı ücretsiz uzantımız Link Extractor yapar. Sayfanın ilgili
+          kısmını seçin, üzerine sağ tıklayın ve <b>Seçimdeki bağlantıları topla</b>'yı seçin,
+          ardından listeyi kopyalayın ya da CSV veya Excel olarak indirin. Çizilecek bir çerçeve yok
+          ve uzantı linkleri sekmelerde açmaz. Aradığınız şey bir grup linki çerçeveyle açmaksa,
+          başka geliştiricilerin ayrı bir fork'u olan Linkclump Plus hâlâ mağazada.
+        </p>
+        <p>
+          Eski rehberlerin ve "en iyi uzantılar" listelerinin çoğu hâlâ sizi Linkclump'a veya Link
+          Klipper'a yönlendiriyor. Linke tıklıyorsunuz, mağaza boş bir sayfa gösteriyor. Her birinin
+          neden kaldırıldığını bilmiyoruz, sizin için de pek bir şey değiştirmiyor: iki orijinalden
+          hiçbiri artık yüklenemiyor. Aşağıda ikisinin ne yaptığını, bunun hangi kısmını uzantımızın
+          karşıladığını ve hangi kısmını karşılamadığını bulacaksınız.
+        </p>
+
+        <h2>Linkclump ve Link Klipper ne yapıyordu?</h2>
+        <p>
+          <b>Linkclump</b> çerçeveyle çalışıyordu. Bir fare düğmesini (ayarlara göre bir de bir
+          tuşu) basılı tutup bir grup linkin üzerine bir dikdörtgen çiziyordunuz. İçinde kalan her
+          şey yeni sekmelerde açılıyor, ya da panoya veya yer işaretlerine gidiyordu. Tipik
+          kullanım: Google'daki ilk on sonucu tek hareketle açmak.
+        </p>
+        <p>
+          <b>Link Klipper</b> dosyalarla ilgiliydi. Bir sayfanın tüm linklerini ya da sayfada
+          sürükleyerek çizdiğiniz bir alanın içindekileri alıp bir CSV dosyasına kaydediyordu.
+        </p>
+        <p>
+          Yani bunlar iki ayrı işti. Biri bir grup linki açmak. Diğeri bir tabloya, rapora veya
+          mesaja yapıştırabileceğiniz bir liste elde etmek. Hangisine ihtiyacınız olduğu, yerine
+          neyi koyacağınızı belirler.
+        </p>
+
+        <h2>Link listesi gerekiyorsa: Link Extractor</h2>
+        <p>
+          Link Extractor'ı biz yapıyoruz. Ücretsizdir, hesap gerekmez ve tam da ikinci iş için
+          yapıldı: bir sayfanın ya da bir kısmının linkleri, temiz bir liste olarak. Her satırda
+          link metni tam URL'nin yanında durur, satırlar sayfa sırasını izler ve birkaç kez geçen
+          bir link, <b>×3</b> gibi bir sayaçla tek satır olur.
+        </p>
+        <p>
+          Çerçeve yok. "Yalnızca bu kısım" demek için o kısmı her zamanki gibi, kopyalamak için
+          metin seçer gibi seçersiniz.
+        </p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Store'dan</a> yükleyin.
+          </li>
+          <li>
+            Sayfada ihtiyacınız olan kısmı seçin. Sürüklemeye bir linkten değil, düz metinden, bir
+            başlıktan ya da boş bir alandan başlayın: bir linkten sürüklemek linkin kendisini
+            sürükler.
+          </li>
+          <li>Seçimin üzerine sağ tıklayın ve <b>Seçimdeki bağlantıları topla</b>'yı seçin.</li>
+          <li>
+            Sayfanın yanında, listenin üstünde <b>Seçimdeki bağlantılar</b> yazan bir panel açılır.
+            Listede yalnızca seçiminizin değdiği linkler vardır, kısmen seçilenler de dahil.
+            <b>Tüm sayfa (N)</b> tüm linkleri geri getirir.
+          </li>
+          <li>
+            Her satıra bir adres için <b>URL'leri kopyala</b>'ya tıklayın. Yanındaki ok
+            <b>Kopyalama biçimi</b> menüsünü açar: <b>Metin — URL</b>, <b>Excel için tablo</b> veya
+            <b>Markdown</b>.
+          </li>
+          <li>
+            Dosya için <b>CSV indir</b>'e tıklayın. Yanındaki ok, <b>CSV</b>, <b>Excel</b>,
+            <b>Markdown</b> ve <b>JSON</b> seçenekleriyle <b>İndirme biçimi</b> menüsünü açar.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/linkclump-link-klipper-alternative/img/en/1-selection-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/linkclump-link-klipper-alternative/img/en/1-selection-light.webp"
+              width="360"
+              height="560"
+              alt="Seçimdeki bağlantıları topla sonrasında panel: listenin üstünde Seçimdeki bağlantılar, yanında Tüm sayfa (21)"
+            />
+          </picture>
+        </figure>
+        <p>
+          Sayfanın tüm linkleri için seçim yapmanıza gerek yok: araç çubuğundaki uzantı simgesine
+          tıklayın ya da Alt+Shift+L'ye basın (Mac'te Ctrl+Shift+L).
+        </p>
+
+        <h3>Seçim mi, çerçeve mi?</h3>
+        <p>
+          Çerçeve, bir dikdörtgenin içinde gördüğünüzü alır. Seçim, sayfanın kodunda başlangıcıyla
+          sonu arasında kalanı alır. Bir makale gövdesi, bir tablo, bir ürün listesi ya da bir sonuç
+          sütunu gibi tek bir sayfa bloğu için ikisi aynı linkleri verir. Fark sütunlu sayfalarda
+          çıkar: sol sütundan sağ sütuna sürüklerseniz seçim, kodda ikisinin arasında duran bir
+          kenar çubuğunu da alabilir. O zaman listeyi arama kutusuyla ya da
+          <b>Filtreler ve ayarlar</b> → <b>Alan adları</b> ile daraltın. Zor kısımları seçmenin
+          yolları için: <a href="../copy-links-from-selection/">sayfanın seçili bir kısmındaki
+          linkler nasıl kopyalanır</a>.
+        </p>
+
+        <h3>Google sonuçları, klasik Linkclump işi</h3>
+        <p>
+          Bir Google veya Bing sonuç sayfasında panel <b>Yalnızca sonuçlar (N)</b> düğmesini
+          gösterir. Tek tıklamayla yalnızca arama sonuçları kalır: sırasıyla, reklamsız ve Google'ın
+          kendi linkleri olmadan. Google bir sonucu bir yönlendirmeye sarmışsa listede gerçek adres
+          görünür. Sonraki sonuç sayfalarıyla ne yapılacağı da dahil ayrıntılar burada:
+          <a href="../export-google-search-results-to-excel/">Google arama sonuçları kod yazmadan
+          Excel'e nasıl aktarılır</a>.
+        </p>
+
+        <h2>Karşılaştırma</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Linkclump</th>
+                <th>Link Klipper</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chrome Web Store'da (Aralık 2026)</td>
+                <td>Hayır</td>
+                <td>Hayır</td>
+                <td>Evet</td>
+              </tr>
+              <tr>
+                <td>Linkleri nasıl seçersiniz</td>
+                <td>Fareyle çizilen bir çerçeve</td>
+                <td>Sayfada sürükleyerek çizilen bir alan ya da tüm sayfa</td>
+                <td>Tüm sayfa ya da bir metin seçimi</td>
+              </tr>
+              <tr>
+                <td>Linkleri sekmelerde açar</td>
+                <td>Evet</td>
+                <td>Hayır</td>
+                <td>Hayır</td>
+              </tr>
+              <tr>
+                <td>Dosya kaydeder</td>
+                <td>Hayır</td>
+                <td>CSV</td>
+                <td>CSV, Excel, Markdown, JSON</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          İş için link toplarken işe yarayan birkaç şey daha. <b>Filtreler ve ayarlar</b> listeyi
+          alan adına, türe (sayfalar, dosyalar, e-posta, telefonlar), iç veya dış linklere ya da
+          <code>nofollow</code> ve <code>sponsored</code> değerlerine göre daraltır.
+          <code>google.com/url?q=…</code> gibi yönlendirme linkleri gittikleri adresi gösterir.
+          Kapalı menülerdeki linkler sayılır ve <b>+N gizli</b>'ye tek tıklamayla eklenir. Uzantı
+          bir sayfayı yalnızca simgesine ya da menü öğesine tıkladığınızda okur, bu yüzden yüklerken
+          tüm sitelerinize erişim istemez.
+        </p>
+
+        <h2>Link Extractor'ın yapmadıkları</h2>
+        <p>
+          <b>Çerçeve yok.</b> Onun yerine metin seçersiniz. Bunu sizin aramanızdansa baştan açıkça
+          söylemeyi tercih ederiz.
+        </p>
+        <p>
+          <b>Linkleri açmaz.</b> Kopyalamanız veya indirmeniz için bir liste verir. Çoğunlukla bir
+          seferde on sekme açıyorduysanız Linkclump Plus size daha yakın.
+        </p>
+        <p>
+          <b>Bir seferde bir sayfa.</b> Bulunduğunuz sekmeyi okur. Bir sitenin diğer sayfalarına
+          giden linkleri takip etmez ve linklerin çalışıp çalışmadığını kontrol etmez.
+        </p>
+        <p>
+          <b>PDF'lerin içine bakmaz.</b> Chrome PDF'leri kendi görüntüleyicisinde gösterir ve
+          uzantılar oranın içini göremez. Panel bunu söyler.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Linkclump'a ne oldu?</h3>
+        <p>
+          Aralık 2026 itibarıyla Chrome Web Store sayfası boş açılıyor. Nedenini bilmiyoruz. Şimdi
+          mağazada Linkclump aratırsanız başka geliştiricilerin benzer adlı uzantılarını bulursunuz:
+          Linkclump Plus, Linkclump Neo, Linkclump Pro ve adı yalnızca Linkclump olan daha yeni bir
+          tane. Orijinal kodun bir fork'u olan Linkclump Plus açık ara en çok kullanıcıya sahip.
+        </p>
+
+        <h3>Chrome için hâlâ çalışan bir Linkclump var mı?</h3>
+        <p>
+          Linkleri çerçeveyle açmak için en yakını Linkclump Plus. Tüm sayfadan ya da seçtiğiniz bir
+          kısımdan bir link listesini kopyalamak veya dışa aktarmak içinse Link Extractor bunu
+          ücretsiz yapar.
+        </p>
+
+        <h3>Chrome'da birden çok link aynı anda nasıl kopyalanır?</h3>
+        <p>
+          Chrome bir seferde yalnızca bir link adresi kopyalar (sağ tık → "Bağlantı Adresini
+          Kopyala"). Link Extractor ile: sayfanın bir kısmını seçin, sağ tık →
+          <b>Seçimdeki bağlantıları topla</b> → <b>URL'leri kopyala</b>. Tüm sayfa için bunun yerine
+          uzantı simgesine tıklayın.
+        </p>
+
+        <h3>Link Klipper yerine ne kullanabilirim?</h3>
+        <p>
+          Link Klipper'ın işini, yani bir sayfanın ya da bir alanın linklerini CSV'ye almayı, Link
+          Extractor yapar: tüm sayfa ya da bir seçim, ardından <b>CSV indir</b> veya <b>Excel</b>.
+          Fark, alanı nasıl seçtiğinizde: çerçeveyle değil, metin seçimiyle.
+        </p>
+
+        <h3>Link Extractor bulduğu tüm linkleri sekmelerde açabilir mi?</h3>
+        <p>
+          Hayır. Listeleri kopyalar ve indirir. Listeyi ihtiyacınız olan yere yapıştırabilirsiniz,
+          ama sekmeleri açmak size ya da başka bir araca kalıyor.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          Orijinal Linkclump ve Link Klipper artık yüklenemiyor. Bir grup linki çerçeveyle açmak
+          için Linkclump Plus'a bakın. Tüm sayfadan ya da seçili bir kısımdan, metinleriyle
+          birlikte, kopyalanan veya Excel için indirilen bir link listesi için
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>; ücretsizdir.
+        </p>
+
+        <p class="more">
+          İlgili: <a href="../copy-links-from-selection/">sayfanın seçili bir kısmındaki linkleri
+          kopyalama</a> ve
+          <a href="../best-link-extractor-extensions/">en iyi link çıkarıcı Chrome uzantıları</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/linkclump-link-klipper-alternative/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/linkclump-link-klipper-alternative/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/linkclump-link-klipper-alternative/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/linkclump-link-klipper-alternative/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/linkclump-link-klipper-alternative/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/linkclump-link-klipper-alternative/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/linkclump-link-klipper-alternative/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/linkclump-link-klipper-alternative/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/linkclump-link-klipper-alternative/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/linkclump-link-klipper-alternative/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/linkclump-link-klipper-alternative/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/linkclump-link-klipper-alternative/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,444 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/convert-bookmarks-html-to-excel/it.md:
+  edit that file and run `npm run site:guide -- convert-bookmarks-html-to-excel`, not this page.
+-->
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Esportare i preferiti di Chrome in Excel — Link Extractor</title>
+    <meta
+      name="description"
+      content="Esporta i preferiti di Chrome in un file HTML, aprilo in Chrome e trasformalo in una tabella Excel o CSV con nomi e URL. Senza caricare nulla, senza codice."
+    />
+    <link rel="canonical" href="https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Esportare i preferiti di Chrome in Excel" />
+    <meta
+      property="og:description"
+      content="I preferiti esportati come tabella con nome, URL e dominio in colonne, pronta per Excel o Fogli Google. Il file resta sul tuo computer."
+    />
+    <meta property="og:url" content="https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Come esportare i preferiti di Chrome in Excel dal file HTML",
+            "description": "Esporta i preferiti di Chrome in un file HTML, aprilo in Chrome e trasformalo in una tabella Excel o CSV con nomi e URL. Senza caricare nulla, senza codice.",
+            "inLanguage": "it",
+            "url": "https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/"
+            },
+            "image": "https://link-extractor.com/guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/it/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Come esportare i preferiti di Chrome in Excel dal file HTML",
+                "item": "https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guide</p>
+      <h1>Come esportare i preferiti di Chrome in Excel dal file HTML</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Aggiungi a Chrome: è gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Risposta breve:</b> Chrome esporta i preferiti solo come file HTML. Apri quel file in
+          Chrome, attiva una volta <b>Consenti l'accesso agli URL dei file</b> per Link Extractor e
+          clicca sull'icona dell'estensione: ogni preferito diventa una riga con il suo nome e il
+          suo URL. Apri il menu accanto al pulsante di download e scegli <b>Excel</b> per un file
+          .xlsx, oppure copia con <b>Tabella per Excel</b> e incolla. Le cartelle non diventano una
+          colonna, ma puoi prendere una cartella alla volta selezionandola nel file. Non viene
+          caricato nulla.
+        </p>
+        <p>
+          Vuoi i tuoi preferiti in un foglio di calcolo: per fare ordine in anni di pagine salvate,
+          passare un elenco di strumenti a un collega o ordinare le letture per sito. Gestione
+          preferiti di Chrome ha un'esportazione, ma salva un file <code>.html</code>, non una
+          tabella. Ecco come trasformare quel file in Excel o CSV, quanto ti costa ogni metodo e
+          cosa la tabella non può contenere.
+        </p>
+
+        <h2>Perché l'esportazione è un file HTML</h2>
+        <p>
+          Chrome scrive i preferiti in un formato vecchio: una pagina web con un link per ogni
+          preferito. I nomi delle cartelle sono titoli, e i preferiti di ogni cartella sono un
+          elenco sotto il suo titolo.
+        </p>
+        <p>
+          È questa la parte utile. Il file è una pagina piena di link, quindi qualsiasi cosa legga i
+          link di una pagina può leggere i tuoi preferiti.
+        </p>
+
+        <h2>Modi per trasformarlo in una tabella</h2>
+        <p>
+          <b>Aprire il file in Excel.</b> È la prima cosa che prova molta gente, perché Excel apre i
+          file HTML. Non abbiamo provato cosa fa con un file di preferiti, quindi non promettiamo
+          che gli indirizzi finiscano in una colonna a sé. Controlla il risultato prima di fidarti.
+        </p>
+        <p>
+          <b>Un convertitore online.</b> Carichi il file e scarichi un CSV. Funziona, ma pensa a
+          cosa c'è dentro: strumenti di lavoro, indirizzi interni dell'azienda, link a documenti
+          privati. Un elenco di preferiti dice molto di te.
+        </p>
+        <p>
+          <b>Uno script.</b> Python con BeautifulSoup legge il file in poche righe. Chrome tiene i
+          preferiti anche in un file JSON chiamato <code>Bookmarks</code> nella cartella del
+          profilo, che uno script può leggere con le cartelle intatte. Va bene se scrivi codice.
+        </p>
+        <p>
+          <b>Copiare da Gestione preferiti.</b> Seleziona lì i preferiti, premi Ctrl+C (su Mac,
+          Cmd+C) e incolla. Ottieni gli indirizzi uno per riga, senza i nomi, e una cartella
+          selezionata dà solo il suo nome. Va bene quando ti servono solo gli URL di una cartella
+          piccola.
+        </p>
+        <p>
+          <b>Chrome e un'estensione.</b> Chrome apre il file come qualsiasi pagina, e Link Extractor
+          trasforma i suoi link in una tabella con i nomi, senza codice e senza mandare il file da
+          nessuna parte. È il metodo che descriviamo qui sotto.
+        </p>
+
+        <h2>Passaggio 1: esporta i preferiti da Chrome</h2>
+        <ol>
+          <li>
+            Apri Gestione preferiti: premi Ctrl+Shift+O (su Mac, Cmd+Option+B), oppure clicca sul
+            menu ⋮ → <b>Preferiti ed elenchi</b> e lì scegli "Apri Gestione preferiti".
+          </li>
+          <li>
+            In Gestione preferiti, clicca sul menu ⋮ in alto a destra → <b>Esporta preferiti</b>.
+          </li>
+          <li>
+            Salva il file. Chrome lo chiama <code>bookmarks_</code> più la data, scritta come la
+            scrivono le tue impostazioni di lingua.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp"
+              width="800"
+              height="420"
+              alt="Gestione preferiti con il menu ⋮ aperto ed Esporta preferiti evidenziato"
+            />
+          </picture>
+        </figure>
+
+        <h2>Passaggio 2: lascia che Link Extractor legga i file locali</h2>
+        <p>
+          Chrome non permette alle estensioni di leggere i file sul tuo computer (indirizzi che
+          iniziano con <code>file://</code>) finché non lo consenti, per ogni estensione
+          separatamente. Lo fai una volta e puoi disattivarlo dopo.
+        </p>
+        <ol>
+          <li>
+            Installa
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor dal Chrome Web Store</a>. È gratis e non serve un account.
+          </li>
+          <li>
+            Apri <code>chrome://extensions</code> e clicca su <b>Dettagli</b> in Link Extractor.
+          </li>
+          <li>Attiva <b>Consenti l'accesso agli URL dei file</b>.</li>
+        </ol>
+        <p>
+          Se salti questo passaggio, il pannello te lo dice sul file:
+          <b>Attiva l'accesso ai file</b>, oppure
+          <b>Chrome non permette alle estensioni di leggere questa pagina</b> con un suggerimento su
+          <code>file://</code>. Entrambi hanno un pulsante <b>Apri impostazioni estensione</b>. Dopo
+          aver attivato l'interruttore, ricarica la scheda con il file e clicca di nuovo sull'icona.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-light.webp"
+              width="900"
+              height="65"
+              alt="Consenti l'accesso agli URL dei file attivato nei dettagli dell'estensione"
+            />
+          </picture>
+        </figure>
+
+        <h2>Passaggio 3: apri il file e scarica la tabella</h2>
+        <ol>
+          <li>
+            Apri il file in Chrome: trascinalo nella finestra, oppure premi Ctrl+O (su Mac, Cmd+O) e
+            sceglilo. Ora l'indirizzo inizia con <code>file:///</code>.
+          </li>
+          <li>
+            Clicca sull'icona di Link Extractor nella barra degli strumenti (o premi Alt+Shift+L; su
+            Mac, Ctrl+Shift+L). Accanto alla pagina si apre un pannello con ogni preferito come
+            riga: il suo nome come testo del link, il suo URL completo, nell'ordine del file.
+          </li>
+          <li>
+            Per un file Excel, clicca sulla freccia accanto a <b>Scarica CSV</b> e scegli
+            <b>Excel</b> sotto <b>Scarica come</b>. Ottieni <code>links-2026-12-13.xlsx</code> (con
+            la data del giorno): un solo foglio, con una riga di intestazione che resta in alto
+            quando scorri. <b>CSV</b> nello stesso menu dà un file <code>.csv</code>.
+          </li>
+          <li>
+            Per incollare, invece, clicca sulla freccia accanto a <b>Copia URL</b> e scegli
+            <b>Tabella per Excel</b>, poi incolla in Excel o in Fogli Google.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-light.webp"
+              width="360"
+              height="560"
+              alt="Il pannello su un file di preferiti: 608 preferiti come righe e il menu Scarica come con CSV, Excel, Markdown e JSON"
+            />
+          </picture>
+        </figure>
+
+        <h2>Cosa contiene la tabella</h2>
+        <p>Le colonne che contano per i preferiti:</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Colonna</th>
+                <th>Per un preferito</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>l'indirizzo completo</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>il nome del preferito</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>il sito, comodo per ordinare i preferiti per sito</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code> per le pagine, <code>file</code> per un PDF o un altro file,
+                  <code>other</code> per i preferiti <code>chrome://</code> e <code>file://</code>
+                </td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>quante volte questo indirizzo compare nei tuoi preferiti</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Le altre colonne (<code>scope</code>, <code>rel</code>, <code>hidden</code>,
+          <code>source</code> e, finché <b>URL reale invece del reindirizzamento</b> è attivo,
+          <code>original_url</code>) servono per le pagine web e dicono poco sui preferiti.
+          Eliminale. Nel file .xlsx gli indirizzi sono testo semplice, non cliccabili. Se vuoi
+          poterci cliccare, aggiungi una colonna con <code>=HYPERLINK(A2)</code> (nell'Excel in
+          italiano, <code>=COLLEG.IPERTESTUALE(A2)</code>) e trascinala in basso.
+        </p>
+
+        <h3>Preferiti duplicati</h3>
+        <p>
+          Lo stesso indirizzo salvato in due cartelle diventa una sola riga, nel punto in cui
+          compare la prima volta, e <code>count</code> dice 2. Ordina per <code>count</code> e hai i
+          preferiti duplicati in cima. Non c'è un'opzione per elencare ogni copia a parte.
+        </p>
+        <p>
+          In <b>Filtri e impostazioni</b> → <b>Duplicati</b> puoi anche unire gli indirizzi che
+          differiscono solo dopo <code>#</code> (<b>Ignora la parte dopo #</b>) o per una barra
+          finale (<b>Ignora la / finale</b>). <b>Rimuovi utm e altri parametri di tracciamento</b>
+          toglie <code>utm_source</code> e simili dagli indirizzi, e i preferiti che differiscono
+          solo per quei parametri diventano una riga.
+        </p>
+
+        <h3>Una cartella alla volta</h3>
+        <p>
+          Le cartelle non sono una colonna. Ma nel file aperto sono titoli, con i preferiti della
+          cartella elencati sotto ciascuno, quindi puoi prendere una cartella: seleziona dal nome
+          della cartella fino al suo ultimo preferito e clicca sull'icona di Link Extractor. Il
+          pannello dice quanti link ci sono nella selezione; clicca su <b>Mostra solo questi</b> e
+          l'elenco contiene solo quella cartella. Scarica, scrivi il nome della cartella in una
+          nuova colonna e passa alla cartella successiva. Per cento cartelle uno script è più
+          veloce, onestamente.
+        </p>
+
+        <h2>Cosa resta fuori</h2>
+        <p>
+          <b>Cartelle e date.</b> Il file registra quando è stato aggiunto ogni preferito, ma la
+          tabella non ha una colonna con la data. Anche i nomi delle cartelle restano fuori, tranne
+          con il trucco cartella per cartella descritto sopra.
+        </p>
+        <p>
+          <b>Bookmarklet.</b> I preferiti che eseguono codice (<code>javascript:…</code>) all'inizio
+          non sono nell'elenco. Il pannello li mostra dietro <b>+N link ad ancora</b>, a un clic.
+        </p>
+        <p>
+          <b>Pagine di Chrome e file locali.</b> I preferiti <code>chrome://settings</code> e
+          <code>file:///</code> sono nell'elenco con il tipo <code>other</code>. Per tenere solo i
+          siti web, apri <b>Filtri e impostazioni</b> → <b>Tipo</b> e scegli <b>Pagine</b> e
+          <b>File</b>.
+        </p>
+        <p>
+          <b>File molto grandi.</b> L'elenco resta reattivo con 10.000 link e oltre, quindi un file
+          di preferiti grande non è un problema.
+        </p>
+
+        <h2>Domande</h2>
+        <h3>Come esporto i preferiti di Chrome in Excel?</h3>
+        <p>
+          Esportali da Gestione preferiti (⋮ → <b>Esporta preferiti</b>), apri il file HTML in
+          Chrome e clicca sull'icona di Link Extractor. Poi scegli <b>Excel</b> nel menu
+          <b>Scarica come</b>. L'estensione ha bisogno di
+          <b>Consenti l'accesso agli URL dei file</b> attivato una volta.
+        </p>
+
+        <h3>Posso mantenere le cartelle dei preferiti in Excel?</h3>
+        <p>
+          Non come colonna. Prendi una cartella alla volta: selezionala nel file aperto, clicca
+          sull'icona di Link Extractor, poi su <b>Mostra solo questi</b>, e aggiungi tu il nome
+          della cartella. Per mantenere tutto l'albero, uno script che legge il file
+          <code>Bookmarks</code> di Chrome è lo strumento migliore.
+        </p>
+
+        <h3>Posso convertire il file HTML dei preferiti in CSV?</h3>
+        <p>
+          Sì. Clicca su <b>Scarica CSV</b>. Se Excel mette tutto in una colonna, il pannello propone
+          di scaricare di nuovo il file con l'altro separatore.
+        </p>
+
+        <h3>Funziona con i preferiti di Firefox, Edge o Safari?</h3>
+        <p>
+          Abbiamo provato questi passaggi solo con file esportati da Chrome. Se il tuo browser salva
+          i preferiti in un file HTML, aprilo in Chrome e clicca sull'icona allo stesso modo, poi
+          controlla che il numero di righe corrisponda ai tuoi preferiti prima di fidarti
+          dell'elenco.
+        </p>
+
+        <h3>Il mio file di preferiti viene caricato da qualche parte?</h3>
+        <p>
+          No. Chrome apre il file dal tuo disco, l'estensione lo legge lì e i link restano nel tuo
+          browser.
+        </p>
+
+        <h2>In breve</h2>
+        <p>
+          Esporta i preferiti da Gestione preferiti, apri il file in Chrome, consenti una volta
+          l'accesso ai file e clicca sull'icona di Link Extractor. <b>Excel</b> nel menu di download
+          ti dà nomi e URL in colonne, e la colonna <code>count</code> mostra i duplicati.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Aggiungi
+          Link Extractor a Chrome</a>; è gratis.
+        </p>
+
+        <p class="more">
+          Vedi anche:
+          <a href="../extract-links-from-html-file/">estrarre tutti i link da un file HTML</a> e
+          <a href="../export-links-to-csv/">esportare i link in un CSV per Excel</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Informativa sulla privacy</a> ·
+        <a href="../../../feedback/">Contatti</a>
+      </p>
+      <p>I link non escono mai dal tuo browser.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/convert-bookmarks-html-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/convert-bookmarks-html-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/convert-bookmarks-html-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/convert-bookmarks-html-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/convert-bookmarks-html-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <span aria-current="page">Italiano</span> · <a href="../../../nl/guides/convert-bookmarks-html-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/convert-bookmarks-html-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/convert-bookmarks-html-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/convert-bookmarks-html-to-excel/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/convert-bookmarks-html-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/convert-bookmarks-html-to-excel/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/convert-bookmarks-html-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

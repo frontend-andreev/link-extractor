@@ -6,7 +6,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://link-extractor.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/guides/export-links-to-csv/</loc>
@@ -73,8 +73,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/de/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/export-links-to-csv/</loc>
@@ -141,8 +157,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/de/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/de/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/de/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/fr/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/fr/guides/export-links-to-csv/</loc>
@@ -209,8 +241,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/fr/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/fr/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/fr/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/fr/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/es/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/export-links-to-csv/</loc>
@@ -277,8 +325,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/es/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/es/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/es/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/es/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/pt-br/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/pt-br/guides/export-links-to-csv/</loc>
@@ -345,8 +409,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/pt-br/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/pt-br/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/pt-br/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/pt-br/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/it/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/it/guides/export-links-to-csv/</loc>
@@ -413,8 +493,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/it/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/it/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/it/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/nl/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/nl/guides/export-links-to-csv/</loc>
@@ -481,8 +577,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/nl/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/nl/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/nl/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/pl/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/pl/guides/export-links-to-csv/</loc>
@@ -549,8 +661,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/pl/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/pl/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/pl/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/pl/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/ru/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/export-links-to-csv/</loc>
@@ -617,8 +745,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/ru/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ru/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ru/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/uk/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/uk/guides/export-links-to-csv/</loc>
@@ -685,8 +829,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/uk/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/uk/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/uk/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/tr/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/tr/guides/export-links-to-csv/</loc>
@@ -753,8 +913,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/tr/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/tr/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/tr/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/ja/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/ja/guides/export-links-to-csv/</loc>
@@ -821,8 +997,24 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/ja/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ja/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/zh-cn/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/zh-cn/guides/export-links-to-csv/</loc>
@@ -887,6 +1079,22 @@
   <url>
     <loc>https://link-extractor.com/zh-cn/guides/extract-links-in-page-order/</loc>
     <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/zh-cn/guides/copy-multiple-links-at-once/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/zh-cn/guides/copy-hyperlinks-from-website-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/zh-cn/guides/linkclump-link-klipper-alternative/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/zh-cn/guides/convert-bookmarks-html-to-excel/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/privacy/</loc>

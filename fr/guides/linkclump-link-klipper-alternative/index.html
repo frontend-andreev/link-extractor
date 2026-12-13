@@ -1,0 +1,383 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/linkclump-link-klipper-alternative/fr.md:
+  edit that file and run `npm run site:guide -- linkclump-link-klipper-alternative`, not this page.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alternative à Linkclump et Link Klipper pour Chrome — Link Extractor</title>
+    <meta
+      name="description"
+      content="Linkclump et Link Klipper ont disparu du Chrome Web Store. Ce que faisait chacun, par quoi le remplacer et comment copier les liens d'une partie de page sans tracer de cadre."
+    />
+    <link rel="canonical" href="https://link-extractor.com/fr/guides/linkclump-link-klipper-alternative/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/linkclump-link-klipper-alternative/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Alternative à Linkclump et Link Klipper pour Chrome" />
+    <meta
+      property="og:description"
+      content="Les deux ont été retirés du Chrome Web Store. Comment copier ou exporter à la place les liens d'une page entière ou d'une partie sélectionnée."
+    />
+    <meta property="og:url" content="https://link-extractor.com/fr/guides/linkclump-link-klipper-alternative/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Alternative à Linkclump : copier plusieurs liens à la fois dans Chrome",
+            "description": "Linkclump et Link Klipper ont disparu du Chrome Web Store. Ce que faisait chacun, par quoi le remplacer et comment copier les liens d'une partie de page sans tracer de cadre.",
+            "inLanguage": "fr",
+            "url": "https://link-extractor.com/fr/guides/linkclump-link-klipper-alternative/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/fr/guides/linkclump-link-klipper-alternative/"
+            },
+            "image": "https://link-extractor.com/guides/linkclump-link-klipper-alternative/img/en/1-selection-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/fr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Alternative à Linkclump : copier plusieurs liens à la fois dans Chrome",
+                "item": "https://link-extractor.com/fr/guides/linkclump-link-klipper-alternative/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guides</p>
+      <h1>Alternative à Linkclump : copier plusieurs liens à la fois dans Chrome</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Ajouter à Chrome — gratuit</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>En bref :</b> en décembre 2026, les Linkclump et Link Klipper d'origine ne sont plus
+          sur le Chrome Web Store : leurs pages s'ouvrent vides. Si vous vous en serviez pour copier
+          ou enregistrer une liste de liens, notre extension gratuite Link Extractor fait cette
+          partie-là. Sélectionnez la partie de la page, faites un clic droit dessus et choisissez
+          <b>Récupérer les liens de la sélection</b>, puis copiez la liste ou téléchargez-la en CSV
+          ou en Excel. Il n'y a pas de cadre à tracer, et l'extension n'ouvre pas les liens dans des
+          onglets. Si c'est l'ouverture d'un lot de liens avec un cadre qui vous manque, Linkclump
+          Plus, un fork distinct fait par d'autres auteurs, est toujours sur le store.
+        </p>
+        <p>
+          Beaucoup d'anciens guides et de listes des « meilleures extensions » renvoient encore vers
+          Linkclump ou Link Klipper. On suit le lien, et le store affiche une page vide. Nous ne
+          savons pas pourquoi chacune a été retirée, et pour vous cela change peu de chose : aucune
+          des deux versions d'origine ne peut être installée aujourd'hui. Voici ce que faisaient les
+          deux, quelle partie notre extension couvre, et quelle partie elle ne couvre pas.
+        </p>
+
+        <h2>Ce que faisaient Linkclump et Link Klipper</h2>
+        <p>
+          <b>Linkclump</b> fonctionnait avec un cadre. On maintenait un bouton de la souris (et,
+          selon les réglages, une touche) et on traçait un rectangle sur un groupe de liens. Tout ce
+          qui se trouvait dedans s'ouvrait dans de nouveaux onglets, ou partait dans le
+          presse-papiers, ou dans les favoris. Un usage typique : ouvrir les dix premiers résultats
+          Google d'un seul geste.
+        </p>
+        <p>
+          <b>Link Klipper</b> servait aux fichiers. Il prenait tous les liens d'une page, ou ceux
+          d'une zone tracée sur la page, et les enregistrait dans un fichier CSV.
+        </p>
+        <p>
+          Il s'agissait donc de deux tâches différentes. L'une : ouvrir un lot de liens. L'autre :
+          obtenir une liste à coller dans un tableur, un rapport ou un message. C'est la tâche dont
+          vous avez besoin qui décide du remplaçant.
+        </p>
+
+        <h2>Si vous avez besoin d'une liste de liens : Link Extractor</h2>
+        <p>
+          Link Extractor, c'est nous qui le faisons. Il est gratuit, sans compte, et il a été conçu
+          pour la seconde tâche : les liens d'une page, ou d'une partie de page, en liste propre.
+          Chaque ligne donne le texte du lien à côté de l'URL complète, les lignes suivent l'ordre
+          de la page, et un lien présent plusieurs fois tient en une seule ligne avec un compteur
+          comme <b>×3</b>.
+        </p>
+        <p>
+          Il n'y a pas de cadre. Pour dire « seulement cette partie », vous la sélectionnez comme
+          d'habitude, comme du texte à copier.
+        </p>
+        <ol>
+          <li>
+            Installez
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor depuis le Chrome Web Store</a>.
+          </li>
+          <li>
+            Sélectionnez la partie de la page qui vous intéresse. Commencez à glisser sur du texte
+            ordinaire, un titre ou un espace vide, pas sur un lien : glisser depuis un lien déplace
+            le lien lui-même.
+          </li>
+          <li>
+            Faites un clic droit sur la sélection et choisissez
+            <b>Récupérer les liens de la sélection</b>.
+          </li>
+          <li>
+            Un panneau s'ouvre à côté de la page, avec <b>Liens de la sélection</b> au-dessus de la
+            liste. Seuls les liens que votre sélection touche y figurent, même ceux sélectionnés en
+            partie. <b>Toute la page (N)</b> ramène tous les liens.
+          </li>
+          <li>
+            Cliquez sur <b>Copier les URL</b> pour avoir une adresse par ligne. La flèche à côté
+            ouvre <b>Format de copie</b> : <b>Texte — URL</b>, <b>Tableau pour Excel</b> ou
+            <b>Markdown</b>.
+          </li>
+          <li>
+            Pour un fichier, cliquez sur <b>Télécharger en CSV</b>. La flèche à côté ouvre
+            <b>Format du fichier</b> avec <b>CSV</b>, <b>Excel</b>, <b>Markdown</b> et <b>JSON</b>.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/linkclump-link-klipper-alternative/img/en/1-selection-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/linkclump-link-klipper-alternative/img/en/1-selection-light.webp"
+              width="360"
+              height="560"
+              alt="Le panneau après Récupérer les liens de la sélection : Liens de la sélection au-dessus de la liste, Toute la page (21) à côté"
+            />
+          </picture>
+        </figure>
+        <p>
+          Pour tous les liens de la page, pas besoin de sélection : cliquez sur l'icône de
+          l'extension dans la barre d'outils, ou appuyez sur Alt+Shift+L (sur Mac, Ctrl+Shift+L).
+        </p>
+
+        <h3>Sélection ou cadre</h3>
+        <p>
+          Un cadre prend ce que vous voyez à l'intérieur d'un rectangle. Une sélection prend ce qui
+          se trouve entre son début et sa fin dans le code de la page. Pour un bloc de page, comme
+          le corps d'un article, un tableau, une liste de produits ou une colonne de résultats, les
+          deux donnent les mêmes liens. Ils diffèrent sur les pages à colonnes : glissez de la
+          colonne de gauche à celle de droite, et la sélection peut ramasser une barre latérale
+          placée entre les deux dans le code. Affinez alors la liste avec le champ de recherche, ou
+          avec <b>Filtres et paramètres</b> → <b>Domaines</b>. Pour bien sélectionner les parties
+          difficiles, voyez <a href="../copy-links-from-selection/">comment copier les liens d'une
+          partie sélectionnée de la page</a>.
+        </p>
+
+        <h3>Les résultats Google, le grand classique de Linkclump</h3>
+        <p>
+          Sur une page de résultats Google ou Bing, le panneau affiche
+          <b>Résultats uniquement (N)</b>. Un clic, et il ne reste que les résultats de recherche,
+          dans l'ordre, sans pubs et sans les liens de Google lui-même. Quand Google enveloppe un
+          résultat dans une redirection, la liste affiche la vraie adresse. Les détails, y compris
+          quoi faire des pages de résultats suivantes, sont dans
+          <a href="../export-google-search-results-to-excel/">comment exporter les résultats Google
+          vers Excel sans code</a>.
+        </p>
+
+        <h2>Comparaison</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Linkclump</th>
+                <th>Link Klipper</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sur le Chrome Web Store (décembre 2026)</td>
+                <td>Non</td>
+                <td>Non</td>
+                <td>Oui</td>
+              </tr>
+              <tr>
+                <td>Comment choisir les liens</td>
+                <td>Un cadre tracé à la souris</td>
+                <td>Une zone tracée sur la page, ou toute la page</td>
+                <td>Toute la page, ou une sélection de texte</td>
+              </tr>
+              <tr>
+                <td>Ouvre les liens dans des onglets</td>
+                <td>Oui</td>
+                <td>Non</td>
+                <td>Non</td>
+              </tr>
+              <tr>
+                <td>Enregistre un fichier</td>
+                <td>Non</td>
+                <td>CSV</td>
+                <td>CSV, Excel, Markdown, JSON</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Quelques points de notre extension qui comptent quand on collecte des liens pour le
+          travail. <b>Filtres et paramètres</b> réduit la liste par domaine, par type (pages,
+          fichiers, e-mails, téléphones), aux liens internes ou externes, ou par
+          <code>nofollow</code> et <code>sponsored</code>. Les liens de redirection comme
+          <code>google.com/url?q=…</code> affichent l'adresse vers laquelle ils mènent. Les liens
+          des menus fermés sont comptés et s'ajoutent d'un clic sur <b>+N masqués</b>. Et
+          l'extension ne lit une page que quand vous cliquez sur son icône ou sur l'élément de menu,
+          donc elle ne demande pas l'accès à tous vos sites à l'installation.
+        </p>
+
+        <h2>Ce que Link Extractor ne fait pas</h2>
+        <p>
+          <b>Pas de cadre.</b> Vous sélectionnez du texte à la place. Nous préférons le dire
+          clairement plutôt que de vous le laisser chercher.
+        </p>
+        <p>
+          <b>Il n'ouvre pas les liens.</b> Il vous donne une liste à copier ou à télécharger. Si
+          vous ouvriez surtout dix onglets d'un coup, Linkclump Plus est plus proche de ce que vous
+          cherchez.
+        </p>
+        <p>
+          <b>Une page à la fois.</b> Il lit l'onglet où vous êtes. Il ne suit pas les liens vers les
+          autres pages d'un site et ne vérifie pas si les liens fonctionnent.
+        </p>
+        <p>
+          <b>Pas dans les PDF.</b> Chrome affiche un PDF dans sa propre visionneuse, et les
+          extensions n'y ont pas accès. Le panneau le signale.
+        </p>
+
+        <h2>Questions</h2>
+        <h3>Qu'est-il arrivé à Linkclump ?</h3>
+        <p>
+          En décembre 2026, sa page sur le Chrome Web Store s'ouvre vide. Nous ne connaissons pas la
+          raison. Cherchez Linkclump sur le store aujourd'hui, et vous trouverez des extensions
+          d'autres développeurs aux noms proches : Linkclump Plus, Linkclump Neo, Linkclump Pro et
+          une plus récente qui s'appelle simplement Linkclump. Linkclump Plus, un fork du code
+          d'origine, a de loin le plus d'utilisateurs.
+        </p>
+
+        <h3>Existe-t-il un Linkclump pour Chrome qui fonctionne encore ?</h3>
+        <p>
+          Pour ouvrir des liens avec un cadre, Linkclump Plus est le plus proche. Pour copier ou
+          exporter une liste de liens, d'une page entière ou d'une partie que vous sélectionnez,
+          Link Extractor le fait gratuitement.
+        </p>
+
+        <h3>Comment copier plusieurs liens à la fois dans Chrome ?</h3>
+        <p>
+          Chrome ne copie qu'une adresse de lien à la fois (clic droit → « Copier l'adresse du lien
+          »). Avec Link Extractor : sélectionnez la partie de la page, clic droit →
+          <b>Récupérer les liens de la sélection</b> → <b>Copier les URL</b>. Pour toute la page,
+          cliquez plutôt sur l'icône de l'extension.
+        </p>
+
+        <h3>Par quoi remplacer Link Klipper ?</h3>
+        <p>
+          Le travail de Link Klipper, les liens d'une page ou d'une zone vers un CSV, c'est ce que
+          fait Link Extractor : toute la page ou une sélection, puis <b>Télécharger en CSV</b> ou
+          <b>Excel</b>. La différence, c'est la façon de choisir la zone : une sélection de texte,
+          pas un cadre.
+        </p>
+
+        <h3>Link Extractor peut-il ouvrir dans des onglets tous les liens qu'il trouve ?</h3>
+        <p>
+          Non. Il copie et télécharge des listes. Vous pouvez coller la liste où vous voulez, mais
+          pour ouvrir les onglets, c'est à vous ou à un autre outil de le faire.
+        </p>
+
+        <h2>En résumé</h2>
+        <p>
+          Les Linkclump et Link Klipper d'origine ne peuvent plus être installés. Pour ouvrir un lot
+          de liens avec un cadre, regardez Linkclump Plus. Pour une liste de liens avec leur texte,
+          d'une page entière ou d'une partie sélectionnée, copiée ou téléchargée pour Excel,
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">ajoutez
+          Link Extractor à Chrome</a> : c'est gratuit.
+        </p>
+
+        <p class="more">
+          À lire aussi : <a href="../copy-links-from-selection/">copier les liens d'une partie
+          sélectionnée de la page</a> et <a href="../best-link-extractor-extensions/">les meilleures
+          extensions Chrome pour extraire des liens</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Accueil</a> · <a href="../../../privacy/">Politique de confidentialité</a>
+        · <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Les liens ne quittent jamais votre navigateur.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/linkclump-link-klipper-alternative/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/linkclump-link-klipper-alternative/" hreflang="de" lang="de">Deutsch</a> · <span aria-current="page">Français</span> · <a href="../../../es/guides/linkclump-link-klipper-alternative/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/linkclump-link-klipper-alternative/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/linkclump-link-klipper-alternative/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/linkclump-link-klipper-alternative/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/linkclump-link-klipper-alternative/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/linkclump-link-klipper-alternative/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/linkclump-link-klipper-alternative/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/linkclump-link-klipper-alternative/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/linkclump-link-klipper-alternative/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/linkclump-link-klipper-alternative/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

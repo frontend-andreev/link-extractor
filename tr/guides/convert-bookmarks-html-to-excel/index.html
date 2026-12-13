@@ -1,0 +1,449 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/convert-bookmarks-html-to-excel/tr.md:
+  edit that file and run `npm run site:guide -- convert-bookmarks-html-to-excel`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome yer imlerini Excel'e aktarma — Link Extractor</title>
+    <meta
+      name="description"
+      content="Chrome yer imlerinizi HTML dosyası olarak dışa aktarın, dosyayı Chrome'da açın ve adlarla URL'lerden oluşan bir Excel veya CSV tablosuna dönüştürün. Yükleme yok, kod yok."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Chrome yer imlerini Excel'e aktarma" />
+    <meta
+      property="og:description"
+      content="Dışa aktardığınız yer imleri bir tablo olarak: ad, URL ve alan adı sütunlarda, Excel veya Google E-Tablolar için hazır. Dosya bilgisayarınızda kalır."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Chrome yer imleri Excel'e nasıl aktarılır",
+            "description": "Chrome yer imlerinizi HTML dosyası olarak dışa aktarın, dosyayı Chrome'da açın ve adlarla URL'lerden oluşan bir Excel veya CSV tablosuna dönüştürün. Yükleme yok, kod yok.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/"
+            },
+            "image": "https://link-extractor.com/guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Chrome yer imleri Excel'e nasıl aktarılır",
+                "item": "https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>Chrome yer imleri Excel'e nasıl aktarılır</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> Chrome yer işaretlerini yalnızca bir HTML dosyası olarak dışa aktarır.
+          Bu dosyayı Chrome'da açın, Link Extractor için <b>Dosya URL'lerine erişime izin ver</b>'i
+          bir kez açın ve uzantı simgesine tıklayın: her yer işareti, adı ve URL'siyle bir satır
+          olur. İndirme düğmesinin yanındaki menüyü açıp .xlsx dosyası için <b>Excel</b>'i seçin ya
+          da <b>Excel için tablo</b> ile kopyalayıp yapıştırın. Klasörler bir sütun olmaz, ama
+          dosyada seçerek klasörleri tek tek alabilirsiniz. Hiçbir şey bir yere yüklenmez.
+        </p>
+        <p>
+          Yer işaretlerinizi (yer imlerinizi) bir tabloda istiyorsunuz: yıllardır biriken kayıtlı
+          sayfaları ayıklamak, bir iş arkadaşınıza araç listesi vermek ya da okuma listenizi siteye
+          göre sıralamak için. Chrome'un yer işareti yöneticisinde dışa aktarma var, ama tablo
+          değil, bir <code>.html</code> dosyası kaydediyor. Bu dosyayı Excel'e veya CSV'ye nasıl
+          dönüştüreceğinizi, her yolun size neye mal olduğunu ve tablonun neleri tutamadığını
+          aşağıda anlatıyoruz.
+        </p>
+
+        <h2>Dışa aktarma neden bir HTML dosyası?</h2>
+        <p>
+          Chrome yer işaretlerini eski bir biçimde yazar: her yer işareti için bir link içeren bir
+          web sayfası. Klasör adları başlıktır, her klasörün yer işaretleri de kendi başlığının
+          altında bir listedir.
+        </p>
+        <p>
+          İşimize yarayan kısım da bu. Dosya linklerle dolu bir sayfa, yani bir sayfadan link
+          okuyabilen her şey yer işaretlerinizi de okuyabilir.
+        </p>
+
+        <h2>Tabloya dönüştürmenin yolları</h2>
+        <p>
+          <b>Dosyayı Excel'de açmak.</b> Excel HTML dosyalarını açtığı için çoğu kişinin ilk
+          denediği şey bu. Excel'in bir yer işareti dosyasıyla ne yaptığını test etmedik, bu yüzden
+          adreslerin ayrı bir sütuna geleceğine söz vermiyoruz. Güvenmeden önce sonuca bakın.
+        </p>
+        <p>
+          <b>Çevrimiçi bir dönüştürücü.</b> Dosyayı yüklersiniz, bir CSV indirirsiniz. Çalışır, ama
+          içinde ne olduğunu düşünün: iş araçları, şirketin iç adresleri, özel belgelere linkler.
+          Bir yer işareti listesi sizin hakkınızda çok şey söyler.
+        </p>
+        <p>
+          <b>Bir betik.</b> BeautifulSoup ile Python dosyayı birkaç satırda okur. Chrome yer
+          işaretlerini ayrıca profil klasöründe <code>Bookmarks</code> adlı bir JSON dosyasında
+          tutar; bir betik bunu klasörleriyle birlikte okuyabilir. Kod yazıyorsanız iyi bir yol.
+        </p>
+        <p>
+          <b>Yer işareti yöneticisinden kopyalamak.</b> Orada yer işaretlerini seçin, Ctrl+C'ye
+          basın (Mac'te Cmd+C) ve yapıştırın. Adresleri adları olmadan, her satıra bir tane
+          alırsınız; seçili bir klasör de yalnızca kendi adını verir. Küçük bir klasörün yalnızca
+          URL'leri gerekiyorsa yeterli.
+        </p>
+        <p>
+          <b>Chrome ve bir uzantı.</b> Chrome dosyayı herhangi bir sayfa gibi açar, Link Extractor
+          da linklerini kod yazmadan ve dosyayı hiçbir yere göndermeden adlarıyla birlikte bir
+          tabloya dönüştürür. Aşağıda anlattığımız yol bu.
+        </p>
+
+        <h2>Adım 1: yer işaretlerinizi Chrome'dan dışa aktarın</h2>
+        <ol>
+          <li>
+            Yer işareti yöneticisini açın: Ctrl+Shift+O'ya basın (Mac'te Cmd+Option+B) ya da ⋮
+            (Diğer) → <b>Yer işaretleri ve listeler</b>'e tıklayıp oradan yer işareti yöneticisini
+            seçin.
+          </li>
+          <li>
+            Yer işareti yöneticisinde sağ üstteki ⋮ (Diğer) → <b>Yer işaretlerini dışa aktar</b>'a
+            tıklayın.
+          </li>
+          <li>
+            Dosyayı kaydedin. Chrome dosyaya <code>bookmarks_</code> ve ardından tarihi koyarak ad
+            verir; tarih, dil ayarlarınız onu nasıl yazıyorsa öyle yazılır.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp"
+              width="800"
+              height="420"
+              alt="Yer işareti yöneticisi: ⋮ menüsü açık, Yer işaretlerini dışa aktar vurgulanmış"
+            />
+          </picture>
+        </figure>
+
+        <h2>Adım 2: Link Extractor'ın yerel dosyaları okumasına izin verin</h2>
+        <p>
+          Siz izin verene kadar Chrome, uzantıların bilgisayarınızdaki dosyaları
+          (<code>file://</code> ile başlayan adresleri) okumasına izin vermez ve bu izin her uzantı
+          için ayrı verilir. Bunu bir kez yaparsınız, sonra istediğiniz zaman kapatabilirsiniz.
+        </p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Store'dan</a> yükleyin. Ücretsizdir, hesap gerekmez.
+          </li>
+          <li>
+            <code>chrome://extensions</code> adresini açın ve Link Extractor'da <b>Ayrıntılar</b>'a
+            tıklayın.
+          </li>
+          <li><b>Dosya URL'lerine erişime izin ver</b>'i açın.</li>
+        </ol>
+        <p>
+          Bu adımı atlarsanız panel bunu dosyanın üzerinde söyler: <b>Dosyalara erişimi açın</b> ya
+          da <code>file://</code> hakkında bir ipucuyla
+          <b>Chrome, uzantıların bu sayfayı okumasına izin vermiyor</b>. İkisinde de bir
+          <b>Uzantı ayarlarını aç</b> düğmesi vardır. Anahtarı açtıktan sonra dosyanın açık olduğu
+          sekmeyi yeniden yükleyin ve simgeye tekrar tıklayın.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-light.webp"
+              width="900"
+              height="65"
+              alt="Uzantının ayrıntılarında Dosya URL'lerine erişime izin ver açık"
+            />
+          </picture>
+        </figure>
+
+        <h2>Adım 3: dosyayı açın ve tabloyu indirin</h2>
+        <ol>
+          <li>
+            Dosyayı Chrome'da açın: pencereye sürükleyin ya da Ctrl+O'ya basıp (Mac'te Cmd+O) seçin.
+            Adres artık <code>file:///</code> ile başlar.
+          </li>
+          <li>
+            Araç çubuğundaki Link Extractor simgesine tıklayın (ya da Alt+Shift+L'ye basın; Mac'te
+            Ctrl+Shift+L). Sayfanın yanında, her yer işaretinin bir satır olduğu bir panel açılır:
+            link metni olarak adı, tam URL'si, dosyadaki sırayla.
+          </li>
+          <li>
+            Excel dosyası için <b>CSV indir</b>'in yanındaki oka tıklayın ve <b>İndirme biçimi</b>
+            altında <b>Excel</b>'i seçin. <code>links-2026-12-13.xlsx</code> dosyasını alırsınız (o
+            günün tarihiyle): tek sayfa, kaydırırken üstte kalan bir başlık satırı. Aynı menüdeki
+            <b>CSV</b> bir <code>.csv</code> dosyası verir.
+          </li>
+          <li>
+            Yapıştırmak isterseniz <b>URL'leri kopyala</b>'nın yanındaki oka tıklayın,
+            <b>Excel için tablo</b>'yu seçin, sonra Excel'e veya Google E-Tablolar'a yapıştırın.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-light.webp"
+              width="360"
+              height="560"
+              alt="Bir yer işareti dosyasında panel: satır olarak 608 yer işareti ve CSV, Excel, Markdown ve JSON seçenekli İndirme biçimi menüsü"
+            />
+          </picture>
+        </figure>
+
+        <h2>Tabloda neler var?</h2>
+        <p>Yer işaretleri için önemli sütunlar:</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Sütun</th>
+                <th>Bir yer işareti için</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>tam adres</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>yer işaretinin adı</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>site; yer işaretlerini siteye göre sıralamak için kullanışlı</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  sayfalar için <code>web</code>, PDF veya başka bir dosya için <code>file</code>,
+                  <code>chrome://</code> ve <code>file://</code> yer işaretleri için
+                  <code>other</code>
+                </td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>bu adresin yer işaretlerinizde kaç kez geçtiği</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Diğer sütunlar (<code>scope</code>, <code>rel</code>, <code>hidden</code>,
+          <code>source</code> ve <b>Yönlendirme yerine gerçek URL</b> açıkken
+          <code>original_url</code>) web sayfaları içindir ve yer işaretleri hakkında pek bir şey
+          söylemez. Onları silin. .xlsx dosyasında adresler düz metindir, tıklanamaz. Tıklanabilir
+          olsun istiyorsanız <code>=HYPERLINK(A2)</code> (Türkçe Excel'de <code>=KÖPRÜ(A2)</code>)
+          içeren bir sütun ekleyip aşağı doğru doldurun.
+        </p>
+
+        <h3>Yinelenen yer işaretleri</h3>
+        <p>
+          İki klasöre kaydedilmiş aynı adres, ilk göründüğü yerde tek satır olur ve
+          <code>count</code> 2 gösterir. <code>count</code> sütununa göre sıralayın, yinelenen yer
+          işaretleriniz en üste gelir. Her kopyayı ayrı satırda göstermek için bir anahtar yok.
+        </p>
+        <p>
+          <b>Filtreler ve ayarlar</b> → <b>Yinelenenler</b> altında, yalnızca <code>#</code>
+          sonrasıyla (<b># sonrasını yok say</b>) ya da sondaki bir eğik çizgiyle
+          (<b>Sondaki / işaretini yok say</b>) ayrılan adresleri de birleştirebilirsiniz.
+          <b>utm ve diğer izleme parametrelerini kaldır</b> adreslerden <code>utm_source</code> ve
+          benzerlerini temizler; yalnızca bu parametrelerle ayrılan yer işaretleri tek satır olur.
+        </p>
+
+        <h3>Bir seferde bir klasör</h3>
+        <p>
+          Klasörler bir sütun değildir. Ama açık dosyada başlıktırlar ve her birinin altında o
+          klasörün yer işaretleri listelenir, yani bir klasörü ayrı alabilirsiniz: klasör adından
+          son yer işaretine kadar seçin ve Link Extractor simgesine tıklayın. Panel seçimde kaç link
+          olduğunu söyler; <b>Yalnızca bunları göster</b>'e tıklayın, listede yalnızca o klasör
+          kalır. İndirin, klasör adını yeni bir sütuna yazın, sonra sıradaki klasöre geçin. Yüz
+          klasör için bir betik daha hızlıdır, açıkçası.
+        </p>
+
+        <h2>Dışarıda kalanlar</h2>
+        <p>
+          <b>Klasörler ve tarihler.</b> Dosya her yer işaretinin ne zaman eklendiğini saklar, ama
+          tabloda tarih sütunu yok. Klasör adları da, yukarıdaki klasör klasör yöntemi dışında,
+          dışarıda kalır.
+        </p>
+        <p>
+          <b>Yer işareti uygulamacıkları (bookmarklet).</b> Kod çalıştıran yer işaretleri
+          (<code>javascript:…</code>) ilk başta listede yoktur. Panel onları <b>+N sayfa içi</b>
+          düğmesinin arkasında, bir tık uzakta gösterir.
+        </p>
+        <p>
+          <b>Chrome sayfaları ve yerel dosyalar.</b> <code>chrome://settings</code> ve
+          <code>file:///</code> yer işaretleri listede <code>other</code> türüyle yer alır. Yalnızca
+          web sitelerini tutmak için <b>Filtreler ve ayarlar</b> → <b>Tür</b> bölümünü açın ve
+          <b>Sayfalar</b> ile <b>Dosyalar</b>'ı seçin.
+        </p>
+        <p>
+          <b>Çok büyük dosyalar.</b> Liste 10.000 ve daha fazla linkte de akıcı kalır, bu yüzden
+          büyük bir yer işareti dosyası sorun olmaz.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Chrome yer imlerini Excel'e nasıl aktarırım?</h3>
+        <p>
+          Onları yer işareti yöneticisinde dışa aktarın (⋮ → <b>Yer işaretlerini dışa aktar</b>),
+          HTML dosyasını Chrome'da açın ve Link Extractor simgesine tıklayın. Ardından
+          <b>İndirme biçimi</b> menüsünde <b>Excel</b>'i seçin. Uzantı için
+          <b>Dosya URL'lerine erişime izin ver</b>'in bir kez açılması gerekir.
+        </p>
+
+        <h3>Yer işareti klasörlerimi Excel'de koruyabilir miyim?</h3>
+        <p>
+          Sütun olarak hayır. Her seferinde bir klasör alın: açık dosyada onu seçin, Link Extractor
+          simgesine, ardından <b>Yalnızca bunları göster</b>'e tıklayın ve klasör adını kendiniz
+          ekleyin. Tüm ağacı korumak için Chrome'un <code>Bookmarks</code> dosyasını okuyan bir
+          betik daha iyi bir araçtır.
+        </p>
+
+        <h3>Yer işareti HTML dosyasını bunun yerine CSV'ye dönüştürebilir miyim?</h3>
+        <p>
+          Evet. <b>CSV indir</b>'e tıklayın. Excel her şeyi tek sütuna koyarsa panel, dosyayı diğer
+          ayırıcıyla yeniden indirmeyi önerir.
+        </p>
+
+        <h3>Bu yöntem Firefox, Edge veya Safari yer işaretleriyle çalışır mı?</h3>
+        <p>
+          Bu adımları yalnızca Chrome'dan dışa aktarılan dosyalarla test ettik. Tarayıcınız yer
+          işaretlerini bir HTML dosyasına kaydediyorsa, dosyayı Chrome'da açıp simgeye aynı şekilde
+          tıklayın, sonra listeye güvenmeden önce satır sayısının yer işaretlerinizin sayısıyla
+          eşleştiğini kontrol edin.
+        </p>
+
+        <h3>Yer işareti dosyam bir yere yükleniyor mu?</h3>
+        <p>
+          Hayır. Chrome dosyayı diskinizden açar, uzantı onu orada okur ve linkler tarayıcınızda
+          kalır.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          Yer işaretlerini yer işareti yöneticisinden dışa aktarın, dosyayı Chrome'da açın, dosya
+          erişimine bir kez izin verin ve Link Extractor simgesine tıklayın. İndirme menüsündeki
+          <b>Excel</b> size adları ve URL'leri sütunlarda verir, <code>count</code> sütunu da
+          yinelenenleri gösterir.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>; ücretsizdir.
+        </p>
+
+        <p class="more">
+          İlgili:
+          <a href="../extract-links-from-html-file/">bir HTML dosyasındaki tüm linkleri çıkarma</a>
+          ve <a href="../export-links-to-csv/">sayfadaki tüm linkleri Excel'de açılan CSV'ye
+          aktarma</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/convert-bookmarks-html-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/convert-bookmarks-html-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/convert-bookmarks-html-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/convert-bookmarks-html-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/convert-bookmarks-html-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/convert-bookmarks-html-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/convert-bookmarks-html-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/convert-bookmarks-html-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/convert-bookmarks-html-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/convert-bookmarks-html-to-excel/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/convert-bookmarks-html-to-excel/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/convert-bookmarks-html-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

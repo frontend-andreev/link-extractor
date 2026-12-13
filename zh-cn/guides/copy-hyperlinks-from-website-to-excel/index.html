@@ -1,0 +1,367 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-hyperlinks-from-website-to-excel/zh-cn.md:
+  edit that file and run `npm run site:guide -- copy-hyperlinks-from-website-to-excel`, not this page.
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>如何提取网页链接并导出到 Excel — Link Extractor</title>
+    <meta
+      name="description"
+      content="把网页复制到 Excel，得到的是链接文字，而不是网址。如何提取网页链接，让完整网址和链接文本分列显示：Chrome、Power Query、VBA 几种方法对比。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/zh-cn/guides/copy-hyperlinks-from-website-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-hyperlinks-from-website-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="如何提取网页链接并导出到 Excel" />
+    <meta
+      property="og:description"
+      content="从任意打开的网页生成一张表格：每个链接的完整网址，旁边一列是链接文本，可直接用于 Excel 或 Google 表格。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/zh-cn/guides/copy-hyperlinks-from-website-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "如何提取网页链接并导出到 Excel",
+            "description": "把网页复制到 Excel，得到的是链接文字，而不是网址。如何提取网页链接，让完整网址和链接文本分列显示：Chrome、Power Query、VBA 几种方法对比。",
+            "inLanguage": "zh-CN",
+            "url": "https://link-extractor.com/zh-cn/guides/copy-hyperlinks-from-website-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/zh-cn/guides/copy-hyperlinks-from-website-to-excel/"
+            },
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/zh-cn/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "如何提取网页链接并导出到 Excel",
+                "item": "https://link-extractor.com/zh-cn/guides/copy-hyperlinks-from-website-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · 使用指南</p>
+      <h1>如何提取网页链接并导出到 Excel</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >添加到 Chrome——免费</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>简短回答：</b>把网页复制到 Excel，复制的是你看到的内容，也就是链接文字，而不是一列网址。要把地址当作数据拿到手，可以用我们的免费 Chrome 扩展程序 Link
+          Extractor：在网页上点击它的图标，选择 <b>Excel 表格</b>，然后粘贴。每个链接一行，完整网址和链接文本分在不同的列。如果需要文件，下载
+          <b>Excel</b>（.xlsx）或 <b>CSV</b>。
+        </p>
+        <p>
+          你从网站上复制了一串链接，粘贴到 Excel 里，结果只看到“了解更多”“价格”“下载”。你真正想要的网址，哪一列里都没有。下面介绍如何用 Excel
+          自带的功能把网址取出来，以及通过浏览器更快的方法。
+        </p>
+
+        <h2>为什么粘贴后网址不见了</h2>
+        <p>
+          网页上显示的是链接文字，地址保存在网页代码里。复制网页的一部分时，你复制的是看得见的东西：文字。取决于粘贴方式，地址要么以超链接的形式藏在单元格里，只能一个个打开查看，要么直接丢失。无论哪种情况，都得不到一列可以排序、筛选或检查的网址。Excel
+          没有现成的函数能返回超链接的地址，所以很多人最后只能写宏。
+        </p>
+
+        <h2>常见的几种办法</h2>
+        <p>
+          <b>VBA 函数。</b>在 VBA 编辑器（Alt+F11）中插入一个包含下面这个函数的模块，然后在粘贴过来的链接旁边输入 <code>=GetURL(A2)</code>：
+        </p>
+        <pre><code>Function GetURL(c As Range) As String
+    If c.Hyperlinks.Count &gt; 0 Then GetURL = c.Hyperlinks(1).Address
+End Function</code></pre>
+        <p>只有当粘贴的单元格保留了超链接时，它才有用。而且文件必须另存为 .xlsm，网页版 Excel 不运行宏，很多公司也禁止使用宏。偶尔用一次可以，天天用就太麻烦了。</p>
+        <p>
+          <b>Power Query（数据 &gt; 获取数据 &gt; 其他源 &gt; 从 Web；英文版为 Data &gt; Get Data &gt; From Other
+          Sources &gt; From Web）。</b>Excel 会自己下载网页。它是为表格设计的，要得到链接列表，得手动修改查询。而且它读取的是服务器发来的
+          HTML，不是你看到的网页：脚本后来添加的链接常常缺失，需要你登录才能看的网页它也读不到。
+        </p>
+        <p>
+          <b>Google 表格和 <code>IMPORTXML</code>。</b><code>=IMPORTXML("https://example.com",
+          "//a/@href")</code> 能得到一列链接地址。限制和 Power Query 一样，而且地址是按代码里写的样子返回的：<code>/pricing</code> 还是
+          <code>/pricing</code>，不会变成完整网址。旁边也没有链接文本，除非再写一个公式。
+        </p>
+        <p><b>扩展程序。</b>它在你自己的标签页里读取网页，此时脚本已经运行完毕，你也处于登录状态，它会把每个链接都转换成完整网址。只要不是一次性的工作，我们都会选这个方法。</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>VBA</th>
+                <th>Power Query、IMPORTXML</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>完整网址</td>
+                <td>粘贴的单元格保留了链接才行</td>
+                <td>常常是相对地址（<code>/pricing</code>）</td>
+                <td>是</td>
+              </tr>
+              <tr>
+                <td>链接文本单独一列</td>
+                <td>需要先粘贴</td>
+                <td>需要额外操作</td>
+                <td>是</td>
+              </tr>
+              <tr>
+                <td>脚本添加的链接</td>
+                <td>粘贴进来了才有</td>
+                <td>常常缺失</td>
+                <td>是</td>
+              </tr>
+              <tr>
+                <td>需要登录的网页</td>
+                <td>粘贴进来了才有</td>
+                <td>否</td>
+                <td>是</td>
+              </tr>
+              <tr>
+                <td>准备工作</td>
+                <td>一个宏、一个 .xlsm 文件</td>
+                <td>每个网站一个查询</td>
+                <td>安装一次即可</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>用 Link Extractor 提取网页链接并导出到 Excel</h2>
+        <ol>
+          <li>
+            从
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            应用商店安装 Link Extractor</a>。免费，无需注册账号。
+          </li>
+          <li>打开网页。如果网页会在滚动时加载更多内容，先滚动到你需要的位置。</li>
+          <li>
+            点击 Chrome 工具栏上的扩展程序图标（或按 Alt+Shift+L；Mac 上按
+            Ctrl+Shift+L）。面板会按网页上的顺序列出链接，每个都带文本和完整网址。只需要网页的一部分？选中它，右键点击，选择 <b>获取所选内容中的链接</b>。
+          </li>
+          <li>打开 <b>复制网址</b> 旁边的箭头，选择 <b>Excel 表格</b>。</li>
+          <li>在 Excel 或 Google 表格中点击 A1 单元格，然后粘贴。</li>
+        </ol>
+        <p>
+          如果想要文件，打开 <b>下载 CSV</b> 旁边的箭头，选择 <b>Excel</b>。.xlsx 文件可以直接在 Excel
+          中打开，不需要导入，也不用设置。之后按钮会保持这个格式。
+        </p>
+
+        <h3>表格里有什么</h3>
+        <p>粘贴的表格和下载的文件都是先有一行标题，然后每个链接一行，顺序与链接在网页上的顺序一致：</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>列</th>
+                <th>内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>完整地址</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>链接文本；图片链接则是图片的替代文本或标题</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>链接指向的网站</td>
+              </tr>
+              <tr>
+                <td><code>scope</code></td>
+                <td><code>internal</code>（同一网站）或 <code>external</code></td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td><code>web</code>、<code>file</code>、<code>email</code>、<code>phone</code> 等</td>
+              </tr>
+              <tr>
+                <td><code>rel</code></td>
+                <td><code>nofollow</code>、<code>sponsored</code>、<code>ugc</code></td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>该链接在网页上出现的次数</td>
+              </tr>
+              <tr>
+                <td><code>hidden</code></td>
+                <td>网页上看不到的链接为 <code>true</code></td>
+              </tr>
+              <tr>
+                <td><code>source</code></td>
+                <td>链接所在的嵌入区块；来自网页本身则为空</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          在菜单和页脚中重复出现的链接只占一行，<code>count</code> 显示它出现了几次。在 .xlsx 文件中，文本始终是文本：文字为“+86 10 1234
+          5678”或“=SUM(A1:A3)”的链接会保存为字符串，不会变成数字或公式；<code>count</code> 是真正的数字，可以按它排序。只需要网址和文本？删掉其他列即可。
+        </p>
+
+        <h3>让网址可以点击</h3>
+        <p>
+          网址以纯文本形式导出是有意为之：Excel 每个工作表最多只允许大约 65,000 个超链接，对地址长度也有限制。想让网址可以点击，添加一列
+          <code>=HYPERLINK(A2)</code> 并向下填充。
+        </p>
+
+        <h3>用 CSV 代替 Excel</h3>
+        <p>
+          <b>下载 CSV</b> 生成一个简单的表格文件，Excel、Google 表格和大多数其他软件都能打开。文件以 UTF-8 保存，并带有告诉 Excel
+          编码的标记，因此中文和其他语言的文字不会乱码。不同国家的 Excel 用逗号或分号分隔列，扩展程序会根据你的 Chrome 语言来选择。如果 Excel
+          仍然把所有内容显示在一列里，下载后面板会立即提供 <b>改用“;”下载</b>，固定设置在 <b>过滤和设置 &gt; CSV 分隔符</b>
+          中。其他内容见我们的指南<a href="../export-links-to-csv/">如何把链接导出为 Excel 可用的 CSV</a>。
+        </p>
+
+        <h2>在 Mac 上</h2>
+        <p>步骤相同。打开面板的快捷键是 Ctrl+Shift+L，粘贴表格用 Cmd+V。</p>
+
+        <h2>注意事项</h2>
+        <p>
+          <b>重定向链接。</b>Google 搜索结果、Facebook、Outlook 等一些网站会把链接包装成 <code>google.com/url?q=…</code>
+          这样的重定向。开启 <b>显示真实网址而非重定向</b> 时（默认开启），表格中是真实地址，文件中还会多一列
+          <code>original_url</code>，保存原来的重定向链接。
+        </p>
+        <p>
+          <b>utm 参数。</b>在 <b>过滤和设置 &gt; 复制和文件</b> 中开启
+          <b>移除 utm 等跟踪参数</b>，<code>utm_source</code>、<code>fbclid</code>、<code>gclid</code>
+          等参数就会从网址中去掉。只在这些参数上有差别的链接会合并为一行。
+        </p>
+        <p>
+          <b>折叠菜单里的链接。</b>网页上看不到的链接一开始不会出现在列表中。点击列表上方的 <b>+N 个已隐藏</b> 可以把它们加进来，它们的
+          <code>hidden</code> 列为 <code>true</code>。
+        </p>
+        <p><b>整个网站。</b>扩展程序读取的是你打开的那个网页，不会逐页抓取整个网站。需要多个网页时，逐个获取，再把表格一个接一个粘贴在下面。</p>
+        <p>
+          <b>很长的单元格。</b>一个 Excel 单元格最多容纳 32,767 个字符。在 .xlsx 文件中，更长的文本或网址会被截断，面板会告诉你截断了多少个单元格。CSV
+          文件会保留完整文本。
+        </p>
+
+        <h2>常见问题</h2>
+        <h3>如何把网页上的链接提取到 Excel？</h3>
+        <p>
+          在 Chrome 中打开网页，点击 Link Extractor 图标，在 <b>复制网址</b> 旁边的菜单中选择 <b>Excel 表格</b>，然后粘贴到
+          Excel。每个链接一行，包含完整网址和文本。
+        </p>
+
+        <h3>如何在 Excel 中取出超链接的网址？</h3>
+        <p>
+          单元格不多时，右键点击单元格，选择 <b>编辑链接</b>（网页版 Excel 和部分版本中为 <b>编辑超链接</b>），就能看到地址。单元格很多时，用上文的 VBA 函数
+          <code>GetURL</code>。如果链接来自网页，直接从网页重新复制、连同网址一起拿到会更快。
+        </p>
+
+        <h3>Excel 能自己抓取一个网站的所有链接吗？</h3>
+        <p>只能做到一部分。Power Query 的 <b>从 Web</b>（From Web） 能下载网页，但它是为表格设计的，看不到脚本添加的链接，也打不开需要登录的网页。</p>
+
+        <h3>为什么我的 CSV 打开后只有一列？</h3>
+        <p>
+          你的 Excel 需要另一种分隔符。用另一种分隔符重新下载（<b>改用“;”下载</b> 或改用“,”），或者下载没有分隔符的 <b>Excel</b>（.xlsx）文件。
+        </p>
+
+        <h3>能一次把网站所有网页上的链接复制到 Excel 吗？</h3>
+        <p>用 Link Extractor 不行：它一次读取一个网页，也不抓取网站。逐页获取，再把表格一个接一个粘贴在下面。</p>
+
+        <h2>总结</h2>
+        <p>
+          把网页粘贴到 Excel 得不到网址。点击 Link Extractor 图标，选择 <b>Excel 表格</b> 后粘贴，或者下载 .xlsx
+          文件：完整网址在一列，链接文本在旁边一列。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">将
+          Link Extractor 添加到 Chrome</a>，免费使用。
+        </p>
+
+        <p class="more">
+          相关阅读：<a href="../export-links-to-csv/">如何把链接导出为 Excel 可用的
+          CSV</a>、<a href="../copy-link-text-and-url/">如何同时复制链接文本和网址</a>
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">首页</a> · <a href="../../../privacy/">隐私政策</a> ·
+        <a href="../../../feedback/">联系我们</a>
+      </p>
+      <p>链接不会离开你的浏览器。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-hyperlinks-from-website-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-hyperlinks-from-website-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-hyperlinks-from-website-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-hyperlinks-from-website-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-hyperlinks-from-website-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-hyperlinks-from-website-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-hyperlinks-from-website-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-hyperlinks-from-website-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-hyperlinks-from-website-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-hyperlinks-from-website-to-excel/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-hyperlinks-from-website-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-hyperlinks-from-website-to-excel/" hreflang="ja" lang="ja">日本語</a> · <span aria-current="page">简体中文</span></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

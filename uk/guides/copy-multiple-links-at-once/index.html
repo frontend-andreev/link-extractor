@@ -1,0 +1,428 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-multiple-links-at-once/uk.md:
+  edit that file and run `npm run site:guide -- copy-multiple-links-at-once`, not this page.
+-->
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Як скопіювати кілька посилань одразу в Chrome — Link Extractor</title>
+    <meta
+      name="description"
+      content="Як скопіювати кілька посилань одразу або всі посилання сторінки: виділити частину чи взяти всю сторінку, відфільтрувати, скопіювати. А ще відкриті вкладки та журнал буфера обміну."
+    />
+    <link rel="canonical" href="https://link-extractor.com/uk/guides/copy-multiple-links-at-once/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Як скопіювати кілька посилань одразу в Chrome" />
+    <meta
+      property="og:description"
+      content="На сторінці багато посилань, а копіювати кожне правим кліком не хочеться: берете частину сторінки або всю, залишаєте потрібні й копіюєте разом."
+    />
+    <meta property="og:url" content="https://link-extractor.com/uk/guides/copy-multiple-links-at-once/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Як скопіювати кілька посилань одразу в Chrome",
+            "description": "Як скопіювати кілька посилань одразу або всі посилання сторінки: виділити частину чи взяти всю сторінку, відфільтрувати, скопіювати. А ще відкриті вкладки та журнал буфера обміну.",
+            "inLanguage": "uk",
+            "url": "https://link-extractor.com/uk/guides/copy-multiple-links-at-once/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/uk/guides/copy-multiple-links-at-once/"
+            },
+            "image": "https://link-extractor.com/guides/copy-multiple-links-at-once/img/en/1-copy-menu-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Як скопіювати кілька посилань одразу в Chrome",
+                "item": "https://link-extractor.com/uk/guides/copy-multiple-links-at-once/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Інструкції</p>
+      <h1>Як скопіювати кілька посилань одразу в Chrome</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Додати в Chrome — це безкоштовно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> у Chrome немає команди «скопіювати всі посилання», а Ctrl+C копіює текст
+          сторінки, без адрес. Наше безкоштовне розширення Link Extractor показує посилання всієї
+          сторінки або виділеної частини в тому порядку, у якому вони стоять на сторінці. Список
+          можна звузити пошуком і фільтрами та скопіювати однією кнопкою: лише адреси, текст з
+          адресою, таблицю для Excel або Markdown.
+        </p>
+        <p>
+          Під «скопіювати кілька посилань» люди мають на увазі різне. Найчастіше це одна сторінка,
+          на якій багато посилань, і треба взяти кілька або всі, не клацаючи правою кнопкою по
+          кожному: про це основна частина статті. Якщо потрібні адреси всіх відкритих вкладок,
+          дивіться розділ «Адреси всіх відкритих вкладок». Якщо ви збираєте посилання по одному з
+          різних сторінок, допоможе журнал буфера обміну, він наприкінці.
+        </p>
+
+        <h2>Чому Ctrl+C не копіює посилання</h2>
+        <p>
+          Виділяєте шматок сторінки, тиснете Ctrl+C, а в буфер потрапляє те, що видно, — текст.
+          Вставите в документ, і в кращому разі посилання залишаться клікабельними словами, але
+          адреса все одно схована за кожним словом. Вставите в Блокнот чи месенджер — отримаєте самі
+          слова. Правий клік по посиланню й «Копіювати адресу посилання» дають справжню адресу, але
+          лише одного посилання. П'ять посилань так скопіювати можна. П'ятдесят — уже ні.
+        </p>
+        <p>Нічого середнього в самому Chrome немає. Тому й існують розширення для цієї задачі.</p>
+
+        <h2>Як скопіювати кілька або всі посилання зі сторінки</h2>
+        <ol>
+          <li>
+            Встановіть
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor із Chrome Web Store</a>. Це безкоштовно, акаунт не потрібен.
+          </li>
+          <li>
+            Відкрийте сторінку. Якщо вона підвантажує нове під час прокручування (стрічка, видача,
+            каталог), спершу догорніть до потрібного місця.
+          </li>
+          <li>
+            Для всієї сторінки натисніть значок розширення на панелі Chrome або Alt+Shift+L (на Mac
+            — Ctrl+Shift+L). Для частини сторінки виділіть її мишею, клацніть правою кнопкою й
+            виберіть <b>Extract links from the selection</b>.
+          </li>
+          <li>
+            Поруч зі сторінкою відкриється панель. У ній посилання в тому порядку, у якому вони
+            стоять на сторінці, у кожного текст і повна адреса. Посилання, яке трапляється кілька
+            разів, стоїть одним рядком із лічильником, наприклад <b>×3</b>.
+          </li>
+          <li>Якщо треба, звузьте список (пошук і фільтри нижче).</li>
+          <li>
+            Натисніть <b>Copy URLs</b>. Стрілка поруч відкриває <b>Copy as</b>: <b>URLs</b>,
+            <b>Text — URL</b>, <b>Table for Excel</b> і <b>Markdown</b>. Кнопка потім запам'ятовує
+            вибраний варіант. Для файлу натисніть <b>Download CSV</b> або відкрийте стрілку поруч і
+            виберіть <b>Excel</b>.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/1-copy-menu-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/1-copy-menu-light.webp"
+              width="360"
+              height="560"
+              alt="Панель Link Extractor на сторінці-добірці: 21 посилання й меню Copy as з варіантами URLs, Text — URL, Table for Excel і Markdown"
+            />
+          </picture>
+        </figure>
+        <p>
+          Якщо значка не видно, натисніть значок-пазл праворуч від адресного рядка й закріпіть Link
+          Extractor.
+        </p>
+        <p>
+          Копіюється список у тому вигляді, у якому він зараз на екрані: рядки, приховані пошуком
+          або фільтрами, у копію не потраплять. Довгий список не обрізається, 10 000 посилань
+          копіюються так само, як десять.
+        </p>
+
+        <h3>Лише частина сторінки</h3>
+        <p>
+          Виділення — найшвидший спосіб сказати «лише ці». Посилання потрапляє в список, навіть якщо
+          виділення зачепило його частково, тож цілитися в краї слова не треба. Якщо потрібна
+          частина повністю складається з посилань, як меню чи зміст, починайте тягнути мишею зі
+          звичайного тексту поруч: якщо почати з посилання, Chrome потягне саме посилання.
+        </p>
+        <p>
+          Можна й навпаки: спершу виділити, потім натиснути значок. Тоді панель покаже всю сторінку,
+          а над списком буде рядок <b>N links in the selection</b> із кнопкою
+          <b>Show only these</b>. Щоб узяти іншу частину, виділіть її й натисніть <b>Refresh</b>
+          угорі панелі. <b>Whole page (N)</b> повертає всі посилання. Як виділяти довгі розділи й
+          таблиці, розповіли в статті <a href="../copy-links-from-selection/">як скопіювати
+          посилання з виділеної частини сторінки</a>.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/2-selection-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/2-selection-light.webp"
+              width="360"
+              height="560"
+              alt="Посилання з виділення: лише 7 посилань виділеної частини й Whole page (21), щоб повернути решту"
+            />
+          </picture>
+        </figure>
+
+        <h3>Лише потрібні посилання</h3>
+        <p>
+          Напишіть щось у пошуку (<b>Search text or URL</b>), і в списку залишаться рядки, де в
+          тексті або адресі є всі набрані слова. «pdf» знайде посилання на файли, назва бренду
+          знайде його посилання, «/blog/» знайде один розділ сайту.
+        </p>
+        <p>У <b>Filters &amp; settings</b> поруч із пошуком є ще:</p>
+        <ul>
+          <li>
+            <b>Type</b>: <b>Pages</b>, <b>Files</b> (PDF, ZIP, зображення та інші файли),
+            <b>Email</b>, <b>Phones</b>, <b>Other</b>. <b>Files</b> — найшвидший спосіб забрати зі
+            сторінки документи, архіви й медіафайли.
+          </li>
+          <li>
+            <b>Leads to</b>: <b>Internal</b> залишає посилання на цей самий сайт, <b>External</b> —
+            на інші сайти. Для аутрічу зручно виділити текст статті й вибрати <b>External</b>:
+            отримаєте сайти, на які посилається автор, без меню й підвалу.
+          </li>
+          <li>
+            <b>Domains</b>: позначте один або кілька сайтів, і залишаться лише їхні посилання.
+          </li>
+        </ul>
+        <p>
+          У шапці списку видно, скільки рядків лишилося, наприклад <b>12 of 240</b>.
+          <b>Reset filters</b> повертає весь список.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/3-filters-files-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/3-filters-files-light.webp"
+              width="360"
+              height="560"
+              alt="Filters &amp; settings, у Type вибрано Files"
+            />
+          </picture>
+        </figure>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/4-files-only-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/4-files-only-light.webp"
+              width="360"
+              height="560"
+              alt="Список після фільтра: 2 of 21, лише PDF і ZIP"
+            />
+          </picture>
+        </figure>
+
+        <h3>Сторінки, що підвантажуються під час прокручування</h3>
+        <p>
+          У списку ті посилання, що були на сторінці в момент натискання. На безкінечній стрічці
+          можна догорнути й натиснути <b>Refresh</b>, щоб зібрати заново. Або відкрити стрілку поруч
+          із <b>Refresh</b> (<b>Collect from</b>) і вибрати <b>Collect as you scroll</b>: далі
+          просто гортаєте, нові посилання стають у список на свої місця, старі залишаються, навіть
+          якщо сайт уже прибрав прогорнуті дописи. <b>Stop</b> завершує збирання. Панель при цьому
+          не закривайте: закриєте — список зникне.
+        </p>
+
+        <h2>Адреси всіх відкритих вкладок</h2>
+        <p>
+          Link Extractor читає одну вкладку за раз — ту, де ви натиснули значок. Збирати посилання
+          одразу з кількох вкладок нинішня версія не вміє, тому для вкладок — спосіб лише засобами
+          Chrome.
+        </p>
+        <ol>
+          <li>
+            Натисніть Ctrl+Shift+D (на Mac — Cmd+Shift+D). Chrome запропонує додати всі вкладки
+            вікна в закладки, у нову папку. Назвіть її та збережіть.
+          </li>
+          <li>
+            Відкрийте <b>Диспетчер закладок</b>: Ctrl+Shift+O (на Mac — Cmd+Option+B). Зайдіть у
+            нову папку.
+          </li>
+          <li>
+            Клацніть першу закладку, натисніть Ctrl+A (Cmd+A), потім Ctrl+C (Cmd+C) і вставте куди
+            треба. Вийде по адресі на рядок.
+          </li>
+        </ol>
+        <p>
+          Потрібні ще й назви вкладок поруч з адресами? У диспетчері закладок відкрийте меню (⋮) і
+          виберіть <b>Експортувати закладки</b>. Відкрийте збережений .html у Chrome і натисніть
+          значок Link Extractor: <b>Text — URL</b> або <b>Table for Excel</b> дадуть назву й адресу
+          разом. Першого разу панель попросить увімкнути в налаштуваннях розширення доступ до файлів
+          (в англійському Chrome перемикач називається Allow access to file URLs), а кнопка
+          <b>Open extension settings</b> туди приведе. Докладніше — у статті
+          <a href="../extract-links-from-html-file/">як витягти посилання з HTML-файлу</a>.
+        </p>
+
+        <h2>Посилання по одному з різних сторінок</h2>
+        <p>
+          Якщо посилання розкидані по багатьох сторінках і ви копіюєте їх по ходу, заважає сам
+          буфер: кожна нова копія затирає попередню. У Windows 10 і 11 натисніть Win+V, відкриється
+          журнал буфера обміну (першого разу Windows запропонує його увімкнути). У ньому лежать
+          останні скопійовані фрагменти, їх можна вставляти по черзі. На Mac з macOS Tahoe 26 і
+          новішими історія буфера є в Spotlight: натисніть Cmd+Space, потім Cmd+4. У старіших
+          версіях знадобиться менеджер буфера обміну.
+        </p>
+
+        <h2>Що може піти не так</h2>
+        <p>
+          <b>Якогось посилання немає.</b> Деякі кнопки схожі на посилання, але адреси в них немає:
+          куди вони ведуть, знає лише скрипт сайту. Панель пише, скільки таких кнопок вона
+          пропустила й чому.
+        </p>
+        <p>
+          <b>Посилання в згорнутих меню.</b> Посилання, яких не видно на сторінці (у закритому меню
+          чи вкладці), за замовчуванням у список не потрапляють. Кнопка <b>+N hidden</b> над списком
+          додає їх на свої місця.
+        </p>
+        <p>
+          <b>Блоки з інших сайтів.</b> Якщо на сторінці віджет або плеєр з іншого сайту, панель
+          назве цей сайт і покаже <b>Allow</b>. Chrome попросить доступ лише до нього, і його
+          посилання стануть у список на місце блоку.
+        </p>
+        <p>
+          <b>Сторінки, які не читає жодне розширення.</b> Службові сторінки Chrome (налаштування,
+          нова вкладка), Chrome Web Store і PDF у вбудованому переглядачі закриті для всіх
+          розширень. Панель так і скаже, а не покаже порожній список.
+        </p>
+        <p>
+          <b>Панель закрилася.</b> Друге натискання значка закриває панель. Поки вона відкрита,
+          збирайте заново кнопкою <b>Refresh</b>.
+        </p>
+
+        <h2>Питання</h2>
+        <h3>Як скопіювати одразу кілька посилань у Chrome?</h3>
+        <p>
+          Виділіть частину сторінки з посиланнями, клацніть правою кнопкою, виберіть
+          <b>Extract links from the selection</b> і натисніть <b>Copy URLs</b>. Якщо потрібні всі
+          посилання сторінки, замість виділення просто натисніть значок Link Extractor.
+        </p>
+
+        <h3>Як скопіювати кілька посилань на Mac?</h3>
+        <p>
+          Так само. Панель відкривається поєднанням Ctrl+Shift+L, а Cmd+C не потрібен:
+          <b>Copy URLs</b> сам кладе список у буфер.
+        </p>
+
+        <h3>Чи можна обвести посилання рамкою, а не виділяти текст?</h3>
+        <p>
+          У Link Extractor зараз ні. На більшості сторінок виділення тексту робить те саме: у список
+          потрапляє будь-яке посилання, яке воно зачепило.
+        </p>
+
+        <h3>Як скопіювати всі посилання зі сторінки в Excel?</h3>
+        <p>
+          Відкрийте стрілку поруч із <b>Copy URLs</b>, виберіть <b>Table for Excel</b> і вставте в
+          Excel або Google Таблиці: адреса, текст і ще кілька колонок, по рядку на посилання. Для
+          файлу виберіть <b>Excel</b> поруч із <b>Download CSV</b>.
+        </p>
+
+        <h3>Як скопіювати адреси всіх відкритих вкладок?</h3>
+        <p>
+          Додайте всі вкладки в закладки (Ctrl+Shift+D, на Mac — Cmd+Shift+D), відкрийте папку в
+          диспетчері закладок, виділіть усе й скопіюйте. Link Extractor працює з однією вкладкою за
+          раз.
+        </p>
+
+        <h2>Підсумок</h2>
+        <p>
+          Одна сторінка й багато посилань: виділіть потрібну частину або візьміть усю сторінку,
+          відфільтруйте, скопіюйте. Відкриті вкладки: додайте їх у закладки й скопіюйте з диспетчера
+          закладок. Посилання з багатьох сторінок: журнал буфера обміну.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Встановити
+          Link Extractor у Chrome</a> можна безкоштовно.
+        </p>
+
+        <p class="more">
+          Дивіться також:
+          <a href="../copy-all-links-from-a-web-page/">як скопіювати всі посилання зі сторінки</a> і
+          <a href="../copy-links-from-selection/">як скопіювати посилання з виділеної частини
+          сторінки</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Головна</a> · <a href="../../../privacy/">Політика конфіденційності</a> ·
+        <a href="../../../feedback/">Контакти</a>
+      </p>
+      <p>Посилання не залишають ваш браузер.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-multiple-links-at-once/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-multiple-links-at-once/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-multiple-links-at-once/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-multiple-links-at-once/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-multiple-links-at-once/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-multiple-links-at-once/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-multiple-links-at-once/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-multiple-links-at-once/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-multiple-links-at-once/" hreflang="ru" lang="ru">Русский</a> · <span aria-current="page">Українська</span> · <a href="../../../tr/guides/copy-multiple-links-at-once/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-multiple-links-at-once/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-multiple-links-at-once/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

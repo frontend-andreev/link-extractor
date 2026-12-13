@@ -1,0 +1,430 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-multiple-links-at-once/nl.md:
+  edit that file and run `npm run site:guide -- copy-multiple-links-at-once`, not this page.
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meerdere links tegelijk kopiëren in Chrome — Link Extractor</title>
+    <meta
+      name="description"
+      content="Meerdere links tegelijk kopiëren, of alle links van een pagina: selecteer een deel of neem de hele pagina, filter en kopieer. Plus open tabbladen en de klembordgeschiedenis."
+    />
+    <link rel="canonical" href="https://link-extractor.com/nl/guides/copy-multiple-links-at-once/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Meerdere links tegelijk kopiëren in Chrome" />
+    <meta
+      property="og:description"
+      content="Veel links op een pagina en geen zin om ze één voor één met de rechtermuisknop te kopiëren: neem een deel of de hele pagina, houd de links die je nodig hebt en kopieer ze in één keer."
+    />
+    <meta property="og:url" content="https://link-extractor.com/nl/guides/copy-multiple-links-at-once/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Meerdere links tegelijk kopiëren in Chrome",
+            "description": "Meerdere links tegelijk kopiëren, of alle links van een pagina: selecteer een deel of neem de hele pagina, filter en kopieer. Plus open tabbladen en de klembordgeschiedenis.",
+            "inLanguage": "nl",
+            "url": "https://link-extractor.com/nl/guides/copy-multiple-links-at-once/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/nl/guides/copy-multiple-links-at-once/"
+            },
+            "image": "https://link-extractor.com/guides/copy-multiple-links-at-once/img/en/1-copy-menu-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/nl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Meerdere links tegelijk kopiëren in Chrome",
+                "item": "https://link-extractor.com/nl/guides/copy-multiple-links-at-once/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
+      <h1>Meerdere links tegelijk kopiëren in Chrome</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Toevoegen aan Chrome — gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kort antwoord:</b> Chrome heeft geen opdracht "alle links kopiëren", en Ctrl+C kopieert
+          de tekst van een pagina, niet de adressen. Onze gratis extensie, Link Extractor, zet de
+          links van de hele pagina of van het geselecteerde deel op een rij, in de volgorde van de
+          pagina. Je maakt de lijst kleiner met zoeken en filters en kopieert hem met één klik:
+          alleen URL's, tekst en URL, een tabel voor Excel of Markdown.
+        </p>
+        <p>
+          Met deze vraag bedoelen mensen drie verschillende dingen. Meestal gaat het om één pagina
+          met veel links, waarvan je er een paar of allemaal wilt zonder elke link apart met de
+          rechtermuisknop te kopiëren: daar gaat het grootste deel van deze gids over. Heb je de
+          adressen van al je open tabbladen nodig, ga dan naar "De URL's van alle open tabbladen
+          kopiëren". Verzamel je links één voor één van verschillende pagina's, dan helpt de
+          klembordgeschiedenis, die staat aan het eind.
+        </p>
+
+        <h2>Waarom Ctrl+C geen links oplevert</h2>
+        <p>
+          Selecteer een stuk pagina, druk op Ctrl+C, en op het klembord komt wat je ziet: de tekst.
+          Plak het in een document en in het beste geval blijven de links klikbare woorden, met elk
+          adres nog steeds verstopt achter zijn woord. Plak het in Kladblok of een chat en je krijgt
+          alleen de woorden. Met de rechtermuisknop op een link en "Linkadres kopiëren" krijg je de
+          echte URL, maar steeds van één link. Voor vijf links is dat prima. Voor vijftig ben je je
+          middag kwijt.
+        </p>
+        <p>Iets daartussenin heeft Chrome zelf niet. Daarom bestaan er extensies voor.</p>
+
+        <h2>Meerdere of alle links van een pagina kopiëren</h2>
+        <ol>
+          <li>
+            Installeer
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor uit de Chrome Web Store</a>. Gratis, zonder account.
+          </li>
+          <li>
+            Open de pagina. Laadt ze meer items als je scrolt (een feed, zoekresultaten, een
+            catalogus), scroll dan eerst tot waar je wilt.
+          </li>
+          <li>
+            Voor de hele pagina klik je op het pictogram van de extensie in de werkbalk van Chrome
+            of druk je op Alt+Shift+L (op een Mac Ctrl+Shift+L). Voor een deel van de pagina
+            selecteer je dat deel met de muis, klik je er met de rechtermuisknop op en kies je
+            <b>Extract links from the selection</b>.
+          </li>
+          <li>
+            Naast de pagina opent een paneel. Het toont de links in de volgorde waarin ze op de
+            pagina staan, elk met zijn tekst en volledige URL. Een link die vaker voorkomt, is één
+            rij met een teller zoals <b>×3</b>.
+          </li>
+          <li>Maak de lijst zo nodig kleiner (zoeken en filters staan hieronder).</li>
+          <li>
+            Klik op <b>Copy URLs</b>. Het pijltje ernaast opent <b>Copy as</b>: <b>URLs</b>,
+            <b>Text — URL</b>, <b>Table for Excel</b> en <b>Markdown</b>. De knop onthoudt daarna
+            het formaat dat je koos. Voor een bestand klik je op <b>Download CSV</b>, of je opent
+            het pijltje ernaast en kiest <b>Excel</b>.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/1-copy-menu-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/1-copy-menu-light.webp"
+              width="360"
+              height="560"
+              alt="Het paneel van Link Extractor op een &quot;top 10&quot;-pagina: 21 links en het menu Copy as met URLs, Text — URL, Table for Excel en Markdown"
+            />
+          </picture>
+        </figure>
+        <p>
+          Zie je het pictogram niet, klik dan op het puzzelstukje rechts van de adresbalk en zet
+          Link Extractor vast.
+        </p>
+        <p>
+          Je kopieert de lijst zoals die op dat moment op het scherm staat: rijen die zoeken of
+          filters verbergen, blijven erbuiten. Een lange lijst wordt niet ingekort, 10.000 links
+          kopieer je net zo makkelijk als tien.
+        </p>
+
+        <h3>Alleen een deel van de pagina</h3>
+        <p>
+          Selecteren is de snelste manier om te zeggen: "alleen deze". Een link telt mee als de
+          selectie hem raakt, ook maar gedeeltelijk, dus je hoeft niet precies de randen van een
+          woord te raken. Bestaat het deel dat je nodig hebt helemaal uit links, zoals een menu of
+          inhoudsopgave, begin dan met slepen vanaf de gewone tekst ernaast: begin je op een link,
+          dan sleept Chrome de link zelf.
+        </p>
+        <p>
+          Je kunt ook eerst selecteren en dan op het pictogram klikken. Het paneel toont dan de hele
+          pagina, met boven de lijst de regel <b>N links in the selection</b>, en
+          <b>Show only these</b> schakelt naar die links. Wil je een ander deel, selecteer het dan
+          en klik bovenaan het paneel op <b>Refresh</b>. <b>Whole page (N)</b> haalt alles terug.
+          Meer trucs voor lange secties en tabellen in <a href="../copy-links-from-selection/">links
+          kopiëren uit een geselecteerd deel van de pagina</a>.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/2-selection-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/2-selection-light.webp"
+              width="360"
+              height="560"
+              alt="Links from the selection: alleen de 7 links van het geselecteerde deel en Whole page (21) om de rest terug te halen"
+            />
+          </picture>
+        </figure>
+
+        <h3>Alleen de links houden die je nodig hebt</h3>
+        <p>
+          Typ in het zoekveld (<b>Search text or URL</b>) en de lijst houdt de rijen waarvan de
+          tekst of het adres elk getypt woord bevat. "pdf" vindt links naar bestanden, een merknaam
+          vindt de links van dat merk, een map zoals "/blog/" vindt één deel van de site.
+        </p>
+        <p><b>Filters &amp; settings</b>, naast het zoekveld, heeft meer:</p>
+        <ul>
+          <li>
+            <b>Type</b>: <b>Pages</b>, <b>Files</b> (pdf, zip, afbeeldingen en andere bestanden),
+            <b>Email</b>, <b>Phones</b>, <b>Other</b>. Met <b>Files</b> pak je het snelst de
+            documenten, archieven en mediabestanden van een pagina.
+          </li>
+          <li>
+            <b>Leads to</b>: <b>Internal</b> houdt links naar dezelfde site, <b>External</b> links
+            naar andere sites. Voor outreach selecteer je de tekst van een artikel en kies je
+            <b>External</b>: je krijgt de sites waar de auteur naar linkt, zonder menu en footer.
+          </li>
+          <li><b>Domains</b>: vink een of meer sites aan en alleen hun links blijven over.</li>
+        </ul>
+        <p>
+          Bovenaan zie je hoeveel rijen er over zijn, bijvoorbeeld <b>12 of 240</b>.
+          <b>Reset filters</b> brengt de hele lijst terug.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/3-filters-files-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/3-filters-files-light.webp"
+              width="360"
+              height="560"
+              alt="Filters &amp; settings met Type: Files gekozen"
+            />
+          </picture>
+        </figure>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/4-files-only-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/4-files-only-light.webp"
+              width="360"
+              height="560"
+              alt="De lijst na het filter: 2 of 21, alleen de pdf en de zip"
+            />
+          </picture>
+        </figure>
+
+        <h3>Pagina's die blijven laden terwijl je scrolt</h3>
+        <p>
+          In de lijst staan de links die op de pagina staan op het moment dat je klikt. Bij een
+          eindeloze feed kun je verder scrollen en op <b>Refresh</b> klikken om opnieuw te
+          verzamelen. Of open het pijltje naast <b>Refresh</b> (<b>Collect from</b>) en kies
+          <b>Collect as you scroll</b>: dan scrol je gewoon, nieuwe links komen op hun plek in de
+          lijst en de oude blijven staan, ook als de site berichten weghaalt waar je al voorbij
+          bent. <b>Stop</b> beëindigt het. Sluit het paneel intussen niet: met sluiten verdwijnt die
+          lijst.
+        </p>
+
+        <h2>De URL's van alle open tabbladen kopiëren</h2>
+        <p>
+          Link Extractor leest één tabblad tegelijk: het tabblad waarin je op het pictogram klikt.
+          De huidige versie verzamelt geen links uit meerdere tabbladen tegelijk, dus voor tabbladen
+          zo, alleen met Chrome.
+        </p>
+        <ol>
+          <li>
+            Druk op Ctrl+Shift+D (op een Mac Cmd+Shift+D). Chrome biedt aan alle tabbladen van het
+            venster als bookmarks in een nieuwe map op te slaan. Geef de map een naam en sla op.
+          </li>
+          <li>
+            Open <b>Bookmarkmanager</b>: Ctrl+Shift+O (op een Mac Cmd+Option+B). Open de nieuwe map.
+          </li>
+          <li>
+            Klik op de eerste bookmark, druk op Ctrl+A (Cmd+A), daarna op Ctrl+C (Cmd+C), en plak
+            waar je wilt. Je krijgt één URL per regel.
+          </li>
+        </ol>
+        <p>
+          Wil je de titels van de tabbladen naast de URL's? Open in Bookmarkmanager het menu (⋮) en
+          kies <b>Bookmarks exporteren</b>. Open het opgeslagen .html-bestand in Chrome en klik op
+          het pictogram van Link Extractor: <b>Text — URL</b> of <b>Table for Excel</b> geeft titel
+          en adres samen. De eerste keer vraagt het paneel je om in de instellingen van de extensie
+          toegang tot bestanden aan te zetten (in de Engelse Chrome heet de schakelaar Allow access
+          to file URLs), en de knop <b>Open extension settings</b> brengt je erheen. Details in
+          <a href="../extract-links-from-html-file/">links uit een HTML-bestand halen</a>.
+        </p>
+
+        <h2>Links één voor één verzamelen van verschillende pagina's</h2>
+        <p>
+          Staan de links verspreid over veel pagina's en kopieer je ze onderweg, dan is het klembord
+          het probleem: elke kopie vervangt de vorige. Op Windows 10 en 11 open je met Win+V de
+          klembordgeschiedenis (de eerste keer vraagt Windows je die aan te zetten); daar staan je
+          recente kopieën en plak je ze een voor een. Op een Mac met macOS Tahoe 26 of nieuwer zit
+          de klembordgeschiedenis in Spotlight: druk op Cmd+spatie en dan op Cmd+4. Op oudere
+          versies heb je een klembordapp nodig.
+        </p>
+
+        <h2>Wat er mis kan gaan</h2>
+        <p>
+          <b>Er ontbreekt een "link".</b> Sommige knoppen zien eruit als links, maar hebben geen
+          adres: alleen het script van de site weet waar ze heen gaan. Het paneel zegt hoeveel van
+          zulke knoppen het heeft overgeslagen en waarom.
+        </p>
+        <p>
+          <b>Links in dichtgeklapte menu's.</b> Links die je op de pagina niet ziet, in een
+          ingeklapt menu of een gesloten tabblad, blijven standaard buiten de lijst.
+          <b>+N hidden</b> boven de lijst voegt ze op hun plek toe.
+        </p>
+        <p>
+          <b>Ingesloten blokken van andere sites.</b> Bij een widget of speler van een andere site
+          noemt het paneel die site en toont het <b>Allow</b>. Chrome vraagt dan om toegang tot
+          alleen die ene site, en de links ervan komen op hun plek in de lijst.
+        </p>
+        <p>
+          <b>Pagina's die geen enkele extensie kan lezen.</b> Chromes eigen pagina's (instellingen,
+          nieuw tabblad), de Chrome Web Store en pdf's in de pdf-viewer van Chrome zijn voor alle
+          extensies afgesloten. Het paneel zegt dat, in plaats van een lege lijst te tonen.
+        </p>
+        <p>
+          <b>Het paneel is dicht.</b> Een tweede klik op het pictogram sluit het paneel. Zolang het
+          open is, verzamel je opnieuw met <b>Refresh</b>.
+        </p>
+
+        <h2>Vragen</h2>
+        <h3>Hoe kopieer ik meerdere links tegelijk in Chrome?</h3>
+        <p>
+          Selecteer het deel van de pagina met de links, klik met de rechtermuisknop, kies
+          <b>Extract links from the selection</b> en klik dan op <b>Copy URLs</b>. Voor alle links
+          van de pagina klik je in plaats daarvan op het pictogram van Link Extractor.
+        </p>
+
+        <h3>Hoe kopieer ik meerdere links tegelijk op een Mac?</h3>
+        <p>
+          Op dezelfde manier. De sneltoets voor het paneel is Ctrl+Shift+L, en Cmd+C heb je niet
+          nodig: <b>Copy URLs</b> zet de lijst op het klembord.
+        </p>
+
+        <h3>Kan ik een kader om de links trekken in plaats van tekst te selecteren?</h3>
+        <p>
+          In Link Extractor op dit moment niet. Op de meeste pagina's doet tekst selecteren
+          hetzelfde: elke link die de selectie raakt, komt in de lijst.
+        </p>
+
+        <h3>Hoe kopieer ik alle links van een pagina naar Excel?</h3>
+        <p>
+          Open het pijltje naast <b>Copy URLs</b>, kies <b>Table for Excel</b> en plak in Excel of
+          Google Spreadsheets: de URL, de tekst en nog een paar kolommen, één rij per link. Voor een
+          bestand kies je <b>Excel</b> naast <b>Download CSV</b>.
+        </p>
+
+        <h3>Hoe kopieer ik de URL's van alle open tabbladen?</h3>
+        <p>
+          Sla alle tabbladen op als bookmarks met Ctrl+Shift+D (Cmd+Shift+D op een Mac), open de map
+          in Bookmarkmanager, selecteer alles en kopieer. Link Extractor werkt met één tabblad
+          tegelijk.
+        </p>
+
+        <h2>Kort samengevat</h2>
+        <p>
+          Eén pagina, veel links: selecteer het deel dat je nodig hebt of neem de hele pagina,
+          filter, kopieer. Open tabbladen: sla ze allemaal op als bookmarks en kopieer ze uit
+          Bookmarkmanager. Links van veel pagina's: de klembordgeschiedenis.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Voeg
+          Link Extractor toe aan Chrome</a>, het is gratis.
+        </p>
+
+        <p class="more">
+          Zie ook:
+          <a href="../copy-all-links-from-a-web-page/">alle links van een webpagina kopiëren</a> en
+          <a href="../copy-links-from-selection/">links kopiëren uit een geselecteerd deel van de
+          pagina</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Privacybeleid</a> ·
+        <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Links verlaten je browser nooit.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-multiple-links-at-once/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-multiple-links-at-once/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-multiple-links-at-once/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-multiple-links-at-once/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-multiple-links-at-once/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-multiple-links-at-once/" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">Nederlands</span> · <a href="../../../pl/guides/copy-multiple-links-at-once/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-multiple-links-at-once/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-multiple-links-at-once/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/copy-multiple-links-at-once/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/copy-multiple-links-at-once/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-multiple-links-at-once/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

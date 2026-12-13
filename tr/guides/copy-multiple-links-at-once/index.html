@@ -1,0 +1,433 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-multiple-links-at-once/tr.md:
+  edit that file and run `npm run site:guide -- copy-multiple-links-at-once`, not this page.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Birden fazla link nasıl kopyalanır? Chrome'da tek seferde — Link Extractor</title>
+    <meta
+      name="description"
+      content="Birden fazla linki ya da sayfadaki tüm linkleri tek seferde kopyalama: bir bölümü seçin veya sayfanın tamamını alın, filtreleyin, kopyalayın. Açık sekmeler ve pano geçmişi de anlatılıyor."
+    />
+    <link rel="canonical" href="https://link-extractor.com/tr/guides/copy-multiple-links-at-once/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Birden fazla link nasıl kopyalanır? Chrome'da tek seferde" />
+    <meta
+      property="og:description"
+      content="Sayfada bir sürü link var ve hepsini tek tek sağ tıkla kopyalamak istemiyorsunuz: sayfanın bir bölümünü ya da tamamını alın, gereken linkleri bırakın ve tek seferde kopyalayın."
+    />
+    <meta property="og:url" content="https://link-extractor.com/tr/guides/copy-multiple-links-at-once/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Birden fazla link nasıl kopyalanır? Chrome'da tek seferde",
+            "description": "Birden fazla linki ya da sayfadaki tüm linkleri tek seferde kopyalama: bir bölümü seçin veya sayfanın tamamını alın, filtreleyin, kopyalayın. Açık sekmeler ve pano geçmişi de anlatılıyor.",
+            "inLanguage": "tr",
+            "url": "https://link-extractor.com/tr/guides/copy-multiple-links-at-once/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/tr/guides/copy-multiple-links-at-once/"
+            },
+            "image": "https://link-extractor.com/guides/copy-multiple-links-at-once/img/en/1-copy-menu-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/tr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Birden fazla link nasıl kopyalanır? Chrome'da tek seferde",
+                "item": "https://link-extractor.com/tr/guides/copy-multiple-links-at-once/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Rehberler</p>
+      <h1>Birden fazla link nasıl kopyalanır? Chrome'da tek seferde</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome'a ekle — ücretsiz</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kısa cevap:</b> Chrome'da "tüm linkleri kopyala" diye bir komut yok, Ctrl+C de sayfanın
+          metnini kopyalar, adreslerini değil. Ücretsiz uzantımız Link Extractor, sayfanın
+          tamamındaki ya da seçtiğiniz bölümdeki linkleri sayfadaki sırasıyla listeler. Listeyi
+          arama ve filtrelerle daraltır, sonra tek tıkla kopyalarsınız: yalnızca URL'ler, metin ve
+          URL, Excel için tablo ya da Markdown.
+        </p>
+        <p>
+          Bu soruyla insanlar üç farklı şey kastediyor. En sık karşılaşılanı, çok sayıda link olan
+          tek bir sayfa: bunlardan birkaçını ya da hepsini, her birine sağ tıklamadan almak
+          istiyorsunuz. Rehberin büyük bölümü bununla ilgili. Açık sekmelerin hepsinin adresleri
+          gerekiyorsa "Tüm açık sekmelerin URL'lerini kopyalama" bölümüne bakın. Farklı sayfalardan
+          linkleri tek tek topluyorsanız pano geçmişi işinizi görür, o da sona doğru.
+        </p>
+
+        <h2>Ctrl+C neden linkleri kopyalamaz</h2>
+        <p>
+          Sayfadan bir bölüm seçip Ctrl+C'ye basınca panoya gördüğünüz şey gider: metin. Bir belgeye
+          yapıştırırsanız linkler en iyi ihtimalle tıklanabilir kelimeler olarak kalır, her adres
+          yine kendi kelimesinin arkasında gizlidir. Not Defteri'ne ya da bir sohbete
+          yapıştırırsanız yalnızca kelimeler gelir. Bir linke sağ tıklayıp "Bağlantı adresini
+          kopyala"yı seçmek gerçek URL'yi verir, ama her seferinde tek bir link için. Beş link için
+          sorun değil. Elli link için öğleden sonranız gider.
+        </p>
+        <p>
+          Chrome'un kendisinde ikisinin arasında bir çözüm yok. Bu iş için uzantıların olmasının
+          nedeni de bu.
+        </p>
+
+        <h2>Sayfadaki linklerin birkaçını ya da tamamını kopyalama</h2>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor'ı Chrome Web Store'dan</a> yükleyin. Ücretsiz, hesap gerekmez.
+          </li>
+          <li>
+            Sayfayı açın. Sayfa kaydırdıkça yeni öğeler yüklüyorsa (bir akış, arama sonuçları, bir
+            katalog), önce ihtiyacınız olan yere kadar kaydırın.
+          </li>
+          <li>
+            Sayfanın tamamı için Chrome araç çubuğundaki uzantı simgesine tıklayın ya da
+            Alt+Shift+L'ye basın (Mac'te Ctrl+Shift+L). Sayfanın bir bölümü için o bölümü fareyle
+            seçin, üzerine sağ tıklayın ve <b>Seçimdeki bağlantıları topla</b>'yı seçin.
+          </li>
+          <li>
+            Sayfanın yanında bir panel açılır. Linkleri sayfada durdukları sırayla, her birini metni
+            ve tam URL'siyle listeler. Birkaç kez geçen bir link, <b>×3</b> gibi bir sayaçla tek
+            satırdır.
+          </li>
+          <li>Gerekirse listeyi daraltın (arama ve filtreler aşağıda).</li>
+          <li>
+            <b>URL'leri kopyala</b>'ya tıklayın. Yanındaki ok <b>Kopyalama biçimi</b> menüsünü açar:
+            <b>URL'ler</b>, <b>Metin — URL</b>, <b>Excel için tablo</b> ve <b>Markdown</b>. Düğme
+            bundan sonra seçtiğiniz biçimi hatırlar. Dosya için <b>CSV indir</b>'e tıklayın ya da
+            yanındaki oku açıp <b>Excel</b>'i seçin.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/1-copy-menu-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/1-copy-menu-light.webp"
+              width="360"
+              height="560"
+              alt="&quot;En iyi 10&quot; türünde bir sayfada Link Extractor paneli: 21 link ve URL'ler, Metin — URL, Excel için tablo ve Markdown seçenekleriyle Kopyalama biçimi menüsü"
+            />
+          </picture>
+        </figure>
+        <p>
+          Simgeyi görmüyorsanız adres çubuğunun sağındaki yapboz parçası simgesine tıklayın ve Link
+          Extractor'ı sabitleyin.
+        </p>
+        <p>
+          Kopyalanan, o an ekranda nasıl duruyorsa listenin kendisidir: arama ya da filtrelerin
+          gizlediği satırlar kopyaya girmez. Uzun listede hiçbir şey kesilmez, 10.000 link de on
+          link gibi kopyalanır.
+        </p>
+
+        <h3>Sayfanın yalnızca bir bölümünü alma</h3>
+        <p>
+          Seçmek, "yalnızca bunlar" demenin en hızlı yolu. Seçim bir linke kısmen bile değse o link
+          listeye girer, yani kelimenin kenarlarını tutturmaya çalışmanıza gerek yok. İhtiyacınız
+          olan bölüm tamamen linklerden oluşuyorsa, örneğin bir menü ya da içindekiler tablosu,
+          sürüklemeye yanındaki düz metinden başlayın: bir linkin üzerinden başlarsanız Chrome
+          linkin kendisini sürükler.
+        </p>
+        <p>
+          Önce seçip sonra simgeye tıklamak da olur. Bu durumda panel sayfanın tamamını gösterir,
+          listenin üstünde <b>Seçimde N bağlantı</b> satırı çıkar ve <b>Yalnızca bunları göster</b>
+          onlara geçer. Başka bir bölümü almak için onu seçin ve panelin üstündeki <b>Yenile</b>'ye
+          tıklayın. <b>Tüm sayfa (N)</b> her şeyi geri getirir. Uzun bölümler ve tablolar için başka
+          ipuçları <a href="../copy-links-from-selection/">sayfanın seçili bir bölümündeki linkleri
+          kopyalama</a> rehberinde.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/2-selection-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/2-selection-light.webp"
+              width="360"
+              height="560"
+              alt="Seçimdeki bağlantılar: yalnızca seçilen bölümün 7 linki ve geri kalanını getirmek için Tüm sayfa (21)"
+            />
+          </picture>
+        </figure>
+
+        <h3>Yalnızca gereken linkleri bırakma</h3>
+        <p>
+          Arama kutusuna (<b>Metin veya URL ara</b>) bir şey yazın, liste metninde ya da adresinde
+          yazdığınız kelimelerin hepsi geçen satırları tutar. "pdf" dosya linklerini, bir marka adı
+          o markanın linklerini, "/blog/" gibi bir klasör sitenin bir bölümünü bulur.
+        </p>
+        <p>Arama kutusunun yanındaki <b>Filtreler ve ayarlar</b>'da daha fazlası var:</p>
+        <ul>
+          <li>
+            <b>Tür</b>: <b>Sayfalar</b>, <b>Dosyalar</b> (PDF, ZIP, görseller ve diğer dosyalar),
+            <b>E-posta</b>, <b>Telefonlar</b>, <b>Diğer</b>. <b>Dosyalar</b>'ı seçmek, bir sayfadaki
+            belgeleri, arşivleri ve medya dosyalarını almanın en hızlı yolu.
+          </li>
+          <li>
+            <b>Hedef</b>: <b>İç</b> aynı siteye giden linkleri, <b>Dış</b> başka sitelere gidenleri
+            bırakır. Outreach için bir makalenin gövdesini seçip <b>Dış</b>'ı seçin: menü ve alt
+            bilgi olmadan, yazarın link verdiği siteleri alırsınız.
+          </li>
+          <li>
+            <b>Alan adları</b>: bir ya da birkaç siteyi işaretleyin, yalnızca onların linkleri
+            kalır.
+          </li>
+        </ul>
+        <p>
+          Başlıkta kaç satır kaldığı görünür, örneğin <b>12 / 240</b>. <b>Filtreleri sıfırla</b>
+          listenin tamamını geri getirir.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/3-filters-files-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/3-filters-files-light.webp"
+              width="360"
+              height="560"
+              alt="Filtreler ve ayarlar, Tür: Dosyalar seçili"
+            />
+          </picture>
+        </figure>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/copy-multiple-links-at-once/img/en/4-files-only-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/copy-multiple-links-at-once/img/en/4-files-only-light.webp"
+              width="360"
+              height="560"
+              alt="Filtreden sonra liste: 2 / 21, yalnızca PDF ve ZIP"
+            />
+          </picture>
+        </figure>
+
+        <h3>Kaydırdıkça yüklenmeye devam eden sayfalar</h3>
+        <p>
+          Listede, tıkladığınız anda sayfada olan linkler bulunur. Sonsuz bir akışta aşağı kaydırıp
+          <b>Yenile</b>'ye tıklayarak yeniden toplayabilirsiniz. Ya da <b>Yenile</b>'nin yanındaki
+          oku (<b>Nereden toplanacak</b>) açıp <b>Kaydırdıkça topla</b>'yı seçin: artık yalnızca
+          kaydırırsınız, yeni linkler listeye kendi yerlerinde eklenir, eskiler de kalır, site
+          geçtiğiniz gönderileri kaldırsa bile. <b>Durdur</b> toplamayı bitirir. Bu sırada paneli
+          kapatmayın: kapatınca o liste silinir.
+        </p>
+
+        <h2>Tüm açık sekmelerin URL'lerini kopyalama</h2>
+        <p>
+          Link Extractor bir seferde tek sekmeyi okur: simgeye tıkladığınız sekmeyi. Mevcut sürüm
+          birden fazla sekmeden aynı anda link toplamıyor, bu yüzden sekmeler için yalnızca Chrome
+          ile yapılan yol şöyle.
+        </p>
+        <ol>
+          <li>
+            Ctrl+Shift+D'ye basın (Mac'te Cmd+Shift+D). Chrome, penceredeki tüm sekmeleri yeni bir
+            klasöre yer işareti olarak eklemeyi önerir. Klasöre bir ad verip kaydedin.
+          </li>
+          <li>
+            <b>Yer imi yöneticisi</b>'ni açın: Ctrl+Shift+O (Mac'te Cmd+Option+B). Yeni klasörü
+            açın.
+          </li>
+          <li>
+            İlk yer işaretine tıklayın, Ctrl+A'ya (Cmd+A), ardından Ctrl+C'ye (Cmd+C) basın ve
+            istediğiniz yere yapıştırın. Her satırda bir URL olur.
+          </li>
+        </ol>
+        <p>
+          URL'lerin yanında sekme başlıkları da mı gerekiyor? Yer imi yöneticisinde menüyü (⋮) açın
+          ve <b>Yer İşaretlerini Dışa Aktar</b>'ı seçin. Kaydedilen .html dosyasını Chrome'da açın
+          ve Link Extractor simgesine tıklayın: <b>Metin — URL</b> ya da <b>Excel için tablo</b>
+          başlığı ve adresi birlikte verir. İlk seferde panel, uzantı ayarlarında dosyalara erişimi
+          açmanızı ister (İngilizce Chrome'da bu anahtarın adı Allow access to file URLs),
+          <b>Uzantı ayarlarını aç</b> düğmesi de sizi oraya götürür. Ayrıntılar
+          <a href="../extract-links-from-html-file/">HTML dosyasından link çıkarma</a> rehberinde.
+        </p>
+
+        <h2>Farklı sayfalardan linkleri tek tek toplama</h2>
+        <p>
+          Linkler pek çok sayfaya dağılmışsa ve onları giderken kopyalıyorsanız, sorun panonun
+          kendisi: her yeni kopya bir öncekinin yerine geçer. Windows 10 ve 11'de Win+V ile pano
+          geçmişini açın (ilk seferde Windows açmanızı önerir); son kopyalarınızı tutar, siz de
+          onları sırayla yapıştırırsınız. macOS Tahoe 26 veya daha yeni bir Mac'te pano geçmişi
+          Spotlight'tadır: Cmd+Boşluk, ardından Cmd+4. Daha eski sürümlerde bir pano yöneticisi
+          uygulaması gerekir.
+        </p>
+
+        <h2>Neler ters gidebilir</h2>
+        <p>
+          <b>Bir "link" eksik.</b> Bazı düğmeler link gibi görünür ama adresleri yoktur: nereye
+          gittiklerini yalnızca sitenin betiği bilir. Panel, bu düğmelerden kaçını atladığını ve
+          nedenini söyler.
+        </p>
+        <p>
+          <b>Kapalı menülerdeki linkler.</b> Sayfada görünmeyen linkler, örneğin daraltılmış bir
+          menüdeki ya da kapalı bir sekmedekiler, varsayılan olarak listeye girmez. Listenin
+          üstündeki <b>+N gizli</b> onları kendi yerlerine ekler.
+        </p>
+        <p>
+          <b>Başka sitelerden gömülü bloklar.</b> Başka bir siteye ait bir widget ya da oynatıcı
+          varsa panel o sitenin adını verir ve <b>İzin ver</b> düğmesini gösterir. Chrome bu durumda
+          yalnızca o siteye erişim ister, sitenin linkleri de listeye bloğun yerinde girer.
+        </p>
+        <p>
+          <b>Hiçbir uzantının okuyamadığı sayfalar.</b> Chrome'un kendi sayfaları (ayarlar, yeni
+          sekme), Chrome Web Store ve Chrome'un görüntüleyicisinde açılan PDF'ler tüm uzantılara
+          kapalıdır. Panel boş bir liste göstermek yerine bunu söyler.
+        </p>
+        <p>
+          <b>Panel kapandı.</b> Simgeye ikinci kez tıklamak paneli kapatır. Panel açıkken yeniden
+          toplamak için <b>Yenile</b>'yi kullanın.
+        </p>
+
+        <h2>Sık sorulan sorular</h2>
+        <h3>Chrome'da birden fazla link aynı anda nasıl kopyalanır?</h3>
+        <p>
+          Sayfanın linklerin olduğu bölümünü seçin, sağ tıklayın,
+          <b>Seçimdeki bağlantıları topla</b>'yı seçin, ardından <b>URL'leri kopyala</b>'ya
+          tıklayın. Sayfadaki tüm linkler için seçim yapmak yerine Link Extractor simgesine
+          tıklayın.
+        </p>
+
+        <h3>Mac'te birden fazla link aynı anda nasıl kopyalanır?</h3>
+        <p>
+          Aynı şekilde. Paneli açma kısayolu Ctrl+Shift+L, Cmd+C'ye de gerek yok:
+          <b>URL'leri kopyala</b> listeyi panoya kendisi koyar.
+        </p>
+
+        <h3>Metin seçmek yerine linklerin etrafına çerçeve çizebilir miyim?</h3>
+        <p>
+          Link Extractor'da şimdilik hayır. Çoğu sayfada metin seçmek aynı işi görür: seçimin
+          değdiği her link listeye girer.
+        </p>
+
+        <h3>Bir sayfadaki tüm linkler Excel'e nasıl kopyalanır?</h3>
+        <p>
+          <b>URL'leri kopyala</b>'nın yanındaki oku açın, <b>Excel için tablo</b>'yu seçin ve
+          Excel'e ya da Google E-Tablolar'a yapıştırın: URL, metin ve birkaç sütun daha, her link
+          için bir satır. Dosya için <b>CSV indir</b>'in yanındaki <b>Excel</b>'i seçin.
+        </p>
+
+        <h3>Tüm açık sekmelerin URL'leri nasıl kopyalanır?</h3>
+        <p>
+          Ctrl+Shift+D (Mac'te Cmd+Shift+D) ile tüm sekmeleri yer işaretlerine ekleyin, klasörü yer
+          imi yöneticisinde açın, hepsini seçip kopyalayın. Link Extractor bir seferde tek sekmeyle
+          çalışır.
+        </p>
+
+        <h2>Özetle</h2>
+        <p>
+          Tek sayfa, çok link: gereken bölümü seçin ya da sayfanın tamamını alın, filtreleyin,
+          kopyalayın. Açık sekmeler: hepsini yer işaretlerine ekleyip yer imi yöneticisinden
+          kopyalayın. Birçok sayfadan linkler: pano geçmişi.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor'ı Chrome'a ekleyin</a>, ücretsiz.
+        </p>
+
+        <p class="more">
+          İlgili: <a href="../copy-all-links-from-a-web-page/">bir web sayfasındaki tüm linkleri
+          kopyalama</a> ve <a href="../copy-links-from-selection/">sayfanın seçili bir bölümündeki
+          linkleri kopyalama</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Ana sayfa</a> · <a href="../../../privacy/">Gizlilik politikası</a> ·
+        <a href="../../../feedback/">İletişim</a>
+      </p>
+      <p>Linkler tarayıcınızdan çıkmaz.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/copy-multiple-links-at-once/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/copy-multiple-links-at-once/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/copy-multiple-links-at-once/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/copy-multiple-links-at-once/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/copy-multiple-links-at-once/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/copy-multiple-links-at-once/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/copy-multiple-links-at-once/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/copy-multiple-links-at-once/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/copy-multiple-links-at-once/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/copy-multiple-links-at-once/" hreflang="uk" lang="uk">Українська</a> · <span aria-current="page">Türkçe</span> · <a href="../../../ja/guides/copy-multiple-links-at-once/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/copy-multiple-links-at-once/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,329 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/linkclump-link-klipper-alternative/ja.md:
+  edit that file and run `npm run site:guide -- linkclump-link-klipper-alternative`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linkclump・Link Klipper の代わりに使える拡張機能 — Link Extractor</title>
+    <meta
+      name="description"
+      content="Linkclump と Link Klipper は Chrome ウェブストアから消えました。それぞれ何ができたのか、代わりに何を使えるのか、枠を描かずにページの一部からリンクをコピーする方法をまとめました。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/linkclump-link-klipper-alternative/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/linkclump-link-klipper-alternative/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/linkclump-link-klipper-alternative/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Linkclump・Link Klipper の代わりに使える拡張機能" />
+    <meta
+      property="og:description"
+      content="どちらも Chrome ウェブストアから削除されました。代わりに、ページ全体や選択した部分のリンクをコピー、エクスポートする方法です。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/linkclump-link-klipper-alternative/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Linkclump の代替：Chrome で複数のリンクをまとめてコピーする方法",
+            "description": "Linkclump と Link Klipper は Chrome ウェブストアから消えました。それぞれ何ができたのか、代わりに何を使えるのか、枠を描かずにページの一部からリンクをコピーする方法をまとめました。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/linkclump-link-klipper-alternative/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/linkclump-link-klipper-alternative/"
+            },
+            "image": "https://link-extractor.com/guides/linkclump-link-klipper-alternative/img/en/1-selection-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Linkclump の代替：Chrome で複数のリンクをまとめてコピーする方法",
+                "item": "https://link-extractor.com/ja/guides/linkclump-link-klipper-alternative/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>Linkclump の代替：Chrome で複数のリンクをまとめてコピーする方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>2026 年 12 月時点で、元の Linkclump と Link Klipper は Chrome
+          ウェブストアにありません。ストアのページを開いても空です。リンクの一覧をコピーしたり保存したりするのに使っていたなら、その部分は私たちの無料の拡張機能 Link Extractor
+          でできます。ページの必要な部分を選択して右クリックし、<b>選択範囲のリンクを取得</b>を選んでから、一覧をコピーするか、CSV または Excel
+          でダウンロードします。枠を描く必要はありません。ただし、リンクをタブで開く機能はありません。枠で囲んだリンクをまとめて開きたいなら、別の作者によるフォーク Linkclump
+          Plus がまだストアにあります。
+        </p>
+        <p>
+          古いガイドや「おすすめ拡張機能」のまとめ記事の多くは、今も Linkclump や Link Klipper
+          を紹介しています。リンクをたどると、ストアには空のページが表示されます。それぞれが削除された理由は分かりませんが、あなたにとってはあまり変わりません。どちらの元の拡張機能も、今はインストールできないからです。以下では、2
+          つの拡張機能が何をしていたか、そのうちどの部分を私たちの拡張機能で置き換えられるか、どの部分はできないかを説明します。
+        </p>
+
+        <h2>Linkclump と Link Klipper は何をしていたか</h2>
+        <p>
+          <b>Linkclump</b>
+          は枠を使う拡張機能でした。マウスボタンを押したまま（設定によってはキーも押しながら）、リンクのまとまりの上に四角形をドラッグします。その中のリンクはすべて、新しいタブで開くか、クリップボードにコピーするか、ブックマークに追加されました。よくある使い方は、Google
+          の検索結果の上位 10 件を一度に開くことです。
+        </p>
+        <p>
+          <b>Link Klipper</b> はファイルのための拡張機能でした。ページのすべてのリンク、またはページ上でドラッグした範囲の中のリンクを取り出して、CSV
+          ファイルに保存しました。
+        </p>
+        <p>
+          つまり、この 2 つは別々の仕事をしていました。1 つはリンクをまとめて開くこと。もう 1
+          つは、スプレッドシートやレポート、メッセージに貼り付けられる一覧を作ることです。どちらが必要かで、代わりのツールが決まります。
+        </p>
+
+        <h2>リンクの一覧が必要なら：Link Extractor</h2>
+        <p>
+          Link Extractor は私たちが作っています。無料で、アカウントも不要です。作った目的は 2
+          つ目の仕事、つまりページ全体またはその一部のリンクを、すっきりした一覧にすることです。各行にはリンクテキストと完全な URL
+          が並び、行はページの順序どおりで、何度も出てくるリンクは <b>×3</b> のような件数付きの 1 行になります。
+        </p>
+        <p>枠はありません。「この部分だけ」と伝えるには、コピーしたいテキストを選ぶときと同じように、その部分を普通に選択します。</p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor</a> をインストールします。
+          </li>
+          <li>
+            ページの必要な部分を選択します。ドラッグはリンクの上ではなく、普通のテキスト、見出し、余白から始めてください。リンクからドラッグすると、リンクそのものをドラッグしてしまいます。
+          </li>
+          <li>選択した部分を右クリックして、<b>選択範囲のリンクを取得</b>を選びます。</li>
+          <li>
+            ページの横にパネルが開き、一覧の上に<b>選択範囲のリンク</b>と表示されます。一覧には選択範囲にかかったリンクだけが入ります。一部だけ選択されたリンクも入ります。<b>ページ全体
+            (N)</b> でページのすべてのリンクに戻ります。
+          </li>
+          <li>
+            <b>URL をコピー</b>をクリックすると、1 行に 1 つずつアドレスがコピーされます。横の矢印をクリックすると<b>コピー形式</b>のメニューが開き、<b>テキスト
+            — URL</b>、<b>Excel 用の表</b>、<b>Markdown</b> を選べます。
+          </li>
+          <li>
+            ファイルが必要なら<b>CSV
+            をダウンロード</b>をクリックします。横の矢印をクリックすると<b>ダウンロード形式</b>のメニューが開き、<b>CSV</b>、<b>Excel</b>、<b>Markdown</b>、<b>JSON</b>
+            を選べます。
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/linkclump-link-klipper-alternative/img/en/1-selection-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/linkclump-link-klipper-alternative/img/en/1-selection-light.webp"
+              width="360"
+              height="560"
+              alt="選択範囲のリンクを取得の後のパネル：一覧の上に選択範囲のリンク、その横にページ全体 (21)"
+            />
+          </picture>
+        </figure>
+        <p>
+          ページのすべてのリンクが必要なら、選択はいりません。ツールバーの拡張機能のアイコンをクリックするか、Alt+Shift+L（Mac では Ctrl+Shift+L）を押します。
+        </p>
+
+        <h3>選択と枠の違い</h3>
+        <p>
+          枠は、四角形の中に見えているものを取ります。選択は、ページのコードの中で、選択の始まりと終わりの間にあるものを取ります。記事の本文、表、商品の一覧、検索結果の列のようなページの 1
+          ブロックなら、どちらでも同じリンクが取れます。違いが出るのは段組みのあるページです。左の列から右の列へドラッグすると、コード上でその間にあるサイドバーまで選択に入ることがあります。そのときは検索ボックスか、<b>フィルタと設定</b>
+          →
+          <b>ドメイン</b>で一覧を絞り込んでください。選択しにくい部分の選び方は、<a href="../copy-links-from-selection/">ページの選択した部分からリンクをコピーする方法</a>で詳しく説明しています。
+        </p>
+
+        <h3>Google の検索結果：Linkclump の定番の使い方</h3>
+        <p>
+          Google や Bing の検索結果ページでは、パネルに<b>結果のみ (N)</b> が表示されます。1 回クリックすると、広告や Google
+          自身のリンクを除いた検索結果だけが、順番どおりに残ります。Google
+          が検索結果をリダイレクトで包んでいる場合も、一覧には本当のアドレスが表示されます。検索結果の次のページをどうするかも含めて、詳しくは<a href="../export-google-search-results-to-excel/">Google
+          の検索結果をコードなしで Excel に出力する方法</a>をご覧ください。
+        </p>
+
+        <h2>比較</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Linkclump</th>
+                <th>Link Klipper</th>
+                <th>Link Extractor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chrome ウェブストアにある（2026 年 12 月）</td>
+                <td>いいえ</td>
+                <td>いいえ</td>
+                <td>はい</td>
+              </tr>
+              <tr>
+                <td>リンクの選び方</td>
+                <td>マウスで描く枠</td>
+                <td>ページ上でドラッグした範囲、またはページ全体</td>
+                <td>ページ全体、またはテキストの選択</td>
+              </tr>
+              <tr>
+                <td>リンクをタブで開く</td>
+                <td>はい</td>
+                <td>いいえ</td>
+                <td>いいえ</td>
+              </tr>
+              <tr>
+                <td>ファイルに保存</td>
+                <td>いいえ</td>
+                <td>CSV</td>
+                <td>CSV、Excel、Markdown、JSON</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          仕事でリンクを集めるときに役立つ点をいくつか挙げます。<b>フィルタと設定</b>では、ドメイン、種類（ページ、ファイル、メール、電話番号）、内部リンクか外部リンクか、<code>nofollow</code>
+          と <code>sponsored</code> で一覧を絞り込めます。<code>google.com/url?q=…</code>
+          のようなリダイレクトリンクは、行き先のアドレスで表示されます。閉じたメニューの中のリンクは件数が数えられ、<b>+N 件非表示</b>を 1
+          回クリックすれば追加されます。また、拡張機能がページを読むのは、アイコンかメニュー項目をクリックしたときだけです。そのため、インストール時にすべてのサイトへのアクセスを求めません。
+        </p>
+
+        <h2>Link Extractor にできないこと</h2>
+        <p><b>枠はありません。</b>代わりにテキストを選択します。探させてしまうより、はっきり書いておきます。</p>
+        <p>
+          <b>リンクを開きません。</b>コピーやダウンロード用の一覧を作るだけです。主に 10 個のタブを一度に開くのに使っていたなら、Linkclump Plus のほうが近いです。
+        </p>
+        <p><b>一度に 1 ページです。</b>今開いているタブを読みます。サイトのほかのページへのリンクはたどらず、リンクが有効かどうかも確認しません。</p>
+        <p><b>PDF の中は読めません。</b>Chrome は PDF を専用のビューアで表示し、拡張機能はその中を見られません。パネルにもそう表示されます。</p>
+
+        <h2>よくある質問</h2>
+        <h3>Linkclump はどうなったのですか？</h3>
+        <p>
+          2026 年 12 月時点で、Chrome ウェブストアのページを開いても空です。理由は分かりません。今ストアで Linkclump
+          を検索すると、似た名前の、別の開発者の拡張機能が見つかります。Linkclump Plus、Linkclump Neo、Linkclump Pro、そして単に Linkclump
+          という名前の新しいものです。その中で、元のコードのフォークである Linkclump Plus のユーザー数が飛び抜けて多いです。
+        </p>
+
+        <h3>今も使える Chrome 用の Linkclump はありますか？</h3>
+        <p>
+          枠でリンクを開くなら、いちばん近いのは Linkclump Plus です。ページ全体や選択した部分からリンクの一覧をコピー、エクスポートするなら、Link Extractor
+          が無料でできます。
+        </p>
+
+        <h3>Chrome で複数のリンクを一度にコピーするには？</h3>
+        <p>
+          Chrome でコピーできるリンクのアドレスは一度に 1 つだけです（右クリック →「リンクのアドレスをコピー」）。Link Extractor
+          なら、ページの一部を選択して右クリック → <b>選択範囲のリンクを取得</b> →
+          <b>URL をコピー</b>です。ページ全体なら、代わりに拡張機能のアイコンをクリックします。
+        </p>
+
+        <h3>Link Klipper の代わりに何を使えばいいですか？</h3>
+        <p>
+          ページやその一部の範囲のリンクを CSV にする、という Link Klipper の仕事は、Link Extractor
+          がしていることそのものです。ページ全体か選択範囲のリンクを取り、<b>CSV をダウンロード</b>か <b>Excel</b>
+          を選びます。違うのは範囲の選び方で、枠ではなくテキストの選択です。
+        </p>
+
+        <h3>Link Extractor は見つけたリンクをすべてタブで開けますか？</h3>
+        <p>いいえ。一覧をコピー、ダウンロードするだけです。一覧はどこにでも貼り付けられますが、タブで開くのは手作業か、別のツールでお願いします。</p>
+
+        <h2>まとめ</h2>
+        <p>
+          元の Linkclump と Link Klipper は、もうインストールできません。枠で囲んだリンクをまとめて開くなら、Linkclump Plus
+          を見てください。ページ全体や選択した部分のリンクを、テキスト付きの一覧にして、Excel
+          用にコピーしたりダウンロードしたりするなら、<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加</a>してください。無料です。
+        </p>
+
+        <p class="more">
+          関連：<a href="../copy-links-from-selection/">ページの選択した部分からリンクをコピーする方法</a>、<a href="../best-link-extractor-extensions/">リンク抽出に使える
+          Chrome 拡張機能 6 つを比較</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/linkclump-link-klipper-alternative/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/linkclump-link-klipper-alternative/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/linkclump-link-klipper-alternative/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/linkclump-link-klipper-alternative/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/linkclump-link-klipper-alternative/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/linkclump-link-klipper-alternative/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/linkclump-link-klipper-alternative/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/linkclump-link-klipper-alternative/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/linkclump-link-klipper-alternative/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/linkclump-link-klipper-alternative/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/linkclump-link-klipper-alternative/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/linkclump-link-klipper-alternative/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

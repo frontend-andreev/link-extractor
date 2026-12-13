@@ -1,0 +1,415 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-multiple-links-at-once/en.md:
+  edit that file and run `npm run site:guide -- copy-multiple-links-at-once`, not this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to copy multiple links at once in Chrome — Link Extractor</title>
+    <meta
+      name="description"
+      content="Copy several links or every link on a page in one go: select a part or take the whole page, filter, copy. Also open tabs and clipboard history. Free."
+    />
+    <link rel="canonical" href="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/copy-multiple-links-at-once/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../home.css" />
+    <link rel="stylesheet" href="../guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="How to copy multiple links at once in Chrome" />
+    <meta
+      property="og:description"
+      content="Many links on a page and no wish to right-click each one: take a part of the page or all of it, keep the links you need and copy them in one go."
+    />
+    <meta property="og:url" content="https://link-extractor.com/guides/copy-multiple-links-at-once/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to copy multiple links at once",
+            "description": "Copy several links or every link on a page in one go: select a part or take the whole page, filter, copy. Also open tabs and clipboard history. Free.",
+            "inLanguage": "en",
+            "url": "https://link-extractor.com/guides/copy-multiple-links-at-once/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/guides/copy-multiple-links-at-once/"
+            },
+            "image": "https://link-extractor.com/guides/copy-multiple-links-at-once/img/en/1-copy-menu-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "How to copy multiple links at once",
+                "item": "https://link-extractor.com/guides/copy-multiple-links-at-once/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guides</p>
+      <h1>How to copy multiple links at once</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Add to Chrome — it's free</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Short answer:</b> Chrome has no "copy all links" command, and Ctrl+C copies the text of
+          a page, not its addresses. Our free extension, Link Extractor, lists the links of the
+          whole page or of the part you selected, in page order. You narrow the list with search and
+          filters, then copy it in one click: URLs only, text and URL, a table for Excel, or
+          Markdown.
+        </p>
+        <p>
+          People mean three different things by this. Most often it's one page with lots of links,
+          and you want several of them or all of them without right-clicking each one: that's the
+          main part below. If you need the addresses of all your open tabs, that's the section "Copy
+          the URLs of all open tabs". If you collect links one at a time from different pages,
+          clipboard history is near the end.
+        </p>
+
+        <h2>Why Ctrl+C doesn't give you the links</h2>
+        <p>
+          Select a block of a page and press Ctrl+C, and the clipboard gets what you see: the text.
+          Paste it into a document and at best the links come out as clickable words, each address
+          still hidden behind its word. Paste it into Notepad or a chat and you get the words only.
+          Right-click a link and <b>Copy link address</b> gets you the real URL, one link at a time.
+          For five links that's fine. For fifty it's an afternoon.
+        </p>
+        <p>Chrome itself has nothing in between. That gap is why extensions for this exist.</p>
+
+        <h2>Copy several or all links from a page</h2>
+        <ol>
+          <li>
+            Install
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor from the Chrome Web Store</a>. It's free, no account needed.
+          </li>
+          <li>
+            Open the page. If it loads more items as you scroll (a feed, search results, a catalog),
+            scroll down to what you need first.
+          </li>
+          <li>
+            For the whole page, click the extension's icon in the Chrome toolbar or press
+            Alt+Shift+L (on a Mac, Ctrl+Shift+L). For a part of the page, select that part with the
+            mouse, right-click it and choose <b>Extract links from the selection</b>.
+          </li>
+          <li>
+            A panel opens next to the page. It lists the links in the order they stand on the page,
+            each with its text and its full URL. A link that appears several times is one row with a
+            counter such as <b>×3</b>.
+          </li>
+          <li>Narrow the list if you need to (search and filters are below).</li>
+          <li>
+            Click <b>Copy URLs</b>. The arrow next to it opens <b>Copy as</b>: <b>URLs</b>,
+            <b>Text — URL</b>, <b>Table for Excel</b> and <b>Markdown</b>. The button then keeps the
+            format you picked. For a file, click <b>Download CSV</b>, or open the arrow next to it
+            and pick <b>Excel</b>.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source srcset="img/en/1-copy-menu-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="img/en/1-copy-menu-light.webp"
+              width="360"
+              height="560"
+              alt="The Link Extractor panel on a &quot;10 best&quot; page: 21 links, and the Copy as menu with URLs, Text — URL, Table for Excel and Markdown"
+            />
+          </picture>
+        </figure>
+        <p>
+          If you don't see the icon, click the puzzle-piece icon to the right of the address bar and
+          pin Link Extractor.
+        </p>
+        <p>
+          What you copy is the list as it is on screen at that moment: if search or filters hide
+          some rows, those stay out. Nothing is cut on a long list, 10,000 links copy the same way
+          as ten.
+        </p>
+
+        <h3>Take only part of the page</h3>
+        <p>
+          Selecting is the quickest way to say "only these". A link counts if the selection touches
+          it, even partly, so you don't have to hit the edges of a word. When the part you need is
+          all links, like a menu or a table of contents, start dragging from plain text next to it:
+          dragging from a link makes Chrome drag the link itself.
+        </p>
+        <p>
+          You can also select first and click the icon. The panel then shows the whole page with a
+          line <b>N links in the selection</b> above the list, and <b>Show only these</b> switches
+          to them. To take another part, select it and click <b>Refresh</b> at the top of the panel.
+          <b>Whole page (N)</b> brings back everything. More tricks for long sections and tables are
+          in <a href="../copy-links-from-selection/">how to copy links from a selected part of a
+          page</a>.
+        </p>
+        <figure>
+          <picture>
+            <source srcset="img/en/2-selection-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="img/en/2-selection-light.webp"
+              width="360"
+              height="560"
+              alt="Links from the selection: only the 7 links of the selected part, and Whole page (21) to bring back the rest"
+            />
+          </picture>
+        </figure>
+
+        <h3>Keep only the links you need</h3>
+        <p>
+          Type in the search box (<b>Search text or URL</b>) and the list keeps the rows whose text
+          or address has every word you typed. "pdf" finds file links, a brand name finds its links,
+          a folder like "/blog/" finds one section of a site.
+        </p>
+        <p><b>Filters &amp; settings</b>, next to the search box, has more:</p>
+        <ul>
+          <li>
+            <b>Type</b>: <b>Pages</b>, <b>Files</b> (PDF, ZIP, images and other files),
+            <b>Email</b>, <b>Phones</b>, <b>Other</b>. Picking <b>Files</b> is the fastest way to
+            grab the documents, archives and media files of a page.
+          </li>
+          <li>
+            <b>Leads to</b>: <b>Internal</b> keeps links to the same site, <b>External</b> keeps
+            links to other sites. For outreach, select the body of an article and pick
+            <b>External</b>: you get the sites the author links to, without the menu and footer.
+          </li>
+          <li><b>Domains</b>: tick one or several sites and only their links stay.</li>
+        </ul>
+        <p>
+          The header shows how many rows are left, for example <b>12 of 240</b>.
+          <b>Reset filters</b> brings the whole list back.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="img/en/3-filters-files-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="img/en/3-filters-files-light.webp"
+              width="360"
+              height="560"
+              alt="Filters &amp; settings with Type: Files picked"
+            />
+          </picture>
+        </figure>
+        <figure>
+          <picture>
+            <source srcset="img/en/4-files-only-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img
+              src="img/en/4-files-only-light.webp"
+              width="360"
+              height="560"
+              alt="The list after the filter: 2 of 21, only the PDF and the ZIP"
+            />
+          </picture>
+        </figure>
+
+        <h3>Pages that keep loading as you scroll</h3>
+        <p>
+          The list holds the links that are on the page when you click. On an endless feed you can
+          scroll and click <b>Refresh</b> to collect again. Or open the arrow next to <b>Refresh</b>
+          (<b>Collect from</b>) and pick <b>Collect as you scroll</b>: then you just scroll, new
+          links join the list in their place and the old ones stay, even when the site removes posts
+          you've scrolled past. <b>Stop</b> ends it. Don't close the panel while you scroll: closing
+          it clears that list.
+        </p>
+
+        <h2>Copy the URLs of all open tabs</h2>
+        <p>
+          Link Extractor reads one tab at a time: the one where you click the icon. The current
+          version doesn't collect links from several tabs at once, so for tabs here is how to do it
+          with Chrome alone.
+        </p>
+        <ol>
+          <li>
+            Press Ctrl+Shift+D (on a Mac, Cmd+Shift+D). Chrome offers to bookmark all tabs of the
+            window into a new folder. Name it and save.
+          </li>
+          <li>
+            Open the bookmark manager: Ctrl+Shift+O (on a Mac, Cmd+Option+B). Open the new folder.
+          </li>
+          <li>
+            Click the first bookmark, press Ctrl+A (Cmd+A), then Ctrl+C (Cmd+C), and paste wherever
+            you need. You get one URL per line.
+          </li>
+        </ol>
+        <p>
+          Need the tab titles next to the URLs? In the bookmark manager, open the menu (⋮) and
+          choose <b>Export bookmarks</b>. Open the saved .html file in Chrome and click the Link
+          Extractor icon: <b>Text — URL</b> or <b>Table for Excel</b> gives you title and address
+          together. The first time, the panel asks you to turn on <b>Allow access to file URLs</b>
+          in the extension's settings, and its <b>Open extension settings</b> button takes you
+          there. Details in
+          <a href="../extract-links-from-html-file/">how to extract links from an HTML file</a>.
+        </p>
+
+        <h2>Collect links one by one from different pages</h2>
+        <p>
+          If the links are scattered over many pages and you copy them as you go, the problem is the
+          clipboard: each copy replaces the last one. On Windows 10 and 11, press Win+V to open
+          clipboard history (the first time, Windows asks you to turn it on); it keeps your recent
+          copies, and you paste them one after another. On a Mac with macOS Tahoe 26 or later,
+          clipboard history is in Spotlight: press Cmd+Space, then Cmd+4. On older versions you need
+          a clipboard manager app.
+        </p>
+
+        <h2>What can go wrong</h2>
+        <p>
+          <b>A "link" is missing.</b> Some buttons look like links but have no address: only the
+          site's own script knows where they lead. The panel says how many such buttons it skipped
+          and why.
+        </p>
+        <p>
+          <b>Links in closed menus.</b> Links you can't see on the page, in a collapsed menu or a
+          closed tab, are left out by default. <b>+N hidden</b> above the list adds them in their
+          places.
+        </p>
+        <p>
+          <b>Blocks embedded from other sites.</b> For a widget or player from another site, the
+          panel names that site and shows <b>Allow</b>. Chrome then asks for access to that one
+          site, and its links join the list in their place.
+        </p>
+        <p>
+          <b>Pages no extension can read.</b> Chrome's own pages (settings, a new tab), the Chrome
+          Web Store and PDFs open in Chrome's viewer are closed to all extensions. The panel tells
+          you so instead of showing an empty list.
+        </p>
+        <p>
+          <b>The panel closed.</b> A second click on the icon closes the panel. While it's open, use
+          <b>Refresh</b> to collect again.
+        </p>
+
+        <h2>Questions</h2>
+        <h3>How do I copy multiple links at once in Chrome?</h3>
+        <p>
+          Select the part of the page with the links, right-click it and choose
+          <b>Extract links from the selection</b>, then click <b>Copy URLs</b>. For every link on
+          the page, click the Link Extractor icon instead of selecting.
+        </p>
+
+        <h3>How do I copy multiple links at once on a Mac?</h3>
+        <p>
+          The same way. The shortcut to open the panel is Ctrl+Shift+L, and Cmd+C is not needed:
+          <b>Copy URLs</b> puts the list on the clipboard.
+        </p>
+
+        <h3>Can I draw a box around the links instead of selecting text?</h3>
+        <p>
+          Not in Link Extractor at the moment. Selecting text does the same job on most pages: a
+          link the selection touches is in the list.
+        </p>
+
+        <h3>How do I copy all links from a page into Excel?</h3>
+        <p>
+          Open the arrow next to <b>Copy URLs</b>, choose <b>Table for Excel</b> and paste into
+          Excel or Google Sheets: the URL, the text and a few more columns, one row per link. For a
+          file, choose <b>Excel</b> next to <b>Download CSV</b>.
+        </p>
+
+        <h3>How do I copy the URLs of all open tabs?</h3>
+        <p>
+          Bookmark all tabs with Ctrl+Shift+D (Cmd+Shift+D on a Mac), open the folder in the
+          bookmark manager, select all and copy. Link Extractor works with one tab at a time.
+        </p>
+
+        <h2>In short</h2>
+        <p>
+          One page, many links: select the part you need or take the whole page, filter, copy. Open
+          tabs: bookmark them all and copy from the bookmark manager. Links from many pages:
+          clipboard history.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Add
+          Link Extractor to Chrome</a>; it's free.
+        </p>
+
+        <p class="more">
+          Related:
+          <a href="../copy-all-links-from-a-web-page/">how to copy all links from a web page</a> and
+          <a href="../copy-links-from-selection/">how to copy links from a selected part of a
+          page</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../privacy/">Privacy policy</a> ·
+        <a href="../../feedback/">Contact</a>
+      </p>
+      <p>Links never leave your browser.</p>
+      <!-- languages -->
+      <p class="langs"><span aria-current="page">English</span> · <a href="../../de/guides/copy-multiple-links-at-once/" hreflang="de" lang="de">Deutsch</a> · <a href="../../fr/guides/copy-multiple-links-at-once/" hreflang="fr" lang="fr">Français</a> · <a href="../../es/guides/copy-multiple-links-at-once/" hreflang="es" lang="es">Español</a> · <a href="../../pt-br/guides/copy-multiple-links-at-once/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../it/guides/copy-multiple-links-at-once/" hreflang="it" lang="it">Italiano</a> · <a href="../../nl/guides/copy-multiple-links-at-once/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../pl/guides/copy-multiple-links-at-once/" hreflang="pl" lang="pl">Polski</a> · <a href="../../ru/guides/copy-multiple-links-at-once/" hreflang="ru" lang="ru">Русский</a> · <a href="../../uk/guides/copy-multiple-links-at-once/" hreflang="uk" lang="uk">Українська</a> · <a href="../../tr/guides/copy-multiple-links-at-once/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../ja/guides/copy-multiple-links-at-once/" hreflang="ja" lang="ja">日本語</a> · <a href="../../zh-cn/guides/copy-multiple-links-at-once/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

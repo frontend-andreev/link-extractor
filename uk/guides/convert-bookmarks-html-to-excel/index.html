@@ -1,0 +1,440 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/convert-bookmarks-html-to-excel/uk.md:
+  edit that file and run `npm run site:guide -- convert-bookmarks-html-to-excel`, not this page.
+-->
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Як експортувати закладки Chrome в Excel або CSV — Link Extractor</title>
+    <meta
+      name="description"
+      content="Експортуйте закладки Chrome у HTML-файл, відкрийте його в Chrome і отримайте таблицю Excel або CSV з назвами й адресами. Файл нікуди не надсилається, код не потрібен."
+    />
+    <link rel="canonical" href="https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Як експортувати закладки Chrome в Excel або CSV" />
+    <meta
+      property="og:description"
+      content="Закладки таблицею: назва, адреса й домен у стовпцях, для Excel або Google Таблиць. Файл залишається на вашому комп'ютері."
+    />
+    <meta property="og:url" content="https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Як експортувати закладки Chrome в Excel",
+            "description": "Експортуйте закладки Chrome у HTML-файл, відкрийте його в Chrome і отримайте таблицю Excel або CSV з назвами й адресами. Файл нікуди не надсилається, код не потрібен.",
+            "inLanguage": "uk",
+            "url": "https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/"
+            },
+            "image": "https://link-extractor.com/guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Як експортувати закладки Chrome в Excel",
+                "item": "https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Інструкції</p>
+      <h1>Як експортувати закладки Chrome в Excel</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Додати в Chrome — це безкоштовно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> Chrome експортує закладки лише HTML-файлом. Відкрийте цей файл у Chrome,
+          один раз увімкніть для Link Extractor <b>Надавати доступ до URL-адрес файлу</b> й
+          натисніть значок розширення: кожна закладка стане рядком із назвою та адресою. Відкрийте
+          меню поруч із кнопкою завантаження й виберіть <b>Excel</b>, щоб отримати файл .xlsx, або
+          скопіюйте через <b>Table for Excel</b> і вставте. Папки окремим стовпцем не стануть, але
+          їх можна брати по одній, виділяючи у файлі. Нічого нікуди не надсилається.
+        </p>
+        <p>
+          Вам потрібні закладки таблицею: розібрати те, що збиралося роками, передати колезі список
+          сервісів чи розсортувати статті за сайтами. У диспетчері закладок Chrome є експорт, але
+          зберігає він файл <code>.html</code>, а не таблицю. Розберемо, як перетворити цей файл на
+          Excel або CSV, чим поступається кожен спосіб і чого таблиця вмістити не може.
+        </p>
+
+        <h2>Чому експорт виходить HTML-файлом</h2>
+        <p>
+          Chrome записує закладки в старому форматі: це вебсторінка, де кожна закладка є посиланням.
+          Назви папок там заголовки, а закладки кожної папки йдуть списком під її заголовком.
+        </p>
+        <p>
+          І це нам на руку. Файл є сторінкою, повною посилань, тож усе, що вміє читати посилання зі
+          сторінки, прочитає й ваші закладки.
+        </p>
+
+        <h2>Як перетворити його на таблицю</h2>
+        <p>
+          <b>Відкрити файл в Excel.</b> Багато хто пробує це першим, адже Excel відкриває
+          HTML-файли. Ми не перевіряли, що він робить із файлом закладок, тому не обіцяємо, що
+          адреси опиняться в окремому стовпці. Подивіться на результат, перш ніж на нього
+          покладатися.
+        </p>
+        <p>
+          <b>Онлайн-конвертер.</b> Надсилаєте файл на сайт, отримуєте CSV. Це працює, але подумайте,
+          що всередині: робочі сервіси, внутрішні адреси компанії, посилання на приватні документи.
+          Список закладок багато про вас розповідає.
+        </p>
+        <p>
+          <b>Скрипт.</b> Python із BeautifulSoup читає файл за кілька рядків. А ще Chrome зберігає
+          закладки в JSON-файлі <code>Bookmarks</code> у папці профілю, і скрипт може прочитати його
+          разом із папками. Добрий варіант, якщо ви пишете код.
+        </p>
+        <p>
+          <b>Скопіювати з диспетчера закладок.</b> Виділіть там закладки, натисніть Ctrl+C (на Mac
+          Cmd+C) і вставте. Ви отримаєте адреси по одній на рядок, без назв, а виділена папка дасть
+          лише свою назву. Годиться, коли потрібні тільки URL однієї невеликої папки.
+        </p>
+        <p>
+          <b>Chrome і розширення.</b> Chrome відкриває файл як звичайну сторінку, а Link Extractor
+          перетворює його посилання на таблицю з назвами, без коду й без надсилання файлу будь-куди.
+          Цей спосіб ми й описуємо нижче.
+        </p>
+
+        <h2>Крок 1. Експортуйте закладки з Chrome</h2>
+        <ol>
+          <li>
+            Відкрийте диспетчер закладок: натисніть Ctrl+Shift+O (на Mac Cmd+Option+B) або ⋮
+            (Більше) → <b>Закладки й списки</b> і виберіть там диспетчер закладок.
+          </li>
+          <li>
+            У диспетчері закладок натисніть ⋮ (Більше) угорі праворуч →
+            <b>Експортувати закладки</b>.
+          </li>
+          <li>
+            Збережіть файл. Chrome називає його <code>bookmarks_</code> плюс дата, записана так, як
+            прийнято у ваших мовних налаштуваннях.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp"
+              width="800"
+              height="420"
+              alt="Диспетчер закладок з відкритим меню ⋮ і виділеним пунктом Експортувати закладки"
+            />
+          </picture>
+        </figure>
+
+        <h2>Крок 2. Дозвольте Link Extractor читати локальні файли</h2>
+        <p>
+          Поки ви не дозволите, Chrome не дає розширенням читати файли на комп'ютері (адреси, що
+          починаються з <code>file://</code>), і дозвіл дається кожному розширенню окремо. Це
+          робиться один раз, вимкнути можна будь-коли.
+        </p>
+        <ol>
+          <li>
+            Установіть
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor із Chrome Web Store</a>. Це безкоштовно, акаунт не потрібен.
+          </li>
+          <li>
+            Відкрийте <code>chrome://extensions</code> і в Link Extractor натисніть <b>Деталі</b>.
+          </li>
+          <li>Увімкніть <b>Надавати доступ до URL-адрес файлу</b>.</li>
+        </ol>
+        <p>
+          Якщо пропустити цей крок, панель скаже про це на відкритому файлі:
+          <b>Turn on access to files</b> або <b>Chrome doesn't let extensions read this page</b> з
+          підказкою про <code>file://</code>. В обох випадках буде кнопка
+          <b>Open extension settings</b>. Коли ввімкнете перемикач, оновіть вкладку з файлом і знову
+          натисніть значок.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-light.webp"
+              width="900"
+              height="65"
+              alt="Надавати доступ до URL-адрес файлу ввімкнено в деталях розширення"
+            />
+          </picture>
+        </figure>
+
+        <h2>Крок 3. Відкрийте файл і завантажте таблицю</h2>
+        <ol>
+          <li>
+            Відкрийте файл у Chrome: перетягніть його у вікно або натисніть Ctrl+O (на Mac Cmd+O) і
+            виберіть. Тепер адреса починається з <code>file:///</code>.
+          </li>
+          <li>
+            Натисніть значок Link Extractor на панелі інструментів (або Alt+Shift+L; на Mac
+            Ctrl+Shift+L). Поруч зі сторінкою відкриється панель, де кожна закладка є рядком: назва
+            як текст посилання, повна адреса, у порядку файлу.
+          </li>
+          <li>
+            Для файлу Excel натисніть стрілку поруч із <b>Download CSV</b> і в <b>Download as</b>
+            виберіть <b>Excel</b>. Ви отримаєте <code>links-2026-12-13.xlsx</code> (із сьогоднішньою
+            датою): один аркуш, рядок заголовків, що залишається вгорі під час прокручування.
+            <b>CSV</b> у тому самому меню дасть файл <code>.csv</code>.
+          </li>
+          <li>
+            Щоб вставити замість завантаження, натисніть стрілку поруч із <b>Copy URLs</b>, виберіть
+            <b>Table for Excel</b> і вставте в Excel або Google Таблиці.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-light.webp"
+              width="360"
+              height="560"
+              alt="Панель на файлі закладок: 608 закладок рядками і меню Download as з CSV, Excel, Markdown і JSON"
+            />
+          </picture>
+        </figure>
+
+        <h2>Що буде в таблиці</h2>
+        <p>Для закладок важливі ось ці стовпці:</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Стовпець</th>
+                <th>Що в ньому для закладки</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>повна адреса</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>назва закладки</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>сайт, зручно сортувати закладки за сайтами</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code> для сторінок, <code>file</code> для PDF чи іншого файлу,
+                  <code>other</code> для закладок <code>chrome://</code> і <code>file://</code>
+                </td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>скільки разів ця адреса трапляється у ваших закладках</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Інші стовпці (<code>scope</code>, <code>rel</code>, <code>hidden</code>,
+          <code>source</code>, а поки ввімкнено <b>Real URL instead of redirect</b>, ще й
+          <code>original_url</code>) потрібні для вебсторінок і про закладки майже нічого не кажуть.
+          Видаліть їх. У файлі .xlsx адреси є звичайним текстом, вони не клікаються. Якщо потрібні
+          клікабельні посилання, додайте стовпець із <code>=HYPERLINK(A2)</code> і протягніть униз.
+        </p>
+
+        <h3>Закладки-дублі</h3>
+        <p>
+          Та сама адреса, збережена у двох папках, стає одним рядком на місці першої появи, а в
+          <code>count</code> буде 2. Відсортуйте за <code>count</code>, і дублі закладок опиняться
+          вгорі. Перемикача, щоб показати кожну копію окремим рядком, немає.
+        </p>
+        <p>
+          У <b>Filters &amp; settings</b> → <b>Duplicates</b> можна ще об'єднати адреси, що
+          відрізняються лише частиною після <code>#</code> (<b>Ignore the part after #</b>) або
+          скісною рискою в кінці (<b>Ignore / at the end</b>).
+          <b>Remove utm and other tracking tags</b> очищає адреси від <code>utm_source</code> і
+          подібного, і закладки, які відрізнялися лише цими мітками, стають одним рядком.
+        </p>
+
+        <h3>Одна папка за раз</h3>
+        <p>
+          Окремого стовпця для папок немає. Але у відкритому файлі папки є заголовками, під кожним
+          список її закладок, тож папку можна взяти окремо: виділіть від назви папки до її останньої
+          закладки й натисніть значок Link Extractor. Панель покаже, скільки посилань у виділенні;
+          натисніть <b>Show only these</b>, і в списку залишиться тільки ця папка. Завантажте,
+          впишіть назву папки в новий стовпець і беріться за наступну. Для сотні папок скрипт, чесно
+          кажучи, швидший.
+        </p>
+
+        <h2>Чого в таблиці не буде</h2>
+        <p>
+          <b>Папок і дат.</b> У файлі записано, коли додано кожну закладку, але стовпця з датою в
+          таблиці немає. Назв папок теж немає, крім способу «по одній папці» вище.
+        </p>
+        <p>
+          <b>Букмарклетів.</b> Закладки, які запускають код (<code>javascript:…</code>), спершу до
+          списку не потрапляють. Панель ховає їх за <b>+N jump links</b>, вони додаються одним
+          натисканням.
+        </p>
+        <p>
+          <b>Сторінки Chrome і локальні файли.</b> Закладки <code>chrome://settings</code> і
+          <code>file:///</code> у списку є, з типом <code>other</code>. Щоб залишити тільки сайти,
+          відкрийте <b>Filters &amp; settings</b> → <b>Type</b> і виберіть <b>Pages</b> і
+          <b>Files</b>.
+        </p>
+        <p>
+          <b>Дуже великі файли.</b> Список не гальмує й на 10 000 посилань і більше, тож великий
+          файл закладок не проблема.
+        </p>
+
+        <h2>Питання</h2>
+        <h3>Як експортувати закладки Chrome в Excel?</h3>
+        <p>
+          Експортуйте їх у диспетчері закладок (⋮ → <b>Експортувати закладки</b>), відкрийте
+          HTML-файл у Chrome і натисніть значок Link Extractor. Потім у меню <b>Download as</b>
+          виберіть <b>Excel</b>. Розширенню один раз потрібно ввімкнути
+          <b>Надавати доступ до URL-адрес файлу</b>.
+        </p>
+
+        <h3>Чи можна зберегти папки закладок в Excel?</h3>
+        <p>
+          Окремим стовпцем ні. Беріть по одній папці: виділіть її у відкритому файлі, натисніть
+          значок Link Extractor, потім <b>Show only these</b>, а назву папки додайте самі. Щоб
+          зберегти все дерево, краще підійде скрипт, який читає файл <code>Bookmarks</code> із
+          профілю Chrome.
+        </p>
+
+        <h3>А можна перетворити HTML-файл закладок на CSV?</h3>
+        <p>
+          Так. Натисніть <b>Download CSV</b>. Якщо Excel покаже все в одному стовпці, панель
+          запропонує завантажити файл ще раз з іншим роздільником.
+        </p>
+
+        <h3>Чи працює це із закладками з Firefox, Edge чи Safari?</h3>
+        <p>
+          Ми перевіряли ці кроки лише на файлах, експортованих із Chrome. Якщо ваш браузер зберігає
+          закладки в HTML-файл, відкрийте його в Chrome і так само натисніть значок, а потім звірте
+          кількість рядків із кількістю закладок, перш ніж покладатися на список.
+        </p>
+
+        <h3>Чи надсилається мій файл закладок кудись?</h3>
+        <p>
+          Ні. Chrome відкриває файл із вашого диска, розширення читає його там же, а посилання
+          залишаються у браузері.
+        </p>
+
+        <h2>Підсумок</h2>
+        <p>
+          Експортуйте закладки в диспетчері закладок, відкрийте файл у Chrome, один раз дозвольте
+          доступ до файлів і натисніть значок Link Extractor. <b>Excel</b> у меню завантаження дасть
+          назви й адреси в стовпцях, а стовпець <code>count</code> покаже дублі.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Додайте
+          Link Extractor у Chrome</a>, це безкоштовно.
+        </p>
+
+        <p class="more">
+          Дивіться також:
+          <a href="../extract-links-from-html-file/">як витягти всі посилання з HTML-файлу</a> і
+          <a href="../export-links-to-csv/">як експортувати всі посилання зі сторінки в CSV, що
+          відкривається в Excel</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Головна</a> · <a href="../../../privacy/">Політика конфіденційності</a> ·
+        <a href="../../../feedback/">Контакти</a>
+      </p>
+      <p>Посилання не залишають ваш браузер.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/convert-bookmarks-html-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/convert-bookmarks-html-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/convert-bookmarks-html-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/convert-bookmarks-html-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/convert-bookmarks-html-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/convert-bookmarks-html-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/convert-bookmarks-html-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/convert-bookmarks-html-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/convert-bookmarks-html-to-excel/" hreflang="ru" lang="ru">Русский</a> · <span aria-current="page">Українська</span> · <a href="../../../tr/guides/convert-bookmarks-html-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/convert-bookmarks-html-to-excel/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/convert-bookmarks-html-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

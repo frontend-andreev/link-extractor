@@ -1,0 +1,396 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/convert-bookmarks-html-to-excel/ja.md:
+  edit that file and run `npm run site:guide -- convert-bookmarks-html-to-excel`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome のブックマークをエクセル・CSV に書き出す方法 — Link Extractor</title>
+    <meta
+      name="description"
+      content="Chrome のブックマークを HTML ファイルにエクスポートし、Chrome で開いて、名前と URL が並ぶ Excel や CSV の表にします。アップロードもコードも不要です。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Chrome のブックマークをエクセル・CSV に書き出す方法" />
+    <meta
+      property="og:description"
+      content="エクスポートしたブックマークを、名前、URL、ドメインが列に並ぶ表に。Excel にも Google スプレッドシートにもそのまま使えます。ファイルはパソコンから出ません。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Chrome のブックマークの HTML ファイルをエクセルに変換する方法",
+            "description": "Chrome のブックマークを HTML ファイルにエクスポートし、Chrome で開いて、名前と URL が並ぶ Excel や CSV の表にします。アップロードもコードも不要です。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/"
+            },
+            "image": "https://link-extractor.com/guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Chrome のブックマークの HTML ファイルをエクセルに変換する方法",
+                "item": "https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>Chrome のブックマークの HTML ファイルをエクセルに変換する方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加 — 無料</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>Chrome はブックマークを HTML ファイルでしかエクスポートできません。そのファイルを Chrome で開き、Link Extractor
+          の<b>ファイルの URL へのアクセスを許可する</b>を一度だけオンにして、拡張機能のアイコンをクリックします。ブックマークが 1 件ずつ、名前と URL
+          の付いた行になります。ダウンロードボタンの横のメニューを開いて <b>Excel</b> を選べば .xlsx
+          ファイルに、<b>Excel 用の表</b>でコピーすれば貼り付け用になります。フォルダは列になりませんが、ファイルの中でフォルダを選択すれば、1
+          フォルダずつ取り出せます。何もアップロードされません。
+        </p>
+        <p>
+          ブックマークをスプレッドシートにしたい理由はいろいろあります。何年分もの保存したページを整理したい、使っているツールの一覧を同僚に渡したい、読みたい記事をサイトごとに並べたい。Chrome
+          のブックマーク マネージャーにはエクスポート機能がありますが、保存されるのは表ではなく <code>.html</code> ファイルです。ここでは、そのファイルを Excel や
+          CSV にする方法、それぞれの方法の手間とリスク、表に入らないものを説明します。
+        </p>
+
+        <h2>エクスポートが HTML ファイルになる理由</h2>
+        <p>
+          Chrome はブックマークを古い形式で書き出します。ブックマーク 1 件ごとに 1 つのリンクが入った Web
+          ページです。フォルダ名は見出しになり、各フォルダのブックマークはその見出しの下にリストとして並びます。
+        </p>
+        <p>ここが役に立つところです。このファイルはリンクだらけのページなので、ページからリンクを読み取れるものなら、何でもブックマークを読めます。</p>
+
+        <h2>表にする方法</h2>
+        <p>
+          <b>Excel でファイルを開く。</b>Excel は HTML ファイルを開けるので、多くの人がまず試す方法です。ブックマークのファイルで Excel
+          がどうなるかは私たちは試していないので、アドレスが独立した列に入るとは約束できません。使う前に結果を確認してください。
+        </p>
+        <p>
+          <b>オンラインの変換ツール。</b>ファイルをアップロードして CSV
+          をダウンロードします。動きますが、ファイルの中身を考えてみてください。仕事のツール、社内のアドレス、非公開ドキュメントへのリンク。ブックマークの一覧は、あなたについて多くを語ります。
+        </p>
+        <p>
+          <b>スクリプト。</b>Python と BeautifulSoup なら数行でファイルを読めます。Chrome はブックマークを、プロフィールのフォルダにある
+          <code>Bookmarks</code> という JSON ファイルにも保存しています。スクリプトならフォルダ構造ごと読めます。コードを書く人に向いています。
+        </p>
+        <p>
+          <b>ブックマーク マネージャーからコピーする。</b>そこでブックマークを選択し、Ctrl+C（Mac では Cmd+C）を押して貼り付けます。アドレスが 1 行に 1
+          つずつ入りますが、名前は付きません。フォルダを選択した場合は、フォルダ名しか入りません。小さなフォルダ 1 つの URL だけが必要なら、これで十分です。
+        </p>
+        <p>
+          <b>Chrome と拡張機能。</b>Chrome はこのファイルを普通のページと同じように開けます。Link Extractor
+          はそのリンクを、名前付きの表にします。コードは不要で、ファイルをどこにも送りません。以下で説明するのはこの方法です。
+        </p>
+
+        <h2>ステップ 1：Chrome からブックマークをエクスポートする</h2>
+        <ol>
+          <li>
+            ブックマーク マネージャーを開きます。Ctrl+Shift+O（Mac では Cmd+Option+B）を押すか、⋮（その他アイコン）→
+            <b>ブックマークとリスト</b>をクリックし、そこで「ブックマーク マネージャーを開く」を選びます。
+          </li>
+          <li>ブックマーク マネージャーで、右上の ⋮（その他アイコン）→ <b>ブックマークをエクスポート</b>をクリックします。</li>
+          <li>
+            ファイルを保存します。Chrome はファイル名を <code>bookmarks_</code> に日付を付けた形にします（日付は言語設定に合わせた書き方になります）。
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp"
+              width="800"
+              height="420"
+              alt="ブックマーク マネージャーで ⋮ メニューを開き、ブックマークをエクスポートが強調された状態"
+            />
+          </picture>
+        </figure>
+
+        <h2>ステップ 2：Link Extractor がローカルファイルを読めるようにする</h2>
+        <p>
+          Chrome は、許可するまで拡張機能にパソコン上のファイル（<code>file://</code>
+          で始まるアドレス）を読ませません。許可は拡張機能ごとです。設定は一度だけで、後でオフにもできます。
+        </p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor</a> をインストールします。無料で、アカウントも不要です。
+          </li>
+          <li><code>chrome://extensions</code> を開き、Link Extractor の<b>詳細</b>をクリックします。</li>
+          <li><b>ファイルの URL へのアクセスを許可する</b>をオンにします。</li>
+        </ol>
+        <p>
+          このステップを飛ばすと、ファイルを開いたときにパネルがそう伝えます。<b>ファイルへのアクセスをオンにしてください</b>、または <code>file://</code>
+          についてのヒント付きで <b>Chrome
+          はこのページの読み取りを拡張機能に許可していません</b>と表示されます。どちらにも<b>拡張機能の設定を開く</b>ボタンがあります。スイッチをオンにしたら、ファイルのタブを再読み込みして、もう一度アイコンをクリックします。
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-light.webp"
+              width="900"
+              height="65"
+              alt="拡張機能の詳細で、ファイルの URL へのアクセスを許可するがオンになった状態"
+            />
+          </picture>
+        </figure>
+
+        <h2>ステップ 3：ファイルを開いて表をダウンロードする</h2>
+        <ol>
+          <li>
+            ファイルを Chrome で開きます。ウィンドウにドラッグするか、Ctrl+O（Mac では Cmd+O）を押して選びます。アドレスが
+            <code>file:///</code> で始まるようになります。
+          </li>
+          <li>
+            ツールバーの Link Extractor のアイコンをクリックします（または Alt+Shift+L、Mac では Ctrl+Shift+L
+            を押します）。ページの横にパネルが開き、ブックマークが 1 件ずつ行になって並びます。リンクテキストが名前、その横に完全な URL、順番はファイルのとおりです。
+          </li>
+          <li>
+            Excel ファイルが必要なら、<b>CSV をダウンロード</b>の横の矢印をクリックし、<b>ダウンロード形式</b>で <b>Excel</b>
+            を選びます。<code>links-2026-12-13.xlsx</code>（その日の日付）がダウンロードされます。シートは 1
+            枚で、見出し行はスクロールしても上に残ります。同じメニューの <b>CSV</b> を選ぶと <code>.csv</code> ファイルになります。
+          </li>
+          <li>
+            貼り付けたいなら、<b>URL をコピー</b>の横の矢印をクリックして<b>Excel 用の表</b>を選び、Excel か Google スプレッドシートに貼り付けます。
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-light.webp"
+              width="360"
+              height="560"
+              alt="ブックマークのファイルを開いたパネル：608 件のブックマークが行になり、ダウンロード形式のメニューに CSV、Excel、Markdown、JSON"
+            />
+          </picture>
+        </figure>
+
+        <h2>表に入るもの</h2>
+        <p>ブックマークで意味のある列は次のとおりです。</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>列</th>
+                <th>ブックマークの場合</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>完全なアドレス</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>ブックマークの名前</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>サイト。ブックマークをサイトごとに並べ替えるのに便利</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  ページは <code>web</code>、PDF などのファイルは <code>file</code>、<code>chrome://</code> と
+                  <code>file://</code> のブックマークは <code>other</code>
+                </td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>このアドレスがブックマークに何回あるか</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          ほかの列（<code>scope</code>、<code>rel</code>、<code>hidden</code>、<code>source</code>、それに<b>リダイレクトではなく実際の
+          URL</b> がオンのときの <code>original_url</code>）は Web
+          ページ向けで、ブックマークについてはあまり意味がありません。削除してかまいません。.xlsx
+          ファイルのアドレスはただのテキストで、クリックできません。クリックできるようにしたいなら、<code>=HYPERLINK(A2)</code> の列を追加して下までコピーします。
+        </p>
+
+        <h3>重複したブックマーク</h3>
+        <p>
+          同じアドレスを 2 つのフォルダに保存していると、最初に出てくる位置に 1 行だけ入り、<code>count</code> が 2
+          になります。<code>count</code> で並べ替えると、重複したブックマークが上に集まります。コピーを 1 つずつ別の行に出すスイッチはありません。
+        </p>
+        <p>
+          <b>フィルタと設定</b> → <b>重複</b>では、<code>#</code> 以降だけが違うアドレス（<b>#
+          以降を無視</b>）や、末尾のスラッシュだけが違うアドレス（<b>末尾の / を無視</b>）もまとめられます。<b>utm などのトラッキング
+          パラメータを削除</b>を使うと、アドレスから <code>utm_source</code> などが消え、そのタグだけが違うブックマークは 1 行になります。
+        </p>
+
+        <h3>1 フォルダずつ取り出す</h3>
+        <p>
+          フォルダは列になりません。でも、開いたファイルの中ではフォルダが見出しになっていて、その下にフォルダのブックマークが並んでいます。なので、1
+          フォルダ分を取り出せます。フォルダ名からそのフォルダの最後のブックマークまでを選択し、Link Extractor
+          のアイコンをクリックします。パネルに選択範囲のリンクの件数が表示されるので、<b>これだけを表示</b>をクリックすると、一覧がそのフォルダだけになります。ダウンロードして、新しい列にフォルダ名を入力し、次のフォルダに進みます。フォルダが
+          100 個あるなら、正直スクリプトのほうが速いです。
+        </p>
+
+        <h2>表に入らないもの</h2>
+        <p>
+          <b>フォルダと日付。</b>ファイルには各ブックマークを追加した日時が入っていますが、表に日付の列はありません。フォルダ名も、上で説明した 1
+          フォルダずつの方法を除けば入りません。
+        </p>
+        <p>
+          <b>ブックマークレット。</b>コードを実行するブックマーク（<code>javascript:…</code>）は、最初は一覧に入りません。パネルの
+          <b>+N 件のページ内リンク</b>に入っていて、1 回のクリックで追加できます。
+        </p>
+        <p>
+          <b>Chrome のページとローカルファイル。</b><code>chrome://settings</code> や <code>file:///</code>
+          のブックマークは、種類 <code>other</code> として一覧に入ります。Web サイトだけを残すには、<b>フィルタと設定</b> →
+          <b>種類</b>を開き、<b>ページ</b>と<b>ファイル</b>を選びます。
+        </p>
+        <p><b>とても大きなファイル。</b>一覧は 1 万件を超えるリンクでも軽快に動くので、大きなブックマークファイルでも問題ありません。</p>
+
+        <h2>よくある質問</h2>
+        <h3>Chrome のブックマークを Excel にエクスポートするには？</h3>
+        <p>
+          ブックマーク マネージャーでエクスポートし（⋮ → <b>ブックマークをエクスポート</b>）、HTML ファイルを Chrome で開いて、Link Extractor
+          のアイコンをクリックします。それから<b>ダウンロード形式</b>のメニューで <b>Excel</b>
+          を選びます。拡張機能の<b>ファイルの URL へのアクセスを許可する</b>を一度オンにしておく必要があります。
+        </p>
+
+        <h3>ブックマークのフォルダを Excel に残せますか？</h3>
+        <p>
+          列としては残せません。1 フォルダずつ取り出してください。開いたファイルでフォルダを選択し、Link Extractor
+          のアイコンをクリックして<b>これだけを表示</b>を選び、フォルダ名は自分で追加します。ツリー全体を残したいなら、Chrome の <code>Bookmarks</code>
+          ファイルを読むスクリプトのほうが向いています。
+        </p>
+
+        <h3>ブックマークの HTML ファイルを CSV に変換することもできますか？</h3>
+        <p>
+          はい。<b>CSV をダウンロード</b>をクリックします。Excel ですべてが 1 列に入ってしまう場合は、パネルが別の区切り文字でもう一度ダウンロードすることを提案します。
+        </p>
+
+        <h3>Firefox、Edge、Safari のブックマークでも使えますか？</h3>
+        <p>
+          この手順を試したのは、Chrome からエクスポートしたファイルだけです。お使いのブラウザがブックマークを HTML ファイルに保存できるなら、それを Chrome
+          で開いて同じようにアイコンをクリックしてください。一覧を使う前に、行数がブックマークの数と合っているか確認してください。
+        </p>
+
+        <h3>ブックマークのファイルはどこかにアップロードされますか？</h3>
+        <p>いいえ。Chrome はディスクからファイルを開き、拡張機能はその場でファイルを読みます。リンクはブラウザの外に出ません。</p>
+
+        <h2>まとめ</h2>
+        <p>
+          ブックマーク マネージャーでブックマークをエクスポートし、ファイルを Chrome で開き、ファイルへのアクセスを一度だけ許可して、Link Extractor
+          のアイコンをクリックします。ダウンロードメニューの <b>Excel</b> で名前と URL が列に並び、<code>count</code>
+          列で重複が分かります。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor を Chrome に追加</a>できます。無料です。
+        </p>
+
+        <p class="more">
+          関連：<a href="../extract-links-from-html-file/">HTML
+          ファイルからすべてのリンクをコードなしで抽出する方法</a>、<a href="../export-links-to-csv/">ページのすべてのリンクを、Excel で開ける
+          CSV に出力する方法</a>。
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/convert-bookmarks-html-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/convert-bookmarks-html-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/convert-bookmarks-html-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/convert-bookmarks-html-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/convert-bookmarks-html-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/convert-bookmarks-html-to-excel/" hreflang="it" lang="it">Italiano</a> · <a href="../../../nl/guides/convert-bookmarks-html-to-excel/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../../pl/guides/convert-bookmarks-html-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/convert-bookmarks-html-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/convert-bookmarks-html-to-excel/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/convert-bookmarks-html-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../../zh-cn/guides/convert-bookmarks-html-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

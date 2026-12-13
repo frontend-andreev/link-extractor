@@ -1,0 +1,445 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/convert-bookmarks-html-to-excel/nl.md:
+  edit that file and run `npm run site:guide -- convert-bookmarks-html-to-excel`, not this page.
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome-bladwijzers naar Excel exporteren — Link Extractor</title>
+    <meta
+      name="description"
+      content="Exporteer je Chrome-bladwijzers naar een HTML-bestand, open het in Chrome en maak er een Excel- of CSV-tabel van met namen en URL's. Zonder upload, zonder code."
+    />
+    <link rel="canonical" href="https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/convert-bookmarks-html-to-excel/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/convert-bookmarks-html-to-excel/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Chrome-bladwijzers naar Excel exporteren" />
+    <meta
+      property="og:description"
+      content="Je geëxporteerde bladwijzers als tabel met naam, URL en domein in kolommen, klaar voor Excel of Google Spreadsheets. Het bestand blijft op je computer."
+    />
+    <meta property="og:url" content="https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Chrome-bladwijzers naar Excel exporteren via het HTML-bestand",
+            "description": "Exporteer je Chrome-bladwijzers naar een HTML-bestand, open het in Chrome en maak er een Excel- of CSV-tabel van met namen en URL's. Zonder upload, zonder code.",
+            "inLanguage": "nl",
+            "url": "https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/"
+            },
+            "image": "https://link-extractor.com/guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/nl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Chrome-bladwijzers naar Excel exporteren via het HTML-bestand",
+                "item": "https://link-extractor.com/nl/guides/convert-bookmarks-html-to-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Handleidingen</p>
+      <h1>Chrome-bladwijzers naar Excel exporteren via het HTML-bestand</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Toevoegen aan Chrome — gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kort antwoord:</b> Chrome exporteert bookmarks (bladwijzers) alleen als HTML-bestand.
+          Open dat bestand in Chrome, zet voor Link Extractor één keer
+          <b>Toegang tot bestand-URL's toestaan</b> aan en klik op het pictogram van de extensie:
+          elke bookmark wordt een rij met naam en URL. Open het menu naast de downloadknop en kies
+          <b>Excel</b> voor een .xlsx-bestand, of kopieer met <b>Table for Excel</b> en plak. Mappen
+          worden geen kolom, maar je kunt één map tegelijk nemen door hem in het bestand te
+          selecteren. Er wordt niets geüpload.
+        </p>
+        <p>
+          Je wilt je bookmarks in een spreadsheet: om jaren aan opgeslagen pagina's op te ruimen,
+          een collega een lijst met tools te geven of leesvoer per site te sorteren. De
+          bookmarkmanager van Chrome heeft een export, maar die slaat een <code>.html</code>-bestand
+          op, geen tabel. Hier lees je hoe je dat bestand omzet naar Excel of CSV, wat elke manier
+          je kost en wat er niet in de tabel past.
+        </p>
+
+        <h2>Waarom de export een HTML-bestand is</h2>
+        <p>
+          Chrome schrijft bookmarks in een oud formaat: een webpagina met één link per bookmark.
+          Mapnamen zijn koppen, en de bookmarks van een map staan als lijst onder de kop.
+        </p>
+        <p>
+          Dat is juist handig. Het bestand is een pagina vol links, dus alles wat links van een
+          pagina kan lezen, kan ook je bookmarks lezen.
+        </p>
+
+        <h2>Manieren om er een tabel van te maken</h2>
+        <p>
+          <b>Het bestand openen in Excel.</b> Dat proberen veel mensen eerst, want Excel opent
+          HTML-bestanden. We hebben niet getest wat Excel met een bookmarkbestand doet, dus we
+          beloven niet dat de adressen in een eigen kolom komen. Bekijk het resultaat voordat je
+          erop vertrouwt.
+        </p>
+        <p>
+          <b>Een online converter.</b> Je uploadt het bestand en downloadt een CSV. Dat werkt, maar
+          denk na over wat erin staat: werktools, interne adressen van je bedrijf, links naar
+          privédocumenten. Een lijst met bookmarks zegt veel over je.
+        </p>
+        <p>
+          <b>Een script.</b> Python met BeautifulSoup leest het bestand in een paar regels. Chrome
+          bewaart bookmarks ook als JSON-bestand met de naam <code>Bookmarks</code> in de
+          profielmap, en een script kan dat lezen met de mappen erbij. Goed als je code schrijft.
+        </p>
+        <p>
+          <b>Kopiëren uit de bookmarkmanager.</b> Selecteer daar bookmarks, druk op Ctrl+C (op een
+          Mac Cmd+C) en plak. Je krijgt de adressen, één per regel, zonder namen, en een
+          geselecteerde map geeft alleen zijn naam. Prima als je alleen de URL's van één kleine map
+          nodig hebt.
+        </p>
+        <p>
+          <b>Chrome en een extensie.</b> Chrome opent het bestand zoals elke pagina, en Link
+          Extractor maakt van de links een tabel met namen, zonder code en zonder het bestand ergens
+          naartoe te sturen. Deze manier beschrijven we hieronder.
+        </p>
+
+        <h2>Stap 1: exporteer je bookmarks uit Chrome</h2>
+        <ol>
+          <li>
+            Open de bookmarkmanager: druk op Ctrl+Shift+O (op een Mac Cmd+Option+B), of klik op het
+            menu ⋮ (drie puntjes) → <b>Bookmarks en lijsten</b> en kies daar "Bookmarkmanager
+            openen".
+          </li>
+          <li>
+            Klik in de bookmarkmanager rechtsboven op het menu ⋮ → <b>Bookmarks exporteren</b>.
+          </li>
+          <li>
+            Sla het bestand op. Chrome noemt het <code>bookmarks_</code> plus de datum, geschreven
+            zoals je taalinstellingen datums schrijven.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/1-export-bookmarks-light.webp"
+              width="800"
+              height="420"
+              alt="De bookmarkmanager met het menu ⋮ open en Bookmarks exporteren gemarkeerd"
+            />
+          </picture>
+        </figure>
+
+        <h2>Stap 2: laat Link Extractor lokale bestanden lezen</h2>
+        <p>
+          Chrome laat extensies geen bestanden op je computer lezen (adressen die beginnen met
+          <code>file://</code>) tot je dat toestaat, voor elke extensie apart. Je doet dit één keer
+          en kunt het later weer uitzetten.
+        </p>
+        <ol>
+          <li>
+            Installeer
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor uit de Chrome Web Store</a>. Het is gratis en je hebt geen account nodig.
+          </li>
+          <li>
+            Open <code>chrome://extensions</code> en klik bij Link Extractor op <b>Details</b>.
+          </li>
+          <li>Zet <b>Toegang tot bestand-URL's toestaan</b> aan.</li>
+        </ol>
+        <p>
+          Sla je deze stap over, dan meldt het paneel het op het bestand:
+          <b>Turn on access to files</b>, of <b>Chrome doesn't let extensions read this page</b> met
+          een tip over <code>file://</code>. Bij allebei staat een knop
+          <b>Open extension settings</b>. Heb je de schakelaar aangezet, laad het tabblad met het
+          bestand dan opnieuw en klik weer op het pictogram.
+        </p>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/2-file-access-light.webp"
+              width="900"
+              height="65"
+              alt="Toegang tot bestand-URL's toestaan aangezet in de details van de extensie"
+            />
+          </picture>
+        </figure>
+
+        <h2>Stap 3: open het bestand en download de tabel</h2>
+        <ol>
+          <li>
+            Open het bestand in Chrome: sleep het naar het venster, of druk op Ctrl+O (op een Mac
+            Cmd+O) en kies het. Het adres begint nu met <code>file:///</code>.
+          </li>
+          <li>
+            Klik op het pictogram van Link Extractor in de werkbalk (of druk op Alt+Shift+L; op een
+            Mac Ctrl+Shift+L). Naast de pagina opent een paneel met elke bookmark als rij: de naam
+            als linktekst, de volledige URL, in de volgorde van het bestand.
+          </li>
+          <li>
+            Voor een Excel-bestand klik je op het pijltje naast <b>Download CSV</b> en kies je
+            <b>Excel</b> onder <b>Download as</b>. Je krijgt <code>links-2026-12-13.xlsx</code> (met
+            de datum van die dag): één werkblad, met een kopregel die bovenaan blijft als je scrolt.
+            <b>CSV</b> in hetzelfde menu geeft een <code>.csv</code>-bestand.
+          </li>
+          <li>
+            Wil je liever plakken, klik dan op het pijltje naast <b>Copy URLs</b>, kies
+            <b>Table for Excel</b> en plak in Excel of Google Spreadsheets.
+          </li>
+        </ol>
+        <figure>
+          <picture>
+            <source
+              srcset="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-dark.webp"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="../../../guides/convert-bookmarks-html-to-excel/img/en/3-download-as-light.webp"
+              width="360"
+              height="560"
+              alt="Het paneel op een bookmarkbestand: 608 bookmarks als rijen, en het menu Download as met CSV, Excel, Markdown en JSON"
+            />
+          </picture>
+        </figure>
+
+        <h2>Wat er in de tabel staat</h2>
+        <p>De kolommen die tellen voor bookmarks:</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Kolom</th>
+                <th>Bij een bookmark</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>url</code></td>
+                <td>het volledige adres</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td>de naam van de bookmark</td>
+              </tr>
+              <tr>
+                <td><code>domain</code></td>
+                <td>de site, handig om bookmarks per site te sorteren</td>
+              </tr>
+              <tr>
+                <td><code>type</code></td>
+                <td>
+                  <code>web</code> voor pagina's, <code>file</code> voor een pdf of ander bestand,
+                  <code>other</code> voor <code>chrome://</code>- en <code>file://</code>-bookmarks
+                </td>
+              </tr>
+              <tr>
+                <td><code>count</code></td>
+                <td>hoe vaak dit adres in je bookmarks staat</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          De andere kolommen (<code>scope</code>, <code>rel</code>, <code>hidden</code>,
+          <code>source</code> en, zolang <b>Real URL instead of redirect</b> aanstaat,
+          <code>original_url</code>) zijn voor webpagina's en zeggen weinig over bookmarks.
+          Verwijder ze. In het .xlsx-bestand zijn adressen gewone tekst, niet klikbaar. Wil je
+          kunnen klikken, voeg dan een kolom toe met <code>=HYPERLINK(A2)</code> en trek die naar
+          beneden door.
+        </p>
+
+        <h3>Dubbele bookmarks</h3>
+        <p>
+          Hetzelfde adres, opgeslagen in twee mappen, wordt één rij, op de plek waar het voor het
+          eerst staat, en <code>count</code> geeft 2. Sorteer op <code>count</code> en je dubbele
+          bookmarks staan bovenaan. Er is geen schakelaar om elke kopie apart te tonen.
+        </p>
+        <p>
+          In <b>Filters &amp; settings</b> → <b>Duplicates</b> kun je ook adressen samenvoegen die
+          alleen verschillen na <code>#</code> (<b>Ignore the part after #</b>) of door een slash
+          aan het eind (<b>Ignore / at the end</b>). <b>Remove utm and other tracking tags</b> haalt
+          <code>utm_source</code> en dergelijke uit de adressen, en bookmarks die alleen in die tags
+          verschillen, worden één rij.
+        </p>
+
+        <h3>Eén map tegelijk</h3>
+        <p>
+          Mappen zijn geen kolom. Maar in het geopende bestand zijn het koppen, met de bookmarks van
+          de map eronder, dus je kunt één map nemen: selecteer van de mapnaam tot de laatste
+          bookmark erin en klik op het pictogram van Link Extractor. Het paneel meldt hoeveel links
+          er in de selectie staan; klik op <b>Show only these</b> en de lijst bevat alleen die map.
+          Download, typ de mapnaam in een nieuwe kolom en ga door naar de volgende map. Bij honderd
+          mappen is een script eerlijk gezegd sneller.
+        </p>
+
+        <h2>Wat ontbreekt</h2>
+        <p>
+          <b>Mappen en datums.</b> Het bestand bewaart wanneer elke bookmark is toegevoegd, maar de
+          tabel heeft geen datumkolom. Mapnamen ontbreken ook, behalve met de truc per map
+          hierboven.
+        </p>
+        <p>
+          <b>Bookmarklets.</b> Bookmarks die code uitvoeren (<code>javascript:…</code>) staan eerst
+          niet in de lijst. Het paneel toont ze achter <b>+N jump links</b>, één klik verderop.
+        </p>
+        <p>
+          <b>Chrome-pagina's en lokale bestanden.</b> Bookmarks naar <code>chrome://settings</code>
+          en <code>file:///</code> staan in de lijst met type <code>other</code>. Wil je alleen
+          websites houden, open dan <b>Filters &amp; settings</b> → <b>Type</b> en kies <b>Pages</b>
+          en <b>Files</b>.
+        </p>
+        <p>
+          <b>Heel grote bestanden.</b> De lijst blijft vlot bij 10.000 links en meer, dus een groot
+          bookmarkbestand is geen probleem.
+        </p>
+
+        <h2>Vragen</h2>
+        <h3>Hoe exporteer ik Chrome-bladwijzers naar Excel?</h3>
+        <p>
+          Exporteer ze in de bookmarkmanager (⋮ → <b>Bookmarks exporteren</b>), open het
+          HTML-bestand in Chrome en klik op het pictogram van Link Extractor. Kies daarna
+          <b>Excel</b> in het menu <b>Download as</b>. De extensie heeft één keer
+          <b>Toegang tot bestand-URL's toestaan</b> nodig.
+        </p>
+
+        <h3>Kan ik mijn bookmarkmappen in Excel houden?</h3>
+        <p>
+          Niet als kolom. Neem één map tegelijk: selecteer hem in het geopende bestand, klik op het
+          pictogram van Link Extractor en daarna op <b>Show only these</b>, en vul de mapnaam zelf
+          in. Wil je de hele boom houden, dan is een script dat het bestand <code>Bookmarks</code>
+          van Chrome leest het betere gereedschap.
+        </p>
+
+        <h3>Kan ik het HTML-bestand met bookmarks ook naar CSV omzetten?</h3>
+        <p>
+          Ja. Klik op <b>Download CSV</b>. Zet Excel alles in één kolom, dan biedt het paneel aan om
+          het bestand opnieuw te downloaden met het andere scheidingsteken.
+        </p>
+
+        <h3>Werkt dit met bookmarks uit Firefox, Edge of Safari?</h3>
+        <p>
+          We hebben deze stappen alleen getest met bestanden die uit Chrome zijn geëxporteerd. Slaat
+          je browser bookmarks op als HTML-bestand, open het dan in Chrome en klik op dezelfde
+          manier op het pictogram. Controleer daarna of het aantal rijen klopt met je bookmarks
+          voordat je op de lijst vertrouwt.
+        </p>
+
+        <h3>Wordt mijn bookmarkbestand ergens geüpload?</h3>
+        <p>
+          Nee. Chrome opent het bestand vanaf je schijf, de extensie leest het daar, en de links
+          blijven in je browser.
+        </p>
+
+        <h2>Kort samengevat</h2>
+        <p>
+          Exporteer je bookmarks in de bookmarkmanager, open het bestand in Chrome, sta één keer
+          toegang tot bestanden toe en klik op het pictogram van Link Extractor. <b>Excel</b> in het
+          downloadmenu geeft je namen en URL's in kolommen, en de kolom <code>count</code> laat
+          dubbele zien.
+          <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Voeg
+          Link Extractor toe aan Chrome</a>; het is gratis.
+        </p>
+
+        <p class="more">
+          Zie ook: <a href="../extract-links-from-html-file/">zo haal je alle links uit een
+          HTML-bestand zonder code</a> en <a href="../export-links-to-csv/">alle links van een
+          pagina exporteren naar een CSV die in Excel opent</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Privacybeleid</a> ·
+        <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Links verlaten je browser nooit.</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../../guides/convert-bookmarks-html-to-excel/" hreflang="en" lang="en">English</a> · <a href="../../../de/guides/convert-bookmarks-html-to-excel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../../fr/guides/convert-bookmarks-html-to-excel/" hreflang="fr" lang="fr">Français</a> · <a href="../../../es/guides/convert-bookmarks-html-to-excel/" hreflang="es" lang="es">Español</a> · <a href="../../../pt-br/guides/convert-bookmarks-html-to-excel/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../../it/guides/convert-bookmarks-html-to-excel/" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">Nederlands</span> · <a href="../../../pl/guides/convert-bookmarks-html-to-excel/" hreflang="pl" lang="pl">Polski</a> · <a href="../../../ru/guides/convert-bookmarks-html-to-excel/" hreflang="ru" lang="ru">Русский</a> · <a href="../../../uk/guides/convert-bookmarks-html-to-excel/" hreflang="uk" lang="uk">Українська</a> · <a href="../../../tr/guides/convert-bookmarks-html-to-excel/" hreflang="tr" lang="tr">Türkçe</a> · <a href="../../../ja/guides/convert-bookmarks-html-to-excel/" hreflang="ja" lang="ja">日本語</a> · <a href="../../../zh-cn/guides/convert-bookmarks-html-to-excel/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>
