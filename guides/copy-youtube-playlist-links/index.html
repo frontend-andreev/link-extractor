@@ -62,7 +62,7 @@
               "@id": "https://link-extractor.com/guides/copy-youtube-playlist-links/"
             },
             "datePublished": "2026-12-08",
-            "dateModified": "2026-12-08",
+            "dateModified": "2026-12-14",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -127,7 +127,7 @@
           until no more videos load. Click the Link Extractor icon and type <code>watch?v=</code> in
           the search box: one row per video, in playlist order. Click <b>Copy URLs</b> or
           <b>Download CSV</b>. If you scrolled after opening the panel, press <b>Refresh</b> (↻)
-          first. In version 1.1.0 the text next to each video is its length, not its title.
+          first. Each row has the video's title as its text.
         </p>
         <p>
           YouTube has no button that copies the links of all videos in a playlist. Sharing gives you
@@ -209,13 +209,15 @@
           embedded block don't concern the videos.
         </p>
 
-        <h3>Next to each video: its length, not its title</h3>
+        <h3>Next to each video: its title</h3>
         <p>
-          In version 1.1.0 the text of a video row is its length, such as 1:49, not its title, and
-          so is the text column of <b>Table for Excel</b> and the CSV file. The thumbnail comes
-          before the title on YouTube, its text is the length badge, and we take the first text.
-          This is our bug. The URLs are correct and complete: the extension does the job of
-          collecting video URLs, but this version won't give you titles.
+          Each video row has the video's title as its text, and so does the text column of
+          <b>Table for Excel</b> and of the files. On YouTube the thumbnail comes before the title,
+          and its only text is the length, such as 1:49. A text with no letters gives way to a later
+          text of the same link that has letters, so the row gets the title. Version 1.1.0 showed
+          the length here; 1.2.0 shows the title. Two exceptions: if a title has no letters at all,
+          such as a single emoji, the row keeps the length; if the thumbnail carries a badge in
+          letters, such as LIVE, the row shows that badge.
         </p>
 
         <h3>Extra rows: Play all and Shuffle</h3>
@@ -231,8 +233,10 @@
         <p>
           On a playlist page YouTube adds <code>&amp;list=…&amp;index=N&amp;pp=…</code> to each
           video link, so the video opens inside the playlist. We keep the address as it is on the
-          page. These are not ad tracking tags, so <b>Remove utm and other tracking tags</b> leaves
-          them in place. The link opens the same video.
+          page. With <b>Remove utm and other tracking tags</b> on, <code>pp</code> goes: it's
+          YouTube's tag for where the click came from, and so is <code>si</code> in shared links.
+          <code>list</code> and <code>index</code> stay, because they say which playlist it is and
+          the video's place in it. The link opens the same video.
         </p>
         <p>
           For the short form, youtube.com/watch?v=ID, paste the URLs into a spreadsheet and cut
@@ -266,9 +270,10 @@
 
         <h3>Can I export a YouTube playlist to Excel or CSV?</h3>
         <p>
-          The URLs, yes: <b>Download CSV</b>, or <b>Table for Excel</b> in the menu next to
-          <b>Copy URLs</b>. Titles, not in version 1.1.0: the text column holds the video length.
-          More in
+          Yes, with titles: <b>Table for Excel</b> in the menu next to <b>Copy URLs</b> gives a URL
+          column and a text column with the titles. For a file, click <b>Download CSV</b>; the arrow
+          next to it opens <b>Download as</b> with <b>Excel</b> (.xlsx), <b>Markdown</b> and
+          <b>JSON</b>. More in
           <a href="../export-links-to-csv/">how to export links to a CSV that opens in Excel</a>.
         </p>
 
@@ -281,7 +286,8 @@
         <h2>In short</h2>
         <p>
           Playlist page, scroll to the end, the icon, <code>watch?v=</code>, <b>Copy URLs</b>: the
-          URL of every loaded video in playlist order, without titles in this version.
+          URL of every loaded video in playlist order, and with <b>Text — URL</b> or
+          <b>Table for Excel</b>, their titles too.
           <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Add
           Link Extractor to Chrome</a>; it's free.
         </p>

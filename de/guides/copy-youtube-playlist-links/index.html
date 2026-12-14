@@ -65,7 +65,7 @@
               "@id": "https://link-extractor.com/de/guides/copy-youtube-playlist-links/"
             },
             "datePublished": "2026-12-08",
-            "dateModified": "2026-12-08",
+            "dateModified": "2026-12-14",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -131,8 +131,7 @@
           Link Extractor und tippen Sie <code>watch?v=</code> in das Suchfeld: eine Zeile je Video,
           in der Reihenfolge der Playlist. Klicken Sie auf <b>URLs kopieren</b> oder
           <b>CSV herunterladen</b>. Haben Sie nach dem Öffnen des Panels weitergescrollt, klicken
-          Sie zuerst auf <b>Aktualisieren</b> (↻). In Version 1.1.0 steht neben jedem Video seine
-          Länge, nicht sein Titel.
+          Sie zuerst auf <b>Aktualisieren</b> (↻). Neben jedem Video steht sein Titel.
         </p>
         <p>
           YouTube hat keine Schaltfläche, die die Links aller Videos einer Playlist kopiert. Beim
@@ -216,13 +215,15 @@
           oder einem übersprungenen eingebetteten Inhalt betreffen die Videos nicht.
         </p>
 
-        <h3>Neben jedem Video: die Länge, nicht der Titel</h3>
+        <h3>Neben jedem Video: sein Titel</h3>
         <p>
-          In Version 1.1.0 ist der Text einer Videozeile die Länge des Videos, etwa 1:49, nicht sein
-          Titel. Das gilt auch für die Textspalte der <b>Tabelle für Excel</b> und der CSV-Datei.
-          Auf YouTube steht das Vorschaubild vor dem Titel, sein Text ist die Längenangabe, und wir
-          nehmen den ersten Text. Das ist unser Fehler. Die URLs sind richtig und vollständig:
-          Video-URLs sammeln kann die Erweiterung, Titel liefert diese Version nicht.
+          Der Text einer Videozeile ist der Titel des Videos, ebenso in der Textspalte der
+          <b>Tabelle für Excel</b> und der Dateien. Auf YouTube steht das Vorschaubild vor dem
+          Titel, und sein einziger Text ist die Länge, etwa 1:49. Ein Text ohne Buchstaben weicht
+          einem späteren Text desselben Links mit Buchstaben, so bekommt die Zeile den Titel.
+          Version 1.1.0 zeigte hier die Länge, 1.2.0 zeigt den Titel. Zwei Ausnahmen: Hat ein Titel
+          gar keine Buchstaben, etwa nur ein Emoji, bleibt die Länge stehen. Trägt das Vorschaubild
+          ein Abzeichen aus Buchstaben, etwa LIVE, zeigt die Zeile dieses Abzeichen.
         </p>
 
         <h3>Zusätzliche Zeilen: Alle abspielen und Zufallswiedergabe</h3>
@@ -238,9 +239,11 @@
         <p>
           Auf einer Playlist-Seite hängt YouTube an jeden Video-Link
           <code>&amp;list=…&amp;index=N&amp;pp=…</code> an, damit das Video in der Playlist startet.
-          Wir übernehmen die Adresse so, wie sie auf der Seite steht. Das sind keine
-          Werbe-Tracking-Parameter, deshalb lässt die Option
-          <b>utm und andere Tracking-Parameter entfernen</b> sie stehen. Der Link öffnet dasselbe
+          Wir übernehmen die Adresse so, wie sie auf der Seite steht. Ist
+          <b>utm und andere Tracking-Parameter entfernen</b> eingeschaltet, fällt <code>pp</code>
+          weg: Damit merkt sich YouTube, woher der Klick kam, ebenso mit <code>si</code> in
+          geteilten Links. <code>list</code> und <code>index</code> bleiben, denn sie sagen, welche
+          Playlist es ist und an welcher Stelle das Video darin steht. Der Link öffnet dasselbe
           Video.
         </p>
         <p>
@@ -277,10 +280,12 @@
 
         <h3>Kann ich eine YouTube-Playlist nach Excel oder als CSV exportieren?</h3>
         <p>
-          Die URLs, ja: <b>CSV herunterladen</b> oder <b>Tabelle für Excel</b> im Menü neben
-          <b>URLs kopieren</b>. Titel in Version 1.1.0 nicht: In der Textspalte steht die Länge des
-          Videos. Mehr dazu: <a href="../export-links-to-csv/">Links als CSV exportieren, die sich
-          in Excel richtig öffnet</a>.
+          Ja, mit Titeln: <b>Tabelle für Excel</b> im Menü neben <b>URLs kopieren</b> gibt eine
+          Spalte mit URLs und eine Textspalte mit den Titeln. Für eine Datei klicken Sie auf
+          <b>CSV herunterladen</b>; der Pfeil daneben öffnet <b>Herunterladen als</b> mit
+          <b>Excel</b> (.xlsx), <b>Markdown</b> und <b>JSON</b>. Mehr dazu:
+          <a href="../export-links-to-csv/">Links als CSV exportieren, die sich in Excel richtig
+          öffnet</a>.
         </p>
 
         <h3>Funktioniert das mit einer privaten Playlist, „Später ansehen“ oder Videos mit „Mag ich“?</h3>
@@ -292,8 +297,8 @@
         <h2>Kurz zusammengefasst</h2>
         <p>
           Playlist-Seite, bis zum Ende scrollen, das Symbol, <code>watch?v=</code>,
-          <b>URLs kopieren</b>: die URL jedes geladenen Videos in Playlist-Reihenfolge, in dieser
-          Version ohne Titel.
+          <b>URLs kopieren</b>: die URL jedes geladenen Videos in Playlist-Reihenfolge, mit
+          <b>Linktext — URL</b> oder <b>Tabelle für Excel</b> auch die Titel.
           <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
           Extractor zu Chrome hinzufügen</a>; kostenlos.
         </p>

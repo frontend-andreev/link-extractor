@@ -62,7 +62,7 @@
               "@id": "https://link-extractor.com/tr/guides/extract-links-in-page-order/"
             },
             "datePublished": "2026-12-09",
-            "dateModified": "2026-12-09",
+            "dateModified": "2026-12-14",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -126,7 +126,7 @@
           <b>Kısa cevap:</b> ücretsiz Chrome uzantımız Link Extractor, bir sayfanın linklerini
           sayfada göründükleri sırayla, her URL'nin yanında link metniyle listeler. Tekrarlanan bir
           link, ilk göründüğü yerde <b>×3</b> gibi bir sayaçla tek satır olur.
-          <b>URL'leri kopyala</b>, <b>Excel için tablo</b> ve <b>CSV'yi indir</b> bu sırayı korur.
+          <b>URL'leri kopyala</b>, <b>Excel için tablo</b> ve <b>CSV indir</b> bu sırayı korur.
           Chrome konsolunda <code>document.links</code> de sayfa sırasını izler, ama her tekrarı
           tutar ve web bileşenlerini ve iframe'leri görmez. URL verdiğiniz çevrimiçi araçlar, sizin
           gördüğünüz sayfayı değil, sunucularının indirdiği HTML'i okur.
@@ -278,8 +278,10 @@ console.log(`${rows.size} link kopyalandı`);</code></pre>
           </li>
           <li>
             Adresler için <b>URL'leri kopyala</b>'ya tıklayın: her satırda bir adres. Yanındaki
-            menüde <b>Metin — URL</b> ve <b>Excel için tablo</b> var. Dosya için
-            <b>CSV'yi indir</b>'e tıklayın (dar panelde düğmede yalnızca <b>CSV</b> yazar).
+            menüde <b>Metin — URL</b>, <b>Excel için tablo</b> ve <b>Markdown</b> var. Dosya için
+            <b>CSV indir</b>'e tıklayın (dar panelde düğmede yalnızca <b>CSV</b> yazar). Yanındaki
+            ok, <b>Excel</b>, <b>Markdown</b> ve <b>JSON</b> seçenekleriyle <b>İndirme biçimi</b>
+            menüsünü açar.
           </li>
         </ol>
         <p>
@@ -402,7 +404,7 @@ console.log(`${rows.size} link kopyalandı`);</code></pre>
           sütunu hangi bloktan geldiklerini söyler.
         </p>
         <p>
-          <b>Arama ve filtreler.</b> Satırları gizler, sırayı asla değiştirmez. 1.1.0 sürümünde hiç
+          <b>Arama ve filtreler.</b> Satırları gizler, sırayı asla değiştirmez. 1.2.0 sürümünde hiç
           sıralama yok. <b>Filtreleri sıfırla</b> tüm listeyi geri getirir.
         </p>
 
@@ -429,14 +431,14 @@ console.log(`${rows.size} link kopyalandı`);</code></pre>
 
         <h3>Linkleri sayfadaki konumlarına göre nasıl numaralarım?</h3>
         <p>
-          <b>Excel için tablo</b> veya <b>CSV'yi indir</b> ile dışa aktarın, ilk sütun ekleyin ve
-          son satıra kadar 1, 2, 3 diye doldurun. Satırlar sayfa sırasında olduğu için numara
-          konumdur. Birleşen bir tekrar, ilk göründüğü konumu alır.
+          <b>Excel için tablo</b> veya <b>CSV indir</b> ile dışa aktarın, ilk sütun ekleyin ve son
+          satıra kadar 1, 2, 3 diye doldurun. Satırlar sayfa sırasında olduğu için numara konumdur.
+          Birleşen bir tekrar, ilk göründüğü konumu alır.
         </p>
 
         <h3>Link Extractor linkleri alfabetik sıralar mı?</h3>
         <p>
-          Hayır. 1.1.0 sürümünde liste her zaman sayfa sırasındadır. A'dan Z'ye gerekiyorsa tabloyu
+          Hayır. 1.2.0 sürümünde liste her zaman sayfa sırasındadır. A'dan Z'ye gerekiyorsa tabloyu
           Excel'de sıralayın; sıra numarası sütunu sizi geri getirir.
         </p>
 

@@ -62,7 +62,7 @@
               "@id": "https://link-extractor.com/es/guides/extract-links-in-page-order/"
             },
             "datePublished": "2026-12-09",
-            "dateModified": "2026-12-09",
+            "dateModified": "2026-12-14",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -283,8 +283,10 @@ console.log(`${rows.size} enlaces copiados`);</code></pre>
           </li>
           <li>
             Haz clic en <b>Copiar URL</b> para las direcciones, una por línea. El menú de al lado
-            tiene <b>Texto — URL</b> y <b>Tabla para Excel</b>. Para un archivo, haz clic en
-            <b>Descargar CSV</b> (en un panel estrecho el botón dice solo <b>CSV</b>).
+            tiene <b>Texto — URL</b>, <b>Tabla para Excel</b> y <b>Markdown</b>. Para un archivo,
+            haz clic en <b>Descargar CSV</b> (en un panel estrecho el botón dice solo <b>CSV</b>).
+            La flecha de al lado abre <b>Descargar como</b> con <b>Excel</b>, <b>Markdown</b> y
+            <b>JSON</b>.
           </li>
         </ol>
         <p>
@@ -411,7 +413,7 @@ console.log(`${rows.size} enlaces copiados`);</code></pre>
           al final, y la columna <code>source</code> dice de qué bloque vienen.
         </p>
         <p>
-          <b>Búsqueda y filtros.</b> Ocultan filas, pero nunca cambian el orden. La versión 1.1.0 no
+          <b>Búsqueda y filtros.</b> Ocultan filas, pero nunca cambian el orden. La versión 1.2.0 no
           ordena en absoluto. <b>Borrar filtros</b> devuelve la lista completa.
         </p>
 
@@ -446,7 +448,7 @@ console.log(`${rows.size} enlaces copiados`);</code></pre>
 
         <h3>¿Link Extractor ordena los enlaces alfabéticamente?</h3>
         <p>
-          No. En la versión 1.1.0 la lista siempre está en el orden de la página. Si necesitas de la
+          No. En la versión 1.2.0 la lista siempre está en el orden de la página. Si necesitas de la
           A a la Z, ordena la tabla en Excel; una columna de posición te devuelve al orden original.
         </p>
 

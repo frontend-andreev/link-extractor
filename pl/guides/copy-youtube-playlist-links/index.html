@@ -62,7 +62,7 @@
               "@id": "https://link-extractor.com/pl/guides/copy-youtube-playlist-links/"
             },
             "datePublished": "2026-12-08",
-            "dateModified": "2026-12-08",
+            "dateModified": "2026-12-14",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -127,8 +127,7 @@
           przestaną się wczytywać nowe filmy. Kliknij ikonę Link Extractor i wpisz w wyszukiwarkę
           <code>watch?v=</code>: zostanie jeden wiersz na film, w kolejności playlisty. Kliknij
           <b>Kopiuj adresy</b> albo <b>Pobierz CSV</b>. Jeśli przewijasz stronę już po otwarciu
-          panelu, najpierw naciśnij <b>Odśwież</b> (↻). W wersji 1.1.0 obok każdego filmu jest jego
-          długość, a nie tytuł.
+          panelu, najpierw naciśnij <b>Odśwież</b> (↻). Obok każdego filmu jest jego tytuł.
         </p>
         <p>
           YouTube nie ma przycisku, który kopiuje linki do wszystkich filmów z playlisty.
@@ -211,13 +210,15 @@
           umieszczonej treści nie dotyczą filmów.
         </p>
 
-        <h3>Obok filmu: długość, a nie tytuł</h3>
+        <h3>Obok filmu: tytuł</h3>
         <p>
-          W wersji 1.1.0 tekst wiersza filmu to jego długość, na przykład 1:49, a nie tytuł. Tak
-          samo jest w kolumnie tekstu przy opcji <b>Tabela do Excela</b> i w pliku CSV. Na YouTube
-          miniatura stoi przed tytułem, jej tekst to plakietka z długością, a my bierzemy pierwszy
-          tekst. To nasz błąd. Adresy są poprawne i pełne: do zbierania adresów filmów rozszerzenie
-          się nadaje, ale tytułów ta wersja nie da.
+          Tekst wiersza filmu to jego tytuł; tak samo w kolumnie tekstu przy opcji
+          <b>Tabela do Excela</b> i w plikach. Na YouTube miniatura stoi przed tytułem, a jej jedyny
+          tekst to długość, na przykład 1:49. Tekst bez liter ustępuje późniejszemu tekstowi tego
+          samego linku, który litery ma, więc wiersz dostaje tytuł. Wersja 1.1.0 pokazywała tu
+          długość, 1.2.0 pokazuje tytuł. Dwa wyjątki: jeśli tytuł nie ma ani jednej litery, na
+          przykład składa się z samego emoji, w wierszu zostaje długość; jeśli na miniaturze jest
+          plakietka z literami, na przykład LIVE, wiersz pokazuje tę plakietkę.
         </p>
 
         <h3>Dodatkowe wiersze: odtwarzanie wszystkiego i losowe</h3>
@@ -233,8 +234,11 @@
         <p>
           Na stronie playlisty YouTube dopisuje do każdego linku do filmu
           <code>&amp;list=…&amp;index=N&amp;pp=…</code>, żeby film otworzył się w playliście.
-          Bierzemy adres taki, jaki jest na stronie. To nie są reklamowe parametry śledzące, więc
-          opcja <b>Usuń utm i inne parametry śledzące</b> ich nie rusza. Link otwiera ten sam film.
+          Bierzemy adres taki, jaki jest na stronie. Gdy opcja
+          <b>Usuń utm i inne parametry śledzące</b> jest włączona, <code>pp</code> znika: tym
+          parametrem YouTube zapisuje, skąd przyszło kliknięcie, podobnie jak <code>si</code> w
+          udostępnianych linkach. <code>list</code> i <code>index</code> zostają, bo mówią, która to
+          playlista i które miejsce zajmuje w niej film. Link otwiera ten sam film.
         </p>
         <p>
           Jeśli potrzebujesz krótkiej formy youtube.com/watch?v=ID, wklej adresy do arkusza i
@@ -269,10 +273,11 @@
 
         <h3>Czy da się wyeksportować playlistę YouTube do Excela albo CSV?</h3>
         <p>
-          Adresy tak: <b>Pobierz CSV</b> albo <b>Tabela do Excela</b> w menu obok
-          <b>Kopiuj adresy</b>. Tytułów w wersji 1.1.0 nie: w kolumnie tekstu jest długość filmu.
-          Więcej w poradniku <a href="../export-links-to-csv/">jak wyeksportować linki do CSV, który
-          dobrze otwiera się w Excelu</a>.
+          Tak, z tytułami: <b>Tabela do Excela</b> w menu obok <b>Kopiuj adresy</b> daje kolumnę
+          adresów i kolumnę tekstu z tytułami. Jeśli wolisz plik, kliknij <b>Pobierz CSV</b>;
+          strzałka obok otwiera <b>Pobierz jako</b> z opcjami <b>Excel</b> (.xlsx), <b>Markdown</b>
+          i <b>JSON</b>. Więcej w poradniku <a href="../export-links-to-csv/">jak wyeksportować
+          linki do CSV, który dobrze otwiera się w Excelu</a>.
         </p>
 
         <h3>Czy to działa z prywatną playlistą, „Do obejrzenia” albo polubionymi filmami?</h3>
@@ -284,8 +289,8 @@
         <h2>Podsumowanie</h2>
         <p>
           Strona playlisty, przewinięcie do końca, ikona, <code>watch?v=</code>,
-          <b>Kopiuj adresy</b>: adres każdego wczytanego filmu w kolejności playlisty, w tej wersji
-          bez tytułów.
+          <b>Kopiuj adresy</b>: adres każdego wczytanego filmu w kolejności playlisty, a z
+          <b>Tekst — URL</b> albo <b>Tabela do Excela</b> także tytuły.
           <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Dodaj
           Link Extractor do Chrome</a>; to nic nie kosztuje.
         </p>

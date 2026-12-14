@@ -62,7 +62,7 @@
               "@id": "https://link-extractor.com/fr/guides/copy-youtube-playlist-links/"
             },
             "datePublished": "2026-12-08",
-            "dateModified": "2026-12-08",
+            "dateModified": "2026-12-14",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -126,10 +126,9 @@
           <b>En bref :</b> ouvrez la page de la playlist (youtube.com/playlist?list=…) et faites
           défiler jusqu'à ce qu'aucune nouvelle vidéo ne se charge. Cliquez sur l'icône de Link
           Extractor et tapez <code>watch?v=</code> dans la recherche : une ligne par vidéo, dans
-          l'ordre de la playlist. Cliquez sur <b>Copier les URL</b> ou <b>Télécharger le CSV</b>. Si
+          l'ordre de la playlist. Cliquez sur <b>Copier les URL</b> ou <b>Télécharger en CSV</b>. Si
           vous avez fait défiler après avoir ouvert le panneau, cliquez d'abord sur
-          <b>Actualiser</b> (↻). Dans la version 1.1.0, le texte à côté de chaque vidéo est sa
-          durée, pas son titre.
+          <b>Actualiser</b> (↻). À côté de chaque vidéo, vous avez son titre.
         </p>
         <p>
           YouTube n'a pas de bouton qui copie les liens de toutes les vidéos d'une playlist. Le
@@ -207,7 +206,7 @@
           </li>
           <li>
             Cliquez sur <b>Copier les URL</b> pour une URL par ligne, ou sur
-            <b>Télécharger le CSV</b> pour un fichier. Les deux prennent ce qui est dans la liste à
+            <b>Télécharger en CSV</b> pour un fichier. Les deux prennent ce qui est dans la liste à
             ce moment, recherche comprise.
           </li>
         </ol>
@@ -217,14 +216,15 @@
           contenu intégré ignoré ne concernent pas les vidéos.
         </p>
 
-        <h3>À côté de chaque vidéo : sa durée, pas son titre</h3>
+        <h3>À côté de chaque vidéo : son titre</h3>
         <p>
-          Dans la version 1.1.0, le texte d'une ligne de vidéo est sa durée, par exemple 1:49, et
-          non son titre. C'est pareil pour la colonne de texte du <b>Tableau pour Excel</b> et du
-          fichier CSV. Sur YouTube, la miniature vient avant le titre, son texte est le badge de
-          durée, et nous prenons le premier texte. C'est un bug de notre part. Les URL sont
-          correctes et complètes : pour récupérer les URL des vidéos, l'extension fait le travail,
-          mais cette version ne vous donnera pas les titres.
+          Le texte d'une ligne de vidéo est le titre de la vidéo, de même que la colonne de texte du
+          <b>Tableau pour Excel</b> et des fichiers. Sur YouTube, la miniature vient avant le titre,
+          et son seul texte est la durée, par exemple 1:49. Un texte sans aucune lettre cède la
+          place à un texte suivant du même lien qui en contient, donc la ligne prend le titre. La
+          version 1.1.0 affichait ici la durée, la 1.2.0 affiche le titre. Deux exceptions : si un
+          titre n'a aucune lettre, par exemple un seul emoji, la ligne garde la durée ; si la
+          miniature porte un badge en lettres, comme LIVE, la ligne affiche ce badge.
         </p>
 
         <h3>Des lignes en trop : lecture de toute la playlist et lecture aléatoire</h3>
@@ -241,9 +241,11 @@
         <p>
           Sur une page de playlist, YouTube ajoute <code>&amp;list=…&amp;index=N&amp;pp=…</code> à
           chaque lien de vidéo, pour que la vidéo s'ouvre dans la playlist. Nous gardons l'adresse
-          telle qu'elle est sur la page. Ce ne sont pas des paramètres de suivi publicitaire, donc
-          l'option <b>Supprimer utm et autres paramètres de suivi</b> les laisse. Le lien ouvre la
-          même vidéo.
+          telle qu'elle est sur la page. Si l'option
+          <b>Supprimer utm et autres paramètres de suivi</b> est activée, <code>pp</code> disparaît
+          : c'est le paramètre avec lequel YouTube note d'où vient le clic, comme <code>si</code>
+          dans les liens partagés. <code>list</code> et <code>index</code> restent, car ils
+          indiquent la playlist et la place de la vidéo dedans. Le lien ouvre la même vidéo.
         </p>
         <p>
           Pour la forme courte youtube.com/watch?v=ID, collez les URL dans un tableur et coupez tout
@@ -279,11 +281,12 @@
 
         <h3>Peut-on exporter une playlist YouTube vers Excel ou en CSV ?</h3>
         <p>
-          Les URL, oui : <b>Télécharger le CSV</b>, ou <b>Tableau pour Excel</b> dans le menu à côté
-          de <b>Copier les URL</b>. Les titres, pas dans la version 1.1.0 : la colonne de texte
-          contient la durée de la vidéo. Plus de détails :
-          <a href="../export-links-to-csv/">exporter des liens en CSV qui s'ouvre bien dans
-          Excel</a>.
+          Oui, avec les titres : <b>Tableau pour Excel</b> dans le menu à côté de
+          <b>Copier les URL</b> donne une colonne d'URL et une colonne de texte avec les titres.
+          Pour un fichier, cliquez sur <b>Télécharger en CSV</b> ; la flèche à côté ouvre
+          <b>Format du fichier</b> avec <b>Excel</b> (.xlsx), <b>Markdown</b> et <b>JSON</b>. Plus
+          de détails : <a href="../export-links-to-csv/">exporter des liens en CSV qui s'ouvre bien
+          dans Excel</a>.
         </p>
 
         <h3>Est-ce que ça marche avec une playlist privée, « À regarder plus tard » ou les vidéos aimées ?</h3>
@@ -296,8 +299,8 @@
         <h2>En résumé</h2>
         <p>
           Page de la playlist, défilement jusqu'en bas, l'icône, <code>watch?v=</code>,
-          <b>Copier les URL</b> : l'URL de chaque vidéo chargée, dans l'ordre de la playlist, sans
-          les titres dans cette version.
+          <b>Copier les URL</b> : l'URL de chaque vidéo chargée, dans l'ordre de la playlist, et
+          avec <b>Texte — URL</b> ou <b>Tableau pour Excel</b>, les titres aussi.
           <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Ajoutez
           Link Extractor à Chrome</a> ; c'est gratuit.
         </p>

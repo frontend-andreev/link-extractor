@@ -62,7 +62,7 @@
               "@id": "https://link-extractor.com/nl/guides/copy-youtube-playlist-links/"
             },
             "datePublished": "2026-12-08",
-            "dateModified": "2026-12-08",
+            "dateModified": "2026-12-14",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -127,8 +127,8 @@
           scrol naar beneden tot er geen nieuwe video's meer laden. Klik op het pictogram van Link
           Extractor en typ <code>watch?v=</code> in het zoekveld: één rij per video, in de volgorde
           van de afspeellijst. Klik op <b>Copy URLs</b> of <b>Download CSV</b>. Heb je gescrold
-          nadat het paneel openging, klik dan eerst op <b>Refresh</b> (↻). In versie 1.1.0 staat
-          naast elke video de duur, niet de titel.
+          nadat het paneel openging, klik dan eerst op <b>Refresh</b> (↻). Naast elke video staat de
+          titel.
         </p>
         <p>
           YouTube heeft geen knop die de links van alle video's in een afspeellijst kopieert. Met
@@ -212,14 +212,15 @@
           een overgeslagen ingesloten blok gaan niet over de video's.
         </p>
 
-        <h3>Naast elke video: de duur, niet de titel</h3>
+        <h3>Naast elke video: de titel</h3>
         <p>
-          In versie 1.1.0 is de tekst van een videorij de duur van de video, bijvoorbeeld 1:49, niet
-          de titel. Hetzelfde geldt voor de tekstkolom van <b>Table for Excel</b> en van het
-          CSV-bestand. Op YouTube staat de miniatuur vóór de titel, de tekst ervan is het label met
-          de duur, en wij nemen de eerste tekst. Dat is onze bug. De URL's zijn juist en volledig:
-          voor het verzamelen van video-URL's doet de extensie haar werk, maar titels krijg je met
-          deze versie niet.
+          De tekst van een videorij is de titel van de video, net als in de tekstkolom van
+          <b>Table for Excel</b> en van de bestanden. Op YouTube staat de miniatuur vóór de titel,
+          en de enige tekst ervan is de duur, bijvoorbeeld 1:49. Een tekst zonder letters maakt
+          plaats voor een latere tekst van dezelfde link met letters, dus de rij krijgt de titel.
+          Versie 1.1.0 toonde hier de duur; 1.2.0 toont de titel. Twee uitzonderingen: heeft een
+          titel helemaal geen letters, bijvoorbeeld alleen een emoji, dan houdt de rij de duur;
+          staat er op de miniatuur een label in letters, zoals LIVE, dan toont de rij dat label.
         </p>
 
         <h3>Extra rijen: alles afspelen en shuffle</h3>
@@ -236,9 +237,11 @@
         <p>
           Op de pagina van een afspeellijst zet YouTube
           <code>&amp;list=…&amp;index=N&amp;pp=…</code> achter elke videolink, zodat de video binnen
-          de afspeellijst opent. Wij nemen het adres over zoals het op de pagina staat. Dit zijn
-          geen trackingparameters voor advertenties, dus de optie
-          <b>Remove utm and other tracking tags</b> laat ze staan. De link opent dezelfde video.
+          de afspeellijst opent. Wij nemen het adres over zoals het op de pagina staat. Staat
+          <b>Remove utm and other tracking tags</b> aan, dan verdwijnt <code>pp</code>: daarmee
+          noteert YouTube waar de klik vandaan kwam, net als met <code>si</code> in gedeelde links.
+          <code>list</code> en <code>index</code> blijven, want die zeggen welke afspeellijst het is
+          en welke plek de video erin heeft. De link opent dezelfde video.
         </p>
         <p>
           Voor de korte vorm youtube.com/watch?v=ID plak je de URL's in een spreadsheet en knip je
@@ -273,10 +276,11 @@
 
         <h3>Kan ik een YouTube-afspeellijst naar Excel of CSV exporteren?</h3>
         <p>
-          De URL's wel: <b>Download CSV</b>, of <b>Table for Excel</b> in het menu naast
-          <b>Copy URLs</b>. De titels niet in versie 1.1.0: in de tekstkolom staat de duur van de
-          video. Meer in <a href="../export-links-to-csv/">links exporteren naar een CSV die goed
-          opent in Excel</a>.
+          Ja, met titels: <b>Table for Excel</b> in het menu naast <b>Copy URLs</b> geeft een kolom
+          met URL's en een tekstkolom met de titels. Voor een bestand klik je op
+          <b>Download CSV</b>; het pijltje ernaast opent <b>Download as</b> met <b>Excel</b>
+          (.xlsx), <b>Markdown</b> en <b>JSON</b>. Meer in <a href="../export-links-to-csv/">links
+          exporteren naar een CSV die goed opent in Excel</a>.
         </p>
 
         <h3>Werkt het met een privé-afspeellijst, "Later bekijken" of gelikete video's?</h3>
@@ -288,8 +292,8 @@
         <h2>Kort samengevat</h2>
         <p>
           Pagina van de afspeellijst, tot onderaan scrollen, het pictogram, <code>watch?v=</code>,
-          <b>Copy URLs</b>: de URL van elke geladen video, in de volgorde van de afspeellijst, in
-          deze versie zonder titels.
+          <b>Copy URLs</b>: de URL van elke geladen video, in de volgorde van de afspeellijst, en
+          met <b>Text — URL</b> of <b>Table for Excel</b> ook de titels.
           <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Voeg
           Link Extractor toe aan Chrome</a>; het is gratis.
         </p>

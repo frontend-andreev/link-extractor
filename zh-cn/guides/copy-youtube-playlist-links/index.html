@@ -59,7 +59,7 @@
               "@id": "https://link-extractor.com/zh-cn/guides/copy-youtube-playlist-links/"
             },
             "datePublished": "2026-12-08",
-            "dateModified": "2026-12-08",
+            "dateModified": "2026-12-14",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -122,7 +122,7 @@
         <p class="short">
           <b>简短回答：</b>打开播放列表本身的页面（youtube.com/playlist?list=…），向下滚动，直到不再加载新视频。点击 Link Extractor
           图标，在搜索框中输入 <code>watch?v=</code>：每个视频一行，按播放列表的顺序排列。点击 <b>复制网址</b> 或
-          <b>下载 CSV</b>。如果打开面板后又滚动过页面，请先点击 <b>刷新</b>（↻）。在 1.1.0 版中，每个视频旁边显示的是时长，而不是标题。
+          <b>下载 CSV</b>。如果打开面板后又滚动过页面，请先点击 <b>刷新</b>（↻）。每个视频旁边显示的是它的标题。
         </p>
         <p>YouTube 没有一键复制播放列表中所有视频链接的按钮。分享只能得到整个播放列表的一个链接，而你需要的是每个视频各自的链接：用于表格、发给学生的清单，或导入别的应用。</p>
 
@@ -163,10 +163,11 @@
         </ol>
         <p>一个视频一行：缩略图和标题指向同一个地址，所以它在列表中只出现一次，旁边标着 ×2。列表上方关于隐藏链接或跳过的嵌入内容的提示，与视频无关。</p>
 
-        <h3>视频旁边是时长，不是标题</h3>
+        <h3>视频旁边是标题</h3>
         <p>
-          在 1.1.0 版中，视频那一行的文字是视频时长，例如 1:49，而不是标题。<b>Excel 表格</b> 和 CSV 文件中的文本列也是这样。在 YouTube
-          上，缩略图排在标题前面，缩略图上的文字是时长标签，而我们取的是第一个文字。这是我们的 bug。网址是正确、完整的：用来收集视频网址没问题，但这个版本拿不到标题。
+          视频那一行的文字是视频标题，<b>Excel 表格</b> 和文件中的文本列也是这样。在 YouTube 上，缩略图排在标题前面，缩略图上唯一的文字是时长，例如
+          1:49。不含任何字母或汉字的文字，会让位给同一链接后面出现的、含有字母或汉字的文字，所以这一行得到的是标题。1.1.0 版这里显示的是时长，1.2.0
+          版显示标题。两个例外：如果标题里一个字母或汉字都没有，比如只有一个表情符号，这一行仍是时长；如果缩略图上有由字母组成的标签，比如 LIVE，这一行显示的是这个标签。
         </p>
 
         <h3>多出来的行：全部播放和随机播放</h3>
@@ -179,8 +180,9 @@
         <h3>为什么链接末尾有 &amp;list= 和 &amp;index=</h3>
         <p>
           在播放列表页面，YouTube 会给每个视频链接加上
-          <code>&amp;list=…&amp;index=N&amp;pp=…</code>，让视频在播放列表中打开。我们按页面上的原样获取地址。这些不是广告跟踪参数，所以
-          <b>移除 utm 等跟踪参数</b> 选项不会去掉它们。用这样的链接打开的还是同一个视频。
+          <code>&amp;list=…&amp;index=N&amp;pp=…</code>，让视频在播放列表中打开。我们按页面上的原样获取地址。打开
+          <b>移除 utm 等跟踪参数</b> 后，<code>pp</code> 会被去掉：YouTube 用它记录点击来自哪里，分享链接里的 <code>si</code>
+          也一样。<code>list</code> 和 <code>index</code> 会保留，因为它们说明是哪个播放列表、视频在其中排第几。用这样的链接打开的还是同一个视频。
         </p>
         <p>
           如果需要 youtube.com/watch?v=ID 这样的短链接，把网址粘贴到表格里，删掉第一个 &amp; 及其后面的所有内容。在 Excel
@@ -208,8 +210,9 @@
 
         <h3>能把 YouTube 播放列表导出到 Excel 或 CSV 吗？</h3>
         <p>
-          网址可以：用 <b>下载 CSV</b>，或 <b>复制网址</b> 旁边菜单中的 <b>Excel 表格</b>。标题在 1.1.0
-          版中不行：文本列里是视频时长。详见<a href="../export-links-to-csv/">如何把链接导出为能在 Excel 中正常打开的 CSV</a>。
+          可以，带标题：<b>复制网址</b> 旁边菜单中的 <b>Excel 表格</b> 会给出一列网址和一列包含标题的文本。需要文件的话，点击
+          <b>下载 CSV</b>；旁边的箭头会打开 <b>下载为</b> 菜单，里面有 <b>Excel</b>（.xlsx）、<b>Markdown</b> 和
+          <b>JSON</b>。详见<a href="../export-links-to-csv/">如何把链接导出为能在 Excel 中正常打开的 CSV</a>。
         </p>
 
         <h3>私享播放列表、“稍后观看”或点过赞的视频也能用吗？</h3>
@@ -217,8 +220,9 @@
 
         <h2>总结</h2>
         <p>
-          打开播放列表页面，滚动到底，点击图标，搜索 <code>watch?v=</code>，点击
-          <b>复制网址</b>：按播放列表顺序得到所有已加载视频的网址，这个版本不含标题。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">把
+          打开播放列表页面，滚动到底，点击图标，搜索 <code>watch?v=</code>，点击 <b>复制网址</b>：按播放列表顺序得到所有已加载视频的网址；用
+          <b>文本 — 网址</b> 或 <b>Excel 表格</b>
+          还能带上标题。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">把
           Link Extractor 添加到 Chrome</a>，免费。
         </p>
 

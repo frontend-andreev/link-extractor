@@ -65,7 +65,7 @@
               "@id": "https://link-extractor.com/tr/guides/copy-youtube-playlist-links/"
             },
             "datePublished": "2026-12-08",
-            "dateModified": "2026-12-08",
+            "dateModified": "2026-12-14",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -129,9 +129,9 @@
           <b>Kısa cevap:</b> oynatma listesinin kendi sayfasını açın (youtube.com/playlist?list=…)
           ve yeni video yüklenmeyene kadar aşağı kaydırın. Link Extractor simgesine tıklayın ve
           arama kutusuna <code>watch?v=</code> yazın: her video için bir satır kalır, liste
-          sırasıyla. <b>URL'leri kopyala</b> veya <b>CSV'yi indir</b> düğmesine tıklayın. Paneli
-          açtıktan sonra kaydırdıysanız önce <b>Yenile</b> (↻) düğmesine basın. 1.1.0 sürümünde her
-          videonun yanında başlığı değil süresi yazar.
+          sırasıyla. <b>URL'leri kopyala</b> veya <b>CSV indir</b> düğmesine tıklayın. Paneli
+          açtıktan sonra kaydırdıysanız önce <b>Yenile</b> (↻) düğmesine basın. Her videonun yanında
+          başlığı yazar.
         </p>
         <p>
           YouTube'da bir oynatma listesindeki tüm videoların linklerini kopyalayan bir düğme yok.
@@ -202,7 +202,7 @@
             linkler kalır; sayaç kaç tanesinin eşleştiğini gösterir, örneğin 302 / 308.
           </li>
           <li>
-            Her satıra bir URL için <b>URL'leri kopyala</b>'ya, dosya için <b>CSV'yi indir</b>'e
+            Her satıra bir URL için <b>URL'leri kopyala</b>'ya, dosya için <b>CSV indir</b>'e
             tıklayın. İkisi de, arama uygulanmış hâliyle, o anda listede olanı alır.
           </li>
         </ol>
@@ -212,13 +212,15 @@
           bir içerik hakkındaki notlar videolarla ilgili değildir.
         </p>
 
-        <h3>Her videonun yanında başlık değil, süre</h3>
+        <h3>Her videonun yanında: başlığı</h3>
         <p>
-          1.1.0 sürümünde bir video satırının metni videonun süresidir, örneğin 1:49; başlığı değil.
-          <b>Excel için tablo</b> ve CSV dosyasındaki metin sütununda da durum aynıdır. YouTube'da
-          küçük resim başlıktan önce gelir, küçük resmin metni süre etiketidir ve biz ilk metni
-          alırız. Bu bizim hatamız. URL'ler doğru ve eksiksizdir: video URL'lerini toplamak için
-          uzantı işini görür, ama bu sürüm size başlıkları vermez.
+          Bir video satırının metni videonun başlığıdır; <b>Excel için tablo</b> ve dosyalardaki
+          metin sütununda da öyledir. YouTube'da küçük resim başlıktan önce gelir ve tek metni
+          süredir, örneğin 1:49. Hiç harf içermeyen bir metin, aynı linkin sonradan gelen ve harf
+          içeren metnine yerini bırakır; böylece satıra başlık yazılır. 1.1.0 sürümü burada süreyi
+          gösteriyordu, 1.2.0 başlığı gösterir. İki istisna: başlıkta hiç harf yoksa, örneğin tek
+          bir emojiyse, satırda süre kalır; küçük resimde LIVE gibi harflerden oluşan bir etiket
+          varsa, satırda o etiket görünür.
         </p>
 
         <h3>Fazladan satırlar: tümünü oynatma ve karışık çalma</h3>
@@ -234,9 +236,11 @@
         <p>
           Oynatma listesi sayfasında YouTube her video linkine
           <code>&amp;list=…&amp;index=N&amp;pp=…</code> ekler; böylece video listenin içinde açılır.
-          Biz adresi sayfada nasılsa öyle alırız. Bunlar reklam izleme parametreleri değildir; bu
-          yüzden <b>utm ve diğer izleme parametrelerini kaldır</b> seçeneği onlara dokunmaz. Link
-          aynı videoyu açar.
+          Biz adresi sayfada nasılsa öyle alırız. <b>utm ve diğer izleme parametrelerini kaldır</b>
+          seçeneği açıksa <code>pp</code> silinir: YouTube tıklamanın nereden geldiğini bununla
+          kaydeder, paylaşılan linklerdeki <code>si</code> ile de öyle. <code>list</code> ve
+          <code>index</code> kalır, çünkü hangi liste olduğunu ve videonun listedeki yerini
+          söylerler. Link aynı videoyu açar.
         </p>
         <p>
           Kısa biçim, yani youtube.com/watch?v=ID gerekiyorsa URL'leri bir tabloya yapıştırın ve ilk
@@ -272,9 +276,10 @@
 
         <h3>Bir YouTube oynatma listesini Excel'e veya CSV'ye aktarabilir miyim?</h3>
         <p>
-          URL'leri evet: <b>CSV'yi indir</b> ya da <b>URL'leri kopyala</b> düğmesinin yanındaki
-          menüden <b>Excel için tablo</b>. Başlıkları 1.1.0 sürümünde hayır: metin sütununda
-          videonun süresi yer alır. Ayrıntılar:
+          Evet, başlıklarla: <b>URL'leri kopyala</b> düğmesinin yanındaki menüden
+          <b>Excel için tablo</b>, bir URL sütunu ve başlıkları içeren bir metin sütunu verir. Dosya
+          için <b>CSV indir</b>'e tıklayın; yanındaki ok, <b>Excel</b> (.xlsx), <b>Markdown</b> ve
+          <b>JSON</b> seçenekleriyle <b>İndirme biçimi</b> menüsünü açar. Ayrıntılar:
           <a href="../export-links-to-csv/">linkleri Excel'de düzgün açılan bir CSV'ye aktarma</a>.
         </p>
 
@@ -287,8 +292,8 @@
         <h2>Özetle</h2>
         <p>
           Oynatma listesi sayfası, sonuna kadar kaydırma, simge, <code>watch?v=</code>,
-          <b>URL'leri kopyala</b>: yüklenen her videonun URL'si, liste sırasıyla, bu sürümde
-          başlıksız.
+          <b>URL'leri kopyala</b>: yüklenen her videonun URL'si, liste sırasıyla; <b>Metin — URL</b>
+          ya da <b>Excel için tablo</b> ile başlıkları da.
           <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
           Extractor'ı Chrome'a ekleyin</a>; ücretsizdir.
         </p>

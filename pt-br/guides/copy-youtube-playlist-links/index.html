@@ -62,7 +62,7 @@
               "@id": "https://link-extractor.com/pt-br/guides/copy-youtube-playlist-links/"
             },
             "datePublished": "2026-12-08",
-            "dateModified": "2026-12-08",
+            "dateModified": "2026-12-14",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -127,8 +127,7 @@
           baixo até não carregarem mais vídeos. Clique no ícone do Link Extractor e digite
           <code>watch?v=</code> na pesquisa: fica uma linha por vídeo, na ordem da playlist. Clique
           em <b>Copiar URLs</b> ou <b>Baixar CSV</b>. Se você rolou depois de abrir o painel, clique
-          antes em <b>Atualizar</b> (↻). Na versão 1.1.0, ao lado de cada vídeo aparece a duração,
-          não o título.
+          antes em <b>Atualizar</b> (↻). Ao lado de cada vídeo aparece o título.
         </p>
         <p>
           O YouTube não tem um botão que copie os links de todos os vídeos de uma playlist. O
@@ -210,13 +209,15 @@
           ignorado não têm a ver com os vídeos.
         </p>
 
-        <h3>Ao lado de cada vídeo: a duração, não o título</h3>
+        <h3>Ao lado de cada vídeo: o título</h3>
         <p>
-          Na versão 1.1.0, o texto da linha de um vídeo é a duração, por exemplo 1:49, e não o
-          título. O mesmo vale para a coluna de texto da <b>Tabela para Excel</b> e do arquivo CSV.
-          No YouTube a miniatura vem antes do título, o texto dela é o selo de duração, e nós
-          pegamos o primeiro texto. É um bug nosso. As URLs estão corretas e completas: para coletar
-          as URLs dos vídeos a extensão funciona, mas esta versão não traz os títulos.
+          O texto da linha de um vídeo é o título, assim como a coluna de texto da
+          <b>Tabela para Excel</b> e dos arquivos. No YouTube a miniatura vem antes do título, e o
+          único texto dela é a duração, por exemplo 1:49. Um texto sem letras dá lugar a um texto
+          seguinte do mesmo link que tenha letras, então a linha fica com o título. A versão 1.1.0
+          mostrava aqui a duração; a 1.2.0 mostra o título. Duas exceções: se um título não tem
+          nenhuma letra, por exemplo um único emoji, a linha mantém a duração; se a miniatura traz
+          um selo com letras, como LIVE, a linha mostra esse selo.
         </p>
 
         <h3>Linhas a mais: reproduzir tudo e aleatório</h3>
@@ -232,10 +233,11 @@
         <p>
           Na página de uma playlist, o YouTube acrescenta
           <code>&amp;list=…&amp;index=N&amp;pp=…</code> a cada link de vídeo, para que o vídeo abra
-          dentro da playlist. Nós pegamos o endereço do jeito que está na página. Não são parâmetros
-          de rastreamento de anúncios, então a opção
-          <b>Remover utm e outros parâmetros de rastreamento</b> não mexe neles. O link abre o mesmo
-          vídeo.
+          dentro da playlist. Nós pegamos o endereço do jeito que está na página. Com a opção
+          <b>Remover utm e outros parâmetros de rastreamento</b> ligada, o <code>pp</code> sai: é o
+          parâmetro com que o YouTube registra de onde veio o clique, assim como o <code>si</code>
+          dos links compartilhados. <code>list</code> e <code>index</code> ficam, porque dizem qual
+          é a playlist e o lugar do vídeo nela. O link abre o mesmo vídeo.
         </p>
         <p>
           Para a forma curta youtube.com/watch?v=ID, cole as URLs numa planilha e corte tudo a
@@ -267,10 +269,11 @@
 
         <h3>Dá para exportar uma playlist do YouTube para o Excel ou em CSV?</h3>
         <p>
-          As URLs, sim: <b>Baixar CSV</b>, ou <b>Tabela para Excel</b> no menu ao lado de
-          <b>Copiar URLs</b>. Os títulos, não na versão 1.1.0: a coluna de texto traz a duração do
-          vídeo. Mais em <a href="../export-links-to-csv/">como exportar links para um CSV que abre
-          certo no Excel</a>.
+          Sim, com títulos: <b>Tabela para Excel</b> no menu ao lado de <b>Copiar URLs</b> dá uma
+          coluna de URLs e uma coluna de texto com os títulos. Para um arquivo, clique em
+          <b>Baixar CSV</b>; a seta ao lado abre <b>Baixar como</b> com <b>Excel</b> (.xlsx),
+          <b>Markdown</b> e <b>JSON</b>. Mais em <a href="../export-links-to-csv/">como exportar
+          links para um CSV que abre certo no Excel</a>.
         </p>
 
         <h3>Funciona com uma playlist privada, "Assistir mais tarde" ou os vídeos curtidos?</h3>
@@ -282,7 +285,8 @@
         <h2>Resumindo</h2>
         <p>
           Página da playlist, rolar até o fim, o ícone, <code>watch?v=</code>, <b>Copiar URLs</b>: a
-          URL de cada vídeo carregado, na ordem da playlist, sem títulos nesta versão.
+          URL de cada vídeo carregado, na ordem da playlist, e com <b>Texto — URL</b> ou
+          <b>Tabela para Excel</b>, os títulos também.
           <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Adicione
           o Link Extractor ao Chrome</a>; é grátis.
         </p>

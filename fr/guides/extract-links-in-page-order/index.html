@@ -62,7 +62,7 @@
               "@id": "https://link-extractor.com/fr/guides/extract-links-in-page-order/"
             },
             "datePublished": "2026-12-09",
-            "dateModified": "2026-12-09",
+            "dateModified": "2026-12-14",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -127,7 +127,7 @@
           page dans l'ordre où ils apparaissent sur la page, avec le texte du lien à côté de chaque
           URL. Un lien répété devient une seule ligne, placée là où il apparaît pour la première
           fois, avec un compteur comme <b>×3</b>. <b>Copier les URL</b>, <b>Tableau pour Excel</b>
-          et <b>Télécharger le CSV</b> gardent cet ordre. Dans la console Chrome,
+          et <b>Télécharger en CSV</b> gardent cet ordre. Dans la console Chrome,
           <code>document.links</code> suit aussi l'ordre de la page, mais garde chaque répétition et
           ne voit ni les composants web ni les iframes. Les outils en ligne auxquels on donne une
           URL lisent le HTML reçu par leur serveur, pas la page que vous voyez.
@@ -284,9 +284,10 @@ console.log(`${rows.size} liens copiés`);</code></pre>
           </li>
           <li>
             Cliquez sur <b>Copier les URL</b> pour les adresses, une par ligne. Le menu à côté
-            propose <b>Texte — URL</b> et <b>Tableau pour Excel</b>. Pour un fichier, cliquez sur
-            <b>Télécharger le CSV</b> (dans un panneau étroit, le bouton indique seulement
-            <b>CSV</b>).
+            propose <b>Texte — URL</b>, <b>Tableau pour Excel</b> et <b>Markdown</b>. Pour un
+            fichier, cliquez sur <b>Télécharger en CSV</b> (dans un panneau étroit, le bouton
+            indique seulement <b>CSV</b>). La flèche à côté ouvre <b>Format du fichier</b> avec
+            <b>Excel</b>, <b>Markdown</b> et <b>JSON</b>.
           </li>
         </ol>
         <p>
@@ -413,7 +414,7 @@ console.log(`${rows.size} liens copiés`);</code></pre>
         </p>
         <p>
           <b>Recherche et filtres.</b> Ils masquent des lignes mais ne changent jamais l'ordre. La
-          version 1.1.0 ne trie pas du tout. <b>Effacer les filtres</b> ramène toute la liste.
+          version 1.2.0 ne trie pas du tout. <b>Effacer les filtres</b> ramène toute la liste.
         </p>
 
         <h2>Questions</h2>
@@ -440,7 +441,7 @@ console.log(`${rows.size} liens copiés`);</code></pre>
 
         <h3>Comment numéroter les liens selon leur position sur la page ?</h3>
         <p>
-          Exportez avec <b>Tableau pour Excel</b> ou <b>Télécharger le CSV</b>, ajoutez une première
+          Exportez avec <b>Tableau pour Excel</b> ou <b>Télécharger en CSV</b>, ajoutez une première
           colonne et remplissez-la avec 1, 2, 3 jusqu'à la dernière ligne. Les lignes sont dans
           l'ordre de la page, donc le numéro est la position. Un doublon fusionné prend la position
           de sa première apparition.
@@ -448,7 +449,7 @@ console.log(`${rows.size} liens copiés`);</code></pre>
 
         <h3>Link Extractor trie-t-il les liens par ordre alphabétique ?</h3>
         <p>
-          Non. Dans la version 1.1.0, la liste est toujours dans l'ordre de la page. Pour un ordre
+          Non. Dans la version 1.2.0, la liste est toujours dans l'ordre de la page. Pour un ordre
           de A à Z, triez le tableau dans Excel ; une colonne de position vous ramène à l'ordre
           d'origine.
         </p>
