@@ -9,6 +9,8 @@
   .try (Daniil, 2026-11-29; EDGE_CASES W21): real links of our own site, so that the icon clicked
   on this very page lists something. Each opens in a new tab: a click never takes the
   instructions away. welcome.js points them at the same pages in the language of the texts.
+  Since 2026-12-17 (Daniil) .try and the .scope line are at the end of #usage, after step 4:
+  the steps come first, the links to try them on — after.
   Before pinning the icon is inside the puzzle menu, so .try and step 1 have a text per mode.
   Only relative paths: the page must work on the domain, on the local server and from file://.
   data-store-id: the Chrome Web Store ID, filled in after the first upload; empty — no polling
@@ -112,74 +114,6 @@
           <span class="when-pin" data-i18n="usageNextTitle">How to use it</span
           ><span class="when-usage" data-i18n="usageHowTitle">How to use it</span>
         </h2>
-        <div class="try">
-          <h3 data-i18n="tryTitle">Try it right here</h3>
-          <p class="mode-texts">
-            <span class="when-pin" data-i18n="tryTextPin"
-              >Icon not pinned yet? Click the puzzle icon, then Link Extractor — these links will
-              appear in the side panel:</span
-            >
-            <span class="when-usage" data-i18n="tryText"
-              >Click the Link Extractor icon — these links will appear in the side panel:</span
-            >
-          </p>
-          <ul class="try-links">
-            <li>
-              <a href="../" target="_blank" rel="noopener" data-i18n="tryHome"
-                >Link Extractor home page</a
-              >
-            </li>
-            <li>
-              <a
-                href="../guides/export-links-to-csv/"
-                target="_blank"
-                rel="noopener"
-                data-i18n="tryCsv"
-                >Export links to CSV</a
-              >
-            </li>
-            <li>
-              <a
-                href="../guides/remove-tracking-and-redirects/"
-                target="_blank"
-                rel="noopener"
-                data-i18n="tryTracking"
-                >Remove UTM tags and redirects</a
-              >
-            </li>
-            <li>
-              <a
-                href="../guides/extract-links-from-large-pages/"
-                target="_blank"
-                rel="noopener"
-                data-i18n="tryLarge"
-                >Extract links from a large page</a
-              >
-            </li>
-            <li>
-              <a
-                href="../guides/extract-email-phone-and-file-links/"
-                target="_blank"
-                rel="noopener"
-                data-i18n="tryEmail"
-                >Extract email, phone and file links</a
-              >
-            </li>
-            <li>
-              <a
-                href="../guides/copy-link-text-and-url/"
-                target="_blank"
-                rel="noopener"
-                data-i18n="tryPairs"
-                >Copy link text and URL pairs</a
-              >
-            </li>
-          </ul>
-        </div>
-        <p class="scope" data-i18n="scope">
-          Link Extractor reads the page you have open, or the part you select. It doesn't crawl the
-          whole site.
-        </p>
         <ol class="steps">
           <li class="step">
             <div>
@@ -286,6 +220,74 @@
             />
           </li>
         </ol>
+        <div class="try">
+          <h3 data-i18n="tryTitle">Try it right here</h3>
+          <p class="mode-texts">
+            <span class="when-pin" data-i18n="tryTextPin"
+              >Icon not pinned yet? Click the puzzle icon, then Link Extractor — these links will
+              appear in the side panel:</span
+            >
+            <span class="when-usage" data-i18n="tryText"
+              >Click the Link Extractor icon — these links will appear in the side panel:</span
+            >
+          </p>
+          <ul class="try-links">
+            <li>
+              <a href="../" target="_blank" rel="noopener" data-i18n="tryHome"
+                >Link Extractor home page</a
+              >
+            </li>
+            <li>
+              <a
+                href="../guides/export-links-to-csv/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="tryCsv"
+                >Export links to CSV</a
+              >
+            </li>
+            <li>
+              <a
+                href="../guides/remove-tracking-and-redirects/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="tryTracking"
+                >Remove UTM tags and redirects</a
+              >
+            </li>
+            <li>
+              <a
+                href="../guides/extract-links-from-large-pages/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="tryLarge"
+                >Extract links from a large page</a
+              >
+            </li>
+            <li>
+              <a
+                href="../guides/extract-email-phone-and-file-links/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="tryEmail"
+                >Extract email, phone and file links</a
+              >
+            </li>
+            <li>
+              <a
+                href="../guides/copy-link-text-and-url/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="tryPairs"
+                >Copy link text and URL pairs</a
+              >
+            </li>
+          </ul>
+        </div>
+        <p class="scope" data-i18n="scope">
+          Link Extractor reads the page you have open, or the part you select. It doesn't crawl the
+          whole site.
+        </p>
       </section>
     </main>
 

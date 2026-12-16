@@ -147,7 +147,8 @@ body[data-mode="usage"] .pin-block { padding: 18px 28px; }
 
 /* Решение Даниила 2026-11-29 (W21): блок «Попробуйте прямо здесь» — настоящие ссылки нашего
    сайта, чтобы значок, нажатый на этой странице, показал список, — и строка о том, что
-   расширение читает открытую страницу, а не весь сайт. */
+   расширение читает открытую страницу, а не весь сайт. С 2026-12-17 (просьба Даниила) блок и строка
+   стоят в конце #usage, после шага 4: сначала шаги, потом ссылки, на которых их попробовать. */
 .try { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; }
 .try h3 { font-size: 20px; line-height: 1.25; margin-bottom: 6px; }
 .try p { color: var(--muted); }
@@ -160,7 +161,7 @@ body[data-mode="usage"] .mode-texts .when-pin { display: block; visibility: hidd
 .try-links { margin-top: 12px; padding-left: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
 .try-links li { color: var(--muted); overflow-wrap: anywhere; }
 .try-links a { color: var(--link); }
-.scope { margin: 16px 0 28px; color: var(--muted); font-size: 15px; text-align: center; }
+.scope { margin: 16px 0 0; color: var(--muted); font-size: 15px; text-align: center; }
 @media (max-width: 760px) {
   .try { padding: 18px 16px; }
   .try-links { grid-template-columns: minmax(0, 1fr); }
