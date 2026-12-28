@@ -49,7 +49,7 @@
             },
             "image": "https://link-extractor.com/guides/img/baixar-todos-os-pdf-de-um-site/obm-2023-pdf.webp",
             "datePublished": "2026-12-28",
-            "dateModified": "2026-12-28",
+            "dateModified": "2026-12-29",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -289,7 +289,7 @@
         <p>Copie a lista, abra o Terminal e crie uma pasta para ela:</p>
         <pre><code>mkdir -p ~/Downloads/provas &amp;&amp; cd ~/Downloads/provas &amp;&amp; pbpaste &gt; lista.txt</code></pre>
         <p>Depois, baixe:</p>
-        <pre><code>xargs curl -fL --no-progress-meter --remote-name-all --rate 30/m --no-clobber &lt; lista.txt</code></pre>
+        <pre><code>tr '\n' '\0' &lt; lista.txt | xargs -0 curl -fL --no-progress-meter --remote-name-all --rate 30/m --no-clobber</code></pre>
         <p>
           <code>--rate 30/m</code> limita o ritmo a 30 arquivos por minuto, para não sobrecarregar o
           site. Os 531 levariam uns 18 minutos.

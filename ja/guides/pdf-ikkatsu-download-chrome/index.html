@@ -48,7 +48,7 @@
               "@id": "https://link-extractor.com/ja/guides/pdf-ikkatsu-download-chrome/"
             },
             "datePublished": "2026-12-28",
-            "dateModified": "2026-12-28",
+            "dateModified": "2026-12-29",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -171,7 +171,7 @@
         <p>ターミナルを開き、保存用のフォルダを作って移動します。</p>
         <pre><code>mkdir -p ~/Downloads/pdf &amp;&amp; cd ~/Downloads/pdf</code></pre>
         <p>続けて次の 1 行を貼り付けます。ここでもまだ実行はせず、パネルで <b>URL をコピー</b>を押してからターミナルに戻り、return キーを押します。</p>
-        <pre><code>pbpaste | xargs -n 1 curl -fLO --no-clobber</code></pre>
+        <pre><code>pbpaste | tr '\n' '\0' | xargs -0 -n 1 curl -fLO --no-clobber</code></pre>
         <p>
           どちらのコマンドも、同じ名前のファイルがあれば上書きせず、末尾に番号を付けて保存します（<code>report.pdf.1</code> のような名前になるので、あとで
           <code>.pdf</code> に直してください）。日本語のファイル名は <code>%E8%B3%87…</code>
