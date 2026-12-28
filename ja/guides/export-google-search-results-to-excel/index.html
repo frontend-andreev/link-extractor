@@ -63,7 +63,7 @@
             },
             "image": "https://link-extractor.com/guides/export-google-search-results-to-excel/img/en/1-all-links-light.webp",
             "datePublished": "2026-12-08",
-            "dateModified": "2026-12-08",
+            "dateModified": "2026-12-28",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -117,17 +117,18 @@
         class="cta"
         data-place="guide_top"
         href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
-        >Chrome に追加 — 無料</a
+        >Chrome に追加（無料）</a
       >
     </header>
 
     <main>
       <article class="card guide">
         <p class="short">
-          <b>結論：</b>Google の検索結果ページを開き、Link Extractor
-          のアイコンをクリックして、<b>Google の検索結果ページ</b>の行にある<b>結果のみ (N)</b> をクリックします。次に
-          <b>URL をコピー</b>の横のメニューを開き、<b>Excel 用の表</b>を選びます。Excel に貼り付けると、検索結果のタイトルと URL
-          が順位どおりにそれぞれの列に入ります。
+          <b>結論：</b>無料の Chrome 拡張機能 Link Extractor を使うと、Google の検索結果のタイトルと URL を、順位どおりに Excel
+          へ貼り付けられます。まず
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+          ウェブストアで追加</a>します。次に検索結果のページで拡張機能のアイコンをクリックし、<b>Google の検索結果ページ</b>の行にある<b>結果のみ (N)</b>
+          を押します。最後に <b>URL をコピー</b>の横のメニューから <b>Excel 用の表</b>を選び、Excel に貼り付けます。
         </p>
         <p>
           SEO 担当者やマーケターなら、Google 検索の結果のリンクを表にまとめたいことがあるはずです。ところが Google
@@ -136,37 +137,12 @@
           を取り出す方法を紹介します。
         </p>
 
-        <h2>1 ページに 10 件しか表示されない理由</h2>
-        <p>
-          以前は、1 ページに多くの結果を表示する簡単な方法がありました。アドレスに <code>&amp;num=100</code> を付けると、Google が 100
-          件の結果を表示したのです。2025 年 9 月に Google はこれのサポートをやめ、SEO ツール各社は 10 倍のリクエストを送らなければならなくなったと報告しました。
-        </p>
-        <p>
-          検索結果を続けて読み込むスクロールもなくなり、ふつうのページ番号に戻りました。1 回のクリックで取れるのは最初の 10
-          件で、動画や地図、「他の人はこちらも質問」が場所を取るため、それより少ないこともあります。上位 20 件や 30
-          件なら、ページごとに集められます（後述）。数百件となると別のツールが必要で、それは別の作業です。
-        </p>
-
-        <h2>拡張機能やコードなしで Google の検索結果をエクセルに出力できますか？</h2>
-        <p>できますが、条件付きです。よくある方法は次のとおりです。</p>
-        <ol>
-          <li><b>手作業。</b>結果を右クリックして「リンクのアドレスをコピー」を選び、貼り付けます。数件なら十分ですが、30 件となると時間がかかり、ミスも入り込みます。</li>
-          <li>
-            <b>Google スプレッドシートの IMPORTXML で検索結果ページの URL を読み込む。</b>古い解説の多くがすすめている方法です。今は Google
-            がシートに空の応答やエラーを返すことがよくあります。ロボットに検索結果をダウンロードされるのを嫌うためです。
-          </li>
-          <li>
-            <b>Python、SerpApi などのサービス。</b>1 日に数百件のクエリを扱うなら正しい選択ですが、1 回の検索には大げさです。コードと API
-            キーが必要で、有料プランが必要なこともよくあります。
-          </li>
-        </ol>
-
         <h2>Google の検索結果を 1 分でエクセルに出力する方法</h2>
-        <p>いちばん早いのは、私たちの拡張機能 Link Extractor を使う方法です。リンクはどこにも保存しません。すべてブラウザの中で完結します。</p>
+        <p>いちばん早いのは、私たちが作っている拡張機能 Link Extractor を使う方法です。リンクやページの URL がブラウザの外に送られることはありません。</p>
         <ol>
           <li>
-            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
-            ウェブストアから Link Extractor</a> をインストールします。無料で、アカウントも不要です。
+            <a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor</a> をインストールします。無料で、会員登録は不要です。インストール時に、すべてのサイトへのアクセスは求めません。
           </li>
           <li>Google を開いてキーワードを入力し、検索結果が表示されるのを待ちます。</li>
           <li>
@@ -195,7 +171,7 @@
           </li>
           <li>
             一覧には検索結果だけが順位どおりに残ります。各行のテキストは、その結果のタイトルです。広告やフィルタなど、ほかのリンクはすべて消え、<code>google.com/url?q=…</code>
-            のリンクは実際のアドレスに戻されます。
+            のリンクは実際の URL に戻されます。
           </li>
         </ol>
         <figure>
@@ -235,8 +211,8 @@
 
         <h3>表の中身</h3>
         <p>
-          1 行目は列名です。その下に、検索結果 1 件につき 1 行が並びます。列は
-          <code>url</code>（アドレス）、<code>text</code>（タイトル）、<code>domain</code> のほか、<code>type</code>
+          1 行目は列名です。その下に、検索結果 1 件につき 1 行が並びます。列は <code>url</code>（リンク先の
+          URL）、<code>text</code>（タイトル）、<code>domain</code> のほか、<code>type</code>
           などがいくつかあります。行は順位どおりです。順位の列はありません。必要なら、最初の結果の横に 1 と入力して下までドラッグしてください。
         </p>
         <p><code>domain</code> 列は、そのまま競合のリストになります。この列で並べ替えると、上位 10 件のうち 2 枠を占めているサイトがわかります。</p>
@@ -261,6 +237,31 @@
           ページ目の結果は 11 位から始まるので、順位の番号は最後に表全体でまとめて振ります。
         </p>
 
+        <h2>1 ページに 10 件しか表示されない理由</h2>
+        <p>
+          以前は、1 ページに多くの結果を表示する簡単な方法がありました。URL に <code>&amp;num=100</code> を付けると、Google が 100
+          件の結果を表示したのです。2025 年 9 月に Google はこれのサポートをやめ、SEO ツール各社は 10 倍のリクエストを送らなければならなくなったと報告しました。
+        </p>
+        <p>
+          検索結果を続けて読み込むスクロールもなくなり、ふつうのページ番号に戻りました。1 回のクリックで取れるのは最初の 10
+          件で、動画や地図、「他の人はこちらも質問」が場所を取るため、それより少ないこともあります。上位 20 件や 30
+          件なら、上の手順でページごとに集められます。数百件となると別のツールが必要で、それは別の作業です。
+        </p>
+
+        <h2>拡張機能やコードなしで Google の検索結果をエクセルに出力できますか？</h2>
+        <p>できますが、条件付きです。よくある方法は次のとおりです。</p>
+        <ol>
+          <li><b>手作業。</b>結果を右クリックして「リンクのアドレスをコピー」を選び、貼り付けます。数件なら十分ですが、30 件となると時間がかかり、ミスも入り込みます。</li>
+          <li>
+            <b>Google スプレッドシートの IMPORTXML で検索結果ページの URL を読み込む。</b>古い解説の多くがすすめている方法です。今は Google
+            がシートに空の応答やエラーを返すことがよくあります。ロボットに検索結果をダウンロードされるのを嫌うためです。
+          </li>
+          <li>
+            <b>Python、SerpApi などのサービス。</b>1 日に数百件のクエリを扱うなら正しい選択ですが、1 回の検索には大げさです。コードと API
+            キーが必要で、有料プランが必要なこともよくあります。
+          </li>
+        </ol>
+
         <h2>うまくいかないとき</h2>
         <p>
           <b>「Google
@@ -268,20 +269,21 @@
         </p>
         <p>
           <b>パネルに「このページの検索結果を認識できませんでした。」と表示される。</b>Google
-          がページの構成を変えた可能性が高いです。<b>すべてのリンクを表示</b>で一覧全体に戻り、必要なアドレスは検索ボックスで探せます。修正できるよう、ぜひ<a href="../../../feedback/">お知らせください</a>。
+          がページの構成を変えた可能性が高いです。<b>すべてのリンクを表示</b>で一覧全体に戻り、必要な URL
+          は検索ボックスで探せます。修正できるよう、ぜひ<a href="../../../feedback/">お知らせください</a>。
         </p>
         <p>
-          <b>検索結果の中の動画、画像、地図。</b>このモードは、タイトルとサイトのアドレスからなる通常の検索結果向けです。Google
+          <b>検索結果の中の動画、画像、地図。</b>このモードは、タイトルとサイトの URL からなる通常の検索結果向けです。Google
           は動画、画像、地図のブロックを別の形で配置しているため、一覧に入らなかったり、一部しか入らなかったりします。コピーする前に一覧に目を通してください。
         </p>
         <p>
-          <b>Google が URL を非表示。</b>一部の結果では、Google が実際のアドレスを表示しません。その行には
-          <b>Google が URL を非表示</b>と表示され、Google のリンクがコピーされます。アドレスを推測することはしません。正直に印を付けるほうがよいと考えています。
+          <b>Google が URL を非表示。</b>一部の結果では、Google が実際の URL を表示しません。その行には
+          <b>Google が URL を非表示</b>と表示され、Google のリンクがコピーされます。URL を推測することはしません。正直に印を付けるほうがよいと考えています。
         </p>
         <p>
           <b>CAPTCHA。</b>拡張機能が自分から Google
           にリクエストを送ることはなく、すでに開いているページを読み取るだけです。ただ、多くのページをとても速くめくると、ほかの人と同じように Google が CAPTCHA
-          を表示することがあります。ご自身で解いて、ペースを落としてください。
+          を表示することがあります。自分で解いて、ペースを落としてください。
         </p>
         <p><b>順位が SEO ツールと違う。</b>Google は国、言語、検索履歴を考慮します。表に入るのはあなたが見ている結果なので、違いが出るのは正常です。</p>
 
@@ -312,7 +314,7 @@
         <h2>まとめ</h2>
         <p>
           検索結果を開いてアイコンをクリックし、<b>結果のみ (N)</b>、<b>Excel 用の表</b>の順に選んで Excel に貼り付けます。上位 30 件なら、検索結果の 3
-          ページ分で繰り返します。<a data-place="guide_text_2" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          ページ分で繰り返します。<a data-place="guide_text_3" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
           Extractor を Chrome に追加</a>してください。無料です。
         </p>
 

@@ -62,7 +62,7 @@
               "@id": "https://link-extractor.com/guides/copy-hyperlinks-from-website-to-excel/"
             },
             "datePublished": "2026-12-14",
-            "dateModified": "2026-12-14",
+            "dateModified": "2026-12-28",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -127,7 +127,8 @@
           a column of URLs. To get the addresses as data, use our free Chrome extension, Link
           Extractor: click its icon on the page, choose <b>Table for Excel</b> and paste. You get
           one row per link, with the full URL and the link text in separate columns. For a file,
-          download <b>Excel</b> (.xlsx) or <b>CSV</b>.
+          download <b>Excel</b> (.xlsx) or <b>CSV</b>. For a single link, right-click it, choose
+          <b>Copy link address</b> and paste it into a cell.
         </p>
         <p>
           You copy a list of links from a website, paste it into Excel, and you get "Read more",
@@ -135,6 +136,26 @@
           is how to get them out with what Excel already has, and the faster way through the
           browser.
         </p>
+
+        <h2>Copy one link into an Excel sheet</h2>
+        <ol>
+          <li>
+            In Chrome, right-click the link and choose <b>Copy link address</b>
+            (<b>Copy Link Address</b> on a Mac). For the page you're on, copy the address from the
+            address bar.
+          </li>
+          <li>
+            Click a cell in Excel and press Ctrl+V (Cmd+V on a Mac). The cell now holds the full
+            URL.
+          </li>
+        </ol>
+        <p>
+          To show a word instead of the long address, select the cell and press Ctrl+K. Paste the
+          URL into the <b>Address</b> box, type your word into <b>Text to display</b> and click
+          <b>OK</b>. A formula does the same:
+          <code>=HYPERLINK("https://example.com/pricing", "Pricing")</code>.
+        </p>
+        <p>That's enough for a handful of links. The rest of this guide is about many at once.</p>
 
         <h2>Why pasted links lose their URLs</h2>
         <p>

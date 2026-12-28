@@ -1,0 +1,264 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/sentaku-link-copy-dekinai/ja.md:
+  edit that file and run `npm run site:guide -- sentaku-link-copy-dekinai`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>「選択箇所へのリンクをコピー」ができない原因と対処法 — Link Extractor</title>
+    <meta
+      name="description"
+      content="Chrome の「選択箇所へのリンクをコピー」がグレーで押せない、メニューに出ない、リンクを開いても該当箇所に移動しないときの原因と確認手順をまとめました。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/sentaku-link-copy-dekinai/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="「選択箇所へのリンクをコピー」ができない原因と対処法" />
+    <meta
+      property="og:description"
+      content="グレーで押せない、メニューに出ない、開いても移動しない。症状ごとに、原因と確認するところをまとめました。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/sentaku-link-copy-dekinai/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "「選択箇所へのリンクをコピー」ができないときの原因と対処法",
+            "description": "Chrome の「選択箇所へのリンクをコピー」がグレーで押せない、メニューに出ない、リンクを開いても該当箇所に移動しないときの原因と確認手順をまとめました。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/sentaku-link-copy-dekinai/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/sentaku-link-copy-dekinai/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "「選択箇所へのリンクをコピー」ができないときの原因と対処法",
+                "item": "https://link-extractor.com/ja/guides/sentaku-link-copy-dekinai/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>「選択箇所へのリンクをコピー」ができないときの原因と対処法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加（無料）</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>「選択箇所へのリンクをコピー」ができないときは、まずサイトを確認します。YouTube、Facebook、Instagram、Reddit、Gmail などは
+          Chrome 側で対象外になっているため、グレーのままで押せません。ほかのサイトなら、1 つの段落の中で 1
+          文ほど選択し直し、もう一度右クリックしてみてください。入力欄の中の文字や、パソコンに保存した HTML ファイルでは、項目そのものが出ません。
+        </p>
+
+        <h2>「選択箇所へのリンクをコピー」とは</h2>
+        <p>
+          ページの文章を選択して右クリックし、この項目を選ぶと、その文章に直接移動できるリンクがコピーされます。受け取った人がリンクを開くと、その場所までスクロールされ、文章に色が付きます。
+        </p>
+        <p>
+          コピーした URL の後ろには、<code>#:~:text=</code> と選択した文章の一部が付いています。「テキスト
+          フラグメント」と呼ばれる仕組みで、文章そのものを手がかりにページ内の場所を探します。
+        </p>
+
+        <h2>グレーで押せない、メニューに出ないとき</h2>
+        <p>
+          Chrome のヘルプには「選択したコンテンツでこの機能を使用できない可能性があります」とあるだけで、理由までは書かれていません。そこで、公開されている Chrome
+          159（2026 年 12 月時点の安定版）のソースコードで条件を確認しました。
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>選択した場所</th>
+                <th>右クリックメニュー</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>YouTube、Facebook、Instagram、Reddit、Gmail、Outlook.com、WhatsApp Web</td>
+                <td>グレーで押せない</td>
+              </tr>
+              <tr>
+                <td>ページに埋め込まれた別のページ（iframe）の中</td>
+                <td>グレーで押せない</td>
+              </tr>
+              <tr>
+                <td>検索ボックスやフォームなど、入力欄の中</td>
+                <td>項目が出ない</td>
+              </tr>
+              <tr>
+                <td>パソコンに保存した HTML ファイル、Chrome の設定画面など</td>
+                <td>項目が出ない</td>
+              </tr>
+              <tr>
+                <td>Chrome で開いた PDF</td>
+                <td>使えない</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          対象外のサイトでは、選択のしかたを変えても押せるようにはなりません。ページの URL をそのまま送り、読んでほしい文章を引用して添えるのが確実です。YouTube
+          の動画なら、「共有」から開始位置を指定したリンクを作れます。
+        </p>
+        <p>埋め込みの場合は、埋め込まれている元のページを直接開いて、そこで選択してください。</p>
+
+        <h3>普通の記事なのに押せない</h3>
+        <p>
+          Chrome は右クリックのたびに、選択した文章の場所をページの中で 1 か所に絞り込めるかどうかを調べています。次のようなときは絞り込めず、グレーのままになることがあります。
+        </p>
+        <ul>
+          <li>「詳細」のような短い言葉がページに何度も出てきて、前後の文字でも区別できない</li>
+          <li>ページが重く、調べ終わる前に時間切れになった（パソコン版の制限時間は 0.5 秒です）</li>
+        </ul>
+        <p>その言葉を含む 1 文を丸ごと選択し、もう一度右クリックしてください。ページの読み込みが終わってからやり直すだけで押せることもあります。</p>
+
+        <h3>会社や学校のパソコンの場合</h3>
+        <p>
+          どのサイトでも項目が出ないなら、管理者がこの機能を止めているのかもしれません。Chrome
+          には「ScrollToTextFragmentEnabled」という組織向けのポリシーがあり、無効にされるとメニューから項目が消えます。アドレスバーに
+          <code>chrome://policy</code> と入力すると、適用中のポリシーを確認できます。
+        </p>
+
+        <h2>リンクを開いても該当箇所に移動しないとき</h2>
+        <p>コピーはできたのに、相手の画面ではページの先頭が開くだけ、という場合です。上から順に確認してください。</p>
+        <ol>
+          <li><b>URL が途中で切れていないか。</b><code>#:~:text=</code> から後ろがなければ、ページを普通に開くだけのリンクです。</li>
+          <li><b>文章が書き換えられていないか。</b>リンクは文章そのものを探すので、ページが更新されて一致しなくなると、先頭が開きます。</li>
+          <li>
+            <b>相手にも同じ文章が見えているか。</b>ログインが必要なページや、人によって表示が変わるページでは、探す文章が見つかりません。スクロールするまで読み込まれない文章も同じです。
+          </li>
+          <li>
+            <b>ブラウザが対応しているか。</b>MDN の対応表では、Chrome は 80、Firefox は 131、Safari は 16.1
+            からです。それより古いと先頭が開きます。
+          </li>
+        </ol>
+        <p>サイト側でこの機能を無効にしている場合もあります。そのときは、見る側では対処できません。</p>
+
+        <h2>スマホで「選択箇所へのリンクをコピー」を使うには</h2>
+        <p>スマホ版の Chrome には同じ名前の項目がなく、操作が少し違います。</p>
+        <ul>
+          <li><b>Android：</b>文章を長押しして選択し、<b>共有</b>をタップして、送り先のアプリを選びます。</li>
+          <li>
+            <b>iPhone、iPad：</b>文章を長押しして選択し、<b>リンクを作成</b>をタップします。見当たらないときは、選択した文章をもう一度タップしてください。
+          </li>
+        </ul>
+
+        <h2>色を消したい、メニューを無効化したい</h2>
+        <p>
+          リンクを開いたときに付く色は、その文章を右クリックして<b>テキストの選択を解除</b>を選ぶと消えます。人に URL を送り直すなら、<code>#:~:text=</code>
+          から後ろを削除すれば普通のリンクに戻ります。
+        </p>
+        <p>
+          メニューの項目を削除する方法としては、<code>chrome://flags</code> の <code>#copy-link-to-text</code>
+          を無効にする手順が今も紹介されています。しかし、Chrome 159 のフラグの一覧にこの項目はもうありません。設定画面にも、この項目だけを消すスイッチは見当たりません。
+        </p>
+
+        <h2>選択した範囲にあるリンクをコピーしたいとき</h2>
+        <p>
+          名前が似ていますが、「選択した文章に含まれるリンクの URL がほしい」という場合は、別の方法が必要です。1
+          つだけなら、そのリンクを右クリックして<b>リンクのアドレスをコピー</b>を選びます。
+        </p>
+        <p>
+          参考文献の一覧や表のようにリンクがいくつも並んでいるなら、私たちが作っている無料の Chrome 拡張機能 Link Extractor でまとめて取り出せます。Chrome
+          の項目がグレーになる YouTube や Reddit でも使えます。
+        </p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor を追加</a>します。アカウントは不要です。
+          </li>
+          <li>ページで、リンクが含まれている部分を選択します。</li>
+          <li>右クリックして、<b>選択範囲のリンクを取得</b>を選びます。</li>
+          <li>横に開いたパネルで一覧を確認し、<b>URL をコピー</b>をクリックします。</li>
+        </ol>
+        <p>
+          リンクの文字も一緒にほしいときは、ボタンの横のメニューで<b>テキスト — URL</b>
+          を選んでください。うまく選択できないときのコツは、<a href="../copy-links-from-selection/">ページの選択した部分からリンクをコピーする方法</a>にまとめています。
+        </p>
+
+        <h3>「リンクテキストをコピー」との違い</h3>
+        <p>
+          「リンクテキストをコピー」は、リンクとして表示されている文字だけをコピーする項目です。URL は入りません。Android 版の Chrome
+          でリンクを長押ししたときのほか、タッチ操作に対応したパソコンでも表示されます。文字と URL
+          の両方が必要なら、<a href="../copy-link-text-and-url/">リンクテキストと URL の組を Excel にコピーする方法</a>をご覧ください。
+        </p>
+
+        <p class="more">関連：<a href="../copy-multiple-links-at-once/">ページ内のリンクを一括コピーする方法</a></p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

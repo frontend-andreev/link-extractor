@@ -1,0 +1,299 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/export-google-scholar-results/en.md:
+  edit that file and run `npm run site:guide -- export-google-scholar-results`, not this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to export Google Scholar results to Excel — Link Extractor</title>
+    <meta
+      name="description"
+      content="Titles and links to a spreadsheet, citation counts, or a bibliography: which free way to export Google Scholar results fits, and what each one misses."
+    />
+    <link rel="canonical" href="https://link-extractor.com/guides/export-google-scholar-results/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../home.css" />
+    <link rel="stylesheet" href="../guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="How to export Google Scholar results to Excel" />
+    <meta
+      property="og:description"
+      content="Titles and links to a spreadsheet, citation counts, or a bibliography: which free way to export Google Scholar results fits, and what each one misses."
+    />
+    <meta property="og:url" content="https://link-extractor.com/guides/export-google-scholar-results/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to export Google Scholar search results to Excel",
+            "description": "Titles and links to a spreadsheet, citation counts, or a bibliography: which free way to export Google Scholar results fits, and what each one misses.",
+            "inLanguage": "en",
+            "url": "https://link-extractor.com/guides/export-google-scholar-results/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/guides/export-google-scholar-results/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "How to export Google Scholar search results to Excel",
+                "item": "https://link-extractor.com/guides/export-google-scholar-results/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guides</p>
+      <h1>How to export Google Scholar search results to Excel</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Add to Chrome — it's free</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Short answer:</b> Google Scholar has no button that exports a whole search to Excel.
+          For the titles and links on a results page, use our free Chrome extension, Link Extractor,
+          and paste them in as a table. For citation counts, authors and years, use the free program
+          Publish or Perish and open its CSV file in Excel. Scholar's own <b>Cite</b> button is for
+          reference managers, one paper at a time.
+        </p>
+
+        <h2>What do you need: links, citations or a bibliography?</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>You want</th>
+                <th>Use (all free)</th>
+                <th>You get</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Every title and link on a results page</td>
+                <td>Link Extractor</td>
+                <td>title and URL, one row per link</td>
+              </tr>
+              <tr>
+                <td>Citation counts for a whole topic</td>
+                <td>Publish or Perish</td>
+                <td>cites, authors, title, year, publisher and more</td>
+              </tr>
+              <tr>
+                <td>References for a paper you're writing</td>
+                <td>Scholar's Cite button, or Zotero</td>
+                <td>entries for a reference manager</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What Scholar itself can export</h2>
+        <p>
+          Scholar's help page describes one way: click <b>Cite</b> under a result and pick a format
+          at the bottom of the window: BibTeX, EndNote, RefMan or RefWorks. You get one paper at a
+          time, in a format made for a bibliography, not a spreadsheet.
+        </p>
+        <p>
+          Clicking <b>Save</b> under a result puts the paper in <b>My library</b>, which is handy
+          for keeping a shortlist while you read. To get a whole page of results into a spreadsheet,
+          use one of the next two ways.
+        </p>
+
+        <h2>Titles and links from a results page</h2>
+        <p>
+          Sometimes you want the whole page as it stands, to share a reading list or to log what a
+          search returned.
+        </p>
+        <ol>
+          <li>
+            Install
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor from the Chrome Web Store</a>. It's free and needs no account.
+          </li>
+          <li>Run your search on Google Scholar.</li>
+          <li>
+            Click the extension's icon in the Chrome toolbar. A panel lists every link on the page,
+            including Scholar's own: "Cited by", "Related articles", author profiles, the date
+            filters.
+          </li>
+          <li>
+            Open <b>Filters &amp; settings</b> and choose <b>External</b> under <b>Leads to</b>.
+            Links that stay inside Google disappear, and what's left is mostly papers and PDFs.
+          </li>
+          <li>Open the menu next to <b>Copy URLs</b> and choose <b>Table for Excel</b>.</li>
+          <li>Paste into Excel or Google Sheets.</li>
+        </ol>
+        <p>
+          The first row holds the column names. After that you get one row per link with its
+          <code>url</code>, <code>text</code> (the title), <code>domain</code> and a few more
+          columns, in the same order as on the page.
+        </p>
+        <p>You'll want to tidy up two things:</p>
+        <ul>
+          <li>
+            <b>PDF links.</b> When Scholar shows a free copy to the right of a result, that link
+            gets its own row with a text like "[PDF] arxiv.org". To drop those rows, filter the
+            <code>text</code> column in Excel. If the title and the free copy point to the same
+            address, there is one row for both, and it may carry the "[PDF]" label instead of the
+            title.
+          </li>
+          <li>
+            <b>Google Books.</b> A result that leads to books.google.com counts as internal when
+            you're on scholar.google.com, so the <b>External</b> filter hides it. If books matter to
+            you, set the filter back to <b>All</b> and type <code>books.google</code> into the
+            search box to find them.
+          </li>
+        </ul>
+        <p>Entries marked [CITATION] often have no link at all. Those won't be in the table.</p>
+
+        <h3>More than one page of results</h3>
+        <p>
+          Scholar shows 10 results per page. In Scholar's settings you can raise that to 20, which
+          halves the clicking.
+        </p>
+        <p>
+          Go through the pages yourself: copy page 1 as a table, paste it, click <b>Next</b> and do
+          the same again. The panel normally picks up the new page on its own. If it still shows the
+          old links, click <b>Refresh</b>. Check that <b>External</b> is still on before you copy.
+          In Excel, paste each page under the last one and delete the repeated header row.
+        </p>
+        <p>That's fine for a few pages. For several hundred results, use Publish or Perish.</p>
+
+        <h2>Citation counts and years: Publish or Perish</h2>
+        <p>
+          Our extension collects links and can't build a column of citation counts. Publish or
+          Perish can. It's a free program for Windows and macOS by Anne-Wil Harzing that searches
+          Google Scholar and other sources.
+        </p>
+        <p>
+          Enter your search terms, let it run, then save the results with
+          <b>File &gt; Save As CSV</b>. The list includes cites, cites per year, authors, title,
+          year, publication and publisher, which makes it the closest thing to a proper Google
+          Scholar to Excel export.
+        </p>
+        <p>
+          Two limits come from Scholar and not from the program. A single query never returns more
+          than 1,000 results, so split a broad topic by year or by phrase. And if you run many
+          searches in a row, Scholar may ask you to prove you're human or block you for a while.
+        </p>
+
+        <h2>BibTeX and Zotero</h2>
+        <p>
+          If the papers are going into a reference list, skip Excel. For one or two papers,
+          <b>Cite</b> is enough.
+        </p>
+        <p>
+          For a page of papers, install the Zotero Connector. On a Scholar results page its button
+          turns into a folder icon. Click it, tick the papers and they land in your Zotero library.
+          Don't do this page after page, though: Zotero's own documentation warns that Scholar may
+          lock you out.
+        </p>
+
+        <h2>What our export leaves out</h2>
+        <p>
+          The table from Link Extractor holds links and their texts. Authors, year, journal,
+          abstract and citation counts don't get columns of their own. The extension also doesn't
+          click through the results for you or download the PDFs.
+        </p>
+
+        <h2>If Scholar asks whether you're a robot</h2>
+        <p>
+          Stop there. The check usually means too many requests in a short time, from you or from
+          someone else on the same university network. Answer it yourself, take a break and carry on
+          more slowly. Don't look for a tool that gets around it: Google says it doesn't offer bulk
+          access to Scholar, and a block on a shared network affects everyone on it.
+        </p>
+
+        <h2>Questions</h2>
+        <h3>Can I export Google Scholar results to CSV?</h3>
+        <p>
+          Yes, with <b>Download CSV</b> in Link Extractor (titles and links) or <b>Save As CSV</b>
+          in Publish or Perish (citation counts, authors and years). If Excel shows a CSV in a
+          single column, the separator is the problem, and
+          <a href="../export-links-to-csv/">this guide to CSV files in Excel</a> shows the fix.
+        </p>
+
+        <h3>Can I export all the results of a search?</h3>
+        <p>
+          Only up to 1,000 per query, since Scholar shows no more than that. Publish or Perish is
+          the practical way to get near that number.
+        </p>
+
+        <p class="more">
+          Related: <a href="../export-google-search-results-to-excel/">export regular Google search
+          results to Excel</a> and <a href="../copy-hyperlinks-from-website-to-excel/">copy
+          hyperlinks from a website to Excel</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../privacy/">Privacy policy</a> ·
+        <a href="../../feedback/">Contact</a>
+      </p>
+      <p>Links never leave your browser.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

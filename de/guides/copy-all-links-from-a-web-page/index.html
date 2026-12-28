@@ -12,10 +12,10 @@
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Alle Links einer Webseite kopieren: 3 Wege im Vergleich — Link Extractor</title>
+    <title>Alle Links einer Webseite anzeigen und kopieren: 3 Wege — Link Extractor</title>
     <meta
       name="description"
-      content="Chrome-Konsole, Online-Tool oder Erweiterung: So kopieren Sie alle Links einer Webseite als Liste, und diese Links verliert jeder Weg unbemerkt. Kostenlos."
+      content="Chrome-Konsole, Online-Tool oder Erweiterung: So sehen und kopieren Sie alle Links einer Webseite, und diese Links verliert jeder Weg unbemerkt."
     />
     <link rel="canonical" href="https://link-extractor.com/de/guides/copy-all-links-from-a-web-page/" />
     <!-- hreflang -->
@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="../../../guides/guide.css" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Link Extractor" />
-    <meta property="og:title" content="Alle Links einer Webseite kopieren: 3 Wege im Vergleich" />
+    <meta property="og:title" content="Alle Links einer Webseite anzeigen und kopieren: 3 Wege" />
     <meta
       property="og:description"
       content="Drei kostenlose Wege zu einer Liste aller Links einer Seite, und welche Links jeder davon übersieht."
@@ -53,8 +53,8 @@
         "@graph": [
           {
             "@type": "Article",
-            "headline": "Alle Links einer Webseite kopieren",
-            "description": "Chrome-Konsole, Online-Tool oder Erweiterung: So kopieren Sie alle Links einer Webseite als Liste, und diese Links verliert jeder Weg unbemerkt. Kostenlos.",
+            "headline": "Alle Links einer Webseite anzeigen und kopieren",
+            "description": "Chrome-Konsole, Online-Tool oder Erweiterung: So sehen und kopieren Sie alle Links einer Webseite, und diese Links verliert jeder Weg unbemerkt.",
             "inLanguage": "de",
             "url": "https://link-extractor.com/de/guides/copy-all-links-from-a-web-page/",
             "mainEntityOfPage": {
@@ -62,7 +62,7 @@
               "@id": "https://link-extractor.com/de/guides/copy-all-links-from-a-web-page/"
             },
             "datePublished": "2026-12-08",
-            "dateModified": "2026-12-14",
+            "dateModified": "2026-12-28",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -82,7 +82,7 @@
               {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Alle Links einer Webseite kopieren",
+                "name": "Alle Links einer Webseite anzeigen und kopieren",
                 "item": "https://link-extractor.com/de/guides/copy-all-links-from-a-web-page/"
               }
             ]
@@ -111,7 +111,7 @@
   >
     <header class="hero guide-hero">
       <p class="crumbs"><a href="../../">Link Extractor</a> · Anleitungen</p>
-      <h1>Alle Links einer Webseite kopieren</h1>
+      <h1>Alle Links einer Webseite anzeigen und kopieren</h1>
       <a
         class="cta"
         data-place="guide_top"
@@ -123,11 +123,11 @@
     <main>
       <article class="card guide">
         <p class="short">
-          <b>Kurz gesagt:</b> ohne Installation reicht eine Zeile Code in der Chrome-Konsole, und
-          alle URLs der Seite sind in der Zwischenablage. Ein Online-Tool liest die Seite von seinem
-          eigenen Server und sieht keine Seiten hinter Ihrem Login. Eine Erweiterung liest die Seite
-          so, wie Sie sie sehen: In Link Extractor klicken Sie auf das Symbol und dann auf
-          <b>URLs kopieren</b> oder <b>CSV herunterladen</b>.
+          <b>Kurz gesagt:</b> Alle Links einer Webseite anzeigen und kopieren können Sie ohne
+          Installation mit einer Zeile Code in der Chrome-Konsole. Ein Online-Tool liest die Seite
+          von seinem eigenen Server und sieht keine Seiten hinter Ihrem Login. Eine Erweiterung
+          liest die Seite so, wie Sie sie sehen: In Link Extractor klicken Sie auf das Symbol und
+          dann auf <b>URLs kopieren</b> oder <b>CSV herunterladen</b>.
         </p>
         <p>
           Strg+A und Strg+C kopieren den Text einer Seite, aber nicht die Adressen hinter den Links.
@@ -137,6 +137,30 @@
           wissen daher, wo jeder Weg scheitert, auch unserer. Am schlimmsten ist nicht ein Weg, der
           gar nicht funktioniert, sondern einer, der still 60 von 200 Links liefert, ohne dass Sie
           es merken.
+        </p>
+
+        <h2>Alle Links einer Webseite anzeigen</h2>
+        <p>
+          Eine Liste aller Links hat Chrome nicht im Menü. Zeigen Sie mit der Maus auf einen Link,
+          erscheint seine Adresse unten am Fensterrand, aber immer nur eine. Die ganze Liste sehen
+          Sie so:
+        </p>
+        <ul>
+          <li>
+            <b>In der Seitenleiste einer Erweiterung.</b> Bei Link Extractor klicken Sie auf das
+            Symbol, und neben der Seite steht jeder Link mit Text und vollständiger Adresse. Die
+            Liste lässt sich durchsuchen und filtern. Die Schritte stehen unter Weg 3.
+          </li>
+          <li>
+            <b>In der Chrome-Konsole.</b> Öffnen Sie sie mit Strg+Shift+J (auf dem Mac
+            Cmd+Option+J), fügen Sie die folgende Zeile ein und drücken Sie Enter. Chrome zeigt eine
+            Tabelle mit Linktext und URL.
+          </li>
+        </ul>
+        <pre><code>console.table([...document.links].map(a =&gt; ({ Text: a.innerText, URL: a.href })))</code></pre>
+        <p>
+          Beide zeigen die Links der geöffneten Seite, nicht die der ganzen Website. Zum Mitnehmen
+          der Liste dienen die drei Wege weiter unten.
         </p>
 
         <h2>Was am Ende herauskommen sollte</h2>
@@ -359,7 +383,8 @@
         <h3>Kann ich die Links einer ganzen Website sammeln, nicht nur einer Seite?</h3>
         <p>
           Mit diesen Wegen nicht: Jeder liest eine Seite. Link Extractor arbeitet bewusst nur mit
-          der Seite, die Sie geöffnet haben.
+          der Seite, die Sie geöffnet haben. Welche Wege es für eine ganze Website gibt, steht in
+          <a href="../alle-urls-einer-website-auslesen/">Alle URLs einer Website auslesen</a>.
         </p>
 
         <h3>Wie bekomme ich die Links direkt in Excel?</h3>

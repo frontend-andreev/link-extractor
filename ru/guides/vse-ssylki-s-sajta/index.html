@@ -1,0 +1,326 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/vse-ssylki-s-sajta/ru.md:
+  edit that file and run `npm run site:guide -- vse-ssylki-s-sajta`, not this page.
+-->
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Как получить все ссылки с сайта без кода: 5 способов — Link Extractor</title>
+    <meta
+      name="description"
+      content="Одна страница, раздел или весь сайт: чем собрать ссылки в каждом случае, что даст sitemap, когда нужен парсер и какие адреса не найдёт никто."
+    />
+    <link rel="canonical" href="https://link-extractor.com/ru/guides/vse-ssylki-s-sajta/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Как получить все ссылки с сайта без кода: 5 способов" />
+    <meta
+      property="og:description"
+      content="Одна страница, раздел или весь сайт: чем собрать ссылки в каждом случае, что даст sitemap, когда нужен парсер и какие адреса не найдёт никто."
+    />
+    <meta property="og:url" content="https://link-extractor.com/ru/guides/vse-ssylki-s-sajta/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Как получить все ссылки с сайта",
+            "description": "Одна страница, раздел или весь сайт: чем собрать ссылки в каждом случае, что даст sitemap, когда нужен парсер и какие адреса не найдёт никто.",
+            "inLanguage": "ru",
+            "url": "https://link-extractor.com/ru/guides/vse-ssylki-s-sajta/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ru/guides/vse-ssylki-s-sajta/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ru/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Как получить все ссылки с сайта",
+                "item": "https://link-extractor.com/ru/guides/vse-ssylki-s-sajta/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Инструкции</p>
+      <h1>Как получить все ссылки с сайта</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Добавить в Chrome — это бесплатно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> все страницы сайта быстрее всего взять из sitemap.xml, его адрес обычно
+          указан в robots.txt. Если карты нет или нужны все ссылки между страницами, понадобится
+          программа-парсер, например Screaming Frog. Для одного раздела или каталога парсер не
+          нужен: хватит расширения в браузере.
+        </p>
+        <p>
+          На форумах на этот вопрос отвечают программисты: PHP, Python, wget. Ниже — способы для
+          тех, кто код не пишет. Для остальных есть короткий раздел ближе к концу.
+        </p>
+
+        <h2>Сначала решите: страница, раздел или весь сайт</h2>
+        <p>
+          «Все ссылки с сайта» означает две разные вещи. Одним нужен список страниц сайта: для
+          аудита, переезда, контент-плана. Другим нужны ссылки, которые стоят на страницах, то есть
+          кто на что ссылается. Первое часто решает карта сайта, второе — только парсер.
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Что нужно</th>
+                <th>Чем взять</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ссылки с одной страницы</td>
+                <td>Расширение для браузера</td>
+              </tr>
+              <tr>
+                <td>Раздел, каталог, блог</td>
+                <td>То же расширение, по страницам списка</td>
+              </tr>
+              <tr>
+                <td>Список страниц всего сайта</td>
+                <td>sitemap.xml</td>
+              </tr>
+              <tr>
+                <td>Быстро прикинуть, что есть в поиске</td>
+                <td><code>site:</code> в Google</td>
+              </tr>
+              <tr>
+                <td>Страницы своего сайта глазами Google</td>
+                <td>Search Console</td>
+              </tr>
+              <tr>
+                <td>Все ссылки всего сайта</td>
+                <td>Парсер</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Одна страница: список за минуту</h2>
+        <p>
+          Откройте страницу, нажмите на значок
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a>, затем <b>Копировать адреса</b> или <b>Скачать CSV</b>. Это наше бесплатное
+          расширение для Chrome, аккаунт не нужен. Ссылки и адреса страниц не покидают браузер.
+        </p>
+        <p>
+          Если этого достаточно, дальше можно не читать. Способы без установки, включая строку для
+          консоли, разобраны в статье
+          <a href="../copy-all-links-from-a-web-page/">как скопировать все ссылки со страницы</a>.
+        </p>
+
+        <h2>Раздел или каталог</h2>
+        <p>
+          Допустим, нужны все товары категории или все статьи блога. Их адреса уже собраны на
+          страницах списка, значит, обходить сами товары незачем.
+        </p>
+        <p>
+          <b>Кнопка «Показать ещё» или бесконечная лента.</b> Откройте панель расширения, нажмите
+          стрелку рядом с <b>Обновить</b> и выберите <b>Собирать при прокрутке</b>. Листайте и
+          нажимайте «Показать ещё»: новые ссылки добавляются, старые остаются. Панель до конца не
+          закрывайте, иначе список пропадёт.
+        </p>
+        <p>
+          <b>Страницы 1, 2, 3.</b> Посмотрите, как меняется адрес. Если меняется только хвост,
+          <code>?page=2</code>, <code>?page=3</code>, тот же режим сложит страницы в один список.
+          Если меняется путь, <code>/page/2/</code>, сбор остановится. Тогда копируйте каждую
+          страницу отдельно и вставляйте в таблицу друг под другом.
+        </p>
+        <p>
+          Меню и подвал тоже попадут в список. Уберите их поиском: впишите общую часть адресов,
+          скажем <code>/catalog/</code> или <code>/blog/</code>. Если в разделе тысячи позиций,
+          пригодится статья про
+          <a href="../extract-links-from-large-pages/">сбор ссылок с больших страниц</a>.
+        </p>
+
+        <h2>Весь сайт: sitemap</h2>
+        <p>Карта сайта — файл, в котором владелец сам перечислил страницы для поисковиков.</p>
+        <ol>
+          <li>
+            Откройте <code>адрес-сайта/robots.txt</code> и найдите строку, которая начинается с
+            <code>Sitemap:</code>. Там полный адрес карты.
+          </li>
+          <li>
+            Строки нет? Попробуйте <code>/sitemap.xml</code>, <code>/sitemap_index.xml</code> или
+            <code>/wp-sitemap.xml</code> (WordPress).
+          </li>
+          <li>
+            Если внутри файла ссылки на другие <code>.xml</code>, это индекс. Откройте каждую
+            вложенную карту: в одном файле бывает не больше 50 000 адресов, поэтому большие сайты их
+            делят.
+          </li>
+        </ol>
+        <p>
+          В браузере вы увидите не таблицу, а разметку. Чтобы забрать из неё одни адреса, хватит
+          готовой строки, писать код самому не нужно. Откройте карту в Chrome, нажмите Ctrl+Shift+J
+          (на Mac — Cmd+Option+J), вставьте строку и нажмите Enter:
+        </p>
+        <pre><code>copy([...document.querySelectorAll('url &gt; loc, sitemap &gt; loc')].map((el) =&gt; el.textContent.trim()).join('\n'))</code></pre>
+        <p>
+          Адреса окажутся в буфере обмена, осталось вставить их в таблицу. Если Chrome не даёт
+          вставить строку и просит ввести фразу-подтверждение, введите её и повторите. Сжатую карту
+          <code>.xml.gz</code> сначала скачайте и распакуйте. Расширение здесь не поможет: в таком
+          файле адреса записаны текстом, а не ссылками.
+        </p>
+        <p>
+          В sitemap попадает лишь то, что туда положили. Забытых страниц в нём может не быть, а
+          удалённые, наоборот, годами висят.
+        </p>
+
+        <h2>Весь сайт: <code>site:</code> и Search Console</h2>
+        <p>
+          Запрос <code>site:example.com</code> в Google показывает страницы сайта из индекса. Можно
+          сузить до раздела: <code>site:example.com/blog/</code>. Так можно прикинуть объём, но не
+          получить полный список: Google прямо предупреждает, что выдача по <code>site:</code> не
+          обязана содержать все проиндексированные адреса. Для небольшого сайта или раздела
+          результат можно забрать в таблицу, это описано в статье
+          <a href="../export-google-search-results-to-excel/">как выгрузить выдачу Google в
+          Excel</a>.
+        </p>
+        <p>
+          Для своего сайта надёжнее Search Console, отчёт об индексировании страниц. Он покажет,
+          сколько страниц Google знает и какие не взял в индекс. Сам список адресов там — примеры,
+          не больше 1000 на каждый статус.
+        </p>
+
+        <h2>Весь сайт: парсер</h2>
+        <p>
+          Парсер, он же краулер, заходит на главную, собирает ссылки, переходит по ним и повторяет,
+          пока не обойдёт всё, до чего дотянется. Только он ответит, на каких страницах стоит ссылка
+          на <code>/old-price/</code> и куда ведут внешние ссылки по всему сайту.
+        </p>
+        <p>
+          Самый известный — Screaming Frog SEO Spider, программа для Windows, macOS и Linux.
+          Бесплатная версия обходит до 500 адресов за один запуск. Учтите, что обходит она не только
+          страницы, но и картинки, стили и скрипты, так что даже небольшой сайт может в лимит не
+          уложиться. Без лицензии недоступны и сохранение обхода, и рендеринг JavaScript. Если меню
+          сайта рисует скрипт, бесплатная версия может увидеть лишь пару ссылок.
+        </p>
+        <p>
+          Онлайн-парсеры работают так же, только на чужом сервере. Для маленького открытого сайта
+          это удобно, но сначала посмотрите, сколько страниц они обходят без оплаты.
+        </p>
+        <p>
+          Чужой сайт парсите бережно: снизьте скорость и посмотрите в robots.txt, какие разделы
+          владелец просит не обходить.
+        </p>
+
+        <h2>Для тех, кто пишет код</h2>
+        <p>
+          Для статического сайта хватит wget с рекурсией (<code>-r</code>, глубина задаётся ключом
+          <code>-l</code>) и паузой <code>--wait</code>. Ключ <code>--spider</code> проверяет
+          страницы, не сохраняя их на диск. Если ссылки появляются после работы скриптов, wget их не
+          увидит, нужен браузер под управлением Playwright или Puppeteer.
+        </p>
+
+        <h2>Каких ссылок не будет ни в одном списке</h2>
+        <ul>
+          <li>
+            <b>Страницы-сироты.</b> На них никто не ссылается, и в sitemap их нет. Парсер до них не
+            дойдёт. На своём сайте их ищут в выгрузке из CMS, логах сервера и аналитике.
+          </li>
+          <li>
+            <b>Закрытое за паролем.</b> Личный кабинет и платные разделы парсер без доступа не
+            откроет.
+          </li>
+          <li>
+            <b>Кнопки без адреса.</b> Выглядят как ссылки, но куда они ведут, решает скрипт в момент
+            нажатия.
+          </li>
+          <li>
+            <b>Результаты поиска и фильтров.</b> Их комбинаций может быть бесконечно много, и
+            полного списка просто нет.
+          </li>
+        </ul>
+        <p>
+          Поэтому для аудита списки сводят: берут sitemap и результат парсера и сравнивают в
+          таблице. Страницы, которые есть только в карте, часто и оказываются сиротами. Те, что
+          нашёл только парсер, забыли добавить в карту.
+        </p>
+
+        <p class="more">
+          Смотрите также: <a href="../copy-hyperlinks-from-website-to-excel/">как скопировать ссылки
+          с сайта в Excel</a> и
+          <a href="../copy-all-links-from-a-web-page/">как скопировать все ссылки со страницы</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">На главную</a> ·
+        <a href="../../../privacy/">Политика конфиденциальности</a> ·
+        <a href="../../../feedback/">Связаться с нами</a>
+      </p>
+      <p>Ссылки не покидают ваш браузер.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

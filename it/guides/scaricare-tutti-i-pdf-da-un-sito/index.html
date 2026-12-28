@@ -1,0 +1,355 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/scaricare-tutti-i-pdf-da-un-sito/it.md:
+  edit that file and run `npm run site:guide -- scaricare-tutti-i-pdf-da-un-sito`, not this page.
+-->
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scaricare tutti i PDF da un sito: guida passo passo — Link Extractor</title>
+    <meta
+      name="description"
+      content="Raccogli i link ai PDF di una pagina, controlla l'elenco e scaricali insieme. Cosa cambia se i PDF sono sparsi su tutto il sito."
+    />
+    <link rel="canonical" href="https://link-extractor.com/it/guides/scaricare-tutti-i-pdf-da-un-sito/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Scaricare tutti i PDF da un sito: guida passo passo" />
+    <meta
+      property="og:description"
+      content="Raccogli i link ai PDF di una pagina, controlla l'elenco e scaricali insieme. Cosa cambia se i PDF sono sparsi su tutto il sito."
+    />
+    <meta property="og:url" content="https://link-extractor.com/it/guides/scaricare-tutti-i-pdf-da-un-sito/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Come scaricare tutti i PDF da un sito",
+            "description": "Raccogli i link ai PDF di una pagina, controlla l'elenco e scaricali insieme. Cosa cambia se i PDF sono sparsi su tutto il sito.",
+            "inLanguage": "it",
+            "url": "https://link-extractor.com/it/guides/scaricare-tutti-i-pdf-da-un-sito/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/it/guides/scaricare-tutti-i-pdf-da-un-sito/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/it/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Come scaricare tutti i PDF da un sito",
+                "item": "https://link-extractor.com/it/guides/scaricare-tutti-i-pdf-da-un-sito/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guide</p>
+      <h1>Come scaricare tutti i PDF da un sito</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Aggiungi a Chrome: è gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Risposta breve:</b> se i PDF sono tutti su una pagina, raccogli i loro link in un
+          elenco, togli quelli che non ti servono e passa l'elenco a curl, un programma già presente
+          in Windows 10 e 11 e in macOS, che scarica i file uno dopo l'altro. Se sono sparsi sul
+          sito, cerca prima su Google <code>site:nomesito.it filetype:pdf</code> per trovare quelli
+          indicizzati, oppure ripeti la raccolta sulle pagine che li contengono.
+        </p>
+        <p>
+          Per tre o quattro documenti non serve altro che Chrome: clic destro sul link,
+          <b>Salva link con nome</b>, e avanti il prossimo. Il resto di questa guida è per quando i
+          PDF sono trenta: le circolari di una scuola, i verbali di un comune, le dispense di un
+          corso.
+        </p>
+
+        <h2>Una pagina o tutto il sito?</h2>
+        <p>Sono due lavori diversi, e conviene capire subito quale ti tocca.</p>
+        <p>
+          <b>Una pagina.</b> C'è un elenco, per esempio «Bandi 2026» o «Materiale didattico», e i
+          link portano direttamente ai file. È il caso facile: pochi minuti, e sai esattamente che
+          cosa stai scaricando.
+        </p>
+        <p>
+          <b>Tutto il sito.</b> I PDF stanno in decine di pagine e un indice non c'è. Nessun metodo
+          ti garantisce di trovarli tutti: un file che nessuna pagina collega e che Google non
+          conosce resta invisibile. Prima di partire guarda se il sito ha una sezione «Documenti»,
+          «Modulistica» o «Archivio». Spesso i file che cerchi sono quasi tutti lì, e sei di nuovo
+          nel caso facile.
+        </p>
+
+        <h2>Raccogliere i link ai PDF di una pagina</h2>
+        <p>
+          Usiamo la nostra estensione per Chrome, Link Extractor. È gratuita e non chiede un
+          account. Attenzione però: <b>non scarica i file</b>, ti dà l'elenco dei loro indirizzi. Al
+          download pensa curl, di cui parliamo più sotto.
+        </p>
+        <ol>
+          <li>
+            Installa
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor dal Chrome Web Store</a>.
+          </li>
+          <li>
+            Apri la pagina con i documenti. Se ci sono sezioni a fisarmonica, espandile; se c'è un
+            pulsante «Mostra altri», premilo.
+          </li>
+          <li>
+            Fai clic sull'icona dell'estensione. Accanto alla pagina si apre un pannello con i link
+            trovati.
+          </li>
+          <li>
+            In <b>Filtri e impostazioni</b>, alla voce <b>Tipo</b>, scegli <b>File</b>. Restano PDF,
+            documenti Word, archivi ZIP, immagini e simili.
+          </li>
+          <li>
+            Scrivi <code>.pdf</code> nel campo <b>Cerca testo o URL</b> per tenere solo i PDF.
+          </li>
+        </ol>
+        <p>
+          Se ti interessa una sola tabella della pagina, selezionala con il mouse, fai clic destro e
+          scegli <b>Raccogli i link dalla selezione</b>. Altri dettagli sul filtro nella guida su
+          <a href="../extract-email-phone-and-file-links/">email, telefoni e file di una pagina</a>.
+        </p>
+
+        <h2>Controllare l'elenco prima di scaricare</h2>
+        <p>
+          È facile saltare questo passaggio e ritrovarsi con la cartella piena di file chiamati
+          <code>allegato1.pdf</code>.
+        </p>
+        <p>
+          Confronta il numero di righe con quello che vedi sulla pagina. Mancano dei documenti?
+          Forse sono in una sezione chiusa: il pannello lo segnala con <b>+N nascosti</b>, e basta
+          un clic per aggiungerli. Un PDF collegato due volte con lo stesso indirizzo occupa invece
+          una riga sola, quindi non lo scaricherai doppio.
+        </p>
+        <p>
+          Poi guarda i testi. Accanto a ogni indirizzo c'è il testo del link, per esempio «Verbale
+          del 12 marzo», che di solito dice molto più del nome del file. Se i documenti sono tanti,
+          apri la freccia accanto a <b>Copia URL</b>, scegli <b>Tabella per Excel</b> e incolla nel
+          foglio: puoi ordinare le righe, eliminare gli anni vecchi e conservare la tabella come
+          indice della cartella. Quando hai finito, copia solo la colonna degli indirizzi, senza
+          l'intestazione.
+        </p>
+
+        <h2>Scaricarli insieme</h2>
+        <p>
+          <b>Da cinque a dieci file: a mano.</b> Fai clic su una riga del pannello e la pagina
+          scorre fino a quel link; lì usa il clic destro e <b>Salva link con nome</b>. In
+          alternativa incolla un indirizzo dell'elenco nella barra di Chrome, premi Invio e salva il
+          PDF con l'icona di download in alto a destra.
+        </p>
+        <p>
+          <b>Molti file: con curl.</b> Non devi installare nulla e il comando è già pronto da
+          incollare. Se l'elenco va bene così com'è, fai clic su <b>Copia URL</b>: avrai un
+          indirizzo per riga. Se lo hai ripulito in Excel, copia la colonna degli indirizzi.
+        </p>
+
+        <h3>Su Windows</h3>
+        <ol>
+          <li>Nella cartella Download crea una nuova cartella, per esempio <code>pdf</code>.</li>
+          <li>
+            Apri Blocco note, incolla gli indirizzi con Ctrl+V e salva il file come
+            <code>elenco.txt</code> in quella cartella.
+          </li>
+          <li>
+            Apri la cartella in Esplora file, fai clic sulla barra dell'indirizzo in alto, scrivi
+            <code>powershell</code> e premi Invio. Si apre una finestra in cui puoi scrivere, già
+            posizionata nella cartella giusta.
+          </li>
+          <li>Incolla questa riga con Ctrl+V e premi Invio:</li>
+        </ol>
+        <pre><code>Get-Content elenco.txt | ForEach-Object { Write-Host $_; curl.exe -sSfLO --no-clobber $_; Start-Sleep 1 }</code></pre>
+
+        <h3>Su Mac</h3>
+        <ol>
+          <li>Nella cartella Download crea una nuova cartella e chiamala <code>pdf</code>.</li>
+          <li>
+            Apri TextEdit con un documento vuoto e scegli <b>Formato</b> &gt;
+            <b>Converti in formato solo testo</b>. Incolla gli indirizzi con Cmd+V e salva il file
+            come <code>elenco.txt</code> in quella cartella.
+          </li>
+          <li>
+            Apri il programma Terminale: lo trovi con la ricerca Spotlight (Cmd+barra spaziatrice).
+            Incolla questa riga e premi Invio, così ti sposti nella cartella:
+          </li>
+        </ol>
+        <pre><code>cd ~/Downloads/pdf</code></pre>
+        <ol start="4">
+          <li>
+            Incolla quest'altra riga e premi di nuovo Invio. Se macOS chiede di consentire a
+            Terminale l'accesso alla cartella Download, accetta.
+          </li>
+        </ol>
+        <pre><code>while IFS= read -r url || [ -n "$url" ]; do echo "$url"; curl -sSfLO --no-clobber "$url"; sleep 1; done &lt; elenco.txt</code></pre>
+
+        <h3>Che cosa vedrai</h3>
+        <p>
+          Gli indirizzi compaiono uno dopo l'altro e nella cartella si aggiungono i file. Con un PDF
+          pesante la finestra resta ferma per un po': è normale. Quando ricompare la riga in cui
+          puoi scrivere, il lavoro è finito. Tra un file e l'altro il comando aspetta un secondo,
+          per non sovraccaricare il sito.
+        </p>
+
+        <h3>Se i file sono meno delle righe</h3>
+        <p>
+          Conta i PDF nella cartella e confrontali con le righe di <code>elenco.txt</code>. Se ne
+          manca qualcuno, cerca nella finestra le righe che iniziano con <code>curl:</code>.
+          L'indirizzo che non ha funzionato è quello subito sopra.
+        </p>
+        <ul>
+          <li><b><code>error: 404</code></b>: a quell'indirizzo il file non c'è più.</li>
+          <li>
+            <b><code>error: 401</code> o <code>403</code></b>: il sito nega l'accesso, spesso perché
+            serve un login. Apri l'indirizzo in Chrome e salva il PDF da lì.
+          </li>
+          <li>
+            <b>File che finiscono in <code>.pdf.1</code></b>: due PDF avevano lo stesso nome e curl
+            ha numerato il secondo invece di sovrascrivere il primo. Rinominalo, per esempio in
+            <code>verbale-2.pdf</code>.
+          </li>
+          <li>
+            <b><code>elenco.txt</code> non viene trovato</b>: il file è in un'altra cartella o ha un
+            altro nome, per esempio <code>elenco.rtf</code> o <code>elenco.txt.txt</code>.
+          </li>
+        </ul>
+        <p>
+          Un PDF di pochi kilobyte che non si apre è spesso una pagina di login salvata con il nome
+          sbagliato, perché curl non ha la tua sessione. Apri quell'indirizzo in Chrome e salva il
+          file da lì.
+        </p>
+        <p>
+          Se hai già wget installato, puoi usare <code>wget --wait=1 -i elenco.txt</code> con lo
+          stesso file.
+        </p>
+
+        <h2>PDF sparsi su più pagine</h2>
+        <p>
+          Parti da Google. Cerca <code>site:</code> seguito dal dominio, senza spazi, e aggiungi
+          <code>filetype:pdf</code>:
+        </p>
+        <pre><code>site:comune.esempio.it filetype:pdf</code></pre>
+        <p>
+          Puoi aggiungere una parola, come <code>bilancio</code> o <code>2025</code>, per
+          restringere. I risultati sono PDF di quel sito, ma solo quelli che Google ha indicizzato:
+          consideralo un buon punto di partenza, non l'inventario completo.
+        </p>
+        <p>
+          Apri Link Extractor sulla pagina dei risultati: sopra l'elenco compare la riga
+          <b>Risultati di Google</b>. Con <b>Solo risultati (N)</b> togli menu e annunci e tieni i
+          documenti. Come passare da una pagina di risultati all'altra è spiegato in
+          <a href="../export-google-search-results-to-excel/">esportare i risultati di Google in
+          Excel</a>.
+        </p>
+        <p>
+          L'altra strada è a mano. Apri una alla volta le pagine che contengono i documenti, copia i
+          loro PDF e incolla tutto nello stesso foglio. Link Extractor legge soltanto la pagina
+          aperta e non esplora il sito. Per dieci pagine va benissimo. Per centinaia serve un
+          crawler, cioè un programma che segue i link da solo.
+        </p>
+
+        <h2>Quando il link non finisce in .pdf</h2>
+        <p>
+          Su molti siti il pulsante «Scarica» punta a qualcosa come <code>/download?id=482</code>.
+          Il file è un PDF, ma dall'indirizzo non si capisce, e il filtro <b>File</b> può lasciarlo
+          fuori.
+        </p>
+        <p>
+          Togli il filtro e scrivi nel campo di ricerca un pezzo comune a quegli indirizzi:
+          <code>download</code>, <code>allegato</code>, <code>id=</code>. In alternativa seleziona
+          sulla pagina solo il blocco dei documenti e raccogli i link da lì. Prima di lanciare
+          tutto, prova un indirizzo in Chrome: se parte il download o si apre il PDF, l'elenco è
+          buono. Se compare una pagina intermedia, il link al file è su quella pagina.
+        </p>
+        <p>
+          Nel comando scrivi poi <code>-sSfLOJ</code> al posto di <code>-sSfLO</code>: con la
+          <code>J</code> in più curl usa il nome di file proposto dal sito. Senza, tutti i file si
+          chiamerebbero <code>download</code>, <code>download.1</code> e così via.
+        </p>
+
+        <h2>Diritti e buon senso</h2>
+        <p>
+          Che un PDF sia pubblico non vuol dire che tu possa ripubblicarlo. Per dispense, libri e
+          riviste guarda le condizioni del sito. E quando i file sono molti, scaricane pochi alla
+          volta e con una pausa: il server di una piccola scuola non è fatto per duecento richieste
+          nello stesso momento.
+        </p>
+
+        <p class="more">
+          Leggi anche:
+          <a href="../copy-links-from-selection/">copiare i link di una parte della pagina</a> e
+          <a href="../copy-multiple-links-at-once/">copiare più link in una volta</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../../privacy/">Informativa sulla privacy</a> ·
+        <a href="../../../feedback/">Contatti</a>
+      </p>
+      <p>I link non escono mai dal tuo browser.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

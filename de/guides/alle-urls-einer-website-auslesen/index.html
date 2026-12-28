@@ -1,0 +1,356 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/alle-urls-einer-website-auslesen/de.md:
+  edit that file and run `npm run site:guide -- alle-urls-einer-website-auslesen`, not this page.
+-->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alle URLs einer Website auslesen: 5 kostenlose Wege — Link Extractor</title>
+    <meta
+      name="description"
+      content="Sitemap, site:-Suche, Search Console, Crawler oder Erweiterung: welcher Weg welche URLs einer Website findet und welche er übersieht."
+    />
+    <link rel="canonical" href="https://link-extractor.com/de/guides/alle-urls-einer-website-auslesen/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Alle URLs einer Website auslesen: 5 kostenlose Wege" />
+    <meta
+      property="og:description"
+      content="Sitemap, site:-Suche, Search Console, Crawler oder Erweiterung: welcher Weg welche URLs einer Website findet und welche er übersieht."
+    />
+    <meta property="og:url" content="https://link-extractor.com/de/guides/alle-urls-einer-website-auslesen/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Alle URLs einer Website auslesen",
+            "description": "Sitemap, site:-Suche, Search Console, Crawler oder Erweiterung: welcher Weg welche URLs einer Website findet und welche er übersieht.",
+            "inLanguage": "de",
+            "url": "https://link-extractor.com/de/guides/alle-urls-einer-website-auslesen/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/de/guides/alle-urls-einer-website-auslesen/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/de/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Alle URLs einer Website auslesen",
+                "item": "https://link-extractor.com/de/guides/alle-urls-einer-website-auslesen/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Anleitungen</p>
+      <h1>Alle URLs einer Website auslesen</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Zu Chrome hinzufügen — kostenlos</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kurz gesagt:</b> Um alle URLs einer Website auszulesen, öffnen Sie zuerst ihre Sitemap,
+          meist unter <code>/sitemap.xml</code>. Darin stehen die Seiten, die der Betreiber bei
+          Suchmaschinen anmeldet. Fehlt die Sitemap oder ist sie lückenhaft, geht ein Crawler wie
+          Screaming Frog die Website Link für Link durch, kostenlos bis 500 URLs. Eine garantiert
+          vollständige Liste bekommt nur, wer Zugriff auf das CMS oder den Server hat.
+        </p>
+
+        <h2>Ganze Website oder nur eine Seite?</h2>
+        <p>
+          Die beiden Wörter werden gern verwechselt. Eine <b>Website</b> ist der ganze Auftritt mit
+          allen Unterseiten, also alles unter example.com. Eine <b>Webseite</b> ist eine einzelne
+          Seite davon, etwa example.com/preise.
+        </p>
+        <p>
+          Hier geht es um die ganze Website. Wollen Sie nur wissen, welche Links auf einer
+          bestimmten Seite stehen, brauchen Sie weder Sitemap noch Crawler. Das ist in einer Minute
+          erledigt:
+          <a href="../copy-all-links-from-a-web-page/">alle Links einer Webseite kopieren</a>.
+        </p>
+
+        <h2>Die fünf Wege im Überblick</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Weg</th>
+                <th>Findet</th>
+                <th>Übersieht</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sitemap</td>
+                <td>Seiten, die der Betreiber einträgt</td>
+                <td>alles, was er vergessen oder bewusst weggelassen hat</td>
+              </tr>
+              <tr>
+                <td>site:-Suche</td>
+                <td>einen Teil der Seiten im Google-Index</td>
+                <td>nicht indexierte Seiten und auch manche indexierte</td>
+              </tr>
+              <tr>
+                <td>Search Console</td>
+                <td>Seiten, die Google kennt, nur bei der eigenen Website</td>
+                <td>Seiten, die Google nie entdeckt hat</td>
+              </tr>
+              <tr>
+                <td>Crawler</td>
+                <td>alles, was über Links erreichbar ist</td>
+                <td>Seiten, auf die nichts verlinkt</td>
+              </tr>
+              <tr>
+                <td>Übersichtsseiten</td>
+                <td>alle Links einer Archiv- oder Katalogseite</td>
+                <td>was dort nicht aufgeführt ist</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Sitemap: der schnellste Weg</h2>
+        <p>
+          Hängen Sie <code>/sitemap.xml</code> an die Domain an. Kommt eine Fehlerseite, rufen Sie
+          <code>/robots.txt</code> auf und suchen nach einer Zeile, die mit <code>Sitemap:</code>
+          beginnt. Dort steht die richtige Adresse. Bei WordPress ohne SEO-Plugin ist es meistens
+          <code>/wp-sitemap.xml</code>.
+        </p>
+        <p>
+          Größere Websites teilen ihre Sitemap auf, denn eine Datei darf höchstens 50.000 URLs
+          enthalten. Sie sehen dann zuerst einen Index und öffnen jede Sitemap daraus einzeln.
+        </p>
+        <p>
+          Wundern Sie sich nicht über rohen XML-Code. Viele Sitemaps erschienen in Chrome früher als
+          übersichtliche Tabelle, doch die Technik dahinter (XSLT) ist seit Chrome 158 vom November
+          2026 standardmäßig abgeschaltet. Mit einer Zeile in der Konsole kommen Sie trotzdem an die
+          Adressen:
+        </p>
+        <ol>
+          <li>
+            Öffnen Sie die Sitemap in Chrome und drücken Sie Strg+Umschalt+J (auf dem Mac
+            Cmd+Option+J).
+          </li>
+          <li>
+            Fügen Sie diese Zeile ein und drücken Sie Enter. Blockiert Chrome das Einfügen beim
+            ersten Mal, tippen Sie den Satz ein, den es anzeigt, und versuchen es noch einmal.
+          </li>
+        </ol>
+        <pre><code>copy([...document.querySelectorAll('url &gt; loc, sitemap &gt; loc')].map(l =&gt; l.textContent.trim()).join('\n'))</code></pre>
+        <ol start="3">
+          <li>
+            Fügen Sie die Liste in Excel oder einen Texteditor ein, eine URL pro Zeile. Bei einem
+            Index sind das die Adressen der einzelnen Sitemaps. Öffnen Sie diese nacheinander und
+            wiederholen Sie den Befehl.
+          </li>
+        </ol>
+        <p>
+          Unsere Erweiterung Link Extractor, um die es weiter unten geht, hilft an dieser Stelle
+          nicht: In rohem XML stehen Adressen als Text und nicht als Links.
+        </p>
+
+        <h2>site:-Suche bei Google</h2>
+        <p>
+          Geben Sie <code>site:example.com</code> in die Google-Suche ein, ohne Leerzeichen nach dem
+          Doppelpunkt. Mit <code>site:example.com/blog/</code> grenzen Sie auf ein Verzeichnis ein.
+          Das klappt auch bei fremden Websites und ganz ohne Werkzeug.
+        </p>
+        <p>
+          Als Inventar taugt das Ergebnis nicht. Google schreibt selbst, dass die Abfrage nicht
+          unbedingt alle indexierten URLs zurückgibt. Für einen ersten Eindruck reicht es: Gibt es
+          hier zwanzig Seiten oder ein paar tausend? Tauchen alte Unterordner auf, von denen niemand
+          mehr weiß? Wie Sie die Treffer in eine Tabelle bekommen, steht in
+          <a href="../export-google-search-results-to-excel/">Google-Suchergebnisse nach Excel
+          exportieren</a>.
+        </p>
+
+        <h2>Search Console für die eigene Website</h2>
+        <p>
+          Gehört die Website Ihnen, öffnen Sie in der Google Search Console den Bericht zur
+          Seitenindexierung. Unter dem Diagramm führt <b>Daten zu indexierten Seiten ansehen</b> zu
+          einer Liste, die Sie exportieren können. Darunter stehen die Gründe, warum andere Seiten
+          nicht im Index sind, jeweils mit Beispielen.
+        </p>
+        <p>
+          Jede dieser Listen endet allerdings bei 1.000 Einträgen. Bei einem kleinen Firmenauftritt
+          reicht das, bei einem Shop mit 8.000 Produkten nicht.
+        </p>
+
+        <h2>Crawler: Screaming Frog und Co.</h2>
+        <p>
+          Ein Crawler ruft die Startseite auf, folgt jedem internen Link, dann den Links auf den
+          gefundenen Seiten, und so weiter. Ohne ihn geht es nicht, wenn die Website keine
+          brauchbare Sitemap hat oder wenn Sie zu jeder URL auch Statuscode, Titel und Klicktiefe
+          brauchen.
+        </p>
+        <p>
+          Eines der bekanntesten Programme dafür ist Screaming Frog SEO Spider. Die kostenlose
+          Version crawlt bis zu 500 URLs pro Durchlauf und speichert keine Crawls. Mitgezählt werden
+          auch Bilder, Skripte und Stylesheets. 500 URLs sind also meist deutlich weniger als 500
+          Seiten.
+        </p>
+        <p>
+          Bei fremden Websites gilt: langsam crawlen und die robots.txt beachten. Hunderte Anfragen
+          in kurzer Zeit belasten den Server, und manche Betreiber sperren dann Ihre IP-Adresse.
+        </p>
+
+        <h2>Übersichtsseiten mit Link Extractor auslesen</h2>
+        <p>
+          Oft brauchen Sie gar nicht jede URL, sondern alle Artikel, alle Produkte oder alle
+          Stellenanzeigen. Dafür gibt es meist schon eine Seite, auf der sie untereinander stehen:
+          ein Archiv, eine Kategorie, ein Glossar von A bis Z oder eine HTML-Sitemap, die häufig im
+          Footer verlinkt ist.
+        </p>
+        <ol>
+          <li>
+            Installieren Sie
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor aus dem Chrome Web Store</a>. Die Erweiterung ist kostenlos und braucht kein
+            Konto.
+          </li>
+          <li>
+            Öffnen Sie die Übersichtsseite. Lädt sie beim Scrollen nach, scrollen Sie bis zum Ende.
+          </li>
+          <li>
+            Klicken Sie auf das Symbol der Erweiterung. Neben der Seite erscheint die Liste der
+            Links mit Text und vollständiger URL, doppelte sind zusammengefasst.
+          </li>
+          <li>
+            Öffnen Sie <b>Filter &amp; Einstellungen</b> und wählen Sie unter <b>Ziel</b> die Option
+            <b>Intern</b>. Damit fallen Links auf andere Websites weg.
+          </li>
+          <li>
+            Tippen Sie ins Suchfeld, was die gesuchten Adressen gemeinsam haben, zum Beispiel
+            <code>/blog/</code> oder <code>/produkt/</code>.
+          </li>
+          <li>Klicken Sie auf <b>URLs kopieren</b> oder <b>CSV herunterladen</b>.</li>
+        </ol>
+        <p>
+          Link Extractor liest immer nur die eine Seite, die gerade offen ist, und folgt keinen
+          Links. Hat das Archiv zwölf Seiten, sind das zwölf Durchgänge. Bei sechzig ist ein Crawler
+          die bessere Wahl. Sehr lange Seiten sind dagegen kein Problem, dazu mehr in
+          <a href="../extract-links-from-large-pages/">Links einer großen Seite extrahieren</a>.
+        </p>
+
+        <h2>Welche URLs fehlen fast immer?</h2>
+        <ul>
+          <li>
+            <b>Verwaiste Seiten.</b> Auf sie zeigt kein interner Link. Typisch ist die Landingpage
+            einer längst beendeten Aktion. Ein Crawler, der nur Links folgt, kommt dort nie an. In
+            der Sitemap stehen sie manchmal noch.
+          </li>
+          <li>
+            <b>Geschützte Bereiche.</b> Alles hinter einem Login sieht weder Google noch ein
+            gewöhnlicher Crawler.
+          </li>
+          <li>
+            <b>Adressen mit Parametern.</b> Filter und Sortierungen erzeugen in Shops Tausende
+            Varianten wie <code>?farbe=blau&amp;sort=preis</code>. In die Sitemap gehören sie nicht,
+            im Crawl tauchen sie dafür massenhaft auf.
+          </li>
+          <li><b>Seiten mit noindex.</b> Der Crawler findet sie, die site:-Suche nicht.</li>
+        </ul>
+        <p>
+          Kombinieren Sie deshalb mindestens zwei Wege. Kopieren Sie die URLs aus der Sitemap und
+          aus dem Export des Crawlers in zwei Spalten einer Tabelle und vergleichen Sie sie. URLs,
+          die nur in der Sitemap vorkommen, sind vermutlich verwaist. URLs, die nur der Crawler
+          kennt, fehlen in der Sitemap.
+        </p>
+
+        <h2>Fragen</h2>
+        <h3>Wie kann ich alle Unterseiten einer Website anzeigen lassen?</h3>
+        <p>
+          Bei einer fremden Website schauen Sie zuerst in <code>/sitemap.xml</code> und lassen dann
+          einen Crawler laufen. Bei der eigenen sehen Sie im CMS nach: WordPress zeigt unter
+          „Seiten“ und „Beiträge“ alles an, auch Entwürfe.
+        </p>
+
+        <h3>Kann ich alle Dateien einer Website auflisten?</h3>
+        <p>
+          Von außen nicht. Ein Webserver gibt in der Regel kein Verzeichnis seiner Dateien heraus.
+          Sie finden nur Dateien, die irgendwo verlinkt sind. Geht es um eine einzelne Seite, zeigt
+          Link Extractor sie mit dem Filter <b>Dateien</b>.
+        </p>
+
+        <h3>Geht das ohne Installation?</h3>
+        <p>Ja, mit der Sitemap und der site:-Suche. Beide funktionieren in jedem Browser.</p>
+
+        <p class="more">
+          Siehe auch: <a href="../find-internal-and-external-links/">interne und externe Links einer
+          Seite finden</a> und
+          <a href="../copy-all-links-from-a-web-page/">alle Links einer Webseite kopieren</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Startseite</a> · <a href="../../../privacy/">Datenschutzerklärung</a> ·
+        <a href="../../../feedback/">Kontakt</a>
+      </p>
+      <p>Links verlassen Ihren Browser nie.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

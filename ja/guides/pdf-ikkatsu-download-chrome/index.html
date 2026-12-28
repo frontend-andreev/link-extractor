@@ -1,0 +1,233 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/pdf-ikkatsu-download-chrome/ja.md:
+  edit that file and run `npm run site:guide -- pdf-ikkatsu-download-chrome`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ページ内のPDFを一括ダウンロードする方法（Chrome） — Link Extractor</title>
+    <meta
+      name="description"
+      content="ページ内の PDF を一括ダウンロードする手順です。Chrome だけで保存する方法と、PDF のリンクを一覧にしてまとめて保存する方法、保存できないときの原因を説明します。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/pdf-ikkatsu-download-chrome/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="ページ内のPDFを一括ダウンロードする方法（Chrome）" />
+    <meta
+      property="og:description"
+      content="数個なら Alt キーを押しながらクリック。何十個もあるなら、PDF のリンクを一覧にしてからまとめて保存します。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/pdf-ikkatsu-download-chrome/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "ページ内の PDF を一括ダウンロードする方法（Chrome）",
+            "description": "ページ内の PDF を一括ダウンロードする手順です。Chrome だけで保存する方法と、PDF のリンクを一覧にしてまとめて保存する方法、保存できないときの原因を説明します。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/pdf-ikkatsu-download-chrome/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/pdf-ikkatsu-download-chrome/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ページ内の PDF を一括ダウンロードする方法（Chrome）",
+                "item": "https://link-extractor.com/ja/guides/pdf-ikkatsu-download-chrome/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <h1>ページ内の PDF を一括ダウンロードする方法（Chrome）</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加（無料）</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>Chrome には、ページ内の PDF を一括ダウンロードするボタンがありません。数個なら、<b>Alt キーを押しながらリンクをクリック</b>（Mac は
+          option キー）すると、PDF を開かずに次々と保存できます。何十個もあるときは、PDF のリンクだけを一覧にしてコピーし、Windows や Mac に最初から入っている
+          curl か、ダウンロード管理ソフトに渡すのが早道です。
+        </p>
+
+        <h2>数個なら Alt キーを押しながらクリック</h2>
+        <p>
+          官公庁の審議会資料のように「資料1」「資料2」とリンクが並んだページでも、数が少なければこの方法で十分です。右クリックして<b>名前を付けてリンク先を保存</b>を選ぶより、1
+          つあたりの手間が少なくて済みます。
+        </p>
+        <p>
+          保存先を毎回聞かれるときは、Chrome の<b>設定</b> &gt; <b>ダウンロード</b>で「ダウンロード前に各ファイルの保存場所を確認する」をオフにしてください。
+        </p>
+
+        <h2>PDF のリンクだけを一覧にする</h2>
+        <p>
+          数が多いときは、先にリンクを集めます。私たちが作っている無料の Chrome 拡張機能 Link Extractor は、ページ内のリンクを一覧にして、PDF
+          だけに絞り込めます。PDF そのものをダウンロードする機能はなく、ここで使うのは URL を集めるところまでです。
+        </p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor を追加</a>します。アカウントは不要です。
+          </li>
+          <li>
+            PDF が並んでいるページを開き、ツールバーにある Link Extractor のアイコンをクリックします。横にパネルが開き、ページのリンクが順番どおりに並びます。
+          </li>
+          <li>パネルの検索ボックスに <code>.pdf</code> と入力します。</li>
+          <li>件数を確かめて、<b>URL をコピー</b>をクリックします。</li>
+        </ol>
+        <p>ページの一部の PDF だけでよければ、その部分を選択して右クリックし、<b>選択範囲のリンクを取得</b>を選んでから絞り込みます。</p>
+
+        <h3>保存する前に中身を確かめる</h3>
+        <p>
+          <b>URL をコピー</b>の横のメニューで <b>Excel 用の表</b>を選ぶと、URL とリンクの文字を Excel
+          に貼り付けられます。「議事録」「参考資料」のような文字が横に並ぶので、いらない行を先に消せます。ファイル名が <code>000123456.pdf</code>
+          のような数字だけのサイトでは、この表がそのまま目録になります。
+        </p>
+
+        <h2>コピーした URL をまとめて保存する</h2>
+        <h3>Windows</h3>
+        <p>
+          保存先のフォルダをエクスプローラーで開き、アドレスバーに <code>powershell</code> と入力して Enter キーを押します。開いた画面に次の 1
+          行を貼り付けます。まだ実行はしません。
+        </p>
+        <pre><code>Get-Clipboard | ForEach-Object { curl.exe -fLO --no-clobber $_; Start-Sleep 1 }</code></pre>
+        <p>
+          パネルに戻って <b>URL をコピー</b>を押し、もう一度この画面で Enter キーを押すと実行されます。クリップボードにある URL を上から順に、1
+          秒ずつ間を空けて保存していきます。コマンドをコピーした時点で、先にコピーしてあった URL はクリップボードから消えます。そのため、この順番で操作してください。
+        </p>
+
+        <h3>Mac</h3>
+        <p>ターミナルを開き、保存用のフォルダを作って移動します。</p>
+        <pre><code>mkdir -p ~/Downloads/pdf &amp;&amp; cd ~/Downloads/pdf</code></pre>
+        <p>続けて次の 1 行を貼り付けます。ここでもまだ実行はせず、パネルで <b>URL をコピー</b>を押してからターミナルに戻り、return キーを押します。</p>
+        <pre><code>pbpaste | xargs -n 1 curl -fLO --no-clobber</code></pre>
+        <p>
+          どちらのコマンドも、同じ名前のファイルがあれば上書きせず、末尾に番号を付けて保存します（<code>report.pdf.1</code> のような名前になるので、あとで
+          <code>.pdf</code> に直してください）。日本語のファイル名は <code>%E8%B3%87…</code>
+          のような文字列になることがあります。中身に問題はなく、どの資料かは先ほどの表で確かめられます。
+        </p>
+
+        <h3>コマンドを使いたくない場合</h3>
+        <p>URL のリストを受け付けるダウンロード管理ソフトなら、コピーした URL を貼り付けるだけで済みます。</p>
+        <p>
+          ページ内の PDF をボタン 1
+          つで保存する専用の拡張機能もあり、毎日のように使うならそのほうが手軽です。インストールの前に、すべてのサイトのデータへのアクセスを求めていないか、最近も更新されているかを確認しておきましょう。
+        </p>
+
+        <h2>うまくいかないとき</h2>
+        <h3>クリックすると PDF が開いてしまう</h3>
+        <p>
+          Chrome の設定で、開かずに保存するように変えられます。<b>設定</b> &gt; <b>プライバシーとセキュリティ</b> &gt; <b>サイトの設定</b> &gt;
+          <b>その他のコンテンツの設定</b> &gt; <b>PDF ドキュメント</b>で、<b>PDF をダウンロードする</b>を選びます。
+        </p>
+
+        <h3>一覧に出てこない PDF がある</h3>
+        <p>
+          URL が <code>.pdf</code> で終わらないリンクかもしれません。<code>/download?id=42</code> のような形だと、URL からは PDF
+          だとわかりません。検索ボックスの <code>.pdf</code> を消し、<code>download</code> など、そのサイトの URL
+          に共通する文字で絞り込んでみてください。
+        </p>
+        <p>
+          「もっと見る」を押すまで出てこない資料は、先に表示させてからパネルの<b>更新</b>を押します。折りたたまれた部分にあるリンクは、一覧の上の
+          <b>+N 件非表示</b>を押すと加わります。
+        </p>
+
+        <h3>保存したファイルが開けない、エラーになる</h3>
+        <p>
+          会員サイトや社内サイトでは、curl では保存できないことがあります。ブラウザのログイン情報が curl には渡らないからです。PDF
+          の代わりにログイン画面が保存されることもあります。この場合は、ログインしたままの Chrome で Alt キーを押しながらクリックしてください。
+        </p>
+
+        <h2>サイト内の複数ページに PDF があるとき</h2>
+        <p>Link Extractor が読むのは、開いている 1 ページだけです。ページごとに一覧をコピーして、同じ表の下に貼り足していきます。</p>
+        <p>
+          どのページに PDF があるかわからないときは、Google で <code>site:example.jp filetype:pdf</code>
+          のように検索すると、そのサイトの PDF を探せます。Google に登録されているものしか出ないので、全部がそろうとは限りません。検索結果の URL
+          は、<a href="../export-google-search-results-to-excel/">Google の検索結果を Excel
+          に出力する方法</a>で一覧にできます。
+        </p>
+        <p>短い時間に大量のファイルを取りに行くと、相手のサーバーに負担がかかります。何百個もあるときは数回に分け、サイトの利用規約も確認してください。</p>
+
+        <p class="more">
+          関連：<a href="../extract-email-phone-and-file-links/">メール、電話、PDF
+          のリンクを抽出する方法</a>、<a href="../copy-hyperlinks-from-website-to-excel/">Web ページのリンクを抽出して Excel
+          に貼り付ける方法</a>
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

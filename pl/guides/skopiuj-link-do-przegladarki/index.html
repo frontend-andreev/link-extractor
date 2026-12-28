@@ -1,0 +1,283 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/skopiuj-link-do-przegladarki/pl.md:
+  edit that file and run `npm run site:guide -- skopiuj-link-do-przegladarki`, not this page.
+-->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skopiuj link do przeglądarki: co to znaczy i jak to zrobić — Link Extractor</title>
+    <meta
+      name="description"
+      content="„Skopiuj link do przeglądarki” krok po kroku: jak skopiować adres, wkleić go w pasek i otworzyć stronę na komputerze i telefonie."
+    />
+    <link rel="canonical" href="https://link-extractor.com/pl/guides/skopiuj-link-do-przegladarki/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta
+      property="og:title"
+      content="Skopiuj link do przeglądarki: co to znaczy i jak to zrobić"
+    />
+    <meta
+      property="og:description"
+      content="„Skopiuj link do przeglądarki” krok po kroku: jak skopiować adres, wkleić go w pasek i otworzyć stronę na komputerze i telefonie."
+    />
+    <meta property="og:url" content="https://link-extractor.com/pl/guides/skopiuj-link-do-przegladarki/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "„Skopiuj link do przeglądarki”: co to znaczy i jak to zrobić",
+            "description": "„Skopiuj link do przeglądarki” krok po kroku: jak skopiować adres, wkleić go w pasek i otworzyć stronę na komputerze i telefonie.",
+            "inLanguage": "pl",
+            "url": "https://link-extractor.com/pl/guides/skopiuj-link-do-przegladarki/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/pl/guides/skopiuj-link-do-przegladarki/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/pl/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "„Skopiuj link do przeglądarki”: co to znaczy i jak to zrobić",
+                "item": "https://link-extractor.com/pl/guides/skopiuj-link-do-przegladarki/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Poradniki</p>
+      <h1>„Skopiuj link do przeglądarki”: co to znaczy i jak to zrobić</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Dodaj do Chrome — za darmo</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Krótko:</b> to prośba, żeby otworzyć stronę, wklejając jej adres w przeglądarce.
+          Zaznacz cały link, naciśnij Ctrl+C, kliknij pasek adresu na górze okna, naciśnij Ctrl+V i
+          Enter. Na telefonie przytrzymaj link palcem, wybierz kopiowanie, a potem wklej go w pasek
+          adresu.
+        </p>
+
+        <h2>Co znaczy ta prośba</h2>
+        <p>
+          Zwykle trafiasz na nią w mailu: „Jeśli przycisk nie działa, skopiuj link do przeglądarki”.
+          Pod spodem jest długi adres zaczynający się od <code>https://</code>. Nadawca zostawia go
+          na wypadek, gdyby przycisk się nie wyświetlił albo program pocztowy zablokował kliknięcie.
+          Podobnie bywa w ogłoszeniach, plikach PDF i komentarzach, gdzie adres jest zwykłym tekstem
+          i kliknięcie nic nie daje.
+        </p>
+        <p>
+          Przeglądarka to program, w którym oglądasz strony: Chrome, Edge, Firefox, Safari. Link ma
+          trafić do jej paska adresu, czyli długiego pola na samej górze okna. Nie do wyszukiwarki
+          na środku strony Google. Tam też czasem zadziała, ale zamiast strony możesz dostać listę
+          wyników.
+        </p>
+
+        <h2>Na komputerze krok po kroku</h2>
+        <ol>
+          <li>
+            Ustaw kursor przed pierwszą literą adresu, przytrzymaj lewy przycisk myszy i przeciągnij
+            do końca. Zaznacz wszystko, od <code>https://</code> po ostatni znak, także gdy adres
+            zajmuje dwie linijki.
+          </li>
+          <li>Naciśnij Ctrl+C (na Macu Cmd+C).</li>
+          <li>Otwórz przeglądarkę i nową kartę: Ctrl+T (Cmd+T).</li>
+          <li>Kliknij pasek adresu i naciśnij Ctrl+V (Cmd+V).</li>
+          <li>Naciśnij Enter.</li>
+        </ol>
+        <p>
+          Jeśli link jest klikalny, ale wolisz najpierw obejrzeć adres, nie musisz niczego
+          zaznaczać. Kliknij go prawym przyciskiem i wybierz <b>Kopiuj adres linku</b>. Potem wklej
+          jak wyżej.
+        </p>
+
+        <h2>Na telefonie</h2>
+        <p>
+          Przytrzymaj palec na linku, aż pojawi się menu, i wybierz kopiowanie linku lub adresu.
+          Nazwa zależy od aplikacji. Gdy adres jest zwykłym tekstem, przytrzymaj go, przesuń
+          znaczniki na początek i koniec, po czym dotknij <b>Kopiuj</b>.
+        </p>
+        <p>
+          Teraz otwórz Chrome albo Safari, dotknij paska adresu, przytrzymaj w nim palec i wybierz
+          <b>Wklej</b>. Zatwierdź klawiszem Enter lub strzałką na klawiaturze ekranowej. Jeśli w
+          pasku był już inny adres, najpierw go usuń, żeby oba się nie skleiły.
+        </p>
+
+        <h2>Zanim otworzysz link z wiadomości</h2>
+        <p>
+          O skopiowanie linku proszą i sklepy, i oszuści. Ręczne wklejenie ma jednak zaletę: widzisz
+          adres, zanim naciśniesz Enter.
+        </p>
+        <p>
+          Spójrz na część między <code>https://</code> a następnym ukośnikiem i czytaj ją od końca.
+          Domena to zwykle dwa ostatnie człony, a przy końcówkach takich jak <code>.com.pl</code>
+          czy <code>.gov.pl</code> trzy. W adresie <code>https://konto.example.com/reset</code>
+          domeną jest <code>example.com</code>. W
+          <code>https://example.com.potwierdz-konto.example/reset</code> jest nią
+          <code>potwierdz-konto.example</code>, a znajoma nazwa na początku to tylko przynęta.
+        </p>
+        <p>
+          Coś się nie zgadza albo nie czekasz na taką wiadomość? Nie wklejaj linku. Wejdź na stronę
+          banku, kuriera czy urzędu tak jak zawsze, wpisując adres samodzielnie. Nie podawaj hasła
+          ani danych karty na stronie, której nie znasz, nawet jeśli wygląda porządnie. Sama kłódka
+          lub <code>https</code> nie znaczy, że strona jest uczciwa.
+        </p>
+
+        <h2>Jak skopiować adres strony i wysłać go w mailu</h2>
+        <p>Teraz w drugą stronę: to Ty chcesz komuś podesłać stronę.</p>
+        <ol>
+          <li>Otwórz ją i kliknij raz pasek adresu. Cały adres się zaznaczy.</li>
+          <li>Naciśnij Ctrl+C.</li>
+          <li>
+            Wklej adres do maila skrótem Ctrl+V i naciśnij spację albo Enter. W Gmailu i Outlooku
+            adres zwykle sam zamienia się w aktywny link.
+          </li>
+        </ol>
+        <p>
+          Wolisz krótkie słowo zamiast długiego adresu? Zaznacz je w treści maila, naciśnij Ctrl+K i
+          wklej link w okienko. Odbiorca zobaczy na przykład „regulamin konkursu” i kliknie.
+        </p>
+        <p>
+          W Chrome na Androidzie dotknij paska adresu, a następnie przycisku <b>Kopiuj</b> obok
+          adresu strony.
+        </p>
+        <p>
+          Jeśli adres ciągnie się przez pół ekranu i ma w środku <code>utm_source</code>, wszystko
+          od <code>utm_</code> to zwykle informacje dla statystyk nadawcy. O tym, co można
+          bezpiecznie skasować, piszemy w poradniku
+          <a href="../remove-tracking-and-redirects/">jak usunąć tagi UTM</a>.
+        </p>
+
+        <h2>Dużo linków w wiadomości lub na stronie</h2>
+        <p>
+          Jeden link kopiuje się w kilka sekund. Przy trzydziestu, na przykład z newslettera albo z
+          listy źródeł, przydaje się nasze bezpłatne rozszerzenie do Chrome na komputerze:
+        </p>
+        <ol>
+          <li>
+            Zainstaluj
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor z Chrome Web Store</a>. Konto nie jest potrzebne.
+          </li>
+          <li>
+            Otwórz stronę albo wiadomość w poczcie w przeglądarce i zaznacz fragment z linkami.
+          </li>
+          <li>
+            Kliknij zaznaczenie prawym przyciskiem i wybierz <b>Zbierz linki z zaznaczenia</b>.
+          </li>
+          <li>
+            W panelu obok strony przejrzyj listę i kliknij <b>Kopiuj adresy</b>. Skopiują się po
+            jednym w wierszu.
+          </li>
+        </ol>
+        <p>
+          Żaden link się przy tym nie otwiera, więc możesz spokojnie sprawdzić, dokąd prowadzą.
+          Linki i adresy stron nie opuszczają przeglądarki. Rozszerzenie zbiera prawdziwe linki, a
+          adresu wpisanego zwykłym tekstem nie wyłapie: taki trzeba skopiować ręcznie.
+        </p>
+        <p>
+          Więcej o poczcie jest w poradniku
+          <a href="../extract-links-from-email/">jak wyciągnąć linki z e-maila</a>, a o całych
+          stronach w tekście
+          <a href="../copy-all-links-from-a-web-page/">jak skopiować wszystkie linki ze strony</a>.
+        </p>
+
+        <h2>Link się nie otwiera</h2>
+        <p>
+          <b>Zamiast strony widzisz wyniki wyszukiwania.</b> W środku adresu została spacja albo
+          brakuje jego początku. Wklej link do Notatnika, usuń spacje i podziały wierszy, a potem
+          skopiuj go jeszcze raz w jednym kawałku.
+        </p>
+        <p>
+          <b>Strona nie istnieje (błąd 404).</b> Spójrz na koniec adresu. Często przyczepia się do
+          niego kropka kończąca zdanie, przecinek lub nawias. Bywa też odwrotnie: zaznaczenie urwało
+          się o kilka znaków za wcześnie.
+        </p>
+        <p>
+          <b>Link wygasł.</b> Linki do zmiany hasła i potwierdzenia konta działają krótko i często
+          tylko raz. Poproś o nową wiadomość i użyj linku z najnowszej.
+        </p>
+        <p>
+          <b>Strona każe się zalogować.</b> Adres jest dobry, ale treść widzą tylko uprawnione
+          osoby. Poproś nadawcę o dostęp.
+        </p>
+
+        <p class="more">
+          Zobacz też: <a href="../copy-multiple-links-at-once/">jak skopiować kilka linków naraz</a>
+          i
+          <a href="../copy-all-links-from-a-web-page/">jak skopiować wszystkie linki ze strony</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Strona główna</a> · <a href="../../../privacy/">Polityka prywatności</a> ·
+        <a href="../../../feedback/">Kontakt</a>
+      </p>
+      <p>Linki nie opuszczają Twojej przeglądarki.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

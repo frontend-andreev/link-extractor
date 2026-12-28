@@ -1,0 +1,319 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/saber-enlaces-de-una-web/es.md:
+  edit that file and run `npm run site:guide -- saber-enlaces-de-una-web`, not this page.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cómo saber los enlaces de una web: salientes y entrantes — Link Extractor</title>
+    <meta
+      name="description"
+      content="Enlaces de una página, todas las URL de un sitio o quién enlaza a tu web: tres preguntas distintas y la forma gratuita de responder a cada una."
+    />
+    <link rel="canonical" href="https://link-extractor.com/es/guides/saber-enlaces-de-una-web/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Cómo saber los enlaces de una web: salientes y entrantes" />
+    <meta
+      property="og:description"
+      content="Enlaces de una página, todas las URL de un sitio o quién enlaza a tu web: tres preguntas distintas y la forma gratuita de responder a cada una."
+    />
+    <meta property="og:url" content="https://link-extractor.com/es/guides/saber-enlaces-de-una-web/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Cómo saber los enlaces de una web",
+            "description": "Enlaces de una página, todas las URL de un sitio o quién enlaza a tu web: tres preguntas distintas y la forma gratuita de responder a cada una.",
+            "inLanguage": "es",
+            "url": "https://link-extractor.com/es/guides/saber-enlaces-de-una-web/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/es/guides/saber-enlaces-de-una-web/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/es/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Cómo saber los enlaces de una web",
+                "item": "https://link-extractor.com/es/guides/saber-enlaces-de-una-web/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guías</p>
+      <h1>Cómo saber los enlaces de una web</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Añadir a Chrome: es gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Respuesta corta:</b> para saber los enlaces de una web, primero decide cuáles buscas.
+          Los que hay en una página se ven con una extensión o con la consola de Chrome. La lista de
+          todas las páginas del sitio suele estar en su sitemap. Y los enlaces que otras webs ponen
+          hacia la tuya están en Google Search Console, en el informe <b>Enlaces</b>.
+        </p>
+        <p>
+          Si una herramienta te ha dado una lista que no se parece a lo que esperabas, seguramente
+          no está mal: responde a otra pregunta.
+        </p>
+
+        <h2>¿Qué enlaces quieres saber?</h2>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Tu pregunta</th>
+                <th>Cómo se llaman</th>
+                <th>Dónde mirar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>¿Adónde enlaza esta página?</td>
+                <td>Enlaces salientes: internos y externos</td>
+                <td>En la propia página</td>
+              </tr>
+              <tr>
+                <td>¿Qué páginas tiene este sitio?</td>
+                <td>Las URL del sitio</td>
+                <td>Sitemap, <code>site:</code> en Google o un rastreador</td>
+              </tr>
+              <tr>
+                <td>¿Quién enlaza a mi web?</td>
+                <td>Enlaces entrantes o backlinks</td>
+                <td>Search Console</td>
+              </tr>
+              <tr>
+                <td>¿Quién enlaza a la web de otro?</td>
+                <td>Enlaces entrantes o backlinks</td>
+                <td>Un servicio de backlinks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Un aviso sobre las palabras: «enlaces externos» se usa para dos cosas. En una página, son
+          los que salen hacia otros sitios. En Search Console, <b>Enlaces externos</b> son los que
+          llegan a tu web desde fuera.
+        </p>
+
+        <h2>Los enlaces de una página</h2>
+        <p>
+          Estos enlaces ya están en la página; solo hay que sacarlos en una lista. Nuestra extensión
+          gratuita, Link Extractor, funciona como un extractor de enlaces para la página que tienes
+          abierta en Chrome.
+        </p>
+        <ol>
+          <li>
+            Instala
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor desde Chrome Web Store</a>. No necesitas cuenta.
+          </li>
+          <li>
+            Abre la página y haz clic en el icono de la extensión. A un lado aparece la lista, con
+            el texto y la URL de cada enlace.
+          </li>
+          <li>
+            Abre <b>Filtros y configuración</b>. En <b>Destino</b>, elige <b>Internos</b> para ver
+            los que llevan a otras páginas del mismo sitio o <b>Externos</b> para los que salen a
+            otros. Junto a cada opción está el número de enlaces.
+          </li>
+          <li>Copia la lista con <b>Copiar URL</b> o guárdala con <b>Descargar CSV</b>.</li>
+        </ol>
+        <p>
+          En una noticia, por ejemplo, selecciona primero el texto del artículo, haz clic derecho y
+          elige <b>Recopilar enlaces de la selección</b>. Luego filtra por <b>Externos</b> y verás
+          qué fuentes cita el autor, sin el menú, los anuncios ni el pie de página.
+        </p>
+        <p>
+          La diferencia entre unos y otros, los subdominios y los números que no cuadran con tu
+          herramienta SEO los tratamos en <a href="../find-internal-and-external-links/">cómo
+          encontrar los enlaces internos y externos de una página</a>.
+        </p>
+
+        <h3>Sin instalar nada</h3>
+        <p>
+          Abre la consola de Chrome con Ctrl+Mayús+J (en Mac, Cmd+Opción+J), pega esta línea y pulsa
+          Intro:
+        </p>
+        <pre><code>copy([...new Set([...document.links].map(a =&gt; a.href))].join('\n'))</code></pre>
+        <p>
+          Las direcciones quedan en el portapapeles, sin repetidos: ya puedes pegarlas donde
+          quieras. La primera vez, Chrome puede pedirte que escribas <code>allow pasting</code>. No
+          pegues en la consola código que no entiendas. Esta línea solo lee las direcciones de los
+          enlaces y las copia. Para obtener también el texto de cada uno, usa el código de
+          <a href="../get-all-links-javascript-console/">obtener todos los enlaces con
+          JavaScript</a>.
+        </p>
+
+        <h2>Todas las URL de un sitio</h2>
+        <p>
+          Esto ya no se resuelve mirando una página. Link Extractor tampoco lo hace: lee la pestaña
+          abierta y no recorre el resto del sitio.
+        </p>
+        <p>
+          <b>Empieza por el sitemap.</b> Es un archivo en el que el propio sitio enumera sus páginas
+          para los buscadores. Prueba a añadir <code>/sitemap.xml</code> al dominio, por ejemplo
+          <code>https://example.com/sitemap.xml</code>. Si da error, abre
+          <code>https://example.com/robots.txt</code> y busca una línea que empiece por
+          <code>Sitemap:</code>. A menudo el primer archivo solo contiene enlaces a otros sitemaps,
+          uno para artículos, otro para productos; ábrelos también.
+        </p>
+        <p>
+          El sitemap no siempre está al día y puede no incluirlo todo, pero suele ser la lista más
+          completa que vas a conseguir gratis en un minuto.
+        </p>
+        <p>
+          <b>Pregunta a Google.</b> Busca <code>site:example.com</code>. Verás páginas de ese
+          dominio que Google conoce. Va bien para hacerse una idea o para buscar dentro de una
+          sección, con <code>site:example.com/blog</code>. No es un inventario: Google no garantiza
+          que salgan todas.
+        </p>
+        <p>
+          <b>Usa un rastreador.</b> Programas como Screaming Frog SEO Spider entran en la portada,
+          siguen los enlaces y van apuntando cada página. Es lo que necesitas para una auditoría o
+          una migración. La versión gratuita tiene un límite de URL, así que mira antes si te
+          alcanza. Una página a la que no enlaza ninguna otra se le puede escapar.
+        </p>
+
+        <h2>Quién enlaza a tu web</h2>
+        <p>
+          Los enlaces entrantes están en las páginas de otros, así que no los verás por mucho que
+          revises la tuya. Para tu propio sitio, la fuente gratuita es Google Search Console:
+        </p>
+        <ol>
+          <li>
+            Entra en Search Console y elige tu sitio. Si todavía no lo has añadido, tendrás que
+            demostrar que es tuyo.
+          </li>
+          <li>Abre el informe <b>Enlaces</b> en el menú de la izquierda.</li>
+          <li>
+            En <b>Enlaces externos</b>, mira <b>Sitios con más enlaces</b> para saber quién te
+            enlaza y <b>Páginas más enlazadas</b> para saber adónde.
+          </li>
+          <li>
+            Haz clic en <b>Más</b> para ver cada tabla completa y expórtala si la quieres en una
+            hoja de cálculo.
+          </li>
+        </ol>
+        <p>
+          Google avisa de que el informe es una muestra, no la lista completa. También puede incluir
+          enlaces que ya no existen y no dice cuáles son nofollow. Si eso te importa, abre la página
+          que te enlaza y compruébalo allí: explicamos cómo en
+          <a href="../find-nofollow-and-outbound-links/">encontrar enlaces nofollow y salientes</a>.
+        </p>
+
+        <h3>¿Y los de una web ajena?</h3>
+        <p>
+          Search Console solo muestra sitios tuyos. Para ver quién enlaza a un competidor hace falta
+          un servicio con su propio índice de backlinks, como Ahrefs o Semrush. Suelen enseñar una
+          parte gratis y cobrar por el resto. No te extrañe que cada uno dé una cifra distinta: cada
+          servicio ha rastreado una parte diferente de internet.
+        </p>
+
+        <h2>Por qué faltan enlaces en la lista</h2>
+        <p>
+          Si has sacado los enlaces de una página y falta alguno, suele ser por una de estas
+          razones:
+        </p>
+        <ul>
+          <li>
+            <b>Está en un menú cerrado.</b> En Link Extractor, haz clic en <b>+N ocultos</b>, encima
+            de la lista, para añadirlos.
+          </li>
+          <li>
+            <b>La página no había cargado del todo.</b> Baja hasta el final y haz clic en
+            <b>Actualizar</b>.
+          </li>
+          <li>
+            <b>No es un enlace.</b> Algunos botones llevan a otra página mediante un script y no
+            tienen dirección que copiar. El panel te dice cuántos botones así ha dejado fuera.
+          </li>
+          <li>
+            <b>Está dentro de un bloque de otro sitio.</b> Puede ser un widget o un formulario
+            incrustado. El panel muestra el nombre de ese sitio y un botón <b>Permitir</b> para
+            leerlo también.
+          </li>
+        </ul>
+
+        <p class="more">
+          Relacionado: <a href="../copy-all-links-from-a-web-page/">cómo copiar todos los enlaces de
+          una página web</a> y <a href="../find-internal-and-external-links/">cómo encontrar los
+          enlaces internos y externos de una página</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Inicio</a> · <a href="../../../privacy/">Política de privacidad</a> ·
+        <a href="../../../feedback/">Contacto</a>
+      </p>
+      <p>Los enlaces nunca salen de tu navegador.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

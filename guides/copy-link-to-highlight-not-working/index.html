@@ -1,0 +1,317 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-link-to-highlight-not-working/en.md:
+  edit that file and run `npm run site:guide -- copy-link-to-highlight-not-working`, not this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copy link to highlight not working? Causes and fixes — Link Extractor</title>
+    <meta
+      name="description"
+      content="Why &quot;Copy link to highlight&quot; is greyed out or missing in Chrome, why the link opens without jumping to the text, and how to remove the highlight."
+    />
+    <link rel="canonical" href="https://link-extractor.com/guides/copy-link-to-highlight-not-working/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../home.css" />
+    <link rel="stylesheet" href="../guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Copy link to highlight not working? Causes and fixes" />
+    <meta
+      property="og:description"
+      content="Greyed out, missing from the menu, or the link opens at the top of the page. What causes each one, and what you can do about it."
+    />
+    <meta property="og:url" content="https://link-extractor.com/guides/copy-link-to-highlight-not-working/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "\"Copy link to highlight\" not working in Chrome: what to check",
+            "description": "Why \"Copy link to highlight\" is greyed out or missing in Chrome, why the link opens without jumping to the text, and how to remove the highlight.",
+            "inLanguage": "en",
+            "url": "https://link-extractor.com/guides/copy-link-to-highlight-not-working/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/guides/copy-link-to-highlight-not-working/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "\"Copy link to highlight\" not working in Chrome: what to check",
+                "item": "https://link-extractor.com/guides/copy-link-to-highlight-not-working/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Guides</p>
+      <h1>"Copy link to highlight" not working in Chrome: what to check</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Add to Chrome — it's free</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Short answer:</b> if "Copy link to highlight" is not working, look at the site first.
+          Chrome switches the command off on YouTube, Facebook, Instagram, Reddit, Gmail,
+          Outlook.com and WhatsApp Web, and it stays greyed out there whatever you select. On any
+          other page, select one full sentence inside a single paragraph and right-click again. If
+          the item is missing altogether, you are probably in a text field, a PDF or a file on your
+          own computer.
+        </p>
+
+        <h2>What the command does</h2>
+        <p>
+          You select a passage, right-click it and choose <b>Copy link to highlight</b>. Chrome
+          copies the page address with <code>#:~:text=</code> and a piece of your passage on the
+          end. Whoever opens the link lands on that passage, highlighted.
+        </p>
+        <p>
+          So the link stores words, not a position. Most of the failures below come down to that:
+          Chrome has to find those words again, exactly once, on a page it is allowed to search.
+        </p>
+
+        <h2>Greyed out or missing from the menu</h2>
+        <p>
+          Google's help page only says that the feature "may not work for the selected content". The
+          conditions themselves are in Chrome's public source code. This is what version 159, the
+          stable release in December 2026, does:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Where you selected</th>
+                <th>What you see</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>YouTube, Facebook, Instagram, Reddit, Gmail, Outlook.com, WhatsApp Web</td>
+                <td>Greyed out</td>
+              </tr>
+              <tr>
+                <td>Inside an embedded frame, such as a widget or a document viewer</td>
+                <td>Greyed out</td>
+              </tr>
+              <tr>
+                <td>In a search box, a comment form or any other text field</td>
+                <td>No such item</td>
+              </tr>
+              <tr>
+                <td>A local file (<code>file://</code>) or Chrome's own pages</td>
+                <td>No such item</td>
+              </tr>
+              <tr>
+                <td>A PDF in Chrome's viewer</td>
+                <td>Not available</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          There is no setting that turns the command on for the sites in the first row. Send the
+          plain page link and quote the sentence next to it. For a YouTube video, <b>Share</b> can
+          give you a link that starts at a given time.
+        </p>
+        <p>For an embedded frame, open the framed page in its own tab and select the text there.</p>
+
+        <h3>It's an ordinary article and still greyed out</h3>
+        <p>
+          When you right-click, Chrome tries to build a link that matches your selection and nothing
+          else on the page. On a computer it allows half a second for that. If it can't, the item
+          stays grey. That can happen when:
+        </p>
+        <ul>
+          <li>
+            you picked a short word that appears many times, and the words around it repeat too, as
+            in a table full of "Yes" and "No";
+          </li>
+          <li>the page is so heavy that the half second ran out.</li>
+        </ul>
+        <p>
+          Select the whole sentence and right-click again. If the page was still loading, wait for
+          it to finish first.
+        </p>
+
+        <h3>It's missing on every site</h3>
+        <p>
+          On a work or school computer an administrator can switch the feature off. The policy is
+          called ScrollToTextFragmentEnabled. Type <code>chrome://policy</code> in the address bar
+          and look for it in the list. If it is set to false, only the administrator can bring the
+          command back.
+        </p>
+
+        <h2>The link opens but doesn't jump to the text</h2>
+        <p>The page loads at the top, with nothing highlighted. Check these in order.</p>
+        <ol>
+          <li>
+            <b>Is the end of the address still there?</b> Without <code>#:~:text=</code> and what
+            follows, it's an ordinary page link. Compare what arrived with what you copied.
+          </li>
+          <li>
+            <b>Has the page been edited?</b> One changed word in the quoted part is enough. The
+            browser finds no match and stays at the top. For a link that has to last for years, a
+            section anchor (an address ending in something like <code>#pricing</code>) is safer, if
+            the page has one.
+          </li>
+          <li>
+            <b>Does the other person see the same page?</b> Behind a login, in another language or
+            in a personalized feed, the words may not be there. The same goes for text that loads
+            only after you scroll or click.
+          </li>
+          <li>
+            <b>Is the browser too old?</b> According to MDN, text fragments work from Chrome 80,
+            Firefox 131 and Safari 16.1.
+          </li>
+        </ol>
+        <p>
+          A site can also refuse these links with a header it sends along with the page. Nothing on
+          your side changes that.
+        </p>
+
+        <h2>How to remove the highlight</h2>
+        <p>Right-click the highlighted text and choose <b>Remove highlight</b>.</p>
+        <p>
+          To pass the link on without the highlight, delete everything from <code>#:~:text=</code>
+          to the end of the address. If the address already had an anchor, it looks like
+          <code>#pricing:~:text=…</code>. In that case delete from <code>:~:text=</code> and keep
+          <code>#pricing</code>.
+        </p>
+        <p>
+          Want the command itself gone from the right-click menu? Older guides send you to
+          <code>chrome://flags</code> and a flag called <code>#copy-link-to-text</code>. It is no
+          longer in the flags list of Chrome 159, and we know of no setting that replaced it.
+        </p>
+
+        <h2>Firefox, Safari and phones</h2>
+        <p>
+          <b>Firefox</b> has had its own <b>Copy Link to Highlight</b> in the right-click menu since
+          version 145. It works separately from Chrome's, so a selection that fails in one browser
+          is worth trying in the other.
+        </p>
+        <p><b>Safari</b> calls it <b>Copy Link with Highlight</b>. It arrived with Safari 18.2.</p>
+        <p>
+          <b>Chrome on Android</b> has no item with this name. Touch and hold to select the text,
+          tap <b>Share</b>, then pick the app to send it to.
+        </p>
+        <p>
+          <b>Chrome on iPhone and iPad:</b> select the text and tap <b>Create link</b>. If you don't
+          see it, tap the selected text once more.
+        </p>
+
+        <h2>You wanted the links inside the text</h2>
+        <p>
+          The name misleads people here. "Copy link to highlight" makes one link that points to your
+          selection. It won't give you the addresses of the links inside it, such as the sources
+          under a Wikipedia article.
+        </p>
+        <p>
+          For one of those, right-click the link and choose <b>Copy link address</b>. For a whole
+          block of them, we make a free Chrome extension:
+        </p>
+        <ol>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Add
+            Link Extractor from the Chrome Web Store</a>. No account needed.
+          </li>
+          <li>Select the part of the page that contains the links.</li>
+          <li>Right-click it and choose <b>Extract links from the selection</b>.</li>
+          <li>Check the list in the panel that opens and click <b>Copy URLs</b>.</li>
+        </ol>
+        <p>
+          It also works on YouTube and Reddit, where Chrome's own command is greyed out, because it
+          does a different job: it reads the links that are already on the page. Tips for awkward
+          selections are in <a href="../copy-links-from-selection/">how to copy links from a
+          selected part of a page</a>.
+        </p>
+
+        <h2>Questions</h2>
+        <h3>Is there a keyboard shortcut for "Copy link to highlight"?</h3>
+        <p>
+          Chrome's list of keyboard shortcuts doesn't have one. The command is in the right-click
+          menu.
+        </p>
+
+        <h3>Can the site owner see which text I highlighted?</h3>
+        <p>
+          The part after <code>:~:</code> is meant for the browser. According to MDN, it is stripped
+          from the address while the page loads, so the page's own scripts can't read it directly.
+          Anyone who gets the link can read the words in it, though.
+        </p>
+
+        <p class="more">
+          Related: <a href="../copy-multiple-links-at-once/">copy multiple links at once</a> and
+          <a href="../remove-tracking-and-redirects/">remove UTM tags and unwrap redirect links</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../privacy/">Privacy policy</a> ·
+        <a href="../../feedback/">Contact</a>
+      </p>
+      <p>Links never leave your browser.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

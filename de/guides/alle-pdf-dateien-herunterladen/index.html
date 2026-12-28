@@ -1,0 +1,346 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/alle-pdf-dateien-herunterladen/de.md:
+  edit that file and run `npm run site:guide -- alle-pdf-dateien-herunterladen`, not this page.
+-->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alle PDF-Dateien einer Webseite herunterladen — Link Extractor</title>
+    <meta
+      name="description"
+      content="So holen Sie alle PDF-Links einer Seite in eine Liste und laden sie gesammelt herunter, mit Bordmitteln von Windows und Mac. Schritt für Schritt."
+    />
+    <link rel="canonical" href="https://link-extractor.com/de/guides/alle-pdf-dateien-herunterladen/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Alle PDF-Dateien einer Webseite herunterladen" />
+    <meta
+      property="og:description"
+      content="So holen Sie alle PDF-Links einer Seite in eine Liste und laden sie gesammelt herunter, mit Bordmitteln von Windows und Mac. Schritt für Schritt."
+    />
+    <meta property="og:url" content="https://link-extractor.com/de/guides/alle-pdf-dateien-herunterladen/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Alle PDF-Dateien einer Webseite auf einmal herunterladen",
+            "description": "So holen Sie alle PDF-Links einer Seite in eine Liste und laden sie gesammelt herunter, mit Bordmitteln von Windows und Mac. Schritt für Schritt.",
+            "inLanguage": "de",
+            "url": "https://link-extractor.com/de/guides/alle-pdf-dateien-herunterladen/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/de/guides/alle-pdf-dateien-herunterladen/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/de/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Alle PDF-Dateien einer Webseite auf einmal herunterladen",
+                "item": "https://link-extractor.com/de/guides/alle-pdf-dateien-herunterladen/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · Anleitungen</p>
+      <h1>Alle PDF-Dateien einer Webseite auf einmal herunterladen</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Zu Chrome hinzufügen — kostenlos</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Kurz gesagt:</b> Chrome kann nicht alle PDF-Dateien einer Webseite auf einmal
+          herunterladen. In zwei Schritten geht es trotzdem: Sie sammeln die PDF-Links der Seite in
+          einer Liste und übergeben sie an curl. Das ist ein kleines Programm, das in Windows 10 und
+          11 und in macOS schon enthalten ist. Unsere Erweiterung Link Extractor übernimmt den
+          ersten Schritt. Herunterladen kann sie die Dateien nicht.
+        </p>
+        <p>
+          Bei drei oder vier PDFs lohnt sich der Aufwand nicht: Klicken Sie mit der rechten
+          Maustaste auf jeden Link und wählen Sie <b>Link speichern unter</b>. Sind es mehr, hilft
+          die Liste. Außerdem sehen Sie vorher, was Sie sich auf die Festplatte holen.
+        </p>
+
+        <h2>PDF-Links einer Seite sammeln</h2>
+        <ol>
+          <li>
+            Installieren Sie
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor aus dem Chrome Web Store</a>, kostenlos und ohne Konto.
+          </li>
+          <li>
+            Öffnen Sie die Seite mit den PDFs. Klappen Sie zugeklappte Bereiche auf und klicken Sie
+            auf „Mehr anzeigen“, falls es das gibt.
+          </li>
+          <li>
+            Klicken Sie auf das Symbol der Erweiterung. Neben der Seite erscheint die Liste der
+            Links.
+          </li>
+          <li>
+            Öffnen Sie <b>Filter &amp; Einstellungen</b> und wählen Sie unter <b>Typ</b> die Option
+            <b>Dateien</b>.
+          </li>
+          <li>
+            Stehen auch ZIP-Archive oder Bilder in der Liste, tippen Sie <code>.pdf</code> ins
+            Suchfeld.
+          </li>
+          <li>
+            Gehen Sie die Liste kurz durch und klicken Sie auf <b>URLs kopieren</b>. In der
+            Zwischenablage liegt jetzt eine Adresse pro Zeile.
+          </li>
+        </ol>
+        <p>
+          Jede Adresse steht nur einmal in der Liste, auch wenn die Seite sie dreimal verlinkt.
+          Brauchen Sie nur die Dokumente aus einem Abschnitt, markieren Sie ihn vorher mit der Maus.
+          Wie das geht, steht in <a href="../copy-links-from-selection/">Links aus einem markierten
+          Teil der Seite kopieren</a>.
+        </p>
+
+        <h2>Fünf bis zehn PDFs von Hand speichern</h2>
+        <p>
+          So wenige Dateien holen Sie ohne weiteres Programm. Klicken Sie im Panel auf eine Zeile,
+          dann springt die Seite zu diesem Link. Speichern Sie die Datei dort per Rechtsklick. Oder
+          Sie fügen eine Adresse aus der kopierten Liste in die Adressleiste ein, drücken Enter und
+          speichern das geöffnete PDF über das Download-Symbol oben rechts.
+        </p>
+
+        <h2>Viele PDFs mit curl laden</h2>
+        <p>
+          curl wird mit einem Befehl gestartet, den Sie nur einfügen müssen. Vorher speichern Sie
+          die Liste als Textdatei in dem Ordner, in dem auch die PDFs landen sollen.
+        </p>
+
+        <h3>Windows</h3>
+        <ol>
+          <li>
+            Legen Sie im Ordner „Downloads“ einen neuen Ordner an, zum Beispiel <code>pdfs</code>.
+          </li>
+          <li>
+            Öffnen Sie den Editor (Notepad), fügen Sie die kopierten Adressen mit Strg+V ein und
+            speichern Sie die Datei als <code>links.txt</code> in diesem Ordner.
+          </li>
+          <li>
+            Öffnen Sie den Ordner im Explorer, klicken Sie oben in die Adressleiste, tippen Sie
+            <code>powershell</code> und drücken Sie Enter. Ein Fenster mit einer Eingabezeile geht
+            auf. Es arbeitet schon im richtigen Ordner.
+          </li>
+          <li>Fügen Sie diese Zeile mit Strg+V ein und drücken Sie Enter:</li>
+        </ol>
+        <pre><code>Get-Content links.txt | ForEach-Object { Write-Host $_; curl.exe -sSfLO --no-clobber $_; Start-Sleep 1 }</code></pre>
+
+        <h3>Mac</h3>
+        <ol>
+          <li>
+            Legen Sie im Ordner „Downloads“ einen neuen Ordner an und nennen Sie ihn
+            <code>pdfs</code>.
+          </li>
+          <li>
+            Öffnen Sie TextEdit mit einem leeren Dokument und wählen Sie <b>Format</b> &gt;
+            <b>In reinen Text umwandeln</b>. Fügen Sie die Adressen mit Cmd+V ein und sichern Sie
+            die Datei als <code>links.txt</code> in diesem Ordner.
+          </li>
+          <li>
+            Öffnen Sie das Programm Terminal, am schnellsten über die Spotlight-Suche
+            (Cmd+Leertaste). Fügen Sie diese Zeile ein und drücken Sie Enter. Damit wechseln Sie in
+            den Ordner:
+          </li>
+        </ol>
+        <pre><code>cd ~/Downloads/pdfs</code></pre>
+        <ol start="4">
+          <li>
+            Fügen Sie dann diese Zeile ein und drücken Sie wieder Enter. Fragt macOS, ob Terminal
+            auf den Ordner „Downloads“ zugreifen darf, erlauben Sie es.
+          </li>
+        </ol>
+        <pre><code>while IFS= read -r url || [ -n "$url" ]; do echo "$url"; curl -sSfLO --no-clobber "$url"; sleep 1; done &lt; links.txt</code></pre>
+
+        <h3>Was Sie im Fenster sehen</h3>
+        <p>
+          Eine Adresse nach der anderen erscheint, und im Ordner kommt jeweils eine Datei dazu. Bei
+          großen PDFs steht die Anzeige eine Weile still, das ist normal. Fertig ist es, wenn wieder
+          die Eingabezeile vom Anfang zu sehen ist.
+        </p>
+        <p>
+          Zwischen zwei Dateien wartet der Befehl eine Sekunde, damit der Server nicht alle Anfragen
+          auf einmal bekommt. Leerzeichen stehen im Dateinamen als <code>%20</code>, denn curl
+          übernimmt den Namen so, wie er in der Adresse steht.
+        </p>
+
+        <h3>Weniger Dateien als Adressen?</h3>
+        <p>
+          Zählen Sie die PDFs im Ordner und vergleichen Sie mit der Zahl der Zeilen in
+          <code>links.txt</code>. Fehlt etwas, suchen Sie im Fenster nach Zeilen, die mit
+          <code>curl:</code> beginnen. Die Adresse direkt darüber hat nicht geklappt.
+        </p>
+        <ul>
+          <li>
+            <b><code>error: 404</code>:</b> Die Datei gibt es unter dieser Adresse nicht mehr.
+          </li>
+          <li>
+            <b><code>error: 401</code> oder <code>403</code>:</b> Der Server verweigert den Zugriff,
+            oft weil eine Anmeldung nötig ist. Öffnen Sie die Adresse in Chrome und speichern Sie
+            das PDF dort.
+          </li>
+          <li>
+            <b>Dateien mit der Endung <code>.pdf.1</code>:</b> Zwei PDFs hießen gleich. curl hat das
+            zweite nicht überschrieben, sondern nummeriert. Benennen Sie es um, zum Beispiel in
+            <code>bericht-2.pdf</code>.
+          </li>
+          <li>
+            <b><code>links.txt</code> wird nicht gefunden:</b> Die Datei liegt in einem anderen
+            Ordner oder heißt anders, etwa <code>links.rtf</code> oder <code>links.txt.txt</code>.
+          </li>
+        </ul>
+        <p>
+          Ist wget bei Ihnen schon installiert, lädt <code>wget -w 1 -i links.txt</code> dieselbe
+          Liste.
+        </p>
+
+        <h2>Wenn Links nicht auf .pdf enden</h2>
+        <p>
+          Manche Websites verlinken ihre Dokumente über Adressen wie <code>/download?id=42</code>.
+          Dass dahinter ein PDF steckt, verrät die Adresse nicht. Link Extractor führt solche Links
+          unter <b>Seiten</b>, außer die Website hat sie selbst als Download gekennzeichnet.
+        </p>
+        <p>
+          Setzen Sie in dem Fall den Typfilter zurück und suchen Sie nach dem, was die Links
+          gemeinsam haben, etwa <code>download</code>, <code>media</code> oder
+          <code>attachment</code>. Beim Laden hilft die zusätzliche Option <code>-J</code>:
+          Schreiben Sie im Befehl <code>-sSfLOJ</code> statt <code>-sSfLO</code>. Dann nimmt curl
+          den Dateinamen, den der Server vorschlägt, und nicht den aus der Adresse.
+        </p>
+        <p>
+          Laden Sie zuerst eine einzige Datei und öffnen Sie sie. Ist sie nur ein paar Kilobyte groß
+          und lässt sich nicht als PDF öffnen, haben Sie wahrscheinlich eine Anmeldeseite
+          gespeichert. curl kennt Ihren Login im Browser nicht.
+        </p>
+
+        <h2>PDFs auf Unterseiten</h2>
+        <p>
+          Link Extractor liest die Seite, die Sie geöffnet haben, und besucht keine Unterseiten.
+          Verteilen sich die Dokumente auf drei oder vier Seiten, wiederholen Sie das Sammeln dort,
+          öffnen <code>links.txt</code> in einem Texteditor und fügen die neuen Adressen unten in
+          einer eigenen Zeile ein.
+        </p>
+        <p>
+          Sind es viele Unterseiten, suchen Sie bei Google nach
+          <code>site:example.com filetype:pdf</code>, mit der Domain der Website statt example.com.
+          Sie sehen dann PDFs aus der ganzen Website, allerdings nur die, die Google kennt. Wie Sie
+          die Treffer in eine Liste bekommen, steht in
+          <a href="../export-google-search-results-to-excel/">Google-Suchergebnisse nach Excel
+          exportieren</a>.
+        </p>
+
+        <h2>Was erlaubt ist</h2>
+        <p>
+          Ein öffentlich verlinktes PDF dürfen Sie in der Regel zum Lesen herunterladen. Weitergeben
+          oder auf der eigenen Website anbieten dürfen Sie es deshalb noch nicht, denn das
+          Urheberrecht bleibt beim Verfasser. Manche Portale verbieten automatisierte Downloads in
+          ihren Nutzungsbedingungen, ein Blick hinein lohnt sich vor allem bei Verlagen und
+          Datenbanken. Lassen Sie die Pause zwischen den Dateien im Befehl, auch wenn es dadurch
+          etwas länger dauert.
+        </p>
+
+        <h2>Fragen</h2>
+        <h3>Kann Link Extractor die PDFs selbst herunterladen?</h3>
+        <p>
+          Nein. Die Erweiterung liefert die Adressen, das Laden übernimmt ein anderes Programm.
+          <b>CSV herunterladen</b> im Panel speichert nur die Linkliste und nicht die Dokumente.
+        </p>
+
+        <h3>Kann ich so auch andere Dateien einer Webseite herunterladen?</h3>
+        <p>
+          Ja. Der Filter <b>Dateien</b> erfasst auch Word- und Excel-Dokumente, Archive, Bilder,
+          Audio und Video. Mit <code>.docx</code> oder <code>.zip</code> im Suchfeld bleibt nur die
+          gewünschte Art übrig. Mehr dazu in
+          <a href="../extract-email-phone-and-file-links/">E-Mail-, Telefon- und PDF-Links
+          extrahieren</a>.
+        </p>
+
+        <h3>Warum ist die Liste leer, obwohl ich ein PDF sehe?</h3>
+        <p>
+          Dann haben Sie vermutlich das PDF selbst geöffnet. Im PDF-Viewer von Chrome können
+          Erweiterungen nichts lesen. Gehen Sie zurück zu der Seite, auf der das Dokument verlinkt
+          ist.
+        </p>
+
+        <p class="more">
+          Siehe auch:
+          <a href="../copy-multiple-links-at-once/">mehrere Links gleichzeitig kopieren</a> und
+          <a href="../copy-links-from-selection/">Links aus einem markierten Teil der Seite
+          kopieren</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Startseite</a> · <a href="../../../privacy/">Datenschutzerklärung</a> ·
+        <a href="../../../feedback/">Kontakt</a>
+      </p>
+      <p>Links verlassen Ihren Browser nie.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>
