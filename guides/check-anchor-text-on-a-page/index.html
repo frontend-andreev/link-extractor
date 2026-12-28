@@ -173,7 +173,7 @@
           more than one page:
         </p>
         <pre><code>const byText = Map.groupBy(document.links, a =&gt; a.innerText.trim().replace(/\s+/g, ' ').toLowerCase());
-[...byText].filter(([t, l]) =&gt; t &amp;&amp; new Set(l.map(a =&gt; a.href)).size &gt; 1).map(([t, l]) =&gt; t + ': ' + [...new Set(l.map(a =&gt; a.href))].join(', ')).join('\n')</code></pre>
+console.log([...byText].filter(([t, l]) =&gt; t &amp;&amp; new Set(l.map(a =&gt; a.href)).size &gt; 1).map(([t, l]) =&gt; t + ': ' + [...new Set(l.map(a =&gt; a.href))].join(', ')).join('\n'))</code></pre>
         <p>
           We ran it on the home page of python.org on 28 December 2026. Of 230 links, none was
           empty, so column A alone looked fine. The snippet still found six texts that lead to more
@@ -190,7 +190,7 @@
         </p>
         <p>The reverse is worth a look too: one page, linked under several names.</p>
         <pre><code>const byUrl = Map.groupBy(document.links, a =&gt; a.href), text = a =&gt; (a.innerText.trim() || a.querySelector('img[alt]')?.alt || a.ariaLabel || a.title || '(no text)').replace(/\s+/g, ' ');
-[...byUrl].filter(([, l]) =&gt; new Set(l.map(text)).size &gt; 1).map(([url, l]) =&gt; url + ': ' + [...new Set(l.map(text))].join(' | ')).join('\n')</code></pre>
+console.log([...byUrl].filter(([, l]) =&gt; new Set(l.map(text)).size &gt; 1).map(([url, l]) =&gt; url + ': ' + [...new Set(l.map(text))].join(' | ')).join('\n'))</code></pre>
         <p>
           Each line is an address followed by all its texts. Two names for one page aren't an error
           as such: python.org had 15 pages like that, gov.uk five. One of gov.uk's is linked as
