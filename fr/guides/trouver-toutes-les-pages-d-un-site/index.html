@@ -1,0 +1,355 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/trouver-toutes-les-pages-d-un-site/fr.md:
+  edit that file and run `npm run site:guide -- trouver-toutes-les-pages-d-un-site`, not this page.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lister toutes les pages d'un site : 5 méthodes — Link Extractor</title>
+    <meta
+      name="description"
+      content="Plan du site, sitemap, site:, Search Console, crawler : ce que chaque liste contient et oublie. À Rennes : 82 adresses d'un côté, 626 de l'autre."
+    />
+    <link rel="canonical" href="https://link-extractor.com/fr/guides/trouver-toutes-les-pages-d-un-site/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Lister toutes les pages d'un site : 5 méthodes" />
+    <meta
+      property="og:description"
+      content="Plan du site, sitemap, site:, Search Console, crawler : ce que chaque liste contient et oublie. À Rennes : 82 adresses d'un côté, 626 de l'autre."
+    />
+    <meta property="og:url" content="https://link-extractor.com/fr/guides/trouver-toutes-les-pages-d-un-site/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Comment lister toutes les pages d'un site web",
+            "description": "Plan du site, sitemap, site:, Search Console, crawler : ce que chaque liste contient et oublie. À Rennes : 82 adresses d'un côté, 626 de l'autre.",
+            "inLanguage": "fr",
+            "url": "https://link-extractor.com/fr/guides/trouver-toutes-les-pages-d-un-site/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/fr/guides/trouver-toutes-les-pages-d-un-site/"
+            },
+            "image": "https://link-extractor.com/guides/img/trouver-toutes-les-pages-d-un-site/plan-rennes-internes.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/fr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://link-extractor.com/fr/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Comment lister toutes les pages d'un site web",
+                "item": "https://link-extractor.com/fr/guides/trouver-toutes-les-pages-d-un-site/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guides</a></p>
+      <h1>Comment lister toutes les pages d'un site web</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Ajouter à Chrome — gratuit</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">Vérifié le <time datetime="2026-12-28">28 décembre 2026</time></p>
+        <p>
+          Pour lister toutes les pages d'un site, prenez deux listes que le site publie déjà : sa
+          page « Plan du site », souvent en bas de l'écran, et son fichier
+          <code>/sitemap.xml</code>. La première est faite pour les visiteurs, le second pour les
+          moteurs de recherche. Elles se ressemblent beaucoup moins qu'on ne le croit.
+        </p>
+        <p>
+          Sur le site de Rennes Ville et Métropole, le 28 décembre 2026, nous avons trouvé 82
+          adresses dans le plan et 626 dans le sitemap. Et le plus long des deux ne contenait pas
+          tout le plus court.
+        </p>
+
+        <h2>1. Le « plan du site », la liste lisible</h2>
+        <p>
+          Cherchez le lien « Plan du site » dans le pied de page, ou essayez
+          <code>/plan-du-site</code>. Tous les sites n'en ont pas. Quand il existe, c'est le
+          meilleur point de départ : les rubriques sont nommées et rangées, et l'on comprend le site
+          en deux minutes.
+        </p>
+        <p>
+          Pour en tirer une liste d'adresses, ouvrez la console de Chrome avec Ctrl+Maj+J (sur Mac,
+          Cmd+Option+J), collez cette ligne et appuyez sur Entrée. Si Chrome refuse le collage,
+          tapez d'abord la phrase qu'il demande.
+        </p>
+        <pre><code>copy([...new Set([...document.links].map(a =&gt; a.href))].join('\n'))</code></pre>
+        <p>
+          Vous obtenez toutes les adresses de la page, y compris les réseaux sociaux et les sites
+          partenaires. Pour garder seulement les pages du site, avec leur nom, notre extension
+          gratuite
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a> convient mieux :
+        </p>
+        <ol>
+          <li>Ouvrez le plan du site et cliquez sur l'icône de l'extension.</li>
+          <li>
+            Dans <b>Filtres et paramètres</b>, sous <b>Destination</b>, choisissez <b>Internes</b>.
+          </li>
+          <li>
+            Cliquez sur <b>Copier les URL</b>, ou prenez <b>Tableau pour Excel</b> dans le menu
+            voisin pour avoir aussi les titres.
+          </li>
+        </ol>
+        <figure>
+          <img
+            src="../../../guides/img/trouver-toutes-les-pages-d-un-site/plan-rennes-internes.webp"
+            width="380"
+            height="640"
+            alt="Panneau de Link Extractor avec le filtre Internes : 82 liens sur 92, dont plusieurs sous-domaines de metropole.rennes.fr"
+          />
+          <figcaption>
+            Le plan du site de Rennes dans le panneau : 82 adresses internes sur 92. Les
+            sous-domaines comptent comme internes.
+          </figcaption>
+        </figure>
+        <p>
+          À Rennes, les dix liens écartés menaient vers d'autres sites. L'extension lit la page
+          ouverte et s'arrête là : elle ne visite pas les pages qu'elle trouve.
+        </p>
+
+        <h2>2. Le sitemap, la liste pour les moteurs</h2>
+        <p>
+          Ajoutez <code>/sitemap.xml</code> au nom de domaine. En cas d'erreur, ouvrez
+          <code>/robots.txt</code> et cherchez une ligne <code>Sitemap:</code>. L'inverse arrive
+          aussi : à Rennes, <code>robots.txt</code> ne dit rien du sitemap, qui se trouve pourtant
+          bien à l'adresse habituelle.
+        </p>
+        <p>
+          Le navigateur affiche du code. Cette ligne, à coller dans la console sur la page du
+          sitemap, copie les adresses sans les répétitions :
+        </p>
+        <pre><code>copy([...new Set([...document.querySelectorAll('loc')].map(e =&gt; e.textContent.trim()))].join('\n'))</code></pre>
+        <p>Sur Mac, le Terminal peut les compter sans ouvrir la page :</p>
+        <pre><code>curl -s https://metropole.rennes.fr/sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*' | cut -c6- | sort -u | wc -l</code></pre>
+        <p>
+          Ne sautez pas le dédoublonnage. Le fichier de Rennes compte 1 556 lignes pour 626
+          adresses, et l'une d'elles y revient 31 fois. Compter les lignes aurait plus que doublé la
+          taille du site.
+        </p>
+        <p>
+          L'extension ne sert à rien ici. Dans un sitemap brut, les adresses sont du texte et non
+          des liens : le panneau répond « Cette page ne contient aucun lien ordinaire ».
+        </p>
+
+        <h2>Pourquoi 82 d'un côté et 626 de l'autre ?</h2>
+        <p>
+          En comparant les deux listes, nous avons trouvé 64 adresses communes. Le reste s'explique.
+        </p>
+        <p><b>Seulement dans le sitemap : 562 adresses.</b> Trois familles en fournissent 522 :</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Famille</th>
+                <th>Adresses absentes du plan</th>
+                <th>Ce que c'est</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/votre-quartier/</code></td>
+                <td>209</td>
+                <td>Des rendez-vous de l'agenda, un par page</td>
+              </tr>
+              <tr>
+                <td><code>/fichiers/</code></td>
+                <td>185</td>
+                <td>Une page par document à télécharger, le plus souvent un PDF</td>
+              </tr>
+              <tr>
+                <td><code>/annuaire-des-elus/</code></td>
+                <td>128</td>
+                <td>Une fiche par personne</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Un plan présente les rubriques. Il n'énumère pas chaque réunion de quartier. Il reste 40
+          adresses, parmi lesquelles une page nommée <code>error.html</code> : un sitemap produit
+          automatiquement ramasse aussi ce genre de chose.
+        </p>
+        <p>
+          <b>Seulement dans le plan : 18 adresses.</b> La plupart sont sur des sous-domaines, comme
+          <code>aides.metropole.rennes.fr</code> ou <code>transport.metropole.rennes.fr</code>.
+          C'est normal : selon le protocole, les adresses d'un sitemap doivent appartenir au même
+          hôte. Chaque sous-domaine demande donc son propre sitemap. S'y ajoutent des oublis, dont
+          une page de contact et la page de licence.
+        </p>
+        <p>
+          Qui s'arrête au sitemap manque les démarches, les transports et le logement. Qui s'arrête
+          au plan manque les comptes rendus, les avis et les autres documents. Prenez les deux,
+          collez-les dans une colonne et supprimez les doublons.
+        </p>
+
+        <h2>Un grand site : l'exemple de l'Insee</h2>
+        <p>
+          Ne tirez pas de règle du rapport entre 82 et 626. À l'Insee, le plan donne 221 adresses
+          internes. Le sitemap, lui, n'est qu'un index qui renvoie vers 164 autres fichiers. Nous en
+          avons ouvert 14, et l'un d'eux contenait à lui seul 41 813 adresses.
+        </p>
+        <p>
+          Ce ne sont pas 41 813 articles. Celui-là décline un même tableau territoire par
+          territoire, le plus souvent commune par commune, avec une adresse pour chacun. Beaucoup
+          d'autres fichiers sont bâtis pareil :
+        </p>
+        <pre><code>/fr/statistiques/9027553?geo=COM-52325</code></pre>
+        <p>
+          Les définitions, elles, tiennent dans un fichier de 2 491 adresses, versions anglaises
+          comprises. Sur un site de ce genre, regardez le nom des fichiers et n'ouvrez que ceux qui
+          vous intéressent. L'Insee demande d'ailleurs que les extractions automatisées ne gênent
+          pas son service et peut les limiter.
+        </p>
+        <p>
+          Son plan a une autre particularité : 173 des 221 adresses mènent à d'autres pages du plan.
+          Il est à plusieurs étages, et la première page ne suffit pas.
+        </p>
+
+        <h2>3. <code>site:</code> dans Google, pour se faire une idée</h2>
+        <p>
+          Tapez <code>site:exemple.fr</code>, sans espace après les deux-points, ou
+          <code>site:exemple.fr/blog/</code> pour une rubrique. C'est utile quand le site n'a ni
+          plan ni sitemap. Mais Google prévient que cette recherche ne renvoie pas forcément toutes
+          les URL indexées, et que ses résultats ne sont pas faits pour être comptés.
+        </p>
+
+        <h2>4. La Search Console, si le site est à vous</h2>
+        <p>
+          Le <b>rapport sur l'indexation des pages</b> montre les adresses que Google connaît, même
+          celles qu'il a laissées hors de son index, avec la raison. Par défaut, il porte sur
+          <b>Toutes les pages connues</b>, qu'elles figurent dans votre sitemap ou non. C'est
+          l'intérêt : vous y verrez peut-être d'anciennes pages oubliées de tous.
+        </p>
+        <p>
+          Chaque liste d'exemples s'arrête à 1 000 lignes. Au-delà, il faut une exportation depuis
+          l'outil qui gère le site.
+        </p>
+
+        <h2>5. Le crawler, quand il n'y a pas de liste</h2>
+        <p>
+          Un crawler ouvre la page d'accueil, suit les liens internes, puis ceux des pages trouvées,
+          et ainsi de suite. Prenez cette voie si le site ne publie aucune liste, ou si vous devez
+          savoir quelle page renvoie vers quelle autre. Pour un petit site avec un sitemap propre,
+          c'est beaucoup d'effort pour peu de lignes en plus.
+        </p>
+        <p>Sur le site d'un autre, réglez-le lentement et respectez <code>robots.txt</code>.</p>
+
+        <h2>Les pages que personne ne vous donnera</h2>
+        <p>
+          Une page sans aucun lien vers elle, absente du plan et du sitemap, reste invisible de
+          l'extérieur. Celles qui demandent un mot de passe aussi. Seule la personne qui administre
+          le site peut les lister. De l'extérieur, parlez donc de « toutes les pages publiées dans
+          le plan et le sitemap », pas de toutes les pages.
+        </p>
+
+        <p class="more">
+          À lire aussi :
+          <a href="../copy-all-links-from-a-web-page/">copier tous les liens d'une page web</a>,
+          <a href="../find-internal-and-external-links/">trouver les liens internes et externes
+          d'une page</a> et <a href="../export-google-search-results-to-excel/">exporter les
+          résultats de recherche Google vers Excel</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              <a href="https://www.sitemaps.org/fr/protocol.html">Protocole Sitemap
+              (sitemaps.org)</a>
+            </li>
+            <li>
+              <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview?hl=fr">En
+              savoir plus sur les sitemaps (Google Search Central)</a>
+            </li>
+            <li>
+              <a href="https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site?hl=fr">Opérateur
+              de recherche site: (Google Search Central)</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/webmasters/answer/7440203?hl=fr">Rapport sur
+              l'indexation des pages (aide de la Search Console)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Accueil</a> · <a href="../../../privacy/">Politique de confidentialité</a>
+        · <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Les liens ne quittent jamais votre navigateur.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

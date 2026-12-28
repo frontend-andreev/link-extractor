@@ -1,0 +1,306 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/youtube-url-shurui/ja.md:
+  edit that file and run `npm run site:guide -- youtube-url-shurui`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTubeのURLの種類と意味：si・t・listとは — Link Extractor</title>
+    <meta
+      name="description"
+      content="YouTube の URL の種類を一覧表で整理。watch、youtu.be、shorts、live、embed の違いと、si・t・list・index の意味、消してよい部分を、実際に開いた結果をもとに説明します。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/youtube-url-shurui/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="YouTubeのURLの種類と意味：si・t・listとは" />
+    <meta
+      property="og:description"
+      content="同じ動画でも URL は何種類もあります。10 通りを実際に開き、si・t・list の役割と消してよい部分を確かめました。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/youtube-url-shurui/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "YouTube の URL の種類と意味：si・t・list とは",
+            "description": "YouTube の URL の種類を一覧表で整理。watch、youtu.be、shorts、live、embed の違いと、si・t・list・index の意味、消してよい部分を、実際に開いた結果をもとに説明します。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/youtube-url-shurui/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/youtube-url-shurui/"
+            },
+            "image": "https://link-extractor.com/guides/img/youtube-url-shurui/youtube-urls-panel.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ガイド",
+                "item": "https://link-extractor.com/ja/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "YouTube の URL の種類と意味：si・t・list とは",
+                "item": "https://link-extractor.com/ja/guides/youtube-url-shurui/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">ガイド</a></p>
+      <h1>YouTube の URL の種類と意味：si・t・list とは</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加（無料）</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">最終確認：<time datetime="2026-12-28">2026年12月28日</time></p>
+        <p>
+          YouTube の URL には
+          <code>watch?v=</code>、<code>youtu.be</code>、<code>/shorts/</code>、<code>/live/</code>
+          などの種類がありますが、どの動画かを決めているのは、<code>aqz-KE-bpKQ</code> のような動画 ID だけです。後ろに付く <code>si</code>
+          は消しても同じ動画が開きます。<code>t</code> は再生を始める時間、<code>list</code> は再生リストを表すので、必要なら残します。
+        </p>
+
+        <h2>YouTube の URL の種類一覧</h2>
+        <p>
+          <code>ID</code> と書いた所に、動画 ID が入ります。パソコンの Chromium で、ログインせずに 1 本の動画を開いた結果です（2026 年 12 月 28
+          日）。
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>URL</th>
+                <th>使われる場面</th>
+                <th>開くとどうなる？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>youtube.com/watch?v=ID</code></td>
+                <td>通常の動画</td>
+                <td>そのまま</td>
+              </tr>
+              <tr>
+                <td><code>youtu.be/ID</code></td>
+                <td>短い共有用の URL</td>
+                <td><code>watch?v=ID</code> に変わる</td>
+              </tr>
+              <tr>
+                <td><code>youtube.com/shorts/ID</code></td>
+                <td>ショート</td>
+                <td>ショートはそのまま。通常の動画なら <code>watch?v=ID</code> に変わる</td>
+              </tr>
+              <tr>
+                <td><code>youtube.com/live/ID</code></td>
+                <td>ライブ配信</td>
+                <td>通常の動画の ID でも、そのまま開いた</td>
+              </tr>
+              <tr>
+                <td><code>m.youtube.com/watch?v=ID</code></td>
+                <td>スマホのブラウザ</td>
+                <td>パソコンでは <code>www.youtube.com</code> に変わる</td>
+              </tr>
+              <tr>
+                <td><code>youtube.com/embed/ID</code></td>
+                <td>ほかのサイトへの埋め込み</td>
+                <td>直接開くと「エラー 153」</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          埋め込み用の <code>/embed/</code> は、人に送る URL には向きません。動画のページが見たいときは、ID を <code>watch?v=</code>
+          の後ろに移します。
+        </p>
+        <p>
+          動画以外では、再生リストが <code>youtube.com/playlist?list=…</code>、チャンネルが <code>youtube.com/@名前</code>
+          です。
+        </p>
+
+        <h2><code>si=</code> は消してよい？</h2>
+        <p>
+          はい。共有ボタンでコピーした URL に付く <code>?si=…</code> は、動画の再生には必要ありません。<code>si</code> 付きの
+          <code>youtu.be</code> を開くと、YouTube が自分で <code>si</code> を外し、同じ動画のページに移りました。
+        </p>
+        <p>
+          消すときは、<code>si=</code> と、その後ろの文字だけを取り除きます。<code>youtu.be/ID?si=xxxx&amp;t=90</code>
+          なら、<code>youtu.be/ID?t=90</code> にします。<code>?</code> から後ろを全部消すと、開始時間もなくなります。
+        </p>
+        <p><code>watch?v=ID</code> では、もっと注意が必要です。<code>?</code> の後ろに動画 ID があるので、そこから消すと動画を開けません。</p>
+
+        <h2><code>t=</code> は再生を始める時間</h2>
+        <p><code>t=90</code> は「1 分 30 秒から」という意味です。次の 3 つは、どれも 1:30 から始まる状態で開きました。</p>
+        <ul>
+          <li><code>youtube.com/watch?v=ID&amp;t=90s</code></li>
+          <li><code>youtube.com/watch?v=ID&amp;t=1m30s</code></li>
+          <li><code>youtu.be/ID?t=90</code></li>
+        </ul>
+        <p>
+          記号の使い分けが間違いやすいところです。URL にまだ <code>?</code> がなければ <code>?t=90</code>、すでにあれば
+          <code>&amp;t=90</code> を付けます。
+        </p>
+        <p>
+          自分で書かなくても、動画の下の<b>共有</b>を押し、<b>開始位置</b>にチェックを入れて時間を指定すれば、その時間の URL をコピーできます。埋め込みの URL では
+          <code>t</code> ではなく <code>start=90</code> のように秒数で指定します。
+        </p>
+
+        <h2><code>list=</code> と <code>index=</code> は再生リスト</h2>
+        <p>
+          再生リストから動画を開くと、<code>&amp;list=…&amp;index=2</code> が付きます。<code>list</code> は再生リストの ID
+          で、これがあると動画の横にリストが表示されます。1 本だけを送りたいなら、<code>&amp;list=</code>
+          から後ろを消してください。<code>&amp;t=</code> が後ろに付いている場合は、それだけ残します。
+        </p>
+        <p>
+          <code>index</code> は何番目かを示す数字です。ただし、2 番目の動画の URL を <code>index=4</code> に書き換えても、2
+          番目のままでした。場所を決めているのは動画 ID なので、<code>index</code> を変えても別の動画には移りません。
+        </p>
+
+        <h2>ショートを普通の画面で見るには</h2>
+        <p>
+          <code>/shorts/ID</code> の ID を <code>watch?v=ID</code>
+          に移します。実際のショートで試すと、通常の動画と同じページで開きました。<code>youtu.be/ID</code> でも同じです。
+        </p>
+
+        <h2>チャンネルの URL を調べる</h2>
+        <p>
+          チャンネルのページを開き、アドレスバーの URL をコピーするのがいちばん簡単です。多くは、<code>youtube.com/@名前</code>
+          というハンドルの形です。YouTube のヘルプによると、以前からある <code>/c/名前</code> や <code>/user/名前</code> の URL
+          も、同じチャンネルにつながります。
+        </p>
+        <p>
+          <code>/channel/UC…</code> で始まる長い URL は、チャンネル ID を使った形です。ハンドルはチャンネルの持ち主が変更できますが、ID
+          はチャンネルごとに決まった番号です。長く残す一覧には、こちらも控えておくと安心です。アドレスバーに <code>@名前</code> しか出ないときは、チャンネルのページで
+          Ctrl+U（Mac では Cmd+Option+U）を押して HTML を表示し、<code>canonical</code> を検索します。試したチャンネルでは、そこに
+          <code>/channel/UC…</code> の URL がありました。
+        </p>
+        <p>
+          同じチャンネルで、ID の先頭の <code>UC</code> を <code>UU</code> に替えて <code>playlist?list=UU…</code>
+          とすると、投稿された動画のリストが開きました。確かめたのはこの 1 つだけです。YouTube のヘルプでは見つからない方法なので、使えなくなるかもしれません。
+        </p>
+
+        <h2>たくさんの動画の URL を集める</h2>
+        <p>
+          再生リストやチャンネルの動画を全部集めるなら、1 本ずつ共有を押す必要はありません。私たちが作っている無料の Chrome 拡張機能
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a> は、開いているページのリンクを、URL とタイトルの一覧にします。検索ボックスに <code>watch?v=</code>
+          と入れると、動画へのリンクだけが残ります。
+        </p>
+        <p>
+          <b>フィルタと設定</b>で <b>utm などのトラッキング パラメータを削除</b>をオンにすると、YouTube の URL から <code>si</code> と
+          <code>pp</code> が外れ、<code>t</code>、<code>list</code>、<code>index</code> は残ります。
+        </p>
+        <figure class="wide">
+          <img
+            src="../../../guides/img/youtube-url-shurui/youtube-urls-panel.webp"
+            width="791"
+            height="620"
+            alt="YouTube の URL を 10 種類並べたページと、si と pp を外して 9 件にまとめた Link Extractor の一覧"
+          />
+          <figcaption>
+            <code>si</code> の有無だけが違う 2 つの <code>youtu.be</code> は、1 件（×2）にまとまりました
+          </figcaption>
+        </figure>
+        <p>
+          長い再生リストは、一度に全部は読み込まれません。1,597 本のリストで最初にページにあったのは 100
+          本でした。先に下までスクロールする手順は、<a href="../copy-youtube-playlist-links/">再生リストの全動画のリンクをコピーする方法</a>で説明しています。
+        </p>
+
+        <p class="more">
+          関連：<a href="../youtube-saisei-list-fukusei/">YouTube
+          の再生リストを複製する方法</a>、<a href="../remove-tracking-and-redirects/">UTM タグやリダイレクトを取り除く方法</a>
+        </p>
+
+        <section class="sources">
+          <h2>参考資料</h2>
+          <ul>
+            <li>
+              <a href="https://support.google.com/youtube/answer/57741?hl=ja">動画やチャンネルを共有する（YouTube
+              ヘルプ）</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/youtube/answer/6180214?hl=ja">YouTube チャンネルの URL
+              について（YouTube ヘルプ）</a>
+            </li>
+            <li>
+              <a href="https://developers.google.com/youtube/player_parameters?hl=ja">埋め込みプレーヤーとパラメータ（Google
+              for Developers）</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

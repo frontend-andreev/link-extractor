@@ -1,0 +1,285 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/nihongo-url-nagaku-naru/ja.md:
+  edit that file and run `npm run site:guide -- nihongo-url-nagaku-naru`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>日本語URLが文字化け？長くなる理由と戻し方 — Link Extractor</title>
+    <meta
+      name="description"
+      content="日本語の URL をコピーすると %E3%82%B3… と文字化けしたように長くなる理由と、元の日本語に戻す方法。コンソールの 1 行、本当に壊れている場合の見分け方、リンク一覧をまとめて直す手順まで。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/nihongo-url-nagaku-naru/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="日本語URLが文字化け？長くなる理由と戻し方" />
+    <meta
+      property="og:description"
+      content="%E3 で始まる長い URL は壊れていません。日本語に戻す 1 行と、本当に文字化けしている場合の見分け方です。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/nihongo-url-nagaku-naru/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "日本語の URL が文字化けして長くなる理由と、元に戻す方法",
+            "description": "日本語の URL をコピーすると %E3%82%B3… と文字化けしたように長くなる理由と、元の日本語に戻す方法。コンソールの 1 行、本当に壊れている場合の見分け方、リンク一覧をまとめて直す手順まで。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/nihongo-url-nagaku-naru/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/nihongo-url-nagaku-naru/"
+            },
+            "image": "https://link-extractor.com/guides/img/nihongo-url-nagaku-naru/yomiyasui-url.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ガイド",
+                "item": "https://link-extractor.com/ja/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "日本語の URL が文字化けして長くなる理由と、元に戻す方法",
+                "item": "https://link-extractor.com/ja/guides/nihongo-url-nagaku-naru/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">ガイド</a></p>
+      <h1>日本語の URL が文字化けして長くなる理由と、元に戻す方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加（無料）</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">最終確認：<time datetime="2026-12-28">2026年12月28日</time></p>
+        <p class="short">
+          <b>結論：</b>日本語の URL をコピーすると <code>%E3%82%B3…</code> のように長くなりますが、文字化けではありません。日本語を URL
+          で使える文字に置き換えた、正しい URL です。日本語の URL と同じページが開きます。読める形に戻すには、ページを開いたまま Chrome のコンソールで
+          <code>copy(decodeURI(location.href))</code> を実行します。
+        </p>
+
+        <h2>4 文字が 36 文字になる仕組み</h2>
+        <p>
+          URL に使えるのは、半角の英数字と一部の記号だけです。そこで日本語は、文字コード（UTF-8）の 1 バイトごとに <code>%</code> と 2
+          桁の英数字で書き表します。これをパーセントエンコーディング、または URL エンコードと呼びます。
+        </p>
+        <p>
+          カタカナは 1 文字が 3 バイトなので、<code>コ</code> は <code>%E3%82%B3</code> の 9
+          文字になります。ウィキペディアの「コーヒー」のページで比べると、次のとおりです。
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>書き方</th>
+                <th>URL</th>
+                <th>長さ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>日本語</td>
+                <td><code>https://ja.wikipedia.org/wiki/コーヒー</code></td>
+                <td>34 文字</td>
+              </tr>
+              <tr>
+                <td>コード</td>
+                <td>
+                  <code>https://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC</code>
+                </td>
+                <td>66 文字</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>長い URL を日本語に戻す</h2>
+        <p>いま開いているページなら、次の手順で日本語の URL がクリップボードに入ります。</p>
+        <ol>
+          <li>Ctrl+Shift+J（Mac では Cmd+Option+J）を押して、コンソールを開きます。</li>
+          <li>
+            次の 1 行を貼り付けて、Enter
+            キーを押します。貼り付けが止められたときの進め方は、<a href="../get-all-links-javascript-console/">コンソールでリンクを取得する方法</a>にあります。
+          </li>
+        </ol>
+        <pre><code>copy(decodeURI(location.href))</code></pre>
+        <p>メールやメモにある URL を戻すときは、引用符の中に貼り付けます。</p>
+        <pre><code>copy(decodeURI('https://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC'))</code></pre>
+        <p>
+          反対に、日本語の URL をコードにするなら <code>decodeURI</code> を <code>encodeURI</code> に替えます。すでに
+          <code>%E3…</code> が入っている URL には使わないでください。<code>%</code> がもう一度変換されて <code>%25E3…</code>
+          になり、別の URL になります。
+        </p>
+        <p>
+          似た名前の <code>decodeURIComponent</code> は、URL 全体には使わないでください。<code>?q=茶%26菓子</code> の
+          <code>%26</code> まで <code>&amp;</code> に変わり、検索語が途中で切れた別の URL
+          になってしまいます。<code>decodeURI</code> は、こうした区切りの記号をコードのまま残します。
+        </p>
+
+        <h2>アドレスバーから日本語のままコピーできる？</h2>
+        <p>
+          私たちが確かめたのは上の 1 行で、アドレスバーでの操作は試していません。ここからは、Chrome のもとになっている Chromium のソースコードを読んでわかったことです。
+        </p>
+        <p>
+          アドレスバーの URL を丸ごとコピーすると、見えている文字ではなく、コードに置き換えた URL
+          が渡されます。選択が先頭から始まっていなければ、見えている文字がそのまま渡されます。そのため、<code>wiki/コーヒー</code>
+          の部分だけを選んでコピーし、残りを手で足せば、日本語のまま残るはずです。
+        </p>
+        <p>
+          Firefox には <code>browser.urlbar.decodeURLsOnCopy</code> という設定があります。名前のとおり、コピーするときに URL
+          を読める形に戻す設定で、初期値はオフです。こちらも動作は試していません。
+        </p>
+
+        <h2>送るならどちらの形？</h2>
+        <p><b>リンクとして確実に開いてほしいなら、コードの形。</b>英数字と記号だけなので、受け取る側のアプリが日本語をどう扱うかに左右されません。</p>
+        <p>
+          <b>人に読んでもらうなら、日本語の形。</b>資料や一覧では、何のページかがひと目でわかります。メールやチャットで送る場合は、先に自分宛てに送り、リンクが日本語の手前で切れていないかを確かめてください。
+        </p>
+        <p>
+          レポートに載せる URL
+          は、短くすることより、読む人が同じページを開けることが大切です。削ってよい部分は<a href="../sankou-bunken-url-kakikata/">参考文献の URL
+          の書き方</a>で説明しています。
+        </p>
+
+        <h2>リンクの一覧をまとめて日本語にする</h2>
+        <p>
+          ページにあるたくさんの URL を読める形で書き出すなら、私たちが作っている無料の Chrome 拡張機能
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a> が使えます。
+        </p>
+        <ol>
+          <li>ページを開き、ツールバーの Link Extractor のアイコンをクリックします。</li>
+          <li><b>フィルタと設定</b>を開き、「コピーとファイル」の<b>読みやすい URL</b> をオンにします。最初はオフです。</li>
+          <li>一覧に戻り、<b>URL をコピー</b>か <b>CSV をダウンロード</b>を選びます。</li>
+        </ol>
+        <figure>
+          <img
+            src="../../../guides/img/nihongo-url-nagaku-naru/yomiyasui-url.webp"
+            width="380"
+            height="640"
+            alt="Link Extractor の「フィルタと設定」。「コピーとファイル」の「読みやすい URL」にチェックが入っている"
+          />
+          <figcaption><b>読みやすい URL</b> をオンにすると、コピーとファイルの URL が日本語になります</figcaption>
+        </figure>
+        <p>「コーヒー」のページの内部リンク 751 件で試すと、コピーした文字数は 60,222 から 31,468 に減りました。日本語を含む URL は 722 件です。</p>
+        <p>
+          全部が日本語になるわけではありません。722 件のうち 5 件では、言葉の最初か最後にある <code>ノ</code> が <code>%E3%83%8E</code>
+          のまま残りました。たとえば「ノルウェー」は <code>%E3%83%8Eルウェー</code> です。<code>/</code> に似た文字で URL
+          を偽装されないように、わざと残しています。空白も <code>%20</code> のままです。どちらも URL としては正しく、書き直す必要はありません。
+        </p>
+
+        <h2>本当に文字化けしている場合</h2>
+        <p>
+          古いサイトの URL には、UTF-8 ではなく Shift_JIS という文字コードが使われていることがあります。見分ける手がかりは、<code>%</code>
+          のすぐ後ろです。UTF-8 なら、ひらがなとカタカナは <code>%E3</code>、ふつうの漢字は <code>%E4</code> から <code>%E9</code>
+          のどれかで始まります。Shift_JIS の「コーヒー」は <code>%83R%81%5B%83q%81%5B</code> で、<code>decodeURI</code>
+          に渡すと <code>URIError: URI malformed</code> というエラーになります。
+        </p>
+        <p>その場合は、コンソールで次のコードを使います。1 行目の引用符の中を、読みたい部分に替えてください。</p>
+        <pre><code>const s = '%83R%81%5B%83q%81%5B';
+new TextDecoder('shift_jis').decode(Uint8Array.from(s.match(/%..|./g), c =&gt; c[1] ? parseInt(c.slice(1), 16) : c.charCodeAt(0)))</code></pre>
+        <p>「コーヒー」と表示されます。これは中身を読むためのもので、ページを開くときは元の URL をそのまま使います。</p>
+
+        <p class="more">
+          関連：<a href="../copy-multiple-links-at-once/">ページ内のリンクを一括コピーする方法</a>、<a href="../export-links-to-csv/">リンクを
+          Excel 用の CSV に出力する方法</a>
+        </p>
+
+        <section class="sources">
+          <h2>参考資料</h2>
+          <ul>
+            <li><a href="https://www.rfc-editor.org/rfc/rfc3986">RFC 3986：URI の一般的な構文（英語）</a></li>
+            <li>
+              <a href="https://developer.mozilla.org/ja/docs/Glossary/Percent-encoding">パーセントエンコーディング（MDN）</a>
+            </li>
+            <li>
+              <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/decodeURI">decodeURI()（MDN）</a>
+            </li>
+            <li>
+              <a href="https://chromium.googlesource.com/chromium/src/+/refs/heads/main/components/omnibox/browser/omnibox_text_util.cc">アドレスバーのコピー処理（Chromium
+              のソースコード、英語）</a>
+            </li>
+            <li>
+              <a href="https://searchfox.org/firefox-main/source/browser/app/profile/firefox.js">Firefox
+              の設定の初期値（ソースコード、英語）</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

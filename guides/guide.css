@@ -81,6 +81,10 @@
   border: 1px solid var(--shot-border);
   border-radius: 14px;
 }
+/* A page beside the panel, or a whole window: as wide as the text (site-guide-md.ts says which). */
+.guide figure.wide img {
+  max-width: 100%;
+}
 .guide figcaption {
   margin-top: 10px;
   color: var(--muted);
@@ -157,6 +161,7 @@
   background: var(--bg);
   font-weight: 600;
 }
+.guide figure + p,
 .guide pre + p,
 .guide .table + p {
   margin-top: 12px;

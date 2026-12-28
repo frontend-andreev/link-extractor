@@ -1,0 +1,327 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-links-from-pdf/en.md:
+  edit that file and run `npm run site:guide -- extract-links-from-pdf`, not this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to extract all links from a PDF, free — Link Extractor</title>
+    <meta
+      name="description"
+      content="Get every link out of a PDF without uploading it: open the file in Mozilla's free viewer, then copy the addresses with one command or as you scroll."
+    />
+    <link rel="canonical" href="https://link-extractor.com/guides/extract-links-from-pdf/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../home.css" />
+    <link rel="stylesheet" href="../guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="How to extract all links from a PDF, free" />
+    <meta
+      property="og:description"
+      content="Open the PDF in Mozilla's free browser viewer and copy every address, without uploading the file or buying an editor."
+    />
+    <meta property="og:url" content="https://link-extractor.com/guides/extract-links-from-pdf/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to extract links from a PDF",
+            "description": "Get every link out of a PDF without uploading it: open the file in Mozilla's free viewer, then copy the addresses with one command or as you scroll.",
+            "inLanguage": "en",
+            "url": "https://link-extractor.com/guides/extract-links-from-pdf/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/guides/extract-links-from-pdf/"
+            },
+            "image": "https://link-extractor.com/guides/img/extract-links-from-pdf/pdfjs-collect.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://link-extractor.com/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to extract links from a PDF",
+                "item": "https://link-extractor.com/guides/extract-links-from-pdf/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guides</a></p>
+      <h1>How to extract links from a PDF</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Add to Chrome — it's free</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">Last checked: <time datetime="2026-12-28">December 28, 2026</time></p>
+        <p class="short">
+          <b>Short answer:</b> open the PDF in Mozilla's free viewer at
+          <code>mozilla.github.io/pdf.js/web/viewer.html</code> instead of Chrome's own. From there
+          you can copy every clickable link with a console command, or scroll through the document
+          while an extension collects the addresses. The file isn't uploaded, and you don't need a
+          PDF editor.
+        </p>
+        <p>
+          A PDF can hold two kinds of addresses. Some are real links: you click "Annual report" and
+          a page opens. Others are just printed, like <code>https://example.com/note</code> in a
+          footnote, and nothing says they're links at all. The two methods below differ on exactly
+          this point, so it's worth a look at your file first.
+        </p>
+
+        <h2>Open the PDF in a viewer that shows its links</h2>
+        <p>
+          When you open a PDF in Chrome, Chrome shows it in its own viewer, and extensions can't see
+          what's inside. Ours says so plainly: "Links inside a PDF can't be read". Mozilla's viewer,
+          PDF.js, is different. It's the one built into Firefox, it also runs as an ordinary web
+          page, and it puts the links of the document on that page as normal links.
+        </p>
+        <ol>
+          <li>
+            In Chrome, go to <code>https://mozilla.github.io/pdf.js/web/viewer.html</code>. A sample
+            document opens.
+          </li>
+          <li>Click the <b>»</b> button at the top right, then <b>Open</b>, and pick your PDF.</li>
+        </ol>
+        <p>
+          It's a website, so it's fair to ask where the file goes. We watched the network while
+          opening one: two scripts of the viewer were loaded, and the PDF itself was read from the
+          browser's own memory. Nothing was uploaded.
+        </p>
+
+        <h2>Method 1: one command for all clickable links</h2>
+        <p>
+          This one doesn't care how long the document is, and you don't scroll. Press Ctrl+Shift+J
+          (on a Mac, Cmd+Option+J) to open the console on the viewer page. If Chrome refuses the
+          paste at first, type the phrase it shows you and try again.
+        </p>
+        <p>Paste this and press Enter:</p>
+        <pre><code>const found = new Set(), pdf = PDFViewerApplication.pdfDocument;
+for (let n = 1; n &lt;= pdf.numPages; n++) {
+  const page = await pdf.getPage(n);
+  for (const a of await page.getAnnotations()) if (a.url) found.add(a.url);
+}
+found.size</code></pre>
+        <p>
+          It prints how many different addresses it found. Then put them on the clipboard, one per
+          line:
+        </p>
+        <pre><code>copy([...found].join('\n'))</code></pre>
+        <p>
+          Run them as two commands. When we put both into one, <code>copy</code> failed with "copy
+          is not defined".
+        </p>
+        <p>
+          On our 30-page test report this gave 62 addresses out of 62, email links included. It
+          doesn't see addresses that are only printed.
+        </p>
+
+        <h2>Method 2: collect while you scroll</h2>
+        <p>
+          No code here, and printed addresses are included: the viewer turns them into links by
+          itself. The catch is that it draws only a few pages at a time. Click an extension right
+          after opening the file and you get the first two pages. So let it collect while you move
+          through the document.
+        </p>
+        <ol>
+          <li>
+            Add
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor to Chrome</a>. It's free, no account needed.
+          </li>
+          <li>
+            Set the zoom and the window size you're comfortable with now, not later (the reason is
+            below).
+          </li>
+          <li>Click the extension's icon. A panel opens with the links of the first pages.</li>
+          <li>
+            Click the arrow next to <b>Refresh</b> at the top of the panel and choose
+            <b>Collect as you scroll</b>.
+          </li>
+          <li>Scroll to the last page at a steady pace. The counter in the panel keeps growing.</li>
+          <li>Click <b>Copy URLs</b>, or <b>Download CSV</b> for a file.</li>
+        </ol>
+        <figure class="wide">
+          <img
+            src="../img/extract-links-from-pdf/pdfjs-collect.webp"
+            width="800"
+            height="400"
+            alt="A 30-page PDF open in the PDF.js viewer, and the Link Extractor panel with 92 collected links"
+          />
+          <figcaption>
+            Our test report after scrolling to the end. The third row, note-1, is an address that
+            was only printed in the PDF.
+          </figcaption>
+        </figure>
+
+        <h3>How fast can you scroll?</h3>
+        <p>
+          We tried the same report, with 62 linked addresses and 30 printed ones, at different
+          speeds on 28 December 2026 (Chromium 156, PDF.js 7.0):
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>How we got to the last page</th>
+                <th>Collected, out of 92</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Scrolling for 64 seconds</td>
+                <td>92</td>
+              </tr>
+              <tr>
+                <td>Scrolling for 18 seconds</td>
+                <td>92</td>
+              </tr>
+              <tr>
+                <td>Rushing through in 5 seconds</td>
+                <td>68</td>
+              </tr>
+              <tr>
+                <td>Jumping there with the End key</td>
+                <td>14</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          So a little over half a second per page was enough. If you skipped a part, scroll back
+          over it: collecting goes on until you press <b>Stop</b> or close the panel. Closing clears
+          the list, so copy first.
+        </p>
+
+        <h3>If the number suddenly drops</h3>
+        <p>
+          Zooming or resizing the window halfway makes the viewer hide pages it has already drawn,
+          and the panel moves their links into <b>+N hidden</b>. That's a flaw on our side. The
+          links aren't lost: click <b>+N hidden</b> and they're back in the list. Do it before
+          copying, because hidden links aren't copied.
+        </p>
+
+        <h2>Which one to use</h2>
+        <p>
+          For a long document with proper links, use the command. It goes through every page by
+          itself, so nothing depends on how you scroll. For a paper or a report with addresses typed
+          out in footnotes, use scrolling. If the list really matters, do both and compare the
+          counts.
+        </p>
+
+        <h2>What you won't get</h2>
+        <ul>
+          <li>
+            <b>The words of the link.</b> Both methods return addresses. "Source for chapter 1" from
+            our report came out as its URL, not as those words.
+          </li>
+          <li>
+            <b>A true count of repeats.</b> The publisher's link stood on all 30 pages, and the
+            panel showed <b>×10</b>, because the viewer keeps only some of the pages in memory.
+          </li>
+          <li>
+            <b>Jumps inside the document,</b> such as a table of contents. They don't lead to an
+            address on the web.
+          </li>
+        </ul>
+        <p>
+          We haven't tried scanned or password-protected PDFs, so we can't promise anything there.
+        </p>
+
+        <p class="more">
+          Related: <a href="../extract-links-from-html-file/">extract links from an HTML file</a>,
+          <a href="../extract-email-phone-and-file-links/">extract email, phone and file links from
+          a page</a> and
+          <a href="../copy-all-links-from-a-web-page/">copy all links from a web page</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              <a href="https://github.com/mozilla/pdf.js">PDF.js, the project page (Mozilla)</a>
+            </li>
+            <li>
+              <a href="https://mozilla.github.io/pdf.js/web/viewer.html">PDF.js viewer (Mozilla)</a>
+            </li>
+            <li>
+              <a href="https://developer.chrome.com/docs/devtools/console/utilities">Console
+              utilities, copy() (Chrome for Developers)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../privacy/">Privacy policy</a> ·
+        <a href="../../feedback/">Contact</a>
+      </p>
+      <p>Links never leave your browser.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

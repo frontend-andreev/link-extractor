@@ -1,0 +1,333 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extraer-url-de-hipervinculo-excel/es.md:
+  edit that file and run `npm run site:guide -- extraer-url-de-hipervinculo-excel`, not this page.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extraer la URL de un hipervínculo en Excel sin macros — Link Extractor</title>
+    <meta
+      name="description"
+      content="Cómo sacar la dirección de una celda o de todas a la vez en Excel: la lista ya está dentro del archivo .xlsx y se copia sin escribir una macro."
+    />
+    <link rel="canonical" href="https://link-extractor.com/es/guides/extraer-url-de-hipervinculo-excel/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Extraer la URL de un hipervínculo en Excel sin macros" />
+    <meta
+      property="og:description"
+      content="Cómo sacar la dirección de una celda o de todas a la vez en Excel: la lista ya está dentro del archivo .xlsx y se copia sin escribir una macro."
+    />
+    <meta property="og:url" content="https://link-extractor.com/es/guides/extraer-url-de-hipervinculo-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Cómo extraer la URL de un hipervínculo en Excel",
+            "description": "Cómo sacar la dirección de una celda o de todas a la vez en Excel: la lista ya está dentro del archivo .xlsx y se copia sin escribir una macro.",
+            "inLanguage": "es",
+            "url": "https://link-extractor.com/es/guides/extraer-url-de-hipervinculo-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/es/guides/extraer-url-de-hipervinculo-excel/"
+            },
+            "image": "https://link-extractor.com/guides/img/extraer-url-de-hipervinculo-excel/direcciones-dentro-del-xlsx.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/es/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guías",
+                "item": "https://link-extractor.com/es/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Cómo extraer la URL de un hipervínculo en Excel",
+                "item": "https://link-extractor.com/es/guides/extraer-url-de-hipervinculo-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guías</a></p>
+      <h1>Cómo extraer la URL de un hipervínculo en Excel</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Añadir a Chrome: es gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">
+          Revisado el <time datetime="2026-12-28">28 de diciembre de 2026</time>
+        </p>
+        <p class="short">
+          <b>Respuesta corta:</b> para extraer la URL de un hipervínculo en Excel, selecciona la
+          celda con las flechas del teclado, pulsa Ctrl+K y copia lo que pone en el cuadro
+          <b>Dirección</b>. Si son muchas celdas, no hace falta ir una por una ni usar macros: un
+          archivo .xlsx es un ZIP, y dentro, cada hoja tiene un archivo pequeño con las direcciones
+          de sus vínculos insertados.
+        </p>
+        <p>
+          Lo de las flechas tiene su motivo: al hacer clic en la celda, Excel abre el enlace.
+          También puedes hacer clic y mantener pulsado el botón del ratón hasta que el puntero se
+          convierta en una cruz.
+        </p>
+        <p>
+          Si Ctrl+K no te sirve, haz clic con el botón derecho en la celda y elige
+          <b>Editar vínculo</b>. Al terminar, cierra el cuadro con Cancelar para no cambiar nada.
+        </p>
+
+        <h2>Muchas celdas: la lista ya está en el archivo</h2>
+        <p>
+          Cuando insertas un vínculo, la celda guarda el texto, por ejemplo «Ver ficha», y la
+          dirección va a un archivo aparte dentro del libro. Para la hoja <code>sheet1.xml</code>,
+          se llama <code>sheet1.xml.rels</code>. Solo hay que abrirlo.
+        </p>
+        <p>
+          Lo probamos el 28 de diciembre de 2026 en un Mac con un libro de 20 vínculos insertados,
+          dos de ellos repetidos, y tres fórmulas. Salieron las 20 direcciones. El libro lo creamos
+          con un programa, no con Excel, así que haz la prueba con una copia del tuyo y compara el
+          número de líneas con el de enlaces.
+        </p>
+
+        <h3>Con el Explorador de Windows y Chrome</h3>
+        <ol>
+          <li>
+            Haz una copia del libro y cambia su extensión de <code>.xlsx</code> a <code>.zip</code>.
+            Si no ves las extensiones, actívalas en el Explorador de archivos: <b>Ver</b> &gt;
+            <b>Mostrar</b> &gt; <b>Extensiones de nombre de archivo</b>.
+          </li>
+          <li>
+            Abre el ZIP y entra en <code>xl</code>, <code>worksheets</code> y <code>_rels</code>.
+            Arrastra <code>sheet1.xml.rels</code> a otra carpeta.
+          </li>
+          <li>
+            Cámbiale el nombre a <code>enlaces.xml</code> y arrástralo a una pestaña de Chrome.
+            Verás algo así:
+          </li>
+        </ol>
+        <figure class="wide">
+          <img
+            src="../../../guides/img/extraer-url-de-hipervinculo-excel/direcciones-dentro-del-xlsx.webp"
+            width="700"
+            height="352"
+            alt="Contenido de sheet1.xml.rels abierto en el navegador: una entrada por hipervínculo, con la dirección en el atributo Target"
+          />
+          <figcaption>
+            El archivo interno de nuestro libro de prueba. Cada dirección está en <b>Target</b>; las
+            de la imagen son inventadas.
+          </figcaption>
+        </figure>
+        <ol start="4">
+          <li>
+            Abre la consola con Ctrl+Mayús+J, pega esta línea y pulsa Intro. La primera vez, Chrome
+            puede pedirte que escribas <code>allow pasting</code>.
+          </li>
+        </ol>
+        <pre><code>copy([...document.querySelectorAll('[TargetMode="External"]')].map(r =&gt; r.getAttribute('Target')).join('\n'))</code></pre>
+        <p>
+          Las direcciones quedan en el portapapeles, una por línea. Pégalas en una columna vacía.
+        </p>
+        <p>
+          La línea de la consola la comprobamos con las 20 direcciones en Chromium 156, pero en un
+          Mac. Los pasos del Explorador siguen la ayuda de Microsoft; en Windows no los hemos
+          ejecutado.
+        </p>
+
+        <h3>Con el Terminal del Mac</h3>
+        <p>
+          Aquí no hay que cambiar extensiones. Abre el Terminal en la carpeta del libro, cambia
+          <code>libro.xlsx</code> por el nombre del tuyo y ejecuta:
+        </p>
+        <pre><code>unzip -p libro.xlsx xl/worksheets/_rels/sheet1.xml.rels | grep -o '&lt;[^&gt;]*TargetMode="External"[^&gt;]*&gt;' | sed 's/.* Target="//; s/".*//; s/&amp;amp;/\&amp;/g' &gt; urls.txt</code></pre>
+        <p>
+          El comando deja la lista en <code>urls.txt</code> y no toca el libro. Se queda solo con lo
+          marcado como <code>External</code>, porque en ese archivo interno también pueden aparecer
+          las tablas y los comentarios de la hoja. La última parte importa: ahí dentro, cada
+          <code>&amp;</code> está escrito como <code>&amp;amp;</code>, y una URL con varios
+          parámetros copiada a mano saldría mal.
+        </p>
+
+        <h2>Lo que esa lista no te dice</h2>
+        <p>
+          <b>A qué celda pertenece cada URL.</b> El orden de la lista puede ser distinto al de las
+          filas. No pegues la lista al lado de los textos dando por hecho que coinciden; para eso
+          está la función propia de más abajo, que lee celda por celda.
+        </p>
+        <p>
+          <b>De qué hoja es.</b> Cada hoja tiene su archivo: <code>sheet2.xml.rels</code>,
+          <code>sheet3.xml.rels</code>… El número no siempre es la posición de la pestaña. Ábrelo y
+          comprueba que las direcciones son las que buscas.
+        </p>
+        <p>
+          <b>Los vínculos internos.</b> Un enlace a otra celda del mismo libro no tiene URL y no
+          sale. La parte de una dirección que va detrás de <code>#</code> también puede estar
+          guardada en otro sitio.
+        </p>
+        <p>
+          En cambio, sí aparecen los correos, con <code>mailto:</code> delante, y las direcciones
+          repetidas, tantas veces como estén en la hoja.
+        </p>
+        <p>
+          ¿Tu archivo es un <code>.xls</code> antiguo? Ese formato no es un ZIP. Ábrelo en Excel y
+          guárdalo como <code>.xlsx</code> antes de empezar.
+        </p>
+
+        <h2>Si la celda tiene la fórmula HIPERVINCULO</h2>
+        <p>
+          Mira la barra de fórmulas. Si ves <code>=HIPERVINCULO(...)</code>, la dirección es el
+          primer argumento y no estará en la lista de antes.
+        </p>
+        <p>
+          A veces ni siquiera hay que extraerla: en <code>=HIPERVINCULO(D2;"Ver ficha")</code> la
+          URL ya está en D2. Si está escrita entre comillas dentro de la fórmula, esta otra se queda
+          con lo que hay entre las dos primeras:
+        </p>
+        <pre><code>=TEXTOANTES(TEXTODESPUES(FORMULATEXTO(A2);CARACTER(34));CARACTER(34))</code></pre>
+        <p>
+          <code>CARACTER(34)</code> son las comillas. TEXTOANTES y TEXTODESPUES existen en Microsoft
+          365, en Excel 2024 y en Excel para la web. Si tu Excel separa los argumentos con comas,
+          cambia los puntos y coma. La fórmula está montada con la documentación de Microsoft, no la
+          hemos ejecutado en Excel: pruébala primero en una fila.
+        </p>
+        <p>
+          ¿Te devuelve <code>#N/D</code> (<code>#N/A</code> en algunas versiones)? Lo normal es que
+          en esa celda no haya una fórmula, sino un vínculo insertado. <code>FORMULATEXTO</code> no
+          puede leerlo.
+        </p>
+
+        <h2>Con una función propia, si puedes usar macros</h2>
+        <p>
+          Tiene una ventaja clara: cada dirección aparece junto a su celda. Pulsa Alt+F11, elige
+          <b>Insertar</b> &gt; <b>Módulo</b> y pega esto:
+        </p>
+        <pre><code>Function UrlDeCelda(celda As Range) As String
+    If celda.Hyperlinks.Count &gt; 0 Then UrlDeCelda = celda.Hyperlinks(1).Address
+End Function</code></pre>
+        <p>
+          De vuelta en la hoja, escribe <code>=UrlDeCelda(A2)</code> y arrastra la fórmula hacia
+          abajo. Usa la propiedad <code>Address</code>, la que Microsoft documenta para la dirección
+          del vínculo; tampoco la hemos ejecutado. Antes de cerrar, copia los resultados y pégalos
+          como valores. Si quieres conservar la función, guarda el libro como <code>.xlsm</code>. En
+          Excel para la web no se pueden ejecutar macros.
+        </p>
+
+        <h2>Si los enlaces vienen de una página web</h2>
+        <p>
+          Muchos de estos libros nacen al copiar una tabla de una web y pegarla en Excel. Si la
+          página sigue abierta, es más rápido volver a ella y traer texto y dirección en columnas
+          separadas. Eso hace nuestra extensión gratuita,
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a>: abre la página, haz clic en su icono y, en la flecha junto a
+          <b>Copiar URL</b>, elige <b>Tabla para Excel</b>. Las URL llegan como texto, a la vista, y
+          no escondidas detrás de una palabra. La extensión lee páginas web; en un libro de Excel no
+          encuentra nada.
+        </p>
+        <p>
+          Los pasos están en <a href="../copy-hyperlinks-from-website-to-excel/">cómo extraer los
+          links de una página web a Excel</a>.
+        </p>
+
+        <p class="more">
+          Relacionado:
+          <a href="../copy-link-text-and-url/">copiar a Excel el texto y la URL de cada enlace</a> y
+          <a href="../export-links-to-csv/">exportar los enlaces de una página a CSV</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Fuentes</h2>
+          <ul>
+            <li>
+              <a href="https://support.microsoft.com/es-es/excel/work-with-links-in-excel">Trabajar
+              con vínculos en Excel (Microsoft)</a>
+            </li>
+            <li>
+              <a href="https://support.microsoft.com/es-es/excel/functions/formulatext-function">Función
+              FORMULATEXTO (Microsoft)</a>
+            </li>
+            <li>
+              <a href="https://support.microsoft.com/es-es/excel/create-custom-functions-in-excel">Crear
+              funciones personalizadas en Excel (Microsoft)</a>
+            </li>
+            <li>
+              <a href="https://learn.microsoft.com/es-es/office/vba/api/excel.hyperlink.address">Propiedad
+              Hyperlink.Address (Microsoft Learn)</a>
+            </li>
+            <li>
+              <a href="https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.hyperlink">Hipervínculos
+              en el formato de archivo de Excel (Microsoft Learn, en inglés)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Inicio</a> · <a href="../../../privacy/">Política de privacidad</a> ·
+        <a href="../../../feedback/">Contacto</a>
+      </p>
+      <p>Los enlaces nunca salen de tu navegador.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

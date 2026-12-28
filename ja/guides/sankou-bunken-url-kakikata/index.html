@@ -1,0 +1,310 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/sankou-bunken-url-kakikata/ja.md:
+  edit that file and run `npm run site:guide -- sankou-bunken-url-kakikata`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>参考文献のURLの書き方：長すぎるときは？ — Link Extractor</title>
+    <meta
+      name="description"
+      content="参考文献の URL の書き方を、SIST 02 と APA の形で説明。長すぎる URL のどこを消してよいか、8 つの URL で試した結果を表にしました。DOI や著者不明の場合も。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/sankou-bunken-url-kakikata/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="参考文献のURLの書き方：長すぎるときは？" />
+    <meta property="og:description" content="「? から後ろは全部消す」は間違いです。8 つの URL で、消してよい部分を実際に調べました。" />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/sankou-bunken-url-kakikata/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "参考文献の URL の書き方：長すぎるときに消してよい部分",
+            "description": "参考文献の URL の書き方を、SIST 02 と APA の形で説明。長すぎる URL のどこを消してよいか、8 つの URL で試した結果を表にしました。DOI や著者不明の場合も。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/sankou-bunken-url-kakikata/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/sankou-bunken-url-kakikata/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ガイド",
+                "item": "https://link-extractor.com/ja/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "参考文献の URL の書き方：長すぎるときに消してよい部分",
+                "item": "https://link-extractor.com/ja/guides/sankou-bunken-url-kakikata/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">ガイド</a></p>
+      <h1>参考文献の URL の書き方：長すぎるときに消してよい部分</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加（無料）</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">最終確認：<time datetime="2026-12-28">2026年12月28日</time></p>
+        <p class="short">
+          <b>結論：</b>参考文献に URL を書くときは、日本の基準 SIST 02 なら、著者名、ページ名、サイト名、URL、参照した日の順に並べます。URL
+          が長すぎるときに消してよいことが多いのは、<code>utm_</code> で始まる部分と、<code>#</code> から後ろです。<code>?</code>
+          から後ろを全部消すと、別のページやエラーになることがあります。短くした URL は必ず開き、同じ本文が出ることを確かめてから載せましょう。
+        </p>
+
+        <h2>基本の形は 2 つ</h2>
+        <p>書き方は学部や先生によって違います。指定があれば、それがいちばん優先です。指定がないときは、次のどちらかを選び、レポートの中で統一します。</p>
+        <p><b>SIST 02。</b>科学技術振興機構が定めた日本の基準で、文系でも理系でも使えます。</p>
+        <pre><code>著者名. “ページ名”. サイト名. 更新日. URL, (参照 2026-12-28).</code></pre>
+        <p><b>APA スタイル。</b>心理学や社会学などの社会科学でよく使われます。</p>
+        <pre><code>著者名. (公開年). ページ名. サイト名. URL</code></pre>
+        <p>実際のページを当てはめると、新潟大学附属図書館の資料にある SIST 02 の例はこうなります。</p>
+        <pre><code>中央教育審議会. “新しい時代の初等中等教育の在り方について”. 文部科学省. 2019. https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo0/toushin/1415877.htm, (参照 2021-06-21).</code></pre>
+        <p>
+          迷いやすいのは参照日です。SIST 02 では、オンラインの文献に URL と参照日の両方が必須です。APA 第 7
+          版では、参照日は必要なときにだけ書く項目です。ただし大学の資料では扱いが分かれていて、新潟大学の例には閲覧日があり、立命館大学の例にはありません。Web
+          ページは後から書き換えられます。日付だけは控えておき、載せるかどうかは提出先に合わせましょう。
+        </p>
+
+        <h2>長すぎる URL：8 つで試した結果</h2>
+        <p>
+          SIST 02 には、長い URL のどこを消してよいかという決まりが見当たりません。そこで 2026 年 12 月 28 日に、レポートで使いそうな URL を 8
+          つ選び、DOI 以外の 7 つを短くして開き直しました。右端の判定は、その結果から私たちが出した目安です。
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>URL の種類</th>
+                <th>消した部分</th>
+                <th>開いた結果</th>
+                <th>消してよい？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ニュース記事</td>
+                <td><code>?utm_source=…</code></td>
+                <td>同じ記事</td>
+                <td>はい</td>
+              </tr>
+              <tr>
+                <td>ウィキペディアの記事</td>
+                <td><code>#歴史</code></td>
+                <td>同じページの先頭</td>
+                <td>はい</td>
+              </tr>
+              <tr>
+                <td>大学図書館の PDF</td>
+                <td><code>#page=2</code></td>
+                <td>同じファイル</td>
+                <td>はい</td>
+              </tr>
+              <tr>
+                <td>国立国会図書館の検索結果</td>
+                <td>検索語と <code>cs=</code> 以外</td>
+                <td>同じ件数</td>
+                <td>一部だけ</td>
+              </tr>
+              <tr>
+                <td>厚生労働省の法令ページ</td>
+                <td><code>&amp;dataType=0&amp;pageNo=1</code></td>
+                <td>題名は同じで、本文の範囲が違う</td>
+                <td>注意</td>
+              </tr>
+              <tr>
+                <td>J-STAGE の論文</td>
+                <td><code>/-char/ja/</code></td>
+                <td>同じ論文の英語ページ</td>
+                <td>注意</td>
+              </tr>
+              <tr>
+                <td>ウィキペディアの過去の版</td>
+                <td><code>&amp;oldid=…</code></td>
+                <td>今の版</td>
+                <td>いいえ</td>
+              </tr>
+              <tr>
+                <td>DOI のリンク</td>
+                <td>なし</td>
+                <td>J-STAGE の同じ論文</td>
+                <td>もう十分に短い</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          法令のページは、<code>?</code> から後ろを全部消すとエラーになりました。<code>dataId=</code> が、どの法令かを決める番号だからです。J-STAGE
+          の URL も、<code>/_article</code> まで消すとページが見つかりませんでした。検索結果は、<code>cs=bib</code>
+          まで消すと、検索語が残っていても空の検索画面に戻りました。
+        </p>
+        <p><b>題名だけを見て判断しないでください。</b>法令のページは、短くしても題名が同じでした。ところが中身は、最初の部分だけの表示から法令全体に変わっていました。</p>
+
+        <h3>迷ったときの見分け方</h3>
+        <ul>
+          <li>
+            <code>utm_source</code>、<code>utm_medium</code> など：どこから来たかを数えるための印です。消したら、念のため開き直します。
+          </li>
+          <li><code>#</code> から後ろ：ふつうはページの中の場所を示します。消しても同じページが開きますが、その場所へは飛ばなくなります。</li>
+          <li>
+            <code>id=</code>、<code>dataId=</code>、<code>oldid=</code>：どのページか、どの版かを決めています。残します。ウィキペディアの過去の版は、<code>title=…</code>
+            を消して <code>?oldid=</code> と番号だけにしても、同じ版が開きました。
+          </li>
+          <li>意味がわからないもの：残します。長い URL は見た目が悪いだけで、間違いではありません。</li>
+        </ul>
+        <p>URL が行の途中で折り返されるのも問題ありません。APA の資料は、自分で改行を入れないよう求める一方、ワープロが自動で折り返すのは認めています。</p>
+        <p>
+          <code>%E3%82%B3…</code> と続く長い URL
+          は、日本語がコードに置き換わったものです。日本語の短い形にする手順は<a href="../nihongo-url-nagaku-naru/">日本語の URL
+          を元に戻す方法</a>にあります。
+        </p>
+
+        <h2>論文なら DOI を使う</h2>
+        <p>
+          論文のページに <code>10.</code> で始まる DOI があれば、長い URL を短くできます。試した論文では、J-STAGE の URL が 78
+          文字、<code>https://doi.org/10.4327/jsnfs.55.85</code> が 35 文字で、同じ論文のページが開きました。
+        </p>
+        <p>
+          書き方はスタイルで違います。APA 第 7 版は、<code>https://doi.org/</code> から始まる形で書きます。SIST 02 では
+          <code>doi:10.1002/…</code> の形です。電子版の論文に DOI を付けた SIST 02 の例では、その後ろに URL と参照日も続きます。DOI
+          だけで済ませず、URL も書いておきましょう。
+        </p>
+        <p>
+          bit.ly のような短縮 URL の扱いも、スタイルで違います。APA 第 7 版は、URL が長いときや複雑なときに短縮 URL
+          を使うことを認めています。正しいページに移るかどうかを確かめるのが条件です。SIST 02 には、短縮 URL についての決まりが見当たりません。
+        </p>
+        <p>認められている場合でも、私たちは元の URL をすすめます。短縮 URL では、読む人にどのサイトかが伝わらず、短縮サービスが終わると開けなくなるからです。</p>
+
+        <h2>著者名や日付がないとき</h2>
+        <ul>
+          <li>
+            <b>著者名がない：</b>官公庁や会社のサイトなら、上の例の「中央教育審議会」のように、組織の名前を著者として書けます。それもわからなければ、SIST 02
+            ではページ名から書き始めます。
+          </li>
+          <li><b>更新日がない：</b>SIST 02 の Web ページの形では、更新日は必須ではありません。わかれば書き、わからなければ飛ばします。参照日は必ず書きます。</li>
+          <li>
+            <b>見つけたのがウィキペディア：</b>記事をそのまま載せる前に、<a href="../wikipedia-sankou-bunken/">ウィキペディアの出典のたどり方</a>を読んでください。
+          </li>
+        </ul>
+
+        <h2>参照したページを先に一覧にしておく</h2>
+        <p>書き終えてから URL を探し直すのは大変です。調べながら、ページ名、URL、参照日の 3 つを表に残しておきましょう。1 ページずつなら、手で写せば十分です。</p>
+        <p>
+          資料のリンク集や検索結果のように、1 つのページにリンクがたくさん並んでいるなら、私たちが作っている無料の Chrome 拡張機能
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a> で、リンクの文字と URL を表にできます。著者名と参照日は入らないので、自分で書き足してください。
+        </p>
+        <p>
+          <b>utm などのトラッキング パラメータを削除</b>をオンにすると、<code>utm_</code> の付いた URL
+          は短くなります。ただし、短くなるのはそれだけです。上の 8 つで変わったのは、ニュース記事の 1 つだけでした。<code>#</code> や <code>id=</code>
+          は残るので、最後は自分の目で確かめる必要があります。
+        </p>
+
+        <p class="more">
+          関連：<a href="../copy-link-text-and-url/">リンクテキストと URL の組を Excel
+          にコピーする方法</a>、<a href="../remove-tracking-and-redirects/">URL から utm などを取り除く方法</a>
+        </p>
+
+        <section class="sources">
+          <h2>参考資料</h2>
+          <ul>
+            <li>
+              <a href="https://warp.ndl.go.jp/web/20220119000000/jipsti.jst.go.jp/sist/handbook/sist02_2007/sist02.htm">SIST
+              02 参照文献の書き方（国立国会図書館 WARP の保存版）</a>
+            </li>
+            <li>
+              <a href="https://www.lib.niigata-u.ac.jp/wp-content/uploads/2023/10/reference2021compact.pdf">参考文献の書き方（新潟大学附属図書館、PDF）</a>
+            </li>
+            <li>
+              <a href="https://www.ritsumei.ac.jp/lib/pub/d08/010/14_quote.pdf">引用・参考文献の書き方（立命館大学図書館、PDF）</a>
+            </li>
+            <li>
+              <a href="https://apastyle.apa.org/instructional-aids/whats-new-7e-guide.pdf">APA 第 7
+              版の変更点（米国心理学会、英語、PDF）</a>
+            </li>
+            <li>
+              <a href="https://blogs.cranfield.ac.uk/library/referencing-short-urls/">APA 第 7 版と短縮
+              URL（クランフィールド大学図書館、英語）</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

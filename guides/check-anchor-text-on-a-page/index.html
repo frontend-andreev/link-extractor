@@ -1,0 +1,336 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/check-anchor-text-on-a-page/en.md:
+  edit that file and run `npm run site:guide -- check-anchor-text-on-a-page`, not this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anchor text checker: review every link on a page — Link Extractor</title>
+    <meta
+      name="description"
+      content="List the anchor text and address of every link on a page, then find empty links, &quot;read more&quot; and one text that leads to different pages. No sign-up."
+    />
+    <link rel="canonical" href="https://link-extractor.com/guides/check-anchor-text-on-a-page/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../home.css" />
+    <link rel="stylesheet" href="../guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Anchor text checker: review every link on a page" />
+    <meta
+      property="og:description"
+      content="Get every link's text and address in two columns, then look for empty links, &quot;read more&quot; and the same words leading to different pages."
+    />
+    <meta property="og:url" content="https://link-extractor.com/guides/check-anchor-text-on-a-page/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to check the anchor text of every link on a page",
+            "description": "List the anchor text and address of every link on a page, then find empty links, \"read more\" and one text that leads to different pages. No sign-up.",
+            "inLanguage": "en",
+            "url": "https://link-extractor.com/guides/check-anchor-text-on-a-page/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/guides/check-anchor-text-on-a-page/"
+            },
+            "image": "https://link-extractor.com/guides/img/check-anchor-text-on-a-page/python-org-more.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://link-extractor.com/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to check the anchor text of every link on a page",
+                "item": "https://link-extractor.com/guides/check-anchor-text-on-a-page/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guides</a></p>
+      <h1>How to check the anchor text of every link on a page</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Add to Chrome — it's free</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">Last checked: <time datetime="2026-12-28">December 28, 2026</time></p>
+        <p>
+          Open the page in Chrome, press Ctrl+Shift+J (on a Mac, Cmd+Option+J), paste this line and
+          press Enter:
+        </p>
+        <pre><code>copy([...document.links].map(a =&gt; [(a.innerText.trim() || a.querySelector('img[alt]')?.alt || a.ariaLabel || a.title || '(no text)').replace(/\s+/g, ' '), a.href].join('\t')).join('\n'))</code></pre>
+        <p>
+          Now paste into Google Sheets or Excel. Column A has the anchor text of every link on the
+          page, column B has the address, in page order. For a picture you get its alt text, and a
+          link with nothing to read says <code>(no text)</code>. If Chrome blocks the paste into the
+          console at first, type the phrase it asks for and try again.
+        </p>
+        <p>
+          This is about the links <b>on your page</b>. Most tools called "anchor text checker" do
+          something else as well, or instead: they show the words other sites use when linking to
+          you. That needs a database of backlinks. For your own page the browser has everything
+          already, including pages behind a login or on a staging server that an online tool can't
+          open.
+        </p>
+
+        <h2>Read column A on its own</h2>
+        <p>
+          Google suggests this test in its advice on links: read only the anchor text, out of
+          context, and see whether it makes sense by itself. In a spreadsheet that's easy, since the
+          text is already separated from the page. Sort by column A and the problems gather
+          together.
+        </p>
+        <p>
+          <b><code>(no text)</code>.</b> Usually an icon or a picture without alt text. Google uses
+          the alt text of a linked image as its anchor text, so an empty one tells it nothing. For
+          someone using a screen reader it's a link without a name. Add alt text to the picture, or
+          a label to the icon.
+        </p>
+        <p>
+          <b>"Read more", "click here" and the like.</b> Google uses both as examples of anchor text
+          that is too generic. Name the page instead: "spades for clay soil" rather than "read
+          more".
+        </p>
+        <p>
+          <b>A bare address.</b> <code>https://garden.example/contact</code> tells the reader less
+          than "contact us".
+        </p>
+        <p>
+          <b>Half a paragraph.</b> The opposite mistake. Google asks for text that's descriptive but
+          reasonably concise. A whole sentence inside a link is hard to scan.
+        </p>
+        <p>
+          <b>The same keyword again and again.</b> Google calls stuffing anchor text with keywords a
+          violation of its spam policies. If a line sounds odd when you read it aloud, rewrite it.
+        </p>
+
+        <h2>Same words, different pages</h2>
+        <p>
+          This is hard to see on the page and easy to find with a script. Three product cards, three
+          "Read more" links, three different addresses. This snippet lists every text that leads to
+          more than one page:
+        </p>
+        <pre><code>const byText = Map.groupBy(document.links, a =&gt; a.innerText.trim().replace(/\s+/g, ' ').toLowerCase());
+[...byText].filter(([t, l]) =&gt; t &amp;&amp; new Set(l.map(a =&gt; a.href)).size &gt; 1).map(([t, l]) =&gt; t + ': ' + [...new Set(l.map(a =&gt; a.href))].join(', ')).join('\n')</code></pre>
+        <p>
+          We ran it on the home page of python.org on 28 December 2026. Of 230 links, none was
+          empty, so column A alone looked fine. The snippet still found six texts that lead to more
+          than one page. The clearest is "More": it sits beside Upcoming Events, Success Stories and
+          Use Python for…, and leads to the event calendar, the success stories and a page about
+          Python apps. With the headings in view you can tell them apart. In a list of links you
+          can't.
+        </p>
+        <p>
+          That isn't a verdict on python.org. We counted texts, we didn't audit the site, and the
+          page changes daily. For comparison, the home page of gov.uk had no such text among its 107
+          links. W3C's accessibility guidance says it helps when links with different purposes and
+          destinations have different text.
+        </p>
+        <p>The reverse is worth a look too: one page, linked under several names.</p>
+        <pre><code>const byUrl = Map.groupBy(document.links, a =&gt; a.href), text = a =&gt; (a.innerText.trim() || a.querySelector('img[alt]')?.alt || a.ariaLabel || a.title || '(no text)').replace(/\s+/g, ' ');
+[...byUrl].filter(([, l]) =&gt; new Set(l.map(text)).size &gt; 1).map(([url, l]) =&gt; url + ': ' + [...new Set(l.map(text))].join(' | ')).join('\n')</code></pre>
+        <p>
+          Each line is an address followed by all its texts. Two names for one page aren't an error
+          as such: python.org had 15 pages like that, gov.uk five. One of gov.uk's is linked as
+          "change your cookie settings", "View cookies" and "Cookies", and all three make sense. A
+          pair like "Pruning shears compared | click here" shows you which one to fix.
+        </p>
+
+        <h2>Without the console</h2>
+        <p>
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a>, our free extension, shows the same page as a list: click its icon and every
+          address is there with its text. It's the faster way to spot rows marked <b>(no text)</b>,
+          and <b>Search text or URL</b> narrows the list to a word.
+        </p>
+        <p>
+          For a full review, though, use the console line, and here's why. The panel lists each
+          address once and keeps one text for it, the first it finds. We built a page with 16 links
+          to 13 addresses to see what that means:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>On the page</th>
+                <th>In the panel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>"Pruning shears compared" and "click here", same address</td>
+                <td>"Pruning shears compared" <b>×2</b></td>
+              </tr>
+              <tr>
+                <td>"Read more" and "Spades for clay soil", same address</td>
+                <td>"Read more" <b>×2</b></td>
+              </tr>
+              <tr>
+                <td>A picture without alt text and "Garden carts", same address</td>
+                <td>"Garden carts" <b>×2</b></td>
+              </tr>
+              <tr>
+                <td>"Read more" to two other pages</td>
+                <td>two rows</td>
+              </tr>
+              <tr>
+                <td>A picture with an empty alt</td>
+                <td><b>(no text)</b></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Searching the panel for "click here" found nothing, although the link is on the page. The
+          console line returned all 16.
+        </p>
+        <p>
+          On python.org the same thing hides most of the repeats. Of the six texts that lead to
+          different pages, the panel shows one:
+        </p>
+        <figure>
+          <img
+            src="../img/check-anchor-text-on-a-page/python-org-more.webp"
+            width="380"
+            height="235"
+            alt="Link Extractor panel on the python.org home page, searched for &quot;more&quot;: two rows named More, one for the event calendar and one for the apps page"
+          />
+          <figcaption>
+            Three links on the page say “More”, the panel lists two. The success stories page is
+            listed under the text of an earlier link.
+          </figcaption>
+        </figure>
+        <p>
+          So use the panel for a quick look and the console for the count, and treat <b>×2</b> as a
+          hint to look at the page. (Tested with Chromium 156 and Link Extractor 1.2.4.)
+        </p>
+
+        <h2>"Read more" isn't always a failure</h2>
+        <p>
+          The accessibility rule people quote here, WCAG 2.4.4, is milder than it's often made out
+          to be. A link's purpose has to be clear from its text alone or from its text together with
+          its context, such as the same sentence, paragraph, list item or table cell. "Read more" at
+          the end of a paragraph about spades can pass. A clear text is still better: it works for
+          people who jump from link to link, and it's what Google asks for.
+        </p>
+        <p>
+          There's no number of links to aim for either. Google says there's no ideal amount for a
+          page.
+        </p>
+
+        <h2>What one page can't tell you</h2>
+        <ul>
+          <li>
+            How the rest of your site links to this page. For that you need an SEO tool that goes
+            through the whole site.
+          </li>
+          <li>What other sites write when they link to you. That's backlink data.</li>
+          <li>Links the page hasn't loaded yet. Scroll to the end first if it loads as you go.</li>
+          <li>
+            Links in embedded frames and some web components, which <code>document.links</code>
+            doesn't see.
+            <a href="../get-all-links-javascript-console/">How to get all links with JavaScript</a>
+            covers those cases.
+          </li>
+        </ul>
+
+        <p class="more">
+          Related: <a href="../find-internal-and-external-links/">find internal and external links
+          on a page</a>,
+          <a href="../find-nofollow-and-outbound-links/">find nofollow and outbound links</a> and
+          <a href="../extract-links-in-page-order/">extract links in page order</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">Link
+              best practices for Google (Google Search Central)</a>
+            </li>
+            <li>
+              <a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html">Understanding
+              SC 2.4.4 Link Purpose, In Context (W3C)</a>
+            </li>
+            <li>
+              <a href="https://developer.chrome.com/docs/devtools/console/utilities">Console
+              utilities, copy() (Chrome for Developers)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../privacy/">Privacy policy</a> ·
+        <a href="../../feedback/">Contact</a>
+      </p>
+      <p>Links never leave your browser.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

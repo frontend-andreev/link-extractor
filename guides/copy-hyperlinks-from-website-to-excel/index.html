@@ -196,7 +196,9 @@ End Function</code></pre>
           <code>=IMPORTXML("https://example.com", "//a/@href")</code> gives a column of link
           addresses. Same limits as Power Query, and the addresses come as written in the code, so
           <code>/pricing</code> stays <code>/pricing</code> instead of the full URL. No link text
-          next to them either, unless you write a second formula.
+          next to them either, unless you write a second formula. If the links are already in a
+          sheet, that's a different job: <a href="../extract-url-from-hyperlink-google-sheets/">how
+          to extract the URL from a hyperlink in Google Sheets</a>.
         </p>
         <p>
           <b>An extension.</b> It reads the page in your own tab, after the scripts have run and
@@ -369,7 +371,8 @@ End Function</code></pre>
           in redirects like <code>google.com/url?q=…</code>. With
           <b>Real URL instead of redirect</b> on (it is by default), the table gets the real
           address, and the file also gets an <code>original_url</code> column with the redirect link
-          it came from.
+          it came from. For links from an Outlook email, see
+          <a href="../decode-outlook-safe-links/">how to decode an Outlook Safe Link</a>.
         </p>
         <p>
           <b>utm tags.</b> Turn on <b>Remove utm and other tracking tags</b> under

@@ -1,0 +1,367 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/linkliste-erstellen/de.md:
+  edit that file and run `npm run site:guide -- linkliste-erstellen`, not this page.
+-->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linkliste erstellen: für Excel, HTML und SharePoint — Link Extractor</title>
+    <meta
+      name="description"
+      content="Aus den Links einer Webseite eine fertige Linkliste machen: als Excel-Tabelle, als HTML-Seite oder als SharePoint-Liste. Mit Formel und HTML-Vorlage."
+    />
+    <link rel="canonical" href="https://link-extractor.com/de/guides/linkliste-erstellen/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Linkliste erstellen: für Excel, HTML und SharePoint" />
+    <meta
+      property="og:description"
+      content="Aus den Links einer Webseite eine fertige Linkliste machen: als Excel-Tabelle, als HTML-Seite oder als SharePoint-Liste. Mit Formel und HTML-Vorlage."
+    />
+    <meta property="og:url" content="https://link-extractor.com/de/guides/linkliste-erstellen/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Linkliste erstellen: von der Webseite zur fertigen Liste",
+            "description": "Aus den Links einer Webseite eine fertige Linkliste machen: als Excel-Tabelle, als HTML-Seite oder als SharePoint-Liste. Mit Formel und HTML-Vorlage.",
+            "inLanguage": "de",
+            "url": "https://link-extractor.com/de/guides/linkliste-erstellen/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/de/guides/linkliste-erstellen/"
+            },
+            "image": "https://link-extractor.com/guides/img/linkliste-erstellen/auswahl-16-ministerien.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/de/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Anleitungen",
+                "item": "https://link-extractor.com/de/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Linkliste erstellen: von der Webseite zur fertigen Liste",
+                "item": "https://link-extractor.com/de/guides/linkliste-erstellen/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Anleitungen</a></p>
+      <h1>Linkliste erstellen: von der Webseite zur fertigen Liste</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Zu Chrome hinzufügen — kostenlos</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">Zuletzt geprüft: <time datetime="2026-12-28">28. Dezember 2026</time></p>
+        <p class="short">
+          <b>Kurz gesagt:</b> Um eine Linkliste zu erstellen, brauchen Sie zwei Spalten: URL und
+          Titel. Damit steht die Excel-Liste schon. Eine HTML-Seite baut daraus eine Formel, die Sie
+          weiter unten kopieren können, und SharePoint legt aus der Excel-Tabelle eine eigene Liste
+          an.
+        </p>
+        <p>
+          Fünf Links übernehmen Sie von Hand: Rechtsklick auf den Link,
+          <b>Adresse des Links kopieren</b>, in die Tabelle einfügen, Titel daneben schreiben. Die
+          Mühe beginnt, wenn die Links schon irgendwo stehen, auf einer Übersichtsseite, im Intranet
+          oder in einem alten Beitrag, und es 16 oder 160 sind. Um diesen Fall geht es hier.
+        </p>
+        <p>
+          Als Beispiel dient eine echte Seite: die Übersicht der Bundesministerien auf
+          bundesregierung.de. Am Ende wird daraus eine kleine HTML-Seite mit 16 Links.
+        </p>
+
+        <h2>Wer soll die Liste benutzen?</h2>
+        <p>Davon hängt die Form ab.</p>
+        <ul>
+          <li>
+            <b>Nur Sie oder ein kleines Team:</b> Excel. Sortieren, filtern, Notizen daneben,
+            fertig.
+          </li>
+          <li>
+            <b>Besucher einer Website oder Leute ohne Excel:</b> HTML. Die Datei öffnet sich in
+            jedem Browser, und den Code können Sie auch in ein CMS einfügen, wenn es HTML annimmt.
+          </li>
+          <li>
+            <b>Eine Abteilung, die gemeinsam daran arbeitet:</b> eine SharePoint-Liste. Jeder Link
+            ist dort ein eigener Eintrag.
+          </li>
+        </ul>
+        <p>Die Vorarbeit ist in allen drei Fällen dieselbe Tabelle.</p>
+
+        <h2>Titel und Adressen einer Seite holen</h2>
+        <p>
+          Auf der Seite der Bundesregierung stehen 50 verschiedene Links, darunter Menü, Fußzeile
+          und Sprachwahl. Gebraucht werden 16.
+        </p>
+        <ol>
+          <li>
+            Installieren Sie
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor</a>, unsere kostenlose Erweiterung für Chrome. Ein Konto ist nicht nötig.
+          </li>
+          <li>Markieren Sie mit der Maus nur den Teil der Seite, der in die Liste soll.</li>
+          <li>
+            Klicken Sie mit der rechten Maustaste auf die Markierung und wählen Sie
+            <b>Links aus der Auswahl sammeln</b>.
+          </li>
+          <li>
+            Öffnen Sie im Panel den Pfeil neben <b>URLs kopieren</b> und wählen Sie
+            <b>Tabelle für Excel</b>.
+          </li>
+          <li>Fügen Sie die Tabelle in Zelle A1 eines leeren Blatts ein.</li>
+        </ol>
+        <figure>
+          <img
+            src="../../../guides/img/linkliste-erstellen/auswahl-16-ministerien.webp"
+            width="380"
+            height="640"
+            alt="Panel von Link Extractor mit 16 Links aus der Auswahl, beginnend mit dem Bundesministerium der Finanzen, und dem Hinweis Ganze Seite (50)"
+          />
+          <figcaption>
+            Das Panel am 28.12.2026: <b>16 Links</b> aus der Auswahl. Ein Klick auf „Ganze Seite“
+            würde alle 50 zeigen.
+          </figcaption>
+        </figure>
+        <p>
+          Texte, Adressen und Reihenfolge stimmten bei allen 16 Zeilen mit der Seite überein. Einen
+          Link, der im markierten Teil zweimal vorkommt, listet das Panel nur einmal.
+        </p>
+
+        <h3>Ohne Erweiterung, direkt als HTML</h3>
+        <p>
+          Wer eine HTML-Liste will und die Konsole nicht scheut, kommt ohne Tabelle aus. Drücken Sie
+          auf der Seite Strg+Umschalt+J (auf dem Mac Cmd+Option+J), fügen Sie diese Zeile ein und
+          drücken Sie Enter. Blockiert Chrome das Einfügen, tippen Sie zuerst den Satz ein, den es
+          verlangt.
+        </p>
+        <pre><code>copy([...document.querySelectorAll('main a[href]')].filter(a =&gt; a.innerText.trim()).map(a =&gt; { const l = document.createElement('a'); l.href = a.href; l.textContent = a.innerText.trim().replace(/\s+/g, ' '); return '&lt;li&gt;' + l.outerHTML + '&lt;/li&gt;'; }).join('\n'))</code></pre>
+        <p>
+          Danach liegen fertige HTML-Zeilen in der Zwischenablage. <code>main</code> steht für den
+          Hauptteil der Seite. Fehlt er im Code, bleibt das Ergebnis leer, dann setzen Sie einen
+          anderen Block ein. Genau ist das nicht: Auf der Ministerienseite kamen 18 Zeilen statt 16
+          heraus, weil auch zwei „Teilen“-Schaltflächen im Hauptteil liegen. Die löscht man von
+          Hand.
+        </p>
+
+        <h2>Die Excel-Linkliste: URL, Titel, Notiz</h2>
+        <p>
+          In der eingefügten Tabelle steht die Adresse in Spalte A und der Linktext in Spalte B.
+          Dahinter folgen <code>domain</code>, <code>count</code> und weitere Spalten, die Sie für
+          eine einfache Linkliste löschen können.
+        </p>
+        <p>
+          Die Adressen kommen als reiner Text in die Tabelle. Zum Anklicken schreiben Sie in eine
+          freie Spalte:
+        </p>
+        <pre><code>=HYPERLINK(A2;B2)</code></pre>
+        <p>
+          Ziehen Sie die Formel nach unten. In der Spalte stehen dann die Titel, und ein Klick
+          öffnet die Seite. Praktisch sind noch zwei Spalten: <b>Notiz</b> (wozu der Link gut ist)
+          und <b>Geprüft am</b>.
+        </p>
+        <p>
+          Titel wie „hier“ oder „mehr“ schreiben Sie am besten gleich um. In einer Liste fehlt der
+          Satz drumherum, und niemand weiß, wohin der Link führt.
+        </p>
+
+        <h2>Die HTML-Linkliste: Formel und Vorlage</h2>
+        <p>
+          Diese Formel macht aus einer Zeile einen Listeneintrag. Sie erwartet die Adresse in A2 und
+          den Titel in B2:
+        </p>
+        <pre><code>="&lt;li&gt;&lt;a href="""&amp;WECHSELN(WECHSELN(A2;"&amp;";"&amp;amp;");"""";"&amp;quot;")&amp;"""&gt;"&amp;WECHSELN(WECHSELN(B2;"&amp;";"&amp;amp;");"&lt;";"&amp;lt;")&amp;"&lt;/a&gt;&lt;/li&gt;"</code></pre>
+        <p>
+          Kopieren Sie die Formelspalte und fügen Sie sie anstelle der Kommentarzeile in diese
+          Vorlage ein:
+        </p>
+        <pre><code>&lt;!doctype html&gt;
+&lt;html lang="de"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Linkliste&lt;/title&gt;
+&lt;h1&gt;Linkliste&lt;/h1&gt;
+&lt;ul&gt;
+&lt;!-- hier die Zeilen aus Excel --&gt;
+&lt;/ul&gt;
+&lt;/html&gt;</code></pre>
+        <p>
+          Speichern Sie das in einem Texteditor als <code>linkliste.html</code> mit der Kodierung
+          UTF-8 und öffnen Sie die Datei per Doppelklick. Die Zeile mit <code>charset</code> sagt
+          dem Browser, wie er Umlaute lesen soll, lassen Sie sie also stehen.
+        </p>
+        <figure class="wide">
+          <img
+            src="../../../guides/img/linkliste-erstellen/fertige-html-liste.webp"
+            width="600"
+            height="380"
+            alt="Fertige HTML-Seite mit der Überschrift Linkliste und den 16 Bundesministerien als anklickbare Aufzählung"
+          />
+          <figcaption>
+            Das Ergebnis im Browser: <b>16 Einträge</b>, ohne Gestaltung. Das Aussehen übernimmt
+            Ihre Website oder eigenes CSS.
+          </figcaption>
+        </figure>
+
+        <h3>Warum die Formel so lang ist</h3>
+        <p>
+          <code>WECHSELN</code> ersetzt Zeichen, die in HTML eine eigene Bedeutung haben. Wir haben
+          eine Liste mit acht absichtlich schwierigen Einträgen durchgespielt. Ohne die Ersetzungen
+          gingen zwei davon kaputt: Aus „Das Element <code>&lt;b&gt;</code> richtig setzen“
+          verschwand das <code>&lt;b&gt;</code>, aus einem anderen Titel ein
+          <code>&amp;nbsp;</code>. Mit der langen Formel stimmten alle acht. „Müller &amp; Söhne“
+          übersteht dagegen auch eine einfache Formel ohne <code>WECHSELN</code>.
+        </p>
+        <p>
+          Eine Einschränkung: Berechnet haben wir die HTML-Formel mit einem eigenen kleinen Skript,
+          das die deutsche Schreibweise mit Semikolon versteht, nicht in Excel selbst. Sehen Sie
+          sich nach dem Einfügen in den Editor die erste Zeile an. Sie muss mit
+          <code>&lt;li&gt;</code> beginnen und nicht mit einem Anführungszeichen.
+        </p>
+
+        <h2>Linkliste in SharePoint anlegen</h2>
+        <p>
+          Microsoft beschreibt den Weg über eine Excel-Datei. Getestet haben wir ihn nicht, die
+          Schritte stammen aus der Hilfe:
+        </p>
+        <ol>
+          <li>
+            Formatieren Sie Ihre Daten in Excel auf der Registerkarte <b>Start</b> mit
+            <b>Als Tabelle formatieren</b> und speichern Sie die Datei als .xlsx.
+          </li>
+          <li>
+            Legen Sie in SharePoint oder in der Listen-App von Microsoft 365 eine neue Liste an und
+            wählen Sie <b>Aus Excel</b>.
+          </li>
+          <li>
+            Laden Sie die Datei hoch und wählen Sie die Tabelle und die Spalten aus, die Sie
+            brauchen. Dann <b>Weiter</b>.
+          </li>
+          <li>Vergeben Sie einen Namen und klicken Sie auf <b>Erstellen</b>.</li>
+        </ol>
+        <p>
+          In Teams gibt es denselben Import in einem Kanal. Drei Dinge sollten Sie vorher wissen:
+          Bei 5.000 Zeilen ist Schluss. Die hochgeladene Datei bleibt auf der Website gespeichert,
+          andere können die Ursprungsdaten also sehen. Und ist <b>Datei hochladen</b> ausgegraut,
+          fehlt Ihnen die Berechtigung.
+        </p>
+        <p>
+          Importieren Sie die Spalte mit den reinen Adressen, nicht die mit der
+          <code>HYPERLINK</code>-Formel. Ob SharePoint daraus sofort anklickbare Links macht,
+          probieren Sie am besten mit drei Zeilen aus, bevor Sie die ganze Liste hochladen.
+        </p>
+
+        <h2>Doppelte und veraltete Einträge</h2>
+        <p>
+          Haben Sie Links von mehreren Seiten untereinander eingefügt, entfernt Excel Wiederholungen
+          mit <b>Daten &gt; Duplikate entfernen</b>. Setzen Sie das Häkchen nur bei der Spalte mit
+          der URL. Excel löscht die Zeilen dauerhaft, legen Sie vorher eine Kopie des Blatts an.
+        </p>
+        <p>
+          Schwieriger sind tote Links. Link Extractor prüft nicht, ob eine Adresse noch erreichbar
+          ist. Bei einer Liste mit 30 Einträgen ist Durchklicken der zuverlässigste Test, das Datum
+          kommt in <b>Geprüft am</b>. Steht dort überall noch das vorletzte Jahr, wird es Zeit.
+        </p>
+
+        <p class="more">
+          Siehe auch: <a href="../copy-hyperlinks-from-website-to-excel/">Links einer Webseite nach
+          Excel holen</a>, <a href="../export-links-to-csv/">Links als CSV exportieren</a> und
+          <a href="../copy-links-from-selection/">Links nur aus einer Auswahl kopieren</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Quellen</h2>
+          <ul>
+            <li>
+              <a href="https://support.microsoft.com/de-DE/sharepoint/lists/data-and-lists/create-a-list-based-on-a-spreadsheet">Erstellen
+              einer auf einer Kalkulationstabelle basierenden Liste (Microsoft Support)</a>
+            </li>
+            <li>
+              <a href="https://support.microsoft.com/de-de/excel/functions/hyperlink-function">HYPERLINK-Funktion
+              (Microsoft Support)</a>
+            </li>
+            <li>
+              <a href="https://support.microsoft.com/de-de/excel/find-and-remove-duplicates">Suchen
+              und Entfernen von Duplikaten (Microsoft Support)</a>
+            </li>
+            <li>
+              <a href="https://developer.mozilla.org/de/docs/Web/HTML/Reference/Elements/a">HTML-Element
+              a (MDN)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Startseite</a> · <a href="../../../privacy/">Datenschutzerklärung</a> ·
+        <a href="../../../feedback/">Kontakt</a>
+      </p>
+      <p>Links verlassen Ihren Browser nie.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

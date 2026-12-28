@@ -1,0 +1,259 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/chrome-tab-url-ikkatsu/ja.md:
+  edit that file and run `npm run site:guide -- chrome-tab-url-ikkatsu`, not this page.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chromeで開いているタブのURLを一括コピー — Link Extractor</title>
+    <meta
+      name="description"
+      content="Chrome で開いているタブの URL を、拡張機能なしで一括コピーする方法。全タブをブックマークしてコピーする手順、タイトル付きの表にする方法、タブグループで起きる抜けの防ぎ方も説明します。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/chrome-tab-url-ikkatsu/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Chromeで開いているタブのURLを一括コピー" />
+    <meta
+      property="og:description"
+      content="全タブをブックマークすれば、URL をまとめて取り出せます。タイトル付きの表にする方法と、タブグループの注意点も。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/chrome-tab-url-ikkatsu/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Chrome で開いているタブの URL を一括コピーする方法",
+            "description": "Chrome で開いているタブの URL を、拡張機能なしで一括コピーする方法。全タブをブックマークしてコピーする手順、タイトル付きの表にする方法、タブグループで起きる抜けの防ぎ方も説明します。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/chrome-tab-url-ikkatsu/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ja/guides/chrome-tab-url-ikkatsu/"
+            },
+            "image": "https://link-extractor.com/guides/img/chrome-tab-url-ikkatsu/12-tabs-folder.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "ガイド",
+                "item": "https://link-extractor.com/ja/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Chrome で開いているタブの URL を一括コピーする方法",
+                "item": "https://link-extractor.com/ja/guides/chrome-tab-url-ikkatsu/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">ガイド</a></p>
+      <h1>Chrome で開いているタブの URL を一括コピーする方法</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加（無料）</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>結論：</b>Chrome で開いているタブの URL を一括コピーするには、まず Ctrl+Shift+D（Mac は Cmd+Shift+D）で全部のタブを 1
+          つのフォルダにブックマークします。URL だけでよければ、ブックマーク マネージャーでフォルダの中身を選んでコピーします。タイトルも必要なら、ブックマークを HTML
+          ファイルに書き出して表にします。
+        </p>
+
+        <h2>URL だけをコピーする</h2>
+        <ol>
+          <li>Ctrl+Shift+D（Mac は Cmd+Shift+D）を押し、「調べもの 12月」のような、あとで見つけやすい名前のフォルダに保存します。</li>
+          <li>Ctrl+Shift+O（Mac は Cmd+Option+B）でブックマーク マネージャーを開き、保存したフォルダを選びます。</li>
+          <li>ブックマークを 1 つクリックして Ctrl+A、続けて Ctrl+C を押します（Mac は Cmd+A と Cmd+C）。</li>
+          <li>メモ帳やスプレッドシートに貼り付けます。URL が 1 行に 1 つずつ並び、タイトルは付きません。</li>
+        </ol>
+        <p>
+          手順 1 と 2 のショートカットは、Google のヘルプに載っています。手順 3 と 4 はヘルプに説明がなく、Chrome のもとになっている Chromium
+          のソースコードで確かめた動作です。画面で操作して試したわけではないので、貼り付けたら行の数を見てください。
+        </p>
+        <p>行がタブより少ないときは、次の 2 つを疑います。</p>
+        <ul>
+          <li><b>別のウィンドウのタブ。</b>残りのウィンドウでも手順 1 を行います。</li>
+          <li>
+            <b>グループにまとめたタブ。</b>同じソースコードによると、グループはフォルダの中の小さなフォルダとして保存され、コピーするとフォルダ名だけになります。グループのフォルダを
+            1 つずつ開いてコピーするか、次の方法を使ってください。
+          </li>
+        </ul>
+
+        <h2>タイトルと URL を表にする</h2>
+        <p>
+          ブックマークの書き出しには、ページのタイトルも入っています。書き出したファイルはリンクが並んだ Web
+          ページなので、リンクを読み取る道具で表にできます。ここでは、私たちが作っている無料の拡張機能 Link Extractor を使います。
+        </p>
+        <p>Link Extractor が読むのは、開いているページのリンクです。<b>タブの一覧を直接読むことはできません。</b>そのため、一度ファイルにします。</p>
+        <ol>
+          <li>ブックマーク マネージャーの上部にあるその他アイコン（⋮）から、<b>ブックマークをエクスポート</b>を選びます。</li>
+          <li>
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Chrome
+            ウェブストアから Link Extractor を追加</a>し、拡張機能の詳細画面で<b>ファイルの URL へのアクセスを許可する</b>をオンにします。この設定は最初の
+            1 回だけです。
+          </li>
+          <li>保存した HTML ファイルを Chrome で開きます。すべてのブックマークが入っているので、今回のフォルダ名から最後のリンクまでをマウスで選択します。</li>
+          <li>選択した部分を右クリックし、<b>選択範囲のリンクを取得</b>を選びます。</li>
+          <li>
+            <b>URL をコピー</b>の横のメニューで <b>Excel 用の表</b>を選び、Excel か Google スプレッドシートに貼り付けます。ファイルがほしいときは
+            <b>CSV をダウンロード</b>を使います。
+          </li>
+        </ol>
+        <figure class="wide">
+          <img
+            src="../../../guides/img/chrome-tab-url-ikkatsu/12-tabs-folder.webp"
+            width="661"
+            height="640"
+            alt="ブックマークのファイルで「調べもの 12タブ」のフォルダを選択し、横の Link Extractor に 12 件のリンクがタイトル付きで並んでいる"
+          />
+          <figcaption>ファイル全体は 15 件。フォルダを選択すると、保存したタブの 12 件だけになります</figcaption>
+        </figure>
+        <p>
+          設定画面の詳しい説明や列の意味は、<a href="../convert-bookmarks-html-to-excel/">ブックマークをエクセル・CSV
+          に書き出す方法</a>にあります。
+        </p>
+
+        <h3>12 個のタブで試した結果</h3>
+        <p>
+          2026 年 12 月に、12 個分のタブで手順 3 から先を試しました。1 個は固定したタブ、3
+          個は「レシピ」というグループのタブです。ブックマークの保存と書き出しの画面は自動テストで操作できないので、ファイルは Chrome と同じ形式で用意しました。この 2
+          つの操作は試しておらず、Google のヘルプに沿って書いています。
+        </p>
+        <ul>
+          <li>12 件すべてのタイトルと URL が、タブと同じ順番で並びました。</li>
+          <li>グループの 3 件も一覧に入りました。</li>
+          <li>固定したタブは、もともとタブの列の先頭にあるため、一覧でも先頭でした。</li>
+          <li>
+            日本語を含む URL は、CSV では <code>%E3…</code>
+            の形になりました。気になるときは<a href="../nihongo-url-nagaku-naru/">日本語の URL を元に戻す方法</a>をご覧ください。
+          </li>
+        </ul>
+
+        <h2>保存したタブをまとめて開き直す</h2>
+        <p>
+          ブックマーク マネージャーでフォルダを右クリックし、<b>すべて開く</b>を選びます。12 件のフォルダでは、そのまま 12 個のタブが開きました。16
+          件以上になると、開く前に確認が出ます。
+        </p>
+        <p>
+          ここでもグループには気をつけてください。中にグループのフォルダがあると、<b>すべて開く</b>はその中のタブを開きません。先ほどの 12 件では 9
+          件しか開きませんでした。メニューの「すべて開く（9 件の URL）」という数で、押す前に気づけます。残りは、グループのフォルダでもう一度<b>すべて開く</b>を選びます。
+        </p>
+
+        <h2>別のパソコンに移したいだけなら</h2>
+        <p>
+          表にする必要はありません。書き出した HTML ファイルを移し、移動先の Chrome
+          で、右上のその他アイコンから<b>ブックマークとリスト</b>、<b>ブックマークと設定をインポート</b>の順に進み、ファイルを選びます。ブックマークを Google
+          アカウントに保存しているなら、ファイルも不要です。移動先の Chrome に同じアカウントでログインすれば、そのフォルダを使えます。
+        </p>
+
+        <h2>毎日コピーするなら、タブ専用の拡張機能</h2>
+        <p>
+          週に何度もタブの URL を集めるなら、ブックマークを経由するより、タブの URL をコピーする専用の拡張機能のほうが手早く済みます。Chrome ウェブストアにいくつもあります。
+        </p>
+        <p>
+          追加するときに「閲覧履歴の読み取り」という警告が出ることがあります。これは、開いているタブの URL
+          やタイトルを読むための権限に付く警告です。開発元とレビューを確かめてから追加してください。たまに使うだけなら、ブックマークの方法で足ります。
+        </p>
+
+        <p class="more">
+          関連：<a href="../copy-multiple-links-at-once/">ページ内のリンクを一括コピーする方法</a>、<a href="../extract-links-from-html-file/">HTML
+          ファイルからリンクを抽出する方法</a>
+        </p>
+
+        <section class="sources">
+          <h2>参考資料</h2>
+          <ul>
+            <li>
+              <a href="https://support.google.com/chrome/answer/157179?hl=ja">Chrome のキーボード
+              ショートカット（Google Chrome ヘルプ）</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/chrome/answer/96816?hl=ja">Chrome
+              のブックマークと設定をインポートする（Google Chrome ヘルプ）</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/chrome/answer/188842?hl=ja">ブックマークを作成、表示、編集する（Google
+              Chrome ヘルプ）</a>
+            </li>
+            <li>
+              <a href="https://developer.chrome.com/docs/extensions/reference/permissions-list?hl=ja">拡張機能の権限と警告の一覧（Chrome
+              for Developers）</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">ホーム</a> · <a href="../../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

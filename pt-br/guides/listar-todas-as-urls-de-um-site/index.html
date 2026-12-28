@@ -1,0 +1,380 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/listar-todas-as-urls-de-um-site/pt-br.md:
+  edit that file and run `npm run site:guide -- listar-todas-as-urls-de-um-site`, not this page.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Como listar todas as URLs de um site, WordPress ou não — Link Extractor</title>
+    <meta
+      name="description"
+      content="Ache o sitemap do site e salve todas as URLs com um comando. Exemplo real em WordPress: 3.737 endereços, dos quais só 1.496 são matérias."
+    />
+    <link rel="canonical" href="https://link-extractor.com/pt-br/guides/listar-todas-as-urls-de-um-site/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Como listar todas as URLs de um site, WordPress ou não" />
+    <meta
+      property="og:description"
+      content="Ache o sitemap do site e salve todas as URLs com um comando. Exemplo real em WordPress: 3.737 endereços, dos quais só 1.496 são matérias."
+    />
+    <meta property="og:url" content="https://link-extractor.com/pt-br/guides/listar-todas-as-urls-de-um-site/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Como listar todas as URLs de um site",
+            "description": "Ache o sitemap do site e salve todas as URLs com um comando. Exemplo real em WordPress: 3.737 endereços, dos quais só 1.496 são matérias.",
+            "inLanguage": "pt-BR",
+            "url": "https://link-extractor.com/pt-br/guides/listar-todas-as-urls-de-um-site/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/pt-br/guides/listar-todas-as-urls-de-um-site/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/pt-br/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guias",
+                "item": "https://link-extractor.com/pt-br/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Como listar todas as URLs de um site",
+                "item": "https://link-extractor.com/pt-br/guides/listar-todas-as-urls-de-um-site/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guias</a></p>
+      <h1>Como listar todas as URLs de um site</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Adicionar ao Chrome — é grátis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">
+          Verificado em <time datetime="2026-12-28">28 de dezembro de 2026</time>
+        </p>
+        <p>
+          Para listar todas as URLs de um site, abra o sitemap dele: <code>/wp-sitemap.xml</code> se
+          o site for WordPress, <code>/sitemap.xml</code> nos outros. Ali estão os endereços que o
+          próprio site entrega aos buscadores, e um comando no terminal salva todos num arquivo. A
+          nossa extensão não faz esse trabalho: ela lê uma página por vez, a que está aberta.
+        </p>
+        <p>
+          Fizemos o caminho inteiro num site de verdade, o Jornal da Unesp, que usa WordPress.
+          Saíram 3.737 URLs em cerca de meio minuto.
+        </p>
+
+        <h2>Ache o sitemap</h2>
+        <p>
+          Comece por <code>exemplo.com.br/robots.txt</code>. Muitos sites escrevem ali o endereço
+          certo, numa linha que começa com <code>Sitemap:</code>. O do Jornal da Unesp termina
+          assim:
+        </p>
+        <pre><code>Sitemap: https://jornal.unesp.br/wp-sitemap.xml</code></pre>
+        <p>
+          Se não houver essa linha, teste os dois endereços do começo. Deu erro nos dois? O site
+          pode não ter sitemap. O WordPress, por exemplo, desliga o dele quando o dono marca a opção
+          que pede aos buscadores para não indexar o site.
+        </p>
+
+        <h2>O que vem dentro, no WordPress</h2>
+        <p>
+          O <code>/wp-sitemap.xml</code> não traz as páginas. Ele é um índice que aponta para outros
+          mapas, um para cada tipo de conteúdo. No Jornal da Unesp eram oito, em 28 de dezembro de
+          2026:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Mapa</th>
+                <th>O que é</th>
+                <th>URLs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>posts-post</code></td>
+                <td>Matérias</td>
+                <td>1.496</td>
+              </tr>
+              <tr>
+                <td><code>posts-page</code></td>
+                <td>Páginas fixas, incluindo a inicial</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td><code>taxonomies-post_tag</code></td>
+                <td>Tags</td>
+                <td>1.999</td>
+              </tr>
+              <tr>
+                <td><code>taxonomies-autoria</code></td>
+                <td>Autores dos textos</td>
+                <td>214</td>
+              </tr>
+              <tr>
+                <td><code>taxonomies-serie</code></td>
+                <td>Séries</td>
+                <td>10</td>
+              </tr>
+              <tr>
+                <td><code>users</code></td>
+                <td>Usuários do WordPress</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td><code>posts-pgc_simply_gallery</code></td>
+                <td>Galerias</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td><code>taxonomies-category</code></td>
+                <td>Categorias</td>
+                <td>4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Mais da metade da lista são tags. Se você quer o conteúdo do site, para uma migração ou um
+          inventário, a resposta útil é 1.499, e não 3.737. Vale fazer essa conta antes de concluir
+          que um site é enorme.
+        </p>
+        <p>
+          Os nomes mudam de um site para outro: <code>autoria</code> e <code>serie</code> foram
+          criados pelo jornal. O WordPress põe até 2.000 endereços em cada mapa e, se passar disso,
+          abre mais um.
+        </p>
+        <p>Este comando faz a contagem, um mapa por linha:</p>
+        <pre><code>for m in $(curl -s https://jornal.unesp.br/wp-sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*' | cut -c6-); do
+  printf '%s\t%s\n' "$(curl -s "$m" | grep -o '&lt;loc&gt;' | wc -l | tr -d ' ')" "$m"; sleep 2
+done</code></pre>
+
+        <h2>Salve todas as URLs</h2>
+        <h3>No Mac, pelo Terminal</h3>
+        <p>Troque o endereço pelo do seu sitemap e cole tudo:</p>
+        <pre><code>for m in $(curl -s https://jornal.unesp.br/wp-sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*' | cut -c6-); do
+  curl -s "$m" | grep -o '&lt;loc&gt;[^&lt;]*' | cut -c6-; sleep 2
+done &gt; ~/Downloads/urls.txt</code></pre>
+        <p>
+          O arquivo <code>urls.txt</code> fica na pasta Downloads, com uma URL por linha. O
+          <code>sleep 2</code> espera dois segundos entre um mapa e outro, para não pesar no site.
+        </p>
+        <p>
+          Só quer as matérias? Coloque <code>| grep posts-post</code> logo depois de
+          <code>cut -c6-</code>, na primeira linha, antes do parêntese. No nosso teste ficaram as
+          1.496.
+        </p>
+        <p>
+          O comando serve para outros sitemaps que sejam um índice, não só os do WordPress. Se os
+          endereços dos mapas terminarem em <code>.gz</code>, os arquivos vêm compactados: escreva
+          <code>curl -s "$m" | gunzip</code> no lugar de <code>curl -s "$m"</code>. E se o arquivo
+          já listar as páginas diretamente, basta isto:
+        </p>
+        <pre><code>curl -s https://exemplo.com.br/sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*' | cut -c6- &gt; ~/Downloads/urls.txt</code></pre>
+        <p>
+          Endereços com <code>&amp;</code> aparecem no sitemap como <code>&amp;amp;</code>. É a
+          regra do formato. Troque de volta com o localizar e substituir da planilha.
+        </p>
+
+        <h3>No Windows ou sem terminal, pelo Chrome</h3>
+        <p>
+          Abra um dos mapas, aperte Ctrl+Shift+J (no Mac, Cmd+Option+J), cole a linha e aperte
+          Enter. Se o Chrome bloquear a colagem, digite a frase que ele pede e tente de novo.
+        </p>
+        <pre><code>copy((await (await fetch(location.href)).text()).match(/(?&lt;=&lt;loc&gt;)[^&lt;]+/g).join('\n'))</code></pre>
+        <p>
+          As URLs vão para a área de transferência. No índice você recebe os oito mapas; no mapa de
+          matérias, as 1.496. Repita em cada mapa que interessa.
+        </p>
+
+        <h2>O sitemap aparece como código no Chrome</h2>
+        <p>
+          O site não está quebrado. O WordPress mostrava esses arquivos como uma tabela com links,
+          usando uma tecnologia chamada XSLT. O Google informa que o Chrome a desativou na versão
+          158, de 17 de novembro de 2026.
+        </p>
+        <p>
+          Sem a tabela, os endereços viram texto simples, e uma extensão que lê links não tem o que
+          ler. Na nossa, nenhum dos oito mapas do Jornal da Unesp entrou na lista. Já a linha do
+          console, que lê o arquivo e não a página, funcionou com e sem XSLT.
+        </p>
+        <p>
+          Fizemos esse teste no Chromium 156 com o XSLT desligado de propósito, não num Chrome 158
+          comum.
+        </p>
+
+        <h2>O site é seu</h2>
+        <p>
+          Quem tem acesso ao painel do WordPress não precisa do sitemap. O plugin gratuito Export
+          All URLs gera um arquivo CSV com título, URL, status, categorias, autor e data. Depois de
+          instalar, abra <b>Ferramentas</b> &gt; <b>Export All URLs</b>, escolha o tipo de conteúdo
+          e os campos e clique em <b>Download</b>. O nome do botão vem da descrição em inglês do
+          plugin.
+        </p>
+        <p>
+          A vantagem sobre o sitemap é o filtro por status da publicação, além de período e autor.
+          Descrevemos o plugin pela página oficial dele; não o instalamos.
+        </p>
+
+        <h2>Só uma categoria</h2>
+        <p>
+          Aqui o sitemap ajuda pouco. O endereço de uma matéria do Jornal da Unesp traz a data e o
+          título, não a categoria:
+        </p>
+        <pre><code>https://jornal.unesp.br/2021/04/05/retorno-as-aulas-ainda-sabemos-muito-pouco/</code></pre>
+        <p>
+          Olhando a lista de 1.496, não dá para saber o que é artigo e o que é reportagem. A página
+          da categoria sabe, e é nela que uma extensão compensa. Com o
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a>, que é gratuito:
+        </p>
+        <ol>
+          <li>Abra a página da categoria e selecione com o mouse a lista de matérias.</li>
+          <li>
+            Clique com o botão direito e escolha <b>Coletar links da seleção</b>. Menu e rodapé
+            ficam de fora.
+          </li>
+          <li>Clique em <b>Copiar URLs</b> e cole numa planilha.</li>
+          <li>Passe para a página seguinte da categoria e repita.</li>
+        </ol>
+        <p>
+          Em <code>/category/artigos/</code>, as 15 matérias da página estavam na lista; em
+          <code>/category/reportagens/</code>, as 14. (Coletamos a página inteira, sem seleção, com
+          a versão 1.2.4.) O limite é a paciência: artigos ocupa 12 páginas, reportagens, 74. Para
+          doze, funciona. Para 74, peça uma exportação a quem administra o site.
+        </p>
+        <p>
+          Se a página de categoria for uma só e bem comprida, veja
+          <a href="../extract-links-from-large-pages/">como extrair links de páginas grandes</a>.
+        </p>
+
+        <h2>E pesquisar <code>site:</code> no Google?</h2>
+        <p>
+          Serve para uma olhada rápida, principalmente quando não há sitemap. Digite
+          <code>site:exemplo.com.br</code>, sem espaço depois dos dois-pontos. Mas o Google avisa
+          que essa pesquisa não mostra necessariamente todas as URLs indexadas, então não use o
+          resultado como inventário nem como contagem.
+        </p>
+
+        <h2>O que nenhuma lista garante</h2>
+        <p>
+          O sitemap mostra o que o site escolheu publicar ali. Rascunhos não aparecem, e o dono pode
+          tirar do mapa tipos inteiros de conteúdo. Quando a lista precisa ser completa, como numa
+          troca de domínio, junte o sitemap com a exportação do painel e com um rastreador, um
+          programa que segue os links de página em página. Depois compare as colunas: o que aparece
+          em uma só é o que merece ser conferido.
+        </p>
+
+        <p class="more">
+          Relacionado:
+          <a href="../copy-all-links-from-a-web-page/">como copiar todos os links de uma página</a>,
+          <a href="../find-internal-and-external-links/">como encontrar links internos e
+          externos</a> e <a href="../export-google-search-results-to-excel/">como exportar os
+          resultados do Google para o Excel</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Fontes</h2>
+          <ul>
+            <li>
+              <a href="https://www.sitemaps.org/pt_BR/protocol.html">Protocolo de sitemaps
+              (sitemaps.org)</a>
+            </li>
+            <li>
+              <a href="https://make.wordpress.org/core/2020/07/22/new-xml-sitemaps-functionality-in-wordpress-5-5/">Novos
+              sitemaps XML do WordPress 5.5 (WordPress, em inglês)</a>
+            </li>
+            <li>
+              <a href="https://br.wordpress.org/plugins/export-all-urls/">Export All URLs (plugins
+              do WordPress)</a>
+            </li>
+            <li>
+              <a href="https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site?hl=pt-br">Operador
+              de pesquisa site: (Central da Pesquisa Google)</a>
+            </li>
+            <li>
+              <a href="https://developer.chrome.com/docs/web-platform/deprecating-xslt">Remoção do
+              XSLT no Chrome (Chrome for Developers, em inglês)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Início</a> · <a href="../../../privacy/">Política de privacidade</a> ·
+        <a href="../../../feedback/">Contato</a>
+      </p>
+      <p>Os links nunca saem do seu navegador.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

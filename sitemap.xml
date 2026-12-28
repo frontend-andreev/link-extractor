@@ -14,23 +14,23 @@
   </url>
   <url>
     <loc>https://link-extractor.com/guides/export-links-to-csv/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/guides/remove-tracking-and-redirects/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/guides/extract-links-from-large-pages/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/guides/extract-email-phone-and-file-links/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/guides/copy-link-text-and-url/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/guides/export-google-search-results-to-excel/</loc>
@@ -50,11 +50,11 @@
   </url>
   <url>
     <loc>https://link-extractor.com/guides/find-nofollow-and-outbound-links/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/guides/get-all-links-javascript-console/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/guides/best-link-extractor-extensions/</loc>
@@ -70,11 +70,11 @@
   </url>
   <url>
     <loc>https://link-extractor.com/guides/extract-links-from-html-file/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/guides/extract-links-in-page-order/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/guides/copy-multiple-links-at-once/</loc>
@@ -101,6 +101,26 @@
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/guides/extract-url-from-hyperlink-google-sheets/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/guides/extract-links-from-pdf/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/guides/decode-outlook-safe-links/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/guides/copy-link-as-markdown/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/guides/check-anchor-text-on-a-page/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/de/</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
@@ -110,7 +130,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/export-links-to-csv/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/remove-tracking-and-redirects/</loc>
@@ -126,11 +146,11 @@
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/copy-link-text-and-url/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/export-google-search-results-to-excel/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/copy-all-links-from-a-web-page/</loc>
@@ -138,7 +158,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/copy-links-from-selection/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/find-internal-and-external-links/</loc>
@@ -170,7 +190,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/extract-links-in-page-order/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/copy-multiple-links-at-once/</loc>
@@ -178,7 +198,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/copy-hyperlinks-from-website-to-excel/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/de/guides/linkclump-link-klipper-alternative/</loc>
@@ -197,6 +217,14 @@
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/de/guides/linkliste-erstellen/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/de/guides/pressespiegel-erstellen/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/fr/</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
@@ -206,7 +234,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/fr/guides/export-links-to-csv/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/fr/guides/remove-tracking-and-redirects/</loc>
@@ -222,11 +250,11 @@
   </url>
   <url>
     <loc>https://link-extractor.com/fr/guides/copy-link-text-and-url/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/fr/guides/export-google-search-results-to-excel/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/fr/guides/copy-all-links-from-a-web-page/</loc>
@@ -238,7 +266,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/fr/guides/find-internal-and-external-links/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/fr/guides/find-nofollow-and-outbound-links/</loc>
@@ -246,7 +274,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/fr/guides/get-all-links-javascript-console/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/fr/guides/best-link-extractor-extensions/</loc>
@@ -289,6 +317,14 @@
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/fr/guides/trouver-toutes-les-pages-d-un-site/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/fr/guides/extraire-lien-hypertexte-excel/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/es/</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
@@ -298,7 +334,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/export-links-to-csv/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/remove-tracking-and-redirects/</loc>
@@ -306,19 +342,19 @@
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/extract-links-from-large-pages/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/extract-email-phone-and-file-links/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/copy-link-text-and-url/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/export-google-search-results-to-excel/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/copy-all-links-from-a-web-page/</loc>
@@ -346,7 +382,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/copy-youtube-playlist-links/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/extract-links-from-email/</loc>
@@ -354,7 +390,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/extract-links-from-html-file/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/es/guides/extract-links-in-page-order/</loc>
@@ -385,6 +421,14 @@
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
+    <loc>https://link-extractor.com/es/guides/extraer-url-de-hipervinculo-excel/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/es/guides/descargar-todos-los-pdf-de-una-pagina/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://link-extractor.com/pt-br/</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
@@ -402,11 +446,11 @@
   </url>
   <url>
     <loc>https://link-extractor.com/pt-br/guides/extract-links-from-large-pages/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/pt-br/guides/extract-email-phone-and-file-links/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/pt-br/guides/copy-link-text-and-url/</loc>
@@ -414,7 +458,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/pt-br/guides/export-google-search-results-to-excel/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/pt-br/guides/copy-all-links-from-a-web-page/</loc>
@@ -426,7 +470,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/pt-br/guides/find-internal-and-external-links/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/pt-br/guides/find-nofollow-and-outbound-links/</loc>
@@ -434,7 +478,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/pt-br/guides/get-all-links-javascript-console/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/pt-br/guides/best-link-extractor-extensions/</loc>
@@ -478,6 +522,14 @@
   </url>
   <url>
     <loc>https://link-extractor.com/pt-br/guides/copiar-playlist-inteira-youtube/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/pt-br/guides/baixar-todos-os-pdf-de-um-site/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/pt-br/guides/listar-todas-as-urls-de-um-site/</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
@@ -782,11 +834,11 @@
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/copy-link-text-and-url/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/export-google-search-results-to-excel/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/copy-all-links-from-a-web-page/</loc>
@@ -794,7 +846,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/copy-links-from-selection/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/find-internal-and-external-links/</loc>
@@ -814,7 +866,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/copy-youtube-playlist-links/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/extract-links-from-email/</loc>
@@ -822,7 +874,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/extract-links-from-html-file/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/extract-links-in-page-order/</loc>
@@ -830,7 +882,7 @@
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/copy-multiple-links-at-once/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/copy-hyperlinks-from-website-to-excel/</loc>
@@ -842,10 +894,18 @@
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/convert-bookmarks-html-to-excel/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://link-extractor.com/ru/guides/vse-ssylki-s-sajta/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ru/guides/sohranit-vse-vkladki-v-fajl/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ru/guides/ne-kopiruetsya-ssylka/</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
@@ -1126,6 +1186,26 @@
   </url>
   <url>
     <loc>https://link-extractor.com/ja/guides/pdf-ikkatsu-download-chrome/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ja/guides/nihongo-url-nagaku-naru/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ja/guides/chrome-tab-url-ikkatsu/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ja/guides/sankou-bunken-url-kakikata/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ja/guides/wikipedia-sankou-bunken/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://link-extractor.com/ja/guides/youtube-url-shurui/</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>

@@ -1,0 +1,337 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/sohranit-vse-vkladki-v-fajl/ru.md:
+  edit that file and run `npm run site:guide -- sohranit-vse-vkladki-v-fajl`, not this page.
+-->
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Как сохранить все вкладки Chrome в файл или таблицу — Link Extractor</title>
+    <meta
+      name="description"
+      content="Все открытые вкладки Chrome можно сложить в папку закладок и выгрузить в файл. Как потом открыть их обратно и почему вкладки из групп не открываются."
+    />
+    <link rel="canonical" href="https://link-extractor.com/ru/guides/sohranit-vse-vkladki-v-fajl/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Как сохранить все вкладки Chrome в файл или таблицу" />
+    <meta
+      property="og:description"
+      content="Все открытые вкладки Chrome можно сложить в папку закладок и выгрузить в файл. Как потом открыть их обратно и почему вкладки из групп не открываются."
+    />
+    <meta property="og:url" content="https://link-extractor.com/ru/guides/sohranit-vse-vkladki-v-fajl/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Как сохранить все открытые вкладки Chrome в файл",
+            "description": "Все открытые вкладки Chrome можно сложить в папку закладок и выгрузить в файл. Как потом открыть их обратно и почему вкладки из групп не открываются.",
+            "inLanguage": "ru",
+            "url": "https://link-extractor.com/ru/guides/sohranit-vse-vkladki-v-fajl/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ru/guides/sohranit-vse-vkladki-v-fajl/"
+            },
+            "image": "https://link-extractor.com/guides/img/sohranit-vse-vkladki-v-fajl/papka-12-vkladok.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ru/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Инструкции",
+                "item": "https://link-extractor.com/ru/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Как сохранить все открытые вкладки Chrome в файл",
+                "item": "https://link-extractor.com/ru/guides/sohranit-vse-vkladki-v-fajl/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Инструкции</a></p>
+      <h1>Как сохранить все открытые вкладки Chrome в файл</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Добавить в Chrome — это бесплатно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p>
+          Кнопки «сохранить вкладки в файл» в Chrome нет, но хватает двух шагов. Нажмите
+          Ctrl+Shift+D (на Mac — Cmd+Shift+D), и все открытые вкладки попадут в отдельную папку
+          закладок. Потом выгрузите закладки в HTML-файл через менеджер закладок. Файл можно унести
+          на другой компьютер, а папку — открыть целиком одним пунктом меню.
+        </p>
+
+        <h2>А файл точно нужен?</h2>
+        <p>
+          Если вы просто закрываете ноутбук до завтра, хватит настройки. Откройте <b>Настройки</b>,
+          слева выберите <b>Запуск Chrome</b> и отметьте <b>Ранее открытые вкладки</b>. Браузер сам
+          вернёт то, что было открыто при выходе.
+        </p>
+        <p>
+          Папка закладок лучше, когда работу надо отложить надолго: одно случайно закрытое окно её
+          не сотрёт. А файл нужен, чтобы унести вкладки на другой компьютер, отдать коллеге или
+          сделать из них таблицу.
+        </p>
+        <p>
+          Во всех трёх случаях сохраняются только адреса и названия страниц. Недописанный
+          комментарий, заполненная форма и место, до которого вы долистали, пропадут.
+        </p>
+
+        <h2>Сложить вкладки в папку закладок</h2>
+        <ol>
+          <li>
+            Закройте лишнее. В папку попадёт каждая вкладка окна, включая почту и пустой поиск.
+          </li>
+          <li>Нажмите Ctrl+Shift+D, на Mac — Cmd+Shift+D.</li>
+          <li>
+            Дайте папке понятное имя, лучше с датой: «Ремонт, 28 декабря». Через месяц «Новая папка»
+            не скажет ничего.
+          </li>
+          <li>Сохраните и сверьте число закладок в папке с числом вкладок.</li>
+        </ol>
+        <p>
+          Окон открыто несколько? Повторите в каждом: Chrome берёт вкладки того окна, где вы нажали
+          сочетание.
+        </p>
+        <p>
+          Закреплённые вкладки окажутся в начале папки, потому что в окне они тоже стоят первыми. А
+          вот группы ведут себя неожиданно, о них дальше.
+        </p>
+
+        <h2>Выгрузить закладки в файл</h2>
+        <ol>
+          <li>
+            Нажмите на значок с тремя точками справа вверху, выберите <b>Закладки и списки</b>,
+            затем <b>Открыть менеджер закладок</b>. В справке Google он назван диспетчером закладок.
+          </li>
+          <li>
+            Вверху страницы откройте меню с тремя точками и нажмите <b>Экспортировать закладки</b>.
+          </li>
+          <li>Сохраните HTML-файл.</li>
+        </ol>
+        <p>
+          В файл попадут <b>все</b> ваши закладки, а не одна новая папка. Прежде чем отправлять его
+          кому-то, подумайте, что ещё там лежит. Для коллеги безопаснее таблица только с нужными
+          строками, о ней ниже.
+        </p>
+        <p>
+          Оба шага, папка и экспорт, описаны здесь по справке Google. Руками мы их в этот раз не
+          проходили. Проверяли то, что происходит дальше: собрали папку из 12 вкладок и файл с ней в
+          том виде, в каком их делает Chrome 156, а потом открывали вкладки обратно и переводили
+          файл в таблицу.
+        </p>
+
+        <h2>Открыть всё обратно</h2>
+        <p>
+          Щёлкните по папке правой кнопкой мыши. В меню есть пункт <b>Открыть все</b>, рядом с ним в
+          скобках стоит число.
+        </p>
+        <p>На это число и смотрите. Вот что вышло у нас 28 декабря 2026 года:</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Папка</th>
+                <th>Что произошло</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12 закладок подряд</td>
+                <td>открылись 12 вкладок в том же порядке, без вопросов</td>
+              </tr>
+              <tr>
+                <td>12 закладок, три из них во вложенной папке</td>
+                <td>открылись только 9, в меню так и было написано: (9)</td>
+              </tr>
+              <tr>
+                <td>15 закладок</td>
+                <td>открылись сразу</td>
+              </tr>
+              <tr>
+                <td>16 закладок</td>
+                <td>Chrome сначала переспросил</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Вторая строка — ловушка для тех, кто пользуется группами вкладок. При сохранении группа
+          становится папкой внутри папки, а <b>Открыть все</b> во вложенные папки не заходит.
+          Поэтому откройте сначала общую папку, потом каждую вложенную отдельно. Если групп много,
+          проще разгруппировать вкладки до того, как нажимать Ctrl+Shift+D.
+        </p>
+        <p>
+          <b>На другом компьютере</b> сначала загрузите файл: три точки → <b>Закладки и списки</b> →
+          <b>Импортировать закладки и настройки</b> → <b>Выбрать файл</b>. Если там уже были свои
+          закладки, ищите папку внутри «Выполнен импорт». Открывается она так же.
+        </p>
+
+        <h2>Сделать из вкладок таблицу</h2>
+        <p>
+          HTML-файл с закладками Chrome открывает как обычную страницу: заголовки папок и под ними
+          ссылки. Значит, их можно собрать, как с любой страницы. Мы делали это нашим бесплатным
+          расширением
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a>.
+        </p>
+        <p>Сам список вкладок расширение не видит. Без файла с закладками оно здесь не поможет.</p>
+        <ol>
+          <li>
+            Откройте <code>chrome://extensions</code>, у Link Extractor нажмите <b>Сведения</b> и
+            включите <b>Разрешить открывать локальные файлы по ссылкам</b>. По умолчанию доступ к
+            файлам выключен.
+          </li>
+          <li>Перетащите HTML-файл в окно Chrome.</li>
+          <li>Выделите мышью нужную папку, от её названия до последней закладки.</li>
+          <li>
+            Нажмите на выделение правой кнопкой и выберите <b>Собрать ссылки из выделенного</b>.
+          </li>
+          <li>Нажмите <b>Скачать CSV</b> или откройте стрелку рядом и выберите <b>Excel</b>.</li>
+        </ol>
+        <figure class="wide">
+          <img
+            src="../../../guides/img/sohranit-vse-vkladki-v-fajl/papka-12-vkladok.webp"
+            width="676"
+            height="640"
+            alt="Файл закладок Chrome с выделенной папкой «Подбор, 12 вкладок» и панель Link Extractor: 12 ссылок из выделения, на всей странице 15"
+          />
+          <figcaption>
+            В файле <b>15 закладок</b>, три из них старые. После выделения в списке остались
+            <b>12</b>, в порядке вкладок. Адреса на снимке придуманы.
+          </figcaption>
+        </figure>
+        <p>
+          Здесь группа уже не мешает: вложенная папка «Рецепты» попала в выделение вместе с
+          остальными, и все 12 строк на месте. В таблице будут адрес, название и сайт. Русские буквы
+          в адресах CSV записывает кодами вида <code>%D0%91</code>, такие ссылки работают как
+          обычно.
+        </p>
+        <p>
+          Подробно про доступ к файлам, дубли и колонки мы написали в статье
+          <a href="../convert-bookmarks-html-to-excel/">как экспортировать закладки Chrome в
+          Excel</a>.
+        </p>
+
+        <h2>Яндекс Браузер и Edge</h2>
+        <p>
+          В этих браузерах мы ничего не запускали, поэтому только то, что написано в их справке.
+        </p>
+        <p>
+          <b>Яндекс Браузер.</b> Экспорт есть: меню → <b>Закладки</b> → <b>Менеджер закладок</b>, в
+          строке <b>Панель закладок</b> справа откройте меню и выберите
+          <b>Экспорт закладок в файл HTML</b>. Работает ли там Ctrl+Shift+D, на этой странице
+          справки не сказано. Попробуйте и посмотрите, появилась ли папка.
+        </p>
+        <p>
+          <b>Microsoft Edge.</b> Сочетание то же, Ctrl+Shift+D (на Mac — Cmd+Shift+D): все открытые
+          вкладки сохраняются в избранное в новой папке.
+        </p>
+
+        <p class="more">
+          Смотрите также:
+          <a href="../extract-links-from-html-file/">как достать все ссылки из HTML-файла</a> и
+          <a href="../copy-multiple-links-at-once/">как скопировать сразу несколько ссылок</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Источники</h2>
+          <ul>
+            <li>
+              <a href="https://support.google.com/chrome/answer/157179?hl=ru">Быстрые клавиши Chrome
+              (Справка Google Chrome)</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/chrome/answer/96816?hl=ru">Как импортировать и
+              экспортировать закладки Chrome (Справка Google Chrome)</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/chrome/answer/95314?hl=ru">Ранее открытые вкладки
+              при запуске (Справка Google Chrome)</a>
+            </li>
+            <li>
+              <a href="https://yandex.ru/support/browser/ru/favourites/izbrannoe-import-export">Импорт
+              и экспорт закладок (Справка Яндекс Браузера)</a>
+            </li>
+            <li>
+              <a href="https://support.microsoft.com/ru-ru/edge/keyboard-shortcuts-in-microsoft-edge">Сочетания
+              клавиш в Microsoft Edge (Поддержка Microsoft)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">На главную</a> ·
+        <a href="../../../privacy/">Политика конфиденциальности</a> ·
+        <a href="../../../feedback/">Связаться с нами</a>
+      </p>
+      <p>Ссылки не покидают ваш браузер.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

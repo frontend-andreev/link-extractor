@@ -1,0 +1,399 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extraire-lien-hypertexte-excel/fr.md:
+  edit that file and run `npm run site:guide -- extraire-lien-hypertexte-excel`, not this page.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extraire l'URL d'un lien hypertexte dans Excel — Link Extractor</title>
+    <meta
+      name="description"
+      content="Afficher l'URL cachée derrière chaque cellule Excel, avec une fonction, une courte macro ou sans macro, et sans mélanger les adresses."
+    />
+    <link rel="canonical" href="https://link-extractor.com/fr/guides/extraire-lien-hypertexte-excel/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Extraire l'URL d'un lien hypertexte dans Excel" />
+    <meta
+      property="og:description"
+      content="Afficher l'URL cachée derrière chaque cellule Excel, avec une fonction, une courte macro ou sans macro, et sans mélanger les adresses."
+    />
+    <meta property="og:url" content="https://link-extractor.com/fr/guides/extraire-lien-hypertexte-excel/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Comment extraire l'URL d'un lien hypertexte dans Excel",
+            "description": "Afficher l'URL cachée derrière chaque cellule Excel, avec une fonction, une courte macro ou sans macro, et sans mélanger les adresses.",
+            "inLanguage": "fr",
+            "url": "https://link-extractor.com/fr/guides/extraire-lien-hypertexte-excel/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/fr/guides/extraire-lien-hypertexte-excel/"
+            },
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/fr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://link-extractor.com/fr/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Comment extraire l'URL d'un lien hypertexte dans Excel",
+                "item": "https://link-extractor.com/fr/guides/extraire-lien-hypertexte-excel/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guides</a></p>
+      <h1>Comment extraire l'URL d'un lien hypertexte dans Excel</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Ajouter à Chrome — gratuit</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p>
+          Pour extraire l'URL d'un lien hypertexte dans Excel, tout dépend de la façon dont il a été
+          créé. Sélectionnez la cellule avec les flèches du clavier, pour ne pas ouvrir le lien, et
+          regardez la barre de formule :
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Dans la barre de formule</th>
+                <th>Type de lien</th>
+                <th>Comment obtenir l'URL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>=LIEN_HYPERTEXTE(…)</code></td>
+                <td>Une fonction</td>
+                <td>Avec une formule</td>
+              </tr>
+              <tr>
+                <td>Un simple texte, « Voir la fiche »</td>
+                <td>Un lien inséré</td>
+                <td>Ctrl+K pour une cellule, une macro ou le fichier lui-même pour une colonne</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Pour un seul lien inséré, Ctrl+K suffit : l'adresse se trouve dans la zone <b>Adresse</b>.
+          Le clic droit puis <b>Modifier le lien</b> ouvre la même boîte de dialogue. Copiez
+          l'adresse et annulez.
+        </p>
+
+        <h2>Le lien vient de LIEN_HYPERTEXTE</h2>
+        <p>
+          L'adresse est le premier argument de la fonction. Dans
+          <code>=LIEN_HYPERTEXTE(C2;"Voir la fiche")</code>, elle est déjà en C2, il n'y a rien à
+          extraire. Si elle est écrite entre guillemets dans la formule, prenez ce qui se trouve
+          entre les deux premiers :
+        </p>
+        <pre><code>=TEXTE.AVANT(TEXTE.APRES(FORMULETEXTE(B2);CAR(34));CAR(34))</code></pre>
+        <p>
+          <code>CAR(34)</code> désigne le guillemet droit. TEXTE.AVANT et TEXTE.APRES demandent
+          Microsoft 365, Excel 2024 ou Excel pour le web. Nous avons construit cette formule d'après
+          l'aide de Microsoft, sans pouvoir l'exécuter dans Excel : essayez-la sur une ligne avant
+          de la recopier.
+        </p>
+        <p>
+          Sur un lien inséré, elle renvoie <code>#N/A</code>. C'est normal :
+          <code>FORMULETEXTE</code> lit une formule, et cette cellule n'en contient pas. L'adresse
+          est rangée ailleurs dans le classeur, hors de portée de cette fonction.
+        </p>
+
+        <h2>Une courte macro, avec l'URL à côté de chaque cellule</h2>
+        <p>C'est la voie la plus simple si votre entreprise autorise les macros.</p>
+        <ol>
+          <li>Appuyez sur Alt+F11, puis choisissez <b>Insérer</b> &gt; <b>Module</b>.</li>
+          <li>Collez ce code :</li>
+        </ol>
+        <pre><code>Function AdresseLien(c As Range) As String
+    If c.Hyperlinks.Count = 0 Then Exit Function
+    AdresseLien = c.Hyperlinks(1).Address
+    If c.Hyperlinks(1).SubAddress &lt;&gt; "" Then
+        AdresseLien = AdresseLien &amp; "#" &amp; c.Hyperlinks(1).SubAddress
+    End If
+End Function</code></pre>
+        <ol start="3">
+          <li>Dans la feuille, écrivez <code>=AdresseLien(B2)</code> et recopiez vers le bas.</li>
+        </ol>
+        <p>
+          <code>Address</code> donne l'adresse du lien. <code>SubAddress</code> ajoute l'emplacement
+          dans le document, par exemple une cellule quand le lien mène à une autre feuille du
+          classeur. Ces deux propriétés sont décrites par Microsoft ; nous n'avons pas exécuté la
+          macro nous-mêmes.
+        </p>
+        <p>
+          Copiez ensuite la colonne et collez-la en valeurs, pour ne plus dépendre du code. Pour
+          garder la macro, enregistrez le classeur au format <code>.xlsm</code>. Excel pour le web
+          n'exécute pas les macros.
+        </p>
+
+        <h2>Sans macro : lire le classeur lui-même</h2>
+        <p>
+          Un fichier <code>.xlsx</code> est une archive ZIP. Pour une feuille, deux fichiers
+          comptent :
+        </p>
+        <ul>
+          <li>
+            <code>xl/worksheets/sheet1.xml</code> indique quelles cellules portent un lien. Chacune
+            y reçoit un numéro : <code>rId1</code>, <code>rId2</code>…
+          </li>
+          <li>
+            <code>xl/worksheets/_rels/sheet1.xml.rels</code> indique l'adresse qui correspond à
+            chaque numéro.
+          </li>
+        </ul>
+        <p>
+          On trouve parfois le conseil d'ouvrir le second et de copier les adresses. Vous aurez bien
+          toutes les URL, mais rien ne garantit qu'elles suivent l'ordre des lignes. Dans notre
+          classeur d'essai, voici les premières :
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Position dans le fichier</th>
+                <th>Cellule réelle</th>
+                <th>Fin de l'adresse</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>B8</td>
+                <td><code>/107</code></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>B3</td>
+                <td><code>/102</code></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>B16</td>
+                <td><code>/115</code></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>B2</td>
+                <td><code>/101</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Collée en face des cellules, cette liste donnait 18 erreurs sur 20 liens. Nous avions
+          mélangé l'ordre exprès, pour voir ce que l'on risque. En passant par les numéros, les 20
+          paires étaient justes.
+        </p>
+        <p>
+          L'essai date du 28 décembre 2026, sur Mac, avec un classeur fabriqué par un programme et
+          non par Excel. Travaillez sur une copie et vérifiez quelques lignes avec Ctrl+K.
+        </p>
+
+        <h3>Sur Mac, en une commande</h3>
+        <p>
+          Ouvrez le Terminal dans le dossier du classeur, remplacez <code>classeur.xlsx</code> par
+          le nom du vôtre et collez le tout :
+        </p>
+        <pre><code>f=classeur.xlsx
+perl -e '
+  my ($s, $r) = map { scalar `unzip -p "$ARGV[0]" xl/worksheets/$_` } "sheet1.xml", "_rels/sheet1.xml.rels";
+  my %url;
+  for ($r =~ /&lt;Relationship\s[^&gt;]*&gt;/g)  { my ($i) = /\bId="([^"]*)"/; my ($t) = /\bTarget="([^"]*)"/; $url{$i} = $t }
+  for ($s =~ /&lt;hyperlink\s[^&gt;]*&gt;/g) {
+    my ($c) = /\bref="([^"]*)"/; my ($i) = /\br:id="([^"]*)"/; my ($l) = /\blocation="([^"]*)"/;
+    my $u = ($i ? $url{$i} : "") . (defined $l ? "#$l" : ""); $u =~ s/&amp;amp;/&amp;/g; print "$c\t$u\n" }
+' "$f"</code></pre>
+        <p>
+          Chaque ligne affiche la cellule, une tabulation et l'adresse. Collez le résultat dans deux
+          colonnes vides. La commande lit le classeur sans le modifier. Elle garde aussi ce qui suit
+          le <code>#</code> et les liens internes, qui s'affichent sous la forme
+          <code>#Feuil2!A1</code>.
+        </p>
+
+        <h3>Sur Windows, avec Chrome et RECHERCHEV</h3>
+        <p>C'est plus long, mais il n'y a rien à installer.</p>
+        <ol>
+          <li>
+            Faites une copie du classeur et remplacez l'extension <code>.xlsx</code> par
+            <code>.zip</code>. Si l'extension est masquée, affichez-la depuis le menu
+            <b>Afficher</b> de l'Explorateur de fichiers.
+          </li>
+          <li>
+            Dans l'archive, ouvrez <code>xl</code> puis <code>worksheets</code>. Faites glisser
+            <code>sheet1.xml</code> vers un autre dossier, puis <code>sheet1.xml.rels</code>, qui se
+            trouve dans <code>_rels</code>. Renommez ce dernier en <code>liens.xml</code>.
+          </li>
+          <li>
+            Faites glisser <code>liens.xml</code> dans un onglet de Chrome, ouvrez la console avec
+            Ctrl+Maj+J et collez cette ligne. Chrome peut d'abord vous demander de taper
+            <code>allow pasting</code>.
+          </li>
+        </ol>
+        <pre><code>copy([...document.querySelectorAll('[TargetMode="External"]')].map(r =&gt; r.getAttribute('Id') + '\t' + r.getAttribute('Target')).join('\n'))</code></pre>
+        <ol start="4">
+          <li>
+            Collez dans la cellule A1 d'une feuille vide : les numéros vont en A, les adresses en B.
+          </li>
+          <li>Ouvrez <code>sheet1.xml</code> de la même façon, avec cette ligne :</li>
+        </ol>
+        <pre><code>copy([...document.querySelectorAll('hyperlink')].map(h =&gt; h.getAttribute('ref') + '\t' + h.getAttribute('r:id')).join('\n'))</code></pre>
+        <ol start="6">
+          <li>
+            Collez en D1 : les cellules vont en D, leurs numéros en E. En F1, écrivez
+            <code>=RECHERCHEV(E1;A:B;2;FAUX)</code> et recopiez vers le bas.
+          </li>
+        </ol>
+        <p>
+          Le <code>FAUX</code> final est indispensable. Sans lui, Excel cherche une valeur
+          approchante et peut renvoyer l'adresse d'un autre lien. Un numéro <code>null</code>
+          signale un lien interne, sans URL.
+        </p>
+        <p>
+          Nous avons vérifié les deux lignes de console et l'association des 20 paires sur Mac, avec
+          Chromium 156. Les étapes de l'Explorateur et RECHERCHEV suivent l'aide de Microsoft, nous
+          ne les avons pas essayées.
+        </p>
+
+        <h2>Les adresses ne sont pas les bonnes ?</h2>
+        <p>
+          Vous lisez peut-être une autre feuille. Chaque onglet a son fichier,
+          <code>sheet2.xml</code>, <code>sheet3.xml</code>, et le numéro ne correspond pas forcément
+          à sa place en bas de l'écran. Pour les autres feuilles, changez le numéro aux deux
+          endroits : le fichier de la feuille et celui de <code>_rels</code>.
+        </p>
+        <p>
+          Un ancien classeur <code>.xls</code> n'est pas une archive ZIP. Enregistrez-le d'abord en
+          <code>.xlsx</code>.
+        </p>
+
+        <h2>La prochaine fois, copier le texte et l'URL ensemble</h2>
+        <p>
+          Ces liens cachés viennent souvent d'un tableau copié sur un site et collé tel quel. Si la
+          page est toujours en ligne, repartez d'elle plutôt que du classeur. Notre extension
+          gratuite pour Chrome,
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a>, affiche les liens de la page ouverte ; dans le menu à côté de
+          <b>Copier les URL</b>, <b>Tableau pour Excel</b> met le texte et l'adresse dans deux
+          colonnes, sur la même ligne. Elle ne lit pas les classeurs Excel, seulement les pages web.
+        </p>
+        <p>
+          La méthode est détaillée dans
+          <a href="../copy-hyperlinks-from-website-to-excel/">récupérer tous les liens d'une page
+          web dans Excel</a>.
+        </p>
+
+        <p class="more">
+          À lire aussi :
+          <a href="../copy-link-text-and-url/">copier le texte et l'URL des liens dans Excel</a> et
+          <a href="../export-links-to-csv/">exporter les liens d'une page en CSV</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              <a href="https://support.microsoft.com/fr-fr/excel/work-with-links-in-excel">Utiliser
+              des liens dans Excel (Microsoft)</a>
+            </li>
+            <li>
+              <a href="https://support.microsoft.com/fr-fr/excel/functions/formulatext-function">Fonction
+              FORMULETEXTE (Microsoft)</a>
+            </li>
+            <li>
+              <a href="https://support.microsoft.com/fr-fr/excel/create-custom-functions-in-excel">Créer
+              des fonctions personnalisées dans Excel (Microsoft)</a>
+            </li>
+            <li>
+              <a href="https://learn.microsoft.com/fr-fr/office/vba/api/excel.hyperlink.address">Propriété
+              Hyperlink.Address (Microsoft Learn)</a>
+            </li>
+            <li>
+              <a href="https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.hyperlink">Liens
+              hypertextes dans le format de fichier Excel (Microsoft Learn, en anglais)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Accueil</a> · <a href="../../../privacy/">Politique de confidentialité</a>
+        · <a href="../../../feedback/">Contact</a>
+      </p>
+      <p>Les liens ne quittent jamais votre navigateur.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

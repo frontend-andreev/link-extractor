@@ -1,0 +1,392 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/baixar-todos-os-pdf-de-um-site/pt-br.md:
+  edit that file and run `npm run site:guide -- baixar-todos-os-pdf-de-um-site`, not this page.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Como baixar todos os PDFs de um site de uma vez — Link Extractor</title>
+    <meta
+      name="description"
+      content="Junte os links dos PDFs, inclua os que a página esconde, filtre por ano e baixe tudo no Mac ou no Windows. Exemplo: 531 provas e gabaritos da OBM."
+    />
+    <link rel="canonical" href="https://link-extractor.com/pt-br/guides/baixar-todos-os-pdf-de-um-site/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Como baixar todos os PDFs de um site de uma vez" />
+    <meta
+      property="og:description"
+      content="Junte os links dos PDFs, inclua os que a página esconde, filtre por ano e baixe tudo no Mac ou no Windows. Exemplo: 531 provas e gabaritos da OBM."
+    />
+    <meta property="og:url" content="https://link-extractor.com/pt-br/guides/baixar-todos-os-pdf-de-um-site/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Como baixar todos os PDFs de uma página ou de um site",
+            "description": "Junte os links dos PDFs, inclua os que a página esconde, filtre por ano e baixe tudo no Mac ou no Windows. Exemplo: 531 provas e gabaritos da OBM.",
+            "inLanguage": "pt-BR",
+            "url": "https://link-extractor.com/pt-br/guides/baixar-todos-os-pdf-de-um-site/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/pt-br/guides/baixar-todos-os-pdf-de-um-site/"
+            },
+            "image": "https://link-extractor.com/guides/img/baixar-todos-os-pdf-de-um-site/obm-2023-pdf.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/pt-br/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guias",
+                "item": "https://link-extractor.com/pt-br/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Como baixar todos os PDFs de uma página ou de um site",
+                "item": "https://link-extractor.com/pt-br/guides/baixar-todos-os-pdf-de-um-site/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guias</a></p>
+      <h1>Como baixar todos os PDFs de uma página ou de um site</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Adicionar ao Chrome — é grátis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">
+          Verificado em <time datetime="2026-12-28">28 de dezembro de 2026</time>
+        </p>
+        <p>
+          Para baixar todos os PDFs de um site, comece pela página que reúne os arquivos: copie os
+          links dos PDFs para uma lista e entregue a lista ao <code>curl</code>, um programa que já
+          vem no Windows e no Mac. A parte que costuma dar errado não é o download, é a lista.
+          Muitos arquivos de provas, editais e apostilas mostram um ano por vez, e o resto fica
+          escondido na página.
+        </p>
+        <p>
+          Foi o que vimos no site da Olimpíada Brasileira de Matemática (OBM). A página de provas
+          antigas tem 531 PDFs. À primeira vista, só 199 aparecem.
+        </p>
+
+        <h2>Uma página ou o site inteiro?</h2>
+        <p>
+          <b>Uma página com tudo.</b> É o melhor caso, e muitos sites têm uma: “Provas anteriores”,
+          “Editais”, “Downloads”. Procure por ela antes de qualquer outra coisa.
+        </p>
+        <p>
+          <b>PDFs espalhados.</b> Pesquise no Google <code>site:exemplo.com.br filetype:pdf</code>,
+          sem espaço depois dos dois-pontos. Aparecem os PDFs desse site que o Google conhece, o que
+          pode não ser tudo. O resultado também costuma mostrar em que parte do site os arquivos
+          ficam; vá até lá e trabalhe página por página.
+        </p>
+        <p>
+          <b>São só cinco ou seis?</b> Clique com o botão direito em cada um e escolha
+          <b>Salvar link como</b>. O Chrome também pode baixar o PDF em vez de abrir: em
+          <b>Configurações</b> &gt; <b>Privacidade e segurança</b> &gt; <b>Configurações do site</b>
+          &gt; <b>Mais configurações de conteúdo</b> &gt; <b>Documentos em PDF</b>, marque
+          <b>Fazer o download dos PDFs</b>.
+        </p>
+
+        <h2>Junte os links, inclusive os escondidos</h2>
+        <p>
+          Sem instalar nada, dá para fazer isso pelo console do Chrome. Abra a página, aperte
+          Ctrl+Shift+J (no Mac, Cmd+Option+J), cole a linha e aperte Enter. Se o Chrome pedir,
+          digite <code>allow pasting</code> antes.
+        </p>
+        <pre><code>copy([...new Set([...document.links].map(a =&gt; a.href))].filter(u =&gt; /\.pdf($|[?#])/i.test(u)).join('\n'))</code></pre>
+        <p>
+          Ela copia todos os links que terminam em <code>.pdf</code>, visíveis ou não. Serve bem
+          quando você quer o arquivo completo.
+        </p>
+        <p>
+          Para escolher o que vai baixar, é melhor ver a lista. A nossa extensão gratuita, o
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a>, mostra os links da página num painel ao lado. Ela não baixa os PDFs, só
+          entrega os endereços.
+        </p>
+        <ol>
+          <li>Abra a página e clique no ícone da extensão.</li>
+          <li>
+            Em <b>Filtros e configurações</b>, no <b>Tipo</b>, escolha <b>Arquivos</b>. Digite
+            <code>.pdf</code> na pesquisa.
+          </li>
+          <li>Veja se acima da lista aparece <b>+N ocultos</b> e clique ali.</li>
+          <li>Clique em <b>Copiar URLs</b>.</li>
+        </ol>
+        <p>
+          O terceiro passo é o que faz diferença. Em 28 de dezembro de 2026, com o Chromium 156 e a
+          versão 1.2.4 da extensão, a contagem na página da OBM foi esta:
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>O que estava ligado</th>
+                <th>PDFs na lista</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Arquivos</b> e <code>.pdf</code></td>
+                <td>199</td>
+              </tr>
+              <tr>
+                <td>O mesmo, depois do clique em <b>+617 ocultos</b></td>
+                <td>531</td>
+              </tr>
+              <tr>
+                <td>PDFs que existem no código da página</td>
+                <td>531</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          O botão mostrava 617 porque conta todos os links escondidos, não só os PDFs. Sem o
+          <code>.pdf</code> na pesquisa, a lista chegava a 799: a OBM guarda também 268 arquivos
+          <code>.doc</code>.
+        </p>
+
+        <h2>Quero só um ano ou só os gabaritos</h2>
+        <p>
+          A pesquisa do painel olha o texto do link e o endereço. Digitar <code>2023 .pdf</code>
+          parece resolver, e em 2023 quase resolve: vieram os 14 arquivos certos e um intruso, a
+          prova de outra olimpíada, de 2022, que estava numa pasta de 2023.
+        </p>
+        <figure>
+          <img
+            src="../../../guides/img/baixar-todos-os-pdf-de-um-site/obm-2023-pdf.webp"
+            width="380"
+            height="640"
+            alt="Painel do Link Extractor na página de provas da OBM: pesquisa 2023 .pdf, filtro Arquivos, links ocultos incluídos e 15 de 834 links"
+          />
+          <figcaption>
+            Pesquisa por 2023 com os ocultos incluídos: 15 linhas, das quais 14 são mesmo de 2023.
+          </figcaption>
+        </figure>
+        <p>Em outros anos, não dá para confiar:</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Ano</th>
+                <th>PDFs do ano na página</th>
+                <th>A pesquisa achou</th>
+                <th>O que aconteceu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2019</td>
+                <td>14</td>
+                <td>14</td>
+                <td>Tudo certo</td>
+              </tr>
+              <tr>
+                <td>2024</td>
+                <td>14</td>
+                <td>18</td>
+                <td>4 que não são de 2024</td>
+              </tr>
+              <tr>
+                <td>2005</td>
+                <td>21</td>
+                <td>7</td>
+                <td>Faltaram 14</td>
+              </tr>
+              <tr>
+                <td>2017</td>
+                <td>14</td>
+                <td>304</td>
+                <td>290 que não são de 2017</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          O motivo está no endereço. Muitos sites guardam cada arquivo numa pasta com a data do
+          envio, como <code>/uploads/2017/01/</code>. Na OBM, mais da metade dos PDFs está em pastas
+          de janeiro e fevereiro de 2017, seja qual for o ano da prova. E há arquivos antigos sem
+          ano nenhum no nome. A pesquisa bateu exatamente em 14 dos 30 anos.
+        </p>
+        <p>
+          O mais seguro é usar o filtro do próprio site. Escolha o ano na página. Só isso ainda não
+          basta: na OBM, 191 PDFs de outras olimpíadas continuam visíveis na página. Selecione com o
+          mouse o bloco de provas, clique com o botão direito e escolha
+          <b>Coletar links da seleção</b>. Assim entram só os links do trecho marcado. Na página da
+          OBM não chegamos a testar essa seleção, então confira o número de linhas.
+        </p>
+        <p>
+          Com as palavras acontece algo parecido. <code>gabarito .pdf</code> trouxe 89 linhas, mas
+          os níveis aparecem ora como <code>nivel3</code>, ora como <code>nivel_3</code>. Antes de
+          filtrar por uma palavra, olhe alguns nomes da lista.
+        </p>
+
+        <h2>Baixe a lista</h2>
+        <h3>No Mac</h3>
+        <p>Copie a lista, abra o Terminal e crie uma pasta para ela:</p>
+        <pre><code>mkdir -p ~/Downloads/provas &amp;&amp; cd ~/Downloads/provas &amp;&amp; pbpaste &gt; lista.txt</code></pre>
+        <p>Depois, baixe:</p>
+        <pre><code>xargs curl -fL --no-progress-meter --remote-name-all --rate 30/m --no-clobber &lt; lista.txt</code></pre>
+        <p>
+          <code>--rate 30/m</code> limita o ritmo a 30 arquivos por minuto, para não sobrecarregar o
+          site. Os 531 levariam uns 18 minutos.
+        </p>
+        <p>
+          <code>--no-clobber</code> evita perder arquivos com o mesmo nome. Na OBM isso acontece: há
+          três pares, como dois <code>Prova_Nivel_1.pdf</code> em pastas diferentes. Sem essa opção,
+          o segundo apagaria o primeiro sem avisar. Com ela, o repetido ganha um número, como
+          <code>Prova_Nivel_1.pdf.1</code>; a partir do curl 8.23, fica
+          <code>Prova_Nivel_1-1.pdf</code>.
+        </p>
+        <p>
+          As duas opções pedem um curl recente, 7.84 ou mais novo; <code>curl --version</code>
+          mostra o seu. Testamos o comando num Mac com curl 8.7.1, com arquivos nossos de nomes
+          repetidos. Não baixamos o acervo da OBM.
+        </p>
+
+        <h3>No Windows</h3>
+        <p>Copie a lista, abra o PowerShell e cole uma linha de cada vez:</p>
+        <pre><code>mkdir "$HOME\Downloads\provas"; cd "$HOME\Downloads\provas"; Get-Clipboard | Set-Content lista.txt</code></pre>
+        <pre><code>Get-Content lista.txt | ForEach-Object { curl.exe -fLO --no-progress-meter --no-clobber $_; Start-Sleep 2 }</code></pre>
+        <p>
+          Use <code>curl.exe</code>, e não só <code>curl</code>: no Windows PowerShell 5.1, esse
+          nome curto chama outro comando. Não rodamos essas linhas no Windows; elas seguem a
+          documentação da Microsoft e do curl. Comece com dois ou três links.
+        </p>
+        <p>
+          No fim, compare o número de PDFs na pasta com o número de linhas da lista. Para cada
+          arquivo que falhou, o curl escreve uma mensagem que começa com <code>curl:</code>.
+        </p>
+
+        <h2>O PDF não entrou na lista</h2>
+        <p>
+          <b>Tem um botão “Baixar”, mas nada na lista.</b> O botão pode rodar um script em vez de
+          apontar para um arquivo. Clique nele e veja o que abre: se for o PDF, copie o endereço da
+          barra.
+        </p>
+        <p>
+          <b>O endereço não termina em <code>.pdf</code>.</b> Algo como
+          <code>/download?id=482</code> fica fora do filtro. Volte a mostrar todos os tipos e
+          pesquise <code>download</code>.
+        </p>
+        <p>
+          <b>O documento abre dentro da página.</b> Num visualizador embutido, o link do arquivo nem
+          sempre está na página. Procure o botão de download do visualizador.
+        </p>
+        <p>
+          <b>O site pede login.</b> O <code>curl</code> não usa a sua sessão do Chrome e recebe um
+          erro ou a página de entrada. Baixe esses pelo navegador.
+        </p>
+        <p>
+          E lembre que prova disponível para estudar não é prova liberada para republicar. Para usar
+          o material num curso ou em outro site, veja as condições de quem publicou.
+        </p>
+
+        <p class="more">
+          Relacionado: <a href="../extract-email-phone-and-file-links/">como extrair links de
+          e-mail, telefone e PDF</a>,
+          <a href="../copy-links-from-selection/">como copiar links de uma parte da página</a> e
+          <a href="../copy-all-links-from-a-web-page/">como copiar todos os links de uma página</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Fontes</h2>
+          <ul>
+            <li>
+              <a href="https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/">Provas e
+              gabaritos (OBM)</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/chrome/answer/95759?hl=pt-BR">Fazer o download de
+              um arquivo (Ajuda do Google Chrome)</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/websearch/answer/2466433?hl=pt-BR">Refinar
+              pesquisas no Google (Ajuda da Pesquisa)</a>
+            </li>
+            <li>
+              <a href="https://curl.se/docs/manpage.html">curl: manual (curl.se, em inglês)</a>
+            </li>
+            <li>
+              <a href="https://learn.microsoft.com/pt-br/windows/curl/">curl no Windows (Microsoft
+              Learn)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Início</a> · <a href="../../../privacy/">Política de privacidade</a> ·
+        <a href="../../../feedback/">Contato</a>
+      </p>
+      <p>Os links nunca saem do seu navegador.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

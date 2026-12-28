@@ -1,0 +1,358 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/ne-kopiruetsya-ssylka/ru.md:
+  edit that file and run `npm run site:guide -- ne-kopiruetsya-ssylka`, not this page.
+-->
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Не копируется ссылка: причины и что делать — Link Extractor</title>
+    <meta
+      name="description"
+      content="Нет пункта «Скопировать адрес ссылки», вставляется текст или решётка вместо адреса? Как понять причину и где взять ссылку, в том числе на Яндекс Диске."
+    />
+    <link rel="canonical" href="https://link-extractor.com/ru/guides/ne-kopiruetsya-ssylka/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Не копируется ссылка: причины и что делать" />
+    <meta
+      property="og:description"
+      content="Нет пункта «Скопировать адрес ссылки», вставляется текст или решётка вместо адреса? Как понять причину и где взять ссылку, в том числе на Яндекс Диске."
+    />
+    <meta property="og:url" content="https://link-extractor.com/ru/guides/ne-kopiruetsya-ssylka/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Не копируется ссылка: как понять причину и достать адрес",
+            "description": "Нет пункта «Скопировать адрес ссылки», вставляется текст или решётка вместо адреса? Как понять причину и где взять ссылку, в том числе на Яндекс Диске.",
+            "inLanguage": "ru",
+            "url": "https://link-extractor.com/ru/guides/ne-kopiruetsya-ssylka/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/ru/guides/ne-kopiruetsya-ssylka/"
+            },
+            "image": "https://link-extractor.com/guides/img/ne-kopiruetsya-ssylka/sem-vidov-ssylok.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ru/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Инструкции",
+                "item": "https://link-extractor.com/ru/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Не копируется ссылка: как понять причину и достать адрес",
+                "item": "https://link-extractor.com/ru/guides/ne-kopiruetsya-ssylka/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Инструкции</a></p>
+      <h1>Не копируется ссылка: как понять причину и достать адрес</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Добавить в Chrome — это бесплатно</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="short">
+          <b>Коротко:</b> если ссылка не копируется, чаще всего это либо кнопка, у которой адреса
+          нет, либо скопировался текст вместо адреса. Вставьте скопированное в Блокнот: по тому, что
+          там появится, видна причина. Когда адреса нет, перейдите по кнопке и возьмите его из
+          адресной строки.
+        </p>
+
+        <h2>Вставьте в Блокнот и посмотрите</h2>
+        <p>
+          Именно в Блокнот: там видно ровно то, что лежит в буфере, без синего текста и оформления.
+        </p>
+        <p>
+          <b>Появились слова, а не адрес.</b> Вы выделили ссылку и нажали Ctrl+C, а так копируется
+          видимый текст. Нажмите на ссылку правой кнопкой и выберите <b>Скопировать адрес ссылки</b>
+          (в разных браузерах пункт называется чуть по-разному).
+        </p>
+        <p>
+          <b>Появился адрес той же страницы с <code>#</code> на конце.</b> Это ссылка-заглушка.
+          Копирование сработало, но своего адреса у неё нет: переход, если он есть, делает скрипт.
+        </p>
+        <p>
+          <b>Появилось то, что вы копировали раньше.</b> Новое в буфер не попало. Скорее всего,
+          нужного пункта в меню не было и вы нажали соседний, или сайт не дал скопировать.
+        </p>
+        <p>
+          <b>Пункта «Скопировать адрес ссылки» нет совсем.</b> Под курсором не ссылка. Об этом
+          следующий раздел.
+        </p>
+
+        <h3>Куда копируется ссылка на компьютере</h3>
+        <p>
+          В буфер обмена. Файла или папки, где её можно найти, нет: ссылка ждёт, пока вы нажмёте
+          Ctrl+V. Скопировали что-то ещё — она заменилась. В Windows 10 и 11 есть журнал: нажмите
+          Win+V, выберите <b>Включить</b>, и дальше сможете вставлять не только последнее
+          скопированное.
+        </p>
+
+        <h2>Ссылка это или кнопка</h2>
+        <p>
+          На вид их не различить. Мы собрали страницу с семью элементами, которые все выглядят как
+          ссылки или кнопки-ссылки, и проверили каждый.
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Что на странице</th>
+                <th>Есть «Скопировать адрес ссылки»</th>
+                <th>Что скопируется</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Обычная ссылка</td>
+                <td>да</td>
+                <td>адрес</td>
+              </tr>
+              <tr>
+                <td>Кнопка, вложенная в ссылку</td>
+                <td>да</td>
+                <td>адрес</td>
+              </tr>
+              <tr>
+                <td>Картинка-ссылка</td>
+                <td>да</td>
+                <td>адрес ссылки, а не картинки</td>
+              </tr>
+              <tr>
+                <td>Ссылка с решёткой <code>#</code></td>
+                <td>да</td>
+                <td>адрес этой же страницы</td>
+              </tr>
+              <tr>
+                <td>Кнопка со скриптом</td>
+                <td><b>нет</b></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Подчёркнутый текст со скриптом</td>
+                <td><b>нет</b></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Ссылка, на которой сайт отключил правую кнопку</td>
+                <td>меню не откроется</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Адрес есть у пяти видов из семи, и у одного из этих пяти он бесполезный. Проверяли 28
+          декабря 2026 года в Chromium 156. Само меню мы не видели: первые шесть строк выведены из
+          того, что лежит под курсором, и из исходного кода Chrome. Правило там простое: пункт
+          появляется, если под курсором настоящая ссылка с адресом.
+        </p>
+        <p>
+          Быстрая примета: наведите курсор и подождите секунду. Для настоящей ссылки браузер
+          показывает адрес, для кнопки со скриптом — нет.
+        </p>
+
+        <h2>Как достать адрес кнопки</h2>
+        <p>
+          Начните с простого: нажмите её. Если открылась новая страница, адрес уже в адресной
+          строке. Щёлкните по ней, нажмите Ctrl+C и вернитесь назад. Для «Оплатить», «Удалить» и
+          «Отправить» этот способ, понятно, не годится.
+        </p>
+        <p>Нажимать нельзя или не хочется? Адрес иногда записан прямо в коде кнопки:</p>
+        <ol>
+          <li>Нажмите на кнопку правой кнопкой мыши и выберите <b>Просмотреть код</b>.</li>
+          <li>
+            Откроется панель разработчика с выделенной строкой. Поищите в ней <code>onclick</code>.
+          </li>
+          <li>
+            Если увидите что-то вроде <code>location.href='/order'</code>, то <code>/order</code> и
+            есть адрес. Допишите перед ним домен сайта.
+          </li>
+        </ol>
+        <p>
+          Часто там ничего полезного нет: адрес собирает отдельный скрипт в момент нажатия. Тогда
+          остаётся перейти или спросить у владельца сайта.
+        </p>
+        <p>
+          И ещё вариант: рядом бывает своя кнопка <b>Поделиться</b> или <b>Скопировать ссылку</b>.
+          Она надёжнее, потому что сайт сам отдаёт адрес, рассчитанный на других людей.
+        </p>
+
+        <h2>Не копируется ссылка на Яндекс Диск</h2>
+        <p>
+          Пока вы не открыли доступ к файлу, ссылки для других людей не существует. Адрес из строки
+          браузера её не заменит: для этого Диск создаёт отдельную ссылку.
+        </p>
+        <p>
+          На сайте Диска нажмите на файл один раз, затем <b>Поделиться</b> и
+          <b>Скопировать ссылку</b>. После этого файл сможет посмотреть или скачать каждый, у кого
+          есть ссылка. Закрыть доступ можно там же, и по старой ссылке люди увидят сообщение, что
+          файл недоступен. Но то, что уже скачали, у них останется.
+        </p>
+        <p>
+          В программе Яндекс Диска для Windows делиться файлами можно только с тарифом Яндекс 360.
+          Без тарифа, как пишет справка, это делают на сайте или в мобильном приложении.
+        </p>
+
+        <h2>Не копируется ссылка в Telegram</h2>
+        <p>Тут легко спутать две разные ссылки.</p>
+        <p>
+          <b>Ссылка на канал.</b> У открытого канала есть имя, и адрес выглядит как
+          <code>t.me/имя</code>. У закрытого имени нет. Попасть туда можно, если вас добавит
+          владелец или пришлёт ссылку-приглашение.
+        </p>
+        <p>
+          <b>Ссылка на сообщение.</b> В открытом канале это <code>t.me/имя/номер</code>, в закрытом
+          <code>t.me/c/…</code>. Второй вид — не приглашение: чтобы вступить в канал, человеку
+          понадобится другая ссылка.
+        </p>
+        <p>
+          Если в канале не копируется вообще ничего, владелец, вероятно, включил
+          <b>Запретить копирование</b>. Тогда подписчики не могут пересылать сообщения и сохранять
+          фото и видео. Это его решение, и настройками на вашей стороне оно не меняется. Попросите
+          ссылку у автора.
+        </p>
+
+        <h2>Когда нужна не одна ссылка</h2>
+        <p>
+          Проверять двадцать элементов правой кнопкой долго. Наше бесплатное расширение
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a> показывает все настоящие ссылки открытой страницы списком, с текстом и
+          полным адресом. Откройте страницу, нажмите на значок и найдите нужную строку поиском.
+        </p>
+        <figure class="wide">
+          <img
+            src="../../../guides/img/ne-kopiruetsya-ssylka/sem-vidov-ssylok.webp"
+            width="797"
+            height="640"
+            alt="Страница с семью видами ссылок и панель Link Extractor: 4 ссылки в списке и отметка «+1 #якорь»"
+          />
+          <figcaption>
+            Та же страница в панели. Двух элементов со скриптом в списке нет: адреса у них нет.
+            Ссылка с решёткой спрятана за <b>+1 #якорь</b>.
+          </figcaption>
+        </figure>
+        <p>
+          Отсутствие в списке тоже ответ: значит, перед вами кнопка со скриптом. Когда таких кнопок
+          на странице много, панель пишет об этом сама. На нашей странице с двенадцатью она
+          сообщила, что 12 кнопок, похожих на ссылки, не вошли в список. Если их меньше десяти, она
+          промолчит.
+        </p>
+        <p>
+          Чего расширение не сделает: не добудет адрес, которого нет в коде страницы, и не откроет
+          закрытый файл. Если сайт запретил копирование, спросите разрешения у владельца, а не ищите
+          обход.
+        </p>
+
+        <p class="more">
+          Смотрите также:
+          <a href="../copy-multiple-links-at-once/">как скопировать сразу несколько ссылок</a>,
+          <a href="../copy-links-from-selection/">как скопировать ссылки из выделенной части
+          страницы</a> и
+          <a href="../copy-all-links-from-a-web-page/">как скопировать все ссылки со страницы</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Источники</h2>
+          <ul>
+            <li>
+              <a href="https://support.microsoft.com/ru-ru/windows/apps/using-the-clipboard">Использование
+              буфера обмена (Поддержка Microsoft)</a>
+            </li>
+            <li>
+              <a href="https://yandex.ru/support/yandex-360/customers/disk/web/ru/share-access/to-file-or-folder">Поделиться
+              файлом или папкой по ссылке (Справка Яндекс Диска)</a>
+            </li>
+            <li>
+              <a href="https://yandex.ru/support/yandex-360/customers/disk/desktop/windows/ru/share">Поделиться
+              файлом или папкой (Справка Яндекс Диска для Windows)</a>
+            </li>
+            <li>
+              <a href="https://telegram.org/blog/protected-content-delete-by-date-and-more/ru">Защита
+              контента в группах и каналах (Telegram)</a>
+            </li>
+            <li>
+              <a href="https://core.telegram.org/api/links">Виды ссылок (Telegram, на
+              английском)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">На главную</a> ·
+        <a href="../../../privacy/">Политика конфиденциальности</a> ·
+        <a href="../../../feedback/">Связаться с нами</a>
+      </p>
+      <p>Ссылки не покидают ваш браузер.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

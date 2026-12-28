@@ -1,0 +1,279 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/decode-outlook-safe-links/en.md:
+  edit that file and run `npm run site:guide -- decode-outlook-safe-links`, not this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Decode Outlook Safe Links: get the original URL — Link Extractor</title>
+    <meta
+      name="description"
+      content="Turn a safelinks.protection.outlook.com address back into the original URL: by eye, with one line in Chrome, or for all the links of an email at once."
+    />
+    <link rel="canonical" href="https://link-extractor.com/guides/decode-outlook-safe-links/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../home.css" />
+    <link rel="stylesheet" href="../guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Decode Outlook Safe Links: get the original URL" />
+    <meta
+      property="og:description"
+      content="The original address is inside the Safe Link. Read it by eye, decode it with one line in Chrome, or do a whole email at once."
+    />
+    <meta property="og:url" content="https://link-extractor.com/guides/decode-outlook-safe-links/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to decode an Outlook Safe Link",
+            "description": "Turn a safelinks.protection.outlook.com address back into the original URL: by eye, with one line in Chrome, or for all the links of an email at once.",
+            "inLanguage": "en",
+            "url": "https://link-extractor.com/guides/decode-outlook-safe-links/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/guides/decode-outlook-safe-links/"
+            },
+            "image": "https://link-extractor.com/guides/img/decode-outlook-safe-links/ten-links.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://link-extractor.com/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to decode an Outlook Safe Link",
+                "item": "https://link-extractor.com/guides/decode-outlook-safe-links/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guides</a></p>
+      <h1>How to decode an Outlook Safe Link</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Add to Chrome — it's free</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">Last checked: <time datetime="2026-12-28">December 28, 2026</time></p>
+        <p>
+          The original address is still inside the long one. It's the part between <code>url=</code>
+          and the next <code>&amp;</code>, with characters like <code>:</code> and <code>/</code>
+          written as codes. Here is a made-up Safe Link, shortened at the end:
+        </p>
+        <pre><code>https://nam02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.com%2Finvoice%3Fid%3D1042%26lang%3Den%26print%3D1&amp;data=05%7C02%7C…</code></pre>
+        <p>And this is where it goes:</p>
+        <pre><code>https://example.com/invoice?id=1042&amp;lang=en&amp;print=1</code></pre>
+        <p>
+          If you only want to know which site is behind a link, you can stop here and read it by
+          eye. <code>%3A</code> is <code>:</code>, <code>%2F</code> is <code>/</code>,
+          <code>%3F</code> is <code>?</code>, <code>%3D</code> is <code>=</code> and
+          <code>%26</code> is <code>&amp;</code>. The site name comes right after
+          <code>https%3A%2F%2F</code>.
+        </p>
+        <p>
+          Still have the email open in Outlook? Hover over the link first. According to Microsoft, a
+          pop-up then shows the original URL. The wrapped version is what you're left with when the
+          link has traveled: Microsoft's documentation says a rewritten link stays rewritten when
+          somebody forwards the message or replies to it.
+        </p>
+
+        <h2>Decode one link without a website</h2>
+        <p>
+          Search for a decoder and you'll find pages where you paste the link into a box. Think
+          about what you'd be pasting: a password reset, an invoice, a shared document. Some of
+          those links work for anyone who has them. Your browser can do the same job without sending
+          the link anywhere.
+        </p>
+        <ol>
+          <li>
+            Open any tab in Chrome and press Ctrl+Shift+J (on a Mac, Cmd+Option+J). The console
+            opens.
+          </li>
+          <li>Type this line, with your link between the quotes, and press Enter:</li>
+        </ol>
+        <pre><code>new URL('PASTE_THE_LINK_HERE').searchParams.get('url')</code></pre>
+        <p>
+          The original address appears below. If Chrome blocks pasting the first time, type the
+          phrase it asks for and paste again.
+        </p>
+        <p>
+          The line takes the address apart, finds the parameter called <code>url</code> and turns
+          the codes back into characters. It doesn't open the link.
+        </p>
+
+        <h2>Decode every link in an email</h2>
+        <p>
+          For a newsletter or a long thread, going one by one gets old. Open the message in Outlook
+          in Chrome, select its text, right-click and choose
+          <b>Extract links from the selection</b>. That menu item comes with
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a>, our free extension. The panel shows the original addresses straight away,
+          each marked <b>from redirect</b>, and <b>Copy URLs</b> copies them all.
+        </p>
+        <figure class="wide">
+          <img
+            src="../img/decode-outlook-safe-links/ten-links.webp"
+            width="724"
+            height="640"
+            alt="A test email with ten links, and the panel with the ten original addresses marked from redirect"
+          />
+          <figcaption>
+            Every link on the left is a Safe Link. The panel shows where each one really goes.
+          </figcaption>
+        </figure>
+        <p>
+          We tested this on a letter saved as an HTML file, with ten invented Safe Links under ten
+          different prefixes, from <code>nam01</code> to <code>can01</code>. The addresses inside
+          were awkward on purpose: <code>&amp;</code> signs, Cyrillic letters, a second address
+          nested in the first. All ten came out exactly right, on 28 December 2026 in Chromium 156.
+          We didn't test it on a live Outlook mailbox.
+        </p>
+        <p>
+          Two settings are worth knowing, both under <b>Filters &amp; settings</b>.
+          <b>Real URL instead of redirect</b> does the decoding and is on by default; turn it off to
+          see the wrapped links again. <b>Remove utm and other tracking tags</b> also cleans up what
+          was inside. More about working with a mailbox is in
+          <a href="../extract-links-from-email/">how to extract links from an email</a>.
+        </p>
+
+        <h3>The same without an extension</h3>
+        <p>
+          If the message is open as a page of its own, for example saved as an HTML file, this
+          console line copies all its links decoded:
+        </p>
+        <pre><code>copy([...document.links].map(a =&gt; new URL(a.href).searchParams.get('url') ?? a.href).join('\n'))</code></pre>
+        <p>
+          It gave the same ten addresses on our letter. Use it on such a page only. It unwraps any
+          link that has a <code>url</code> parameter, Safe Link or not, so on an ordinary website it
+          can change links you wanted to keep.
+        </p>
+
+        <h2>Can you stop Outlook from wrapping links?</h2>
+        <p>
+          <b>Personal Outlook.com with Microsoft 365.</b> Yes. Safelinks come with Microsoft 365
+          Personal and Family and are on by default. Sign in at outlook.live.com and go to
+          <b>Settings</b> → <b>Subscription</b> → <b>Security</b>; the switch is under
+          <b>Advanced Security</b>. It works for future messages only. Emails you already have keep
+          their long links.
+        </p>
+        <p>
+          <b>Work or school.</b> It isn't your setting. Administrators decide it in the Safe Links
+          policy, where they can list addresses that shouldn't be rewritten, or keep the scanning
+          without rewriting links at all. If wrapped links break something you do every day, such as
+          an internal tool, those two options are what to ask IT about.
+        </p>
+
+        <h2>Decoded doesn't mean safe</h2>
+        <p>
+          Decoding tells you where a link goes. It says nothing about whether you should go there.
+        </p>
+        <p>
+          When you click the wrapped version, Microsoft checks the address at that moment and shows
+          a warning page if it's known to be malicious. Paste the decoded address into the browser
+          and you go around that check. So use the decoded URL for reading, for notes or for a
+          spreadsheet, and click the wrapped one in the email.
+        </p>
+        <p>
+          Read the site name carefully too, from the first single <code>/</code> backwards.
+          <code>example.com.login.example.net/reset</code> belongs to <code>example.net</code>, not
+          to <code>example.com</code>.
+        </p>
+
+        <p class="more">
+          Related:
+          <a href="../remove-tracking-and-redirects/">remove UTM tags and unwrap redirect links</a>
+          and <a href="../extract-links-from-html-file/">extract links from an HTML file</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              <a href="https://learn.microsoft.com/en-us/defender-office-365/safe-links-about">Safe
+              Links in Microsoft Defender for Office 365 (Microsoft Learn)</a>
+            </li>
+            <li>
+              <a href="https://support.microsoft.com/en-us/office/advanced-outlook-com-security-for-microsoft-365-subscribers-882d2243-eab9-4545-a58a-b36fee4a46e2">Advanced
+              Outlook.com security for Microsoft 365 subscribers (Microsoft Support)</a>
+            </li>
+            <li>
+              <a href="https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams">URLSearchParams
+              (MDN)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../privacy/">Privacy policy</a> ·
+        <a href="../../feedback/">Contact</a>
+      </p>
+      <p>Links never leave your browser.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

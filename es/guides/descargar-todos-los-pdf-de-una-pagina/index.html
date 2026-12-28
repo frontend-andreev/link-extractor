@@ -1,0 +1,334 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/descargar-todos-los-pdf-de-una-pagina/es.md:
+  edit that file and run `npm run site:guide -- descargar-todos-los-pdf-de-una-pagina`, not this page.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Descargar todos los PDF de una página web de una vez — Link Extractor</title>
+    <meta
+      name="description"
+      content="Saca la lista de los PDF de una página, comprueba que no falta ninguno y descárgalos juntos en Mac o Windows. Con un ejemplo real: 291 PDF del BOE."
+    />
+    <link rel="canonical" href="https://link-extractor.com/es/guides/descargar-todos-los-pdf-de-una-pagina/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../../home.css" />
+    <link rel="stylesheet" href="../../../guides/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Descargar todos los PDF de una página web de una vez" />
+    <meta
+      property="og:description"
+      content="Saca la lista de los PDF de una página, comprueba que no falta ninguno y descárgalos juntos en Mac o Windows. Con un ejemplo real: 291 PDF del BOE."
+    />
+    <meta property="og:url" content="https://link-extractor.com/es/guides/descargar-todos-los-pdf-de-una-pagina/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Cómo descargar todos los PDF de una página web",
+            "description": "Saca la lista de los PDF de una página, comprueba que no falta ninguno y descárgalos juntos en Mac o Windows. Con un ejemplo real: 291 PDF del BOE.",
+            "inLanguage": "es",
+            "url": "https://link-extractor.com/es/guides/descargar-todos-los-pdf-de-una-pagina/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/es/guides/descargar-todos-los-pdf-de-una-pagina/"
+            },
+            "image": "https://link-extractor.com/guides/img/descargar-todos-los-pdf-de-una-pagina/boe-291-pdf.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/es/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guías",
+                "item": "https://link-extractor.com/es/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Cómo descargar todos los PDF de una página web",
+                "item": "https://link-extractor.com/es/guides/descargar-todos-los-pdf-de-una-pagina/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guías</a></p>
+      <h1>Cómo descargar todos los PDF de una página web</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Añadir a Chrome: es gratis</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">
+          Revisado el <time datetime="2026-12-28">28 de diciembre de 2026</time>
+        </p>
+        <p class="short">
+          <b>Respuesta corta:</b> para descargar todos los PDF de una página web necesitas dos
+          cosas: la lista de sus direcciones y un programa que la recorra. La lista se saca en un
+          momento desde Chrome. De la descarga se encarga <code>curl</code>, que ya viene con
+          Windows y macOS.
+        </p>
+
+        <h2>Si son menos de diez, no montes nada</h2>
+        <p>
+          Haz clic con el botón derecho en cada enlace y elige <b>Guardar enlace como</b>. Todavía
+          más rápido: dile a Chrome que descargue los PDF en lugar de abrirlos, y cada clic será una
+          descarga.
+        </p>
+        <p>
+          Está en <b>Configuración</b> &gt; <b>Privacidad y seguridad</b> &gt;
+          <b>Configuración del sitio</b> &gt; <b>Configuración de contenido adicional</b> &gt;
+          <b>Documentos PDF</b>. Marca <b>Descargar archivos PDF</b> y, cuando acabes, vuelve a
+          dejar <b>Abrir archivos PDF en Chrome</b>.
+        </p>
+
+        <h2>Para muchos: primero, la lista</h2>
+        <p>
+          Usaremos una página en la que hacerlo a mano sería una locura: el sumario del BOE del 23
+          de diciembre de 2026, en <code>https://www.boe.es/boe/dias/2026/12/23/</code>. Tiene 291
+          PDF.
+        </p>
+
+        <h3>Desde la consola de Chrome</h3>
+        <p>
+          Abre la página, pulsa Ctrl+Mayús+J (en Mac, Cmd+Opción+J), pega esta línea y pulsa Intro:
+        </p>
+        <pre><code>copy([...new Set([...document.links].map(a =&gt; a.href))].filter(u =&gt; /\.pdf($|[?#])/i.test(u)).join('\n'))</code></pre>
+        <p>
+          Copia las direcciones que terminan en <code>.pdf</code>, sin repetir. Si Chrome te lo
+          pide, escribe antes <code>allow pasting</code>. Lo que no verás es qué documento hay
+          detrás de cada dirección.
+        </p>
+
+        <h3>Con la lista a la vista</h3>
+        <p>
+          Para elegir antes de descargar, usa
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a>, nuestra extensión gratuita. No descarga los PDF: te enseña los enlaces de
+          la página, con su texto, y los copia.
+        </p>
+        <ol>
+          <li>Abre la página y haz clic en el icono de la extensión.</li>
+          <li>En <b>Filtros y configuración</b>, elige <b>Archivos</b> en <b>Tipo</b>.</li>
+          <li>
+            Escribe <code>.pdf</code> en el buscador, por si hay también imágenes o archivos ZIP.
+          </li>
+          <li>Comprueba el número de arriba y haz clic en <b>Copiar URL</b>.</li>
+        </ol>
+        <figure>
+          <img
+            src="../../../guides/img/descargar-todos-los-pdf-de-una-pagina/boe-291-pdf.webp"
+            width="380"
+            height="640"
+            alt="Panel de Link Extractor con el sumario del BOE: filtro Archivos, búsqueda .pdf y 291 de 606 enlaces"
+          />
+          <figcaption>
+            El BOE del 23 de diciembre de 2026 en el panel: 291 PDF entre 606 enlaces, con las
+            páginas y el tamaño de cada uno. Fuente de los datos: Agencia Estatal Boletín Oficial
+            del Estado.
+          </figcaption>
+        </figure>
+        <p>
+          Lo comprobamos el 28 de diciembre de 2026 con Chromium 156 y la versión 1.2.4 de la
+          extensión: 291 en el panel, los mismos que hay en el código de la página. ¿Necesitas solo
+          una parte? Cambia la búsqueda. Ese día, <code>BOE-A</code> dejaba 125 documentos, los de
+          las secciones I a III, y <code>BOE-B</code>, los 165 anuncios de la sección V. El que
+          falta para llegar a 291 es el PDF del propio sumario.
+        </p>
+
+        <h2>Después, la descarga</h2>
+        <p>
+          El comando va archivo por archivo y espera dos segundos entre uno y otro. Con 291
+          documentos, solo las pausas suman casi diez minutos. No las quites: es un servidor que usa
+          más gente.
+        </p>
+
+        <h3>En Mac</h3>
+        <p>
+          Con la lista recién copiada, abre el Terminal y pega esto. Crea una carpeta en Descargas y
+          guarda en ella la lista:
+        </p>
+        <pre><code>mkdir -p ~/Downloads/pdf &amp;&amp; cd ~/Downloads/pdf &amp;&amp; pbpaste &gt; lista.txt</code></pre>
+        <p>Y ahora, la descarga:</p>
+        <pre><code>while read -r url || [ -n "$url" ]; do curl -fLO --no-progress-meter "$url"; sleep 2; done &lt; lista.txt</code></pre>
+        <p>
+          En muchos ejemplos verás un <code>while read</code> a secas, sin el trozo que empieza por
+          <code>||</code>. Con una lista copiada, que no acaba en salto de línea, ese bucle se salta
+          el último archivo. Lo vimos en una prueba con tres archivos: llegaron dos. Con el comando
+          de arriba bajaron tres PDF del BOE de tres. No descargamos los 291.
+        </p>
+
+        <h3>En Windows</h3>
+        <p>Abre PowerShell y prepara la carpeta:</p>
+        <pre><code>mkdir "$HOME\Downloads\pdf"; cd "$HOME\Downloads\pdf"; Get-Clipboard | Set-Content lista.txt</code></pre>
+        <p>Luego:</p>
+        <pre><code>Get-Content lista.txt | ForEach-Object { curl.exe -fLO --no-progress-meter $_; Start-Sleep 2 }</code></pre>
+        <p>
+          Escribe <code>curl.exe</code>, con la extensión: en Windows PowerShell 5.1,
+          <code>curl</code> a secas es otra orden. Estos comandos siguen la documentación de
+          Microsoft y de curl; no los hemos ejecutado en Windows. Prueba primero con una lista de
+          dos o tres líneas.
+        </p>
+
+        <h3>Si prefieres no abrir una terminal</h3>
+        <p>
+          En Chrome Web Store hay extensiones que descargan ellas mismas los PDF de la página. Mira
+          qué permisos piden y, al terminar, cuenta los archivos igual que harías con
+          <code>curl</code>.
+        </p>
+
+        <h2>Cuenta los archivos</h2>
+        <p>
+          El número de PDF en la carpeta debe ser el mismo que el de líneas de la lista. Si hay
+          menos, busca en la terminal los mensajes que empiezan por <code>curl:</code>.
+        </p>
+        <p><b>Error 404.</b> El enlace está en la página, pero el archivo ya no existe.</p>
+        <p>
+          <b>Error 401 o 403.</b> El sitio no deja pasar a <code>curl</code>, muchas veces porque
+          hay que iniciar sesión. <code>curl</code> no conoce tu sesión de Chrome; descarga esos
+          archivos desde el navegador.
+        </p>
+        <p>
+          <b>Ningún error y faltan archivos.</b> Dos PDF de carpetas distintas pueden llamarse
+          igual, por ejemplo <code>anexo.pdf</code>, y el segundo sustituye al primero. Añade
+          <code> --no-clobber</code> después de <code>curl</code> (<code>curl.exe</code> en Windows)
+          y repite en una carpeta vacía: los numerará en vez de pisarlos. Necesitas curl 7.83 o
+          posterior.
+        </p>
+        <p>
+          <b>Un PDF que no se abre.</b> Si ocupa muy poco, puede que en realidad sea una página web,
+          por ejemplo la de inicio de sesión. Abre su dirección en Chrome y lo verás.
+        </p>
+
+        <h2>Cuando faltan PDF en la lista</h2>
+        <ul>
+          <li>
+            <b>Están plegados.</b> Si el panel muestra <b>+N ocultos</b>, haz clic ahí. Son enlaces
+            que la página tiene, pero no enseña.
+          </li>
+          <li>
+            <b>La página carga al bajar.</b> Baja hasta el final y haz clic en <b>Actualizar</b>.
+          </li>
+          <li>
+            <b>La dirección no acaba en <code>.pdf</code>.</b> Con enlaces como
+            <code>/descarga?id=482</code>, quita el filtro y busca lo que tengan en común, como
+            <code>descarga</code>. Al bajarlos, cambia <code>-fLO</code> por <code>-fLOJ</code> para
+            usar el nombre que proponga el servidor; hazlo solo en sitios de confianza.
+          </li>
+          <li>
+            <b>Están en otras páginas.</b> La lista solo recoge la página abierta. Repite el proceso
+            en cada una o busca en Google <code>site:ejemplo.es filetype:pdf</code>, que muestra los
+            que Google conoce.
+          </li>
+        </ul>
+        <p>
+          Hay más sobre el filtro en <a href="../extract-email-phone-and-file-links/">cómo extraer
+          los enlaces de correo, teléfono y PDF</a>.
+        </p>
+
+        <h2>Qué puedes hacer con ellos</h2>
+        <p>
+          Poder descargar un PDF no significa poder publicarlo en otro sitio. El BOE lo pone fácil:
+          permite reutilizar sus documentos, también con fines comerciales, si, entre otras
+          condiciones, citas la fuente con un enlace a su sede, indicas la fecha de la última
+          actualización cuando el documento la lleve y no alteras el sentido de la información. La
+          Biblioteca Jurídica Digital, en la misma web, tiene otras condiciones. En una editorial o
+          una universidad, busca el aviso legal antes de compartir nada.
+        </p>
+
+        <p class="more">
+          Relacionado: <a href="../copy-all-links-from-a-web-page/">copiar todos los enlaces de una
+          página web</a> y
+          <a href="../copy-links-from-selection/">copiar los enlaces de una parte de la página</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Fuentes</h2>
+          <ul>
+            <li>
+              <a href="https://support.google.com/chrome/answer/95759?hl=es">Descargar archivos
+              (Ayuda de Google Chrome)</a>
+            </li>
+            <li>
+              <a href="https://curl.se/docs/manpage.html">curl: manual (curl.se, en inglés)</a>
+            </li>
+            <li>
+              <a href="https://learn.microsoft.com/es-es/windows/curl/">curl para Windows (Microsoft
+              Learn)</a>
+            </li>
+            <li>
+              <a href="https://www.boe.es/informacion/aviso_legal/index.php">Aviso legal y
+              condiciones de reutilización (BOE)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Inicio</a> · <a href="../../../privacy/">Política de privacidad</a> ·
+        <a href="../../../feedback/">Contacto</a>
+      </p>
+      <p>Los enlaces nunca salen de tu navegador.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

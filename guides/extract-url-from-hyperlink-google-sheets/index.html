@@ -1,0 +1,359 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/extract-url-from-hyperlink-google-sheets/en.md:
+  edit that file and run `npm run site:guide -- extract-url-from-hyperlink-google-sheets`, not this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extract URLs from hyperlinks in Google Sheets (no script) — Link Extractor</title>
+    <meta
+      name="description"
+      content="Get the address behind a link in Google Sheets: one cell, a HYPERLINK formula, or a whole sheet at once without a script. Plus a short Apps Script."
+    />
+    <link rel="canonical" href="https://link-extractor.com/guides/extract-url-from-hyperlink-google-sheets/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../home.css" />
+    <link rel="stylesheet" href="../guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Extract URLs from hyperlinks in Google Sheets (no script)" />
+    <meta
+      property="og:description"
+      content="One cell, a HYPERLINK formula or a whole sheet: how to get the addresses hidden behind linked text in Google Sheets."
+    />
+    <meta property="og:url" content="https://link-extractor.com/guides/extract-url-from-hyperlink-google-sheets/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to extract the URL from a hyperlink in Google Sheets",
+            "description": "Get the address behind a link in Google Sheets: one cell, a HYPERLINK formula, or a whole sheet at once without a script. Plus a short Apps Script.",
+            "inLanguage": "en",
+            "url": "https://link-extractor.com/guides/extract-url-from-hyperlink-google-sheets/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/guides/extract-url-from-hyperlink-google-sheets/"
+            },
+            "image": "https://link-extractor.com/guides/img/extract-url-from-hyperlink-google-sheets/sheet-htmlview.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://link-extractor.com/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to extract the URL from a hyperlink in Google Sheets",
+                "item": "https://link-extractor.com/guides/extract-url-from-hyperlink-google-sheets/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guides</a></p>
+      <h1>How to extract the URL from a hyperlink in Google Sheets</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Add to Chrome — it's free</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">Last checked: <time datetime="2026-12-28">December 28, 2026</time></p>
+        <p>
+          For one cell, right-click it and choose <b>Edit link</b>: the address is in the window
+          that opens, ready to copy. If the link was made with a formula,
+          <code>=REGEXEXTRACT(FORMULATEXT(A2), "https?://[^""]+")</code> pulls the URL out of it.
+          For a whole sheet of ordinary links there is a way without a script: open the sheet as a
+          plain web page and collect the links from there.
+        </p>
+        <p>
+          Which one you need depends on how the links got into the cells. Click a cell and look at
+          the formula bar.
+        </p>
+        <ul>
+          <li>It starts with <code>=HYPERLINK(</code>: use the formula below.</li>
+          <li>
+            It shows only the text, such as "Annual report": the link was inserted, and formulas
+            can't reach it.
+          </li>
+        </ul>
+
+        <h2>Links made with =HYPERLINK()</h2>
+        <p>
+          <code>HYPERLINK</code> takes the address first and the label second, so the URL sits
+          inside the formula. <code>FORMULATEXT</code> returns that formula as text, and
+          <code>REGEXEXTRACT</code> cuts out the part you want:
+        </p>
+        <pre><code>=REGEXEXTRACT(FORMULATEXT(A2), "https?://[^""]+")</code></pre>
+        <p>
+          Put it in an empty column and fill it down. It takes everything from <code>http</code> to
+          the next quotation mark. We put it together from Google's function reference and checked
+          the pattern on sample formulas, not in a live spreadsheet, so look at the first row before
+          you fill the rest.
+        </p>
+        <p>
+          It has nothing to find when the formula points at another cell, as in
+          <code>=HYPERLINK(D2, "Report")</code>. Then the address is already in your sheet, in
+          column D. The same goes for a formula that glues an address together from pieces.
+        </p>
+
+        <h2>Why the formula fails on inserted links</h2>
+        <p>
+          Links added with <b>Insert</b> → <b>Link</b>, or pasted in with their text, aren't
+          formulas. The address is stored with the formatting of the text, a bit like bold or a
+          color, and <code>FORMULATEXT</code> has no formula to return. One cell can even hold
+          several such links on different words. That's where most advice says "write a script". If
+          a list of addresses is all you want, you can skip it.
+        </p>
+
+        <h2>A whole sheet without a script</h2>
+        <p>Look at the address of your spreadsheet:</p>
+        <p><code>https://docs.google.com/spreadsheets/d/LONG_ID/edit…</code></p>
+        <p>
+          Replace <code>edit</code> and everything after it with <code>htmlview</code> and press
+          Enter:
+        </p>
+        <p><code>https://docs.google.com/spreadsheets/d/LONG_ID/htmlview</code></p>
+        <p>
+          The same table opens as a simple page for reading, with real links in the cells. Now you
+          can collect them like links on any website:
+        </p>
+        <ol>
+          <li>
+            Install
+            <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+            Extractor</a>, a free Chrome extension; no account needed.
+          </li>
+          <li>
+            On the <code>htmlview</code> page, click its icon. The panel lists every link of the
+            open sheet with its text.
+          </li>
+          <li>
+            Click <b>Copy URLs</b> for a plain list, or open the arrow next to it and choose
+            <b>Table for Excel</b> to paste text and addresses back into Google Sheets.
+          </li>
+        </ol>
+        <figure>
+          <img
+            src="../img/extract-url-from-hyperlink-google-sheets/sheet-htmlview.webp"
+            width="380"
+            height="640"
+            alt="Link Extractor panel on a public spreadsheet opened through htmlview: 384 links with their text and real addresses"
+          />
+          <figcaption>
+            The links of the whole sheet in the panel. <b>from redirect</b> marks an address taken
+            out of Google's wrapper.
+          </figcaption>
+        </figure>
+        <p>We ran this on three public spreadsheets on 28 December 2026, in Chromium 156:</p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Links on the sheet</th>
+                <th>Different addresses</th>
+                <th>In the list</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>94</td>
+                <td>47</td>
+                <td>47</td>
+              </tr>
+              <tr>
+                <td>113</td>
+                <td>110</td>
+                <td>110</td>
+              </tr>
+              <tr>
+                <td>478</td>
+                <td>384</td>
+                <td>384</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The step with <code>htmlview</code> matters. On the normal <code>/edit</code> page the
+          grid is drawn as one picture, and the same extension found two links there: the Google
+          Sheets home page and the sign-in page.
+        </p>
+
+        <h3>What this list won't tell you</h3>
+        <p>
+          <b>Which cell a link came from.</b> Each address is listed once. In the biggest of our
+          sheets, "CNCF" linked to the same page from 28 rows; in the list it's one row marked
+          <b>×28</b>. If you need every URL beside its own cell, use the script below.
+        </p>
+        <p>
+          <b>What's on the other sheets.</b> Only the sheet you're looking at is read. Switch to the
+          next one at the bottom of the page, click <b>Refresh</b> in the panel, and copy again.
+        </p>
+
+        <h2>When each URL has to sit next to its cell: Apps Script</h2>
+        <p>
+          This function puts the addresses into a new column to the right of the cells you selected.
+          We wrote it from Google's Apps Script reference and tried its logic on made-up cells, but
+          haven't run it in a live spreadsheet. Try it on a copy of your file first.
+        </p>
+        <pre><code>function extractUrls() {
+  const range = SpreadsheetApp.getActiveRange();
+  const sheet = range.getSheet();
+  const urls = range.getRichTextValues().map(([cell]) =&gt; {
+    const found = cell ? cell.getRuns().map(run =&gt; run.getLinkUrl()).filter(Boolean) : [];
+    return [[...new Set(found)].join('\n')];
+  });
+  const column = range.getLastColumn();
+  sheet.insertColumnAfter(column);
+  sheet.getRange(range.getRow(), column + 1, urls.length, 1).setValues(urls);
+}</code></pre>
+        <ol>
+          <li>In the spreadsheet, select the linked cells of one column.</li>
+          <li>
+            Open <b>Extensions</b> → <b>Apps Script</b>, replace what's in the editor with the
+            function and save.
+          </li>
+          <li>
+            Run <code>extractUrls</code> and give the script permission to work with your
+            spreadsheet when Google asks.
+          </li>
+        </ol>
+        <p>
+          Many scripts online call <code>getLinkUrl()</code> on the whole cell. Google's reference
+          says that returns <code>null</code> when a cell contains several different links. This one
+          goes through the cell piece by piece and writes all the addresses, one per line.
+        </p>
+
+        <h2>Why the copied address starts with google.com/url</h2>
+        <p>
+          On the <code>htmlview</code> page Google wraps every link:
+          <code>https://www.google.com/url?q=https://example.com/…</code>. Right-click a link there,
+          copy its address, and you get the wrapper. The real URL is the part between
+          <code>q=</code> and the next <code>&amp;</code>, with characters such as <code>?</code>
+          and <code>=</code> possibly written as codes. What comes after that <code>&amp;</code> is
+          Google's own tail, such as <code>sa=D</code> and <code>source=editors</code>.
+        </p>
+        <p>
+          Link Extractor unwraps these on its own: none of the three lists above had a wrapper left.
+          If you want both versions, click <b>Download CSV</b>. The <code>url</code> column has the
+          real address and <code>original_url</code> has Google's. For wrappers from other sites,
+          see <a href="../remove-tracking-and-redirects/">how to remove UTM tags and unwrap redirect
+          links</a>.
+        </p>
+
+        <h2>If the sheet is private</h2>
+        <p>
+          The three spreadsheets above were open to anyone with the link. We haven't tested
+          <code>htmlview</code> on a private one. <b>Edit link</b>, the formula and the script all
+          work inside your own file, so start there.
+        </p>
+        <p>
+          Please don't publish a private spreadsheet, or open it to anyone with the link, just to
+          get at its links. <b>Publish to web</b> can make it visible to everyone, and it stays that
+          way until you stop publishing.
+        </p>
+
+        <p class="more">
+          Related: <a href="../copy-hyperlinks-from-website-to-excel/">copy hyperlinks from a
+          website to Excel</a>,
+          <a href="../copy-link-text-and-url/">copy link text and URL pairs</a> and
+          <a href="../export-links-to-csv/">export links to a CSV file</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              <a href="https://support.google.com/docs/answer/3093313?hl=en">HYPERLINK (Google Docs
+              Editors Help)</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/docs/answer/9365792?hl=en">FORMULATEXT (Google
+              Docs Editors Help)</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/docs/answer/45893?hl=en">Work with links (Google
+              Docs Editors Help)</a>
+            </li>
+            <li>
+              <a href="https://developers.google.com/apps-script/reference/spreadsheet/rich-text-value">Class
+              RichTextValue (Google Apps Script)</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/docs/answer/183965?hl=en">Publish files to the web
+              (Google Docs Editors Help)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../privacy/">Privacy policy</a> ·
+        <a href="../../feedback/">Contact</a>
+      </p>
+      <p>Links never leave your browser.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

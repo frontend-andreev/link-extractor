@@ -1,0 +1,327 @@
+<!doctype html>
+<!--
+  Written by scripts/site-guide.ts from content/guides/copy-link-as-markdown/en.md:
+  edit that file and run `npm run site:guide -- copy-link-as-markdown`, not this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copy links as Markdown in Chrome: one or a whole list — Link Extractor</title>
+    <meta
+      name="description"
+      content="Copy the current tab as [title](URL) with a one-click bookmark, or every link on a page as a Markdown list, with brackets and stars escaped properly."
+    />
+    <link rel="canonical" href="https://link-extractor.com/guides/copy-link-as-markdown/" />
+    <!-- hreflang -->
+    <!-- /hreflang -->
+    <link rel="icon" href="../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../home.css" />
+    <link rel="stylesheet" href="../guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="Copy links as Markdown in Chrome: one or a whole list" />
+    <meta
+      property="og:description"
+      content="A bookmark that copies the current tab as a Markdown link, a way to copy every link of a page, and the characters that really break the format."
+    />
+    <meta property="og:url" content="https://link-extractor.com/guides/copy-link-as-markdown/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to copy a link as Markdown in Chrome",
+            "description": "Copy the current tab as [title](URL) with a one-click bookmark, or every link on a page as a Markdown list, with brackets and stars escaped properly.",
+            "inLanguage": "en",
+            "url": "https://link-extractor.com/guides/copy-link-as-markdown/",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://link-extractor.com/guides/copy-link-as-markdown/"
+            },
+            "image": "https://link-extractor.com/guides/img/copy-link-as-markdown/five-awkward-links.webp",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "author": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://link-extractor.com/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to copy a link as Markdown in Chrome",
+                "item": "https://link-extractor.com/guides/copy-link-as-markdown/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guides</a></p>
+      <h1>How to copy a link as Markdown in Chrome</h1>
+      <a
+        class="cta"
+        data-place="guide_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Add to Chrome — it's free</a
+      >
+    </header>
+
+    <main>
+      <article class="card guide">
+        <p class="checked">Last checked: <time datetime="2026-12-28">December 28, 2026</time></p>
+        <p>
+          Copy a link in Chrome and you get the bare address. To get <code>[title](address)</code>
+          for the page you're on, you don't need an extension: a bookmark with a bit of code does it
+          in one click. For a list of links from a page, it's quicker to let an extension build the
+          whole list. Both are below, along with the few characters that really do break a Markdown
+          link.
+        </p>
+
+        <h2>The current tab: a one-click bookmark</h2>
+        <p>
+          A bookmark can hold a small script instead of an address. This one takes the title and the
+          URL of the open page and puts a finished Markdown link on your clipboard:
+        </p>
+        <pre><code>javascript:(()=&gt;{const t=document.title.replace(/[\\\[\]*_`&lt;&gt;]/g,'\\$&amp;'),u=location.href.replace(/\(/g,'%'+'28').replace(/\)/g,'%'+'29'),m='['+t+']('+u+')';navigator.clipboard?navigator.clipboard.writeText(m).catch(()=&gt;prompt('Markdown',m)):prompt('Markdown',m)})()</code></pre>
+        <p>To set it up:</p>
+        <ol>
+          <li>Copy the whole line above.</li>
+          <li>Bookmark any page: click the star to the right of the address bar.</li>
+          <li>
+            Open ⋮ (More) → <b>Bookmarks and lists</b> → <b>Bookmark Manager</b>. Find the new
+            bookmark, click ⋮ (More) next to it, then <b>Edit</b>.
+          </li>
+          <li>Name it something like "Copy as MD" and replace its address with the code. Save.</li>
+          <li>
+            If the bookmarks bar is off, turn it on in ⋮ (More) → <b>Bookmarks and lists</b> →
+            <b>Show bookmarks bar</b>.
+          </li>
+        </ol>
+        <p>
+          Now open a page and click the bookmark. Nothing visible happens; just paste. On the
+          Wikipedia page about Mercury you get this:
+        </p>
+        <pre><code>[Mercury (planet) - Wikipedia](https://en.wikipedia.org/wiki/Mercury_%28planet%29)</code></pre>
+        <p>
+          We ran the code on Wikipedia, on a GitHub repository and on two test pages (28 December
+          2026, Chromium 156). The browser opened it as a bookmark, but a script did that, not a
+          click on the bookmarks bar. On an old-style <code>http://</code> page scripts aren't
+          allowed to use the clipboard, so a small window opens with the link ready to copy.
+        </p>
+        <p>
+          One odd detail, in case you like tidying code: leave <code>'%'+'28'</code> in two pieces.
+          Written as <code>'%28'</code>, Chrome turns it back into a bracket before the script runs,
+          and the replacement stops working.
+        </p>
+
+        <h2>Every link on a page, or only some of them</h2>
+        <p>
+          For a reading list, release notes or a table of contents you want many links, each with
+          its own text. This is what we use
+          <a data-place="guide_text_1" href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides">Link
+          Extractor</a> for; it's our extension, free, no account.
+        </p>
+        <ol>
+          <li>
+            Open the page and click the extension's icon. For a part of the page, select that part,
+            right-click it and choose <b>Extract links from the selection</b>.
+          </li>
+          <li>
+            Tidy the list if it needs it. Repeated links are already merged into one row. Type a
+            word in <b>Search text or URL</b> to keep only matching links. In
+            <b>Filters &amp; settings</b>, <b>Remove utm and other tracking tags</b> shortens the
+            addresses.
+          </li>
+          <li>
+            Click the arrow next to <b>Copy URLs</b> and choose <b>Markdown</b>. The button now says
+            <b>Copy Markdown</b> and remembers your choice for next time.
+          </li>
+        </ol>
+        <p>You get a bulleted list, one link per line:</p>
+        <pre><code>- [Mercury (planet)](https://wiki.example/Mercury_(planet))
+- [Arrays \[advanced\]](https://docs.example/arrays)</code></pre>
+        <figure class="wide">
+          <img
+            src="../img/copy-link-as-markdown/five-awkward-links.webp"
+            width="781"
+            height="560"
+            alt="Five awkward links on a test page, and the Link Extractor panel after Copy Markdown"
+          />
+          <figcaption>
+            Our test page: brackets, underscores, stars, spaces and a link with no text at all.
+          </figcaption>
+        </figure>
+        <p>
+          If you'd like the links in a file instead, the arrow next to <b>Download CSV</b> has
+          <b>Markdown</b> too.
+        </p>
+
+        <h2>What really breaks a Markdown link</h2>
+        <p>
+          You'll often read that brackets in a URL ruin the link. Mostly they don't. By the
+          CommonMark rules, which many Markdown tools follow, brackets are fine as long as they come
+          in pairs, so <code>Mercury_(planet)</code> works as it is. These three do break it, and
+          all you see is raw text:
+        </p>
+        <ul>
+          <li>a single <code>]</code> in the link text, without its partner;</li>
+          <li>a single <code>(</code> in the address;</li>
+          <li>a space in the address.</li>
+        </ul>
+        <p>
+          A single <code>)</code> in the address is sneakier: you still get a link, but its address
+          stops at that bracket.
+        </p>
+        <p>
+          Then there's quiet damage, where the link works but the text changes. Glue <code>[</code>,
+          the text and <code>](</code> together by hand, and <code>*stars*</code> loses its stars,
+          because Markdown reads them as italics. A link made of a picture with no description
+          becomes <code>[](https://…)</code>: it's there, but there's nothing to click.
+        </p>
+        <p>
+          The fix for the text is a backslash before the character: <code>\[</code>,
+          <code>\]</code>, <code>\*</code>, <code>\_</code>. For the address it's a code:
+          <code>%20</code> for a space, <code>%28</code> and <code>%29</code> for brackets.
+        </p>
+        <p>
+          We put five links like that on one page, copied them with <b>Copy Markdown</b> and ran the
+          result through a CommonMark parser. All five led to the same address as on the page.
+        </p>
+        <div class="table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Link on the page</th>
+                <th>What was copied</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Arrays [advanced]</td>
+                <td><code>[Arrays \[advanced\]](https://docs.example/arrays)</code></td>
+              </tr>
+              <tr>
+                <td>my_file_name and *stars*</td>
+                <td>
+                  <code>[my\_file\_name and
+                  \*stars\*](https://code.example/a*b*c/my_file_name)</code>
+                </td>
+              </tr>
+              <tr>
+                <td>Annual report (spaces in the file name)</td>
+                <td>
+                  <code>[Annual report](https://files.example/annual%20report%202026.pdf)</code>
+                </td>
+              </tr>
+              <tr>
+                <td>a picture with no text</td>
+                <td><code>[https://shop.example/cart](https://shop.example/cart)</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The last row is a choice we made: with no text to show, the address stands in for it, so
+          the link stays visible.
+        </p>
+
+        <h2>Where to paste it</h2>
+        <p>
+          <b>GitHub</b> takes <code>[text](URL)</code> in comments, issues and README files. For a
+          single link there's an even shorter way: select a word in your comment and paste a plain
+          URL over it, and GitHub makes the link itself.
+        </p>
+        <p>
+          <b>Obsidian</b> uses the same form for web links. Its help warns about spaces in an
+          address and tells you to write them as <code>%20</code>; addresses copied from Chrome or
+          from the list above usually have that already.
+        </p>
+        <p>
+          Elsewhere, paste one link and look at the result before you paste fifty. Some editors only
+          turn Markdown into links under certain conditions, and we haven't tested them one by one.
+        </p>
+
+        <p class="more">
+          Related: <a href="../copy-link-text-and-url/">copy link text and URL together</a>,
+          <a href="../copy-links-from-selection/">copy links from a selected part of a page</a> and
+          <a href="../get-all-links-javascript-console/">get all links with JavaScript</a>.
+        </p>
+
+        <section class="sources">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://spec.commonmark.org/0.31.2/">CommonMark Spec 0.31.2, Links</a></li>
+            <li>
+              <a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Basic
+              writing and formatting syntax (GitHub Docs)</a>
+            </li>
+            <li>
+              <a href="https://obsidian.md/help/syntax">Basic formatting syntax (Obsidian Help)</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/chrome/answer/188842?hl=en">Create, find and edit
+              bookmarks (Google Chrome Help)</a>
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../../">Home</a> · <a href="../../privacy/">Privacy policy</a> ·
+        <a href="../../feedback/">Contact</a>
+      </p>
+      <p>Links never leave your browser.</p>
+      <!-- languages -->
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>
