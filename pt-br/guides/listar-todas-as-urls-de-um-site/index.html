@@ -239,7 +239,10 @@ done &gt; ~/Downloads/urls.txt</code></pre>
         <pre><code>curl -s https://exemplo.com.br/sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*' | cut -c6- &gt; ~/Downloads/urls.txt</code></pre>
         <p>
           Endereços com <code>&amp;</code> aparecem no sitemap como <code>&amp;amp;</code>. É a
-          regra do formato. Troque de volta com o localizar e substituir da planilha.
+          regra do formato, e o <code>curl</code> não desfaz a troca. Se o seu sitemap tiver
+          endereços assim, coloque <code>| sed 's/&amp;amp;/\&amp;/g'</code> logo depois de cada
+          <code>cut -c6-</code>. A linha do Chrome, logo abaixo, já entrega o <code>&amp;</code>
+          correto.
         </p>
 
         <h3>No Windows ou sem terminal, pelo Chrome</h3>
@@ -247,7 +250,7 @@ done &gt; ~/Downloads/urls.txt</code></pre>
           Abra um dos mapas, aperte Ctrl+Shift+J (no Mac, Cmd+Option+J), cole a linha e aperte
           Enter. Se o Chrome bloquear a colagem, digite a frase que ele pede e tente de novo.
         </p>
-        <pre><code>copy((await (await fetch(location.href)).text()).match(/(?&lt;=&lt;loc&gt;)[^&lt;]+/g).join('\n'))</code></pre>
+        <pre><code>copy([...new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/xml').querySelectorAll('url &gt; loc, sitemap &gt; loc')].map(e =&gt; e.textContent.trim()).join('\n'))</code></pre>
         <p>
           As URLs vão para a área de transferência. No índice você recebe os oito mapas; no mapa de
           matérias, as 1.496. Repita em cada mapa que interessa.

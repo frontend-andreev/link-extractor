@@ -186,7 +186,7 @@
           Le navigateur affiche du code. Cette ligne, à coller dans la console sur la page du
           sitemap, copie les adresses sans les répétitions :
         </p>
-        <pre><code>copy([...new Set([...document.querySelectorAll('loc')].map(e =&gt; e.textContent.trim()))].join('\n'))</code></pre>
+        <pre><code>copy([...new Set([...document.querySelectorAll('url &gt; loc, sitemap &gt; loc')].map(e =&gt; e.textContent.trim()))].join('\n'))</code></pre>
         <p>Sur Mac, le Terminal peut les compter sans ouvrir la page :</p>
         <pre><code>curl -s https://metropole.rennes.fr/sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*' | cut -c6- | sort -u | wc -l</code></pre>
         <p>
