@@ -199,8 +199,8 @@
         <p>
           Google (<code>/url?q=</code>), Bing (<code>/ck/a</code>), DuckDuckGo, Facebook and
           Instagram outbound links, YouTube, LinkedIn and Reddit redirects, Outlook Safe Links,
-          Slack, Steam and VK. The real address is read from the link itself: nothing is opened and
-          no request is made, so it is fast and private.
+          Slack, Steam and VK. The real address is read from the link itself, without opening it, so
+          it is fast and private.
         </p>
         <p>
           In the CSV the <code>url</code> column has the real address and
@@ -212,8 +212,8 @@
         <ul>
           <li>
             <b>Short links</b> such as bit.ly or t.co keep their target on their own server. Finding
-            it means opening the link, and Link Extractor makes no network requests, so they stay as
-            they are. Use a URL expander for those.
+            it means opening the link, and Link Extractor doesn't open links, so they stay as they
+            are. Use a URL expander for those.
           </li>
           <li>
             <b>Some Google results hide the real address.</b> Then the link carries only an opaque

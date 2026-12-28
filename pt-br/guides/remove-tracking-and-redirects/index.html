@@ -70,7 +70,7 @@
               "@id": "https://link-extractor.com/pt-br/guides/remove-tracking-and-redirects/"
             },
             "datePublished": "2026-11-26",
-            "dateModified": "2026-11-26",
+            "dateModified": "2026-12-28",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -203,8 +203,8 @@
         <p>
           Google (<code>/url?q=</code>), Bing (<code>/ck/a</code>), DuckDuckGo, links de saída do
           Facebook e do Instagram, redirecionamentos do YouTube, do LinkedIn e do Reddit, Safe Links
-          do Outlook, Slack, Steam e VK. O endereço real é lido do próprio link: nada é aberto e
-          nenhuma requisição é feita, então é rápido e privado.
+          do Outlook, Slack, Steam e VK. O endereço real é lido do próprio link, sem abri-lo, então
+          é rápido e privado.
         </p>
         <p>
           No CSV, a coluna <code>url</code> traz o endereço real e <code>original_url</code> guarda
@@ -216,8 +216,8 @@
         <ul>
           <li>
             <b>Links curtos</b>, como bit.ly ou t.co, guardam o destino no próprio servidor.
-            Descobri-lo exige abrir o link, e o Link Extractor não faz requisições de rede, então
-            eles ficam como estão. Para esses, use um expansor de URLs.
+            Descobri-lo exige abrir o link, e o Link Extractor não abre links, então eles ficam como
+            estão. Para esses, use um expansor de URLs.
           </li>
           <li>
             <b>Alguns resultados do Google escondem o endereço real.</b> Nesse caso, o link traz só

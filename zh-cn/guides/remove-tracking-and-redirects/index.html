@@ -67,7 +67,7 @@
               "@id": "https://link-extractor.com/zh-cn/guides/remove-tracking-and-redirects/"
             },
             "datePublished": "2026-11-26",
-            "dateModified": "2026-11-26",
+            "dateModified": "2026-12-28",
             "author": {
               "@id": "https://link-extractor.com/#organization"
             },
@@ -192,9 +192,9 @@
 
         <h3>会还原哪些重定向链接</h3>
         <p>
-          Google（<code>/url?q=</code>）、Bing（<code>/ck/a</code>）、DuckDuckGo、Facebook 和
-          Instagram 的外链、YouTube、LinkedIn 和 Reddit 的重定向、Outlook 安全链接、Slack、Steam 和
-          VK。真实地址是直接从链接本身读出来的：不会打开任何页面，也不会发出任何请求，所以既快又保护隐私。
+          Google（<code>/url?q=</code>）、Bing（<code>/ck/a</code>）、DuckDuckGo、Facebook 和 Instagram
+          的外链、YouTube、LinkedIn 和 Reddit 的重定向、Outlook 安全链接、Slack、Steam 和
+          VK。真实地址是直接从链接本身读出来的，不需要打开链接，所以既快又保护隐私。
         </p>
         <p>
           在 CSV 中，<code>url</code> 列是真实地址，<code>original_url</code>
@@ -204,9 +204,8 @@
         <h2>它做不到什么</h2>
         <ul>
           <li>
-            bit.ly 或 t.co
-            这样的<b>短链接</b>，目标地址存放在它们自己的服务器上。要找到它就得打开链接，而 Link
-            Extractor 不发出任何网络请求，所以它们保持原样。这类链接请使用网址展开工具。
+            bit.ly 或 t.co 这样的<b>短链接</b>，目标地址存放在它们自己的服务器上。要找到它就得打开链接，而 Link Extractor
+            不会打开链接，所以它们保持原样。这类链接请使用网址展开工具。
           </li>
           <li>
             <b>有些 Google 搜索结果隐藏了真实地址。</b>这时链接里只有一个看不出含义的 Google

@@ -202,10 +202,9 @@
 
         <h3>実際の URL に戻せるリダイレクトリンク</h3>
         <p>
-          Google（<code>/url?q=</code>）、Bing（<code>/ck/a</code>）、DuckDuckGo、Facebook と
-          Instagram の外部リンク、YouTube、LinkedIn、Reddit のリダイレクト、Outlook Safe
-          Links、Slack、Steam、VK
-          に対応しています。実際のアドレスはリンクそのものから読み取るため、何も開かず、リクエストも行いません。だから速く、プライバシーも守られます。
+          Google（<code>/url?q=</code>）、Bing（<code>/ck/a</code>）、DuckDuckGo、Facebook と Instagram
+          の外部リンク、YouTube、LinkedIn、Reddit のリダイレクト、Outlook Safe Links、Slack、Steam、VK
+          に対応しています。実際のアドレスは、リンクを開かずにリンクそのものから読み取ります。だから速く、プライバシーも守られます。
         </p>
         <p>
           CSV では、<code>url</code> 列に実際のアドレスが入り、<code>original_url</code>
@@ -217,10 +216,8 @@
         <h2>できないこと</h2>
         <ul>
           <li>
-            bit.ly や t.co
-            のような<b>短縮リンク</b>は、飛び先を自社のサーバーに保持しています。それを知るにはリンクを開く必要があり、Link
-            Extractor はネットワークリクエストを行わないため、そのままになります。それには URL
-            展開ツールを使ってください。
+            bit.ly や t.co のような<b>短縮リンク</b>は、飛び先を自社のサーバーに保持しています。それを知るにはリンクを開く必要がありますが、Link Extractor
+            はリンクを開かないため、そのままになります。それには URL 展開ツールを使ってください。
           </li>
           <li>
             <b>Google の検索結果には、実際のアドレスを隠しているものがあります。</b
