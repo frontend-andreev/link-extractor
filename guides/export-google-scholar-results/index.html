@@ -68,6 +68,12 @@
               {
                 "@type": "ListItem",
                 "position": 2,
+                "name": "Guides",
+                "item": "https://link-extractor.com/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
                 "name": "How to export Google Scholar search results to Excel",
                 "item": "https://link-extractor.com/guides/export-google-scholar-results/"
               }
@@ -96,7 +102,7 @@
     data-posthog-host="https://us.i.posthog.com"
   >
     <header class="hero guide-hero">
-      <p class="crumbs"><a href="../../">Link Extractor</a> · Guides</p>
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guides</a></p>
       <h1>How to export Google Scholar search results to Excel</h1>
       <a
         class="cta"
@@ -177,7 +183,8 @@
           </li>
           <li>
             Open <b>Filters &amp; settings</b> and choose <b>External</b> under <b>Leads to</b>.
-            Links that stay inside Google disappear, and what's left is mostly papers and PDFs.
+            Links that stay inside Google disappear, and what's left is mostly papers and their free
+            copies.
           </li>
           <li>Open the menu next to <b>Copy URLs</b> and choose <b>Table for Excel</b>.</li>
           <li>Paste into Excel or Google Sheets.</li>
@@ -190,11 +197,11 @@
         <p>You'll want to tidy up two things:</p>
         <ul>
           <li>
-            <b>PDF links.</b> When Scholar shows a free copy to the right of a result, that link
-            gets its own row with a text like "[PDF] arxiv.org". To drop those rows, filter the
-            <code>text</code> column in Excel. If the title and the free copy point to the same
-            address, there is one row for both, and it may carry the "[PDF]" label instead of the
-            title.
+            <b>Free copies.</b> When Scholar shows a free copy to the right of a result, that link
+            gets its own row with a text like "[PDF] arxiv.org" or "[HTML] …". Some results also add
+            a "View as HTML" link. To drop those rows, filter the <code>text</code> column in Excel.
+            If the title and the free copy point to the same address, there is one row for both, and
+            it may carry the "[PDF]" label instead of the title.
           </li>
           <li>
             <b>Google Books.</b> A result that leads to books.google.com counts as internal when
@@ -212,9 +219,9 @@
         </p>
         <p>
           Go through the pages yourself: copy page 1 as a table, paste it, click <b>Next</b> and do
-          the same again. The panel normally picks up the new page on its own. If it still shows the
-          old links, click <b>Refresh</b>. Check that <b>External</b> is still on before you copy.
-          In Excel, paste each page under the last one and delete the repeated header row.
+          the same again. Before you copy, make sure the panel lists the new page: if it still shows
+          the old links, click <b>Refresh</b>. Check that <b>External</b> is still on, too. In
+          Excel, paste each page under the last one and delete the repeated header row.
         </p>
         <p>That's fine for a few pages. For several hundred results, use Publish or Perish.</p>
 
@@ -260,7 +267,7 @@
           Stop there. The check usually means too many requests in a short time, from you or from
           someone else on the same university network. Answer it yourself, take a break and carry on
           more slowly. Don't look for a tool that gets around it: Google says it doesn't offer bulk
-          access to Scholar, and a block on a shared network affects everyone on it.
+          access to Scholar.
         </p>
 
         <h2>Questions</h2>
@@ -283,6 +290,24 @@
           results to Excel</a> and <a href="../copy-hyperlinks-from-website-to-excel/">copy
           hyperlinks from a website to Excel</a>.
         </p>
+
+        <section class="sources">
+          <h2>Sources</h2>
+          <ul>
+            <li>
+              <a href="https://scholar.google.com/intl/en/scholar/help.html">Google Scholar Search
+              Help</a>
+            </li>
+            <li>
+              <a href="https://harzing.com/resources/publish-or-perish">Publish or Perish
+              (Harzing.com)</a>
+            </li>
+            <li>
+              <a href="https://www.zotero.org/support/adding_items_to_zotero">Adding items to Zotero
+              (Zotero)</a>
+            </li>
+          </ul>
+        </section>
       </article>
     </main>
 

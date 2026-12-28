@@ -241,6 +241,9 @@ main > .card + .card {
 .can li + li {
   margin-top: 6px;
 }
+.can + p {
+  margin-top: 12px;
+}
 .faq .guides-title {
   margin-top: 30px;
 }

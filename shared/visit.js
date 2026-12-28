@@ -11,14 +11,14 @@
  * errors are swallowed, so nothing on the page waits for it or depends on it. Silent unless all
  * of these hold:
  * - the page is on the published site (COUNTED_ORIGIN): a local copy or a file counts nothing;
- * - its address is a home page or a guide (PAGE);
+ * - its address is a home page, a list of guides or a guide (PAGE);
  * - body[data-posthog-key] and body[data-posthog-host] are set;
  * - navigator.webdriver is not true (the bug of 2026-11-02: tests sent false events);
  * - neither Do Not Track nor Global Privacy Control is on.
  *
  * Properties of every event, and no others:
  *   page_path      "/de/guides/export-links-to-csv/": no query, no hash
- *   page_type      "home" or the guide's slug
+ *   page_type      "home", "guides" (the list of guides) or the guide's slug
  *   page_language  the page's own language ("pt-BR")
  *   referrer_host  a host name only; "internal" — from another page of the site, "direct" — none,
  *                  "return" — the page was reloaded or come back to: its source is counted already
@@ -29,10 +29,10 @@
  *   site_pageview     nothing; once per load, when the page is first seen: not while prerendered
  *                     or in a background tab, not again after back/forward (bfcache)
  *   site_store_click  place: the link's data-place as it is, if plain (PLACE) — "hero" and
- *                     "bottom" on a home page, "guide_top" and "guide_text_N" on a guide
+ *                     "bottom" on a home page, "guides_top" on a list of guides, "guide_top" and "guide_text_N" on a guide
  *                     (scripts/site-languages.ts, scripts/site-guide.ts) — or, without one,
  *                     "link_N": the N-th store link of the page, from 1
- *   site_link_click   target_path: a click on a link to a home page or a guide (language links too)
+ *   site_link_click   target_path: a click on a link to such a page (PAGE; language links too)
  *   site_scroll       depth: 25, 50, 75 or 100, the deepest part of the page seen; once, when the
  *                     page is first left
  * A robot that runs JavaScript (robotName) sends none of these, but one event per load:
@@ -49,8 +49,8 @@
   /** The one address whose visits count. */
   const COUNTED_ORIGIN = 'https://link-extractor.com';
   const STORE_HOST = 'chromewebstore.google.com';
-  /** A home page or a guide, in any language; the group is the guide's slug. */
-  const PAGE = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:guides\/([a-z0-9-]+)\/)?$/;
+  /** A home page, a list of guides or a guide, in any language: "guides", then the guide's slug. */
+  const PAGE = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:(guides)\/(?:([a-z0-9-]+)\/)?)?$/;
   const UTM = ['utm_source', 'utm_medium', 'utm_campaign'];
   const UTM_VALUE = /^[A-Za-z0-9._-]{1,60}$/;
   const PLACE = /^[a-z0-9_]{1,30}$/;
@@ -226,7 +226,7 @@
   }
 
   /**
-   * @param {string} type  the guide's slug or "home"
+   * @param {string} type  page_type: "home", "guides" or the guide's slug
    * @param {string | null} robot
    */
   function start(type, robot) {
@@ -332,7 +332,7 @@
     document.removeEventListener('prerenderingchange', begin);
     document.removeEventListener('visibilitychange', begin);
     const match = PAGE.exec(plainPath(location.pathname));
-    if (match && counter()) start(match[1] ?? 'home', robot);
+    if (match && counter()) start(match[2] ?? match[1] ?? 'home', robot);
   }
   const begin = () => quietly(startWhenSeen);
 

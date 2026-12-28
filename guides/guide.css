@@ -89,6 +89,36 @@
 .guide .more {
   margin-top: 8px;
 }
+/* The optional parts of a guide: the day its facts were checked, the pages they come from. */
+.guide .checked {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.guide .sources {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.guide .sources h2 {
+  font-size: 19px;
+}
+/* The lists of guides (scripts/site-guides-index.ts): a name, a line about it. */
+.guide .guide-list {
+  padding-left: 0;
+  list-style: none;
+}
+.guide .guide-list li + li {
+  margin-top: 16px;
+}
+.guide .guide-list a {
+  font-weight: 600;
+}
+.guide .guide-list p {
+  color: var(--muted);
+  font-size: 15px;
+}
 /* Code blocks and tables of guides written by scripts/site-guide.ts. Both scroll inside their own
    box, so a long line or a wide table never widens the page on a phone. */
 .guide pre {
@@ -138,5 +168,8 @@
   }
   .guide h2 {
     font-size: 22px;
+  }
+  .guide .sources h2 {
+    font-size: 18px;
   }
 }

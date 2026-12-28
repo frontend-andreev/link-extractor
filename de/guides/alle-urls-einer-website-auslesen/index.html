@@ -68,6 +68,12 @@
               {
                 "@type": "ListItem",
                 "position": 2,
+                "name": "Anleitungen",
+                "item": "https://link-extractor.com/de/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
                 "name": "Alle URLs einer Website auslesen",
                 "item": "https://link-extractor.com/de/guides/alle-urls-einer-website-auslesen/"
               }
@@ -96,7 +102,7 @@
     data-posthog-host="https://us.i.posthog.com"
   >
     <header class="hero guide-hero">
-      <p class="crumbs"><a href="../../">Link Extractor</a> · Anleitungen</p>
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Anleitungen</a></p>
       <h1>Alle URLs einer Website auslesen</h1>
       <a
         class="cta"
@@ -108,6 +114,7 @@
 
     <main>
       <article class="card guide">
+        <p class="checked">Zuletzt geprüft: <time datetime="2026-12-28">28. Dezember 2026</time></p>
         <p class="short">
           <b>Kurz gesagt:</b> Um alle URLs einer Website auszulesen, öffnen Sie zuerst ihre Sitemap,
           meist unter <code>/sitemap.xml</code>. Darin stehen die Seiten, die der Betreiber bei
@@ -245,9 +252,9 @@
         </p>
         <p>
           Eines der bekanntesten Programme dafür ist Screaming Frog SEO Spider. Die kostenlose
-          Version crawlt bis zu 500 URLs pro Durchlauf und speichert keine Crawls. Mitgezählt werden
-          auch Bilder, Skripte und Stylesheets. 500 URLs sind also meist deutlich weniger als 500
-          Seiten.
+          Version crawlt bis zu 500 URLs pro Durchlauf und speichert keine Crawls. Die Grenze gilt
+          für URLs, nicht für Seiten: Erfasst der Crawl auch Bilder, Skripte und Stylesheets,
+          reichen 500 URLs für deutlich weniger als 500 Seiten.
         </p>
         <p>
           Bei fremden Websites gilt: langsam crawlen und die robots.txt beachten. Hunderte Anfragen
@@ -340,6 +347,32 @@
           Seite finden</a> und
           <a href="../copy-all-links-from-a-web-page/">alle Links einer Webseite kopieren</a>.
         </p>
+
+        <section class="sources">
+          <h2>Quellen</h2>
+          <ul>
+            <li>
+              <a href="https://support.google.com/webmasters/answer/7440203?hl=de">Bericht zur
+              Seitenindexierung (Search Console-Hilfe)</a>
+            </li>
+            <li>
+              <a href="https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site?hl=de">Suchoperator
+              „site:“ verwenden (Google Search Central)</a>
+            </li>
+            <li>
+              <a href="https://www.sitemaps.org/de/protocol.html">Sitemaps: Protokoll
+              (sitemaps.org)</a>
+            </li>
+            <li>
+              <a href="https://developer.chrome.com/docs/web-platform/deprecating-xslt">Removing
+              XSLT for a more secure browser (Chrome for Developers, Englisch)</a>
+            </li>
+            <li>
+              <a href="https://make.wordpress.org/core/2020/07/22/new-xml-sitemaps-functionality-in-wordpress-5-5/">New
+              XML Sitemaps Functionality in WordPress 5.5 (WordPress, Englisch)</a>
+            </li>
+          </ul>
+        </section>
       </article>
     </main>
 

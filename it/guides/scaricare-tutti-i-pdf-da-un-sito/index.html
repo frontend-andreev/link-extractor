@@ -68,6 +68,12 @@
               {
                 "@type": "ListItem",
                 "position": 2,
+                "name": "Guide",
+                "item": "https://link-extractor.com/it/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
                 "name": "Come scaricare tutti i PDF da un sito",
                 "item": "https://link-extractor.com/it/guides/scaricare-tutti-i-pdf-da-un-sito/"
               }
@@ -96,7 +102,7 @@
     data-posthog-host="https://us.i.posthog.com"
   >
     <header class="hero guide-hero">
-      <p class="crumbs"><a href="../../">Link Extractor</a> · Guide</p>
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Guide</a></p>
       <h1>Come scaricare tutti i PDF da un sito</h1>
       <a
         class="cta"
@@ -108,6 +114,7 @@
 
     <main>
       <article class="card guide">
+        <p class="checked">Verificato il <time datetime="2026-12-28">28 dicembre 2026</time></p>
         <p class="short">
           <b>Risposta breve:</b> se i PDF sono tutti su una pagina, raccogli i loro link in un
           elenco, togli quelli che non ti servono e passa l'elenco a curl, un programma già presente
@@ -268,6 +275,12 @@
             <code>verbale-2.pdf</code>.
           </li>
           <li>
+            <b><code>option --no-clobber: is unknown</code></b>: il tuo curl è precedente alla
+            versione 7.83. Installa gli aggiornamenti di Windows. Oppure togli
+            <code> --no-clobber</code> dal comando, ma allora curl sovrascrive i file con lo stesso
+            nome.
+          </li>
+          <li>
             <b><code>elenco.txt</code> non viene trovato</b>: il file è in un'altra cartella o ha un
             altro nome, per esempio <code>elenco.rtf</code> o <code>elenco.txt.txt</code>.
           </li>
@@ -294,11 +307,11 @@
           consideralo un buon punto di partenza, non l'inventario completo.
         </p>
         <p>
-          Apri Link Extractor sulla pagina dei risultati: sopra l'elenco compare la riga
-          <b>Risultati di Google</b>. Con <b>Solo risultati (N)</b> togli menu e annunci e tieni i
-          documenti. Come passare da una pagina di risultati all'altra è spiegato in
-          <a href="../export-google-search-results-to-excel/">esportare i risultati di Google in
-          Excel</a>.
+          Apri Link Extractor sulla pagina dei risultati. Se sopra l'elenco compare la riga
+          <b>Risultati di Google</b>, con <b>Solo risultati (N)</b> togli menu e annunci. Altrimenti
+          scrivi <code>.pdf</code> nel campo di ricerca. Come passare da una pagina di risultati
+          all'altra è spiegato in <a href="../export-google-search-results-to-excel/">esportare i
+          risultati di Google in Excel</a>.
         </p>
         <p>
           L'altra strada è a mano. Apri una alla volta le pagine che contengono i documenti, copia i
@@ -339,6 +352,31 @@
           <a href="../copy-links-from-selection/">copiare i link di una parte della pagina</a> e
           <a href="../copy-multiple-links-at-once/">copiare più link in una volta</a>.
         </p>
+
+        <section class="sources">
+          <h2>Fonti</h2>
+          <ul>
+            <li>
+              <a href="https://support.google.com/websearch/answer/2466433?hl=it">Perfezionare le
+              ricerche su Google (Guida di Ricerca Google)</a>
+            </li>
+            <li>
+              <a href="https://support.apple.com/it-it/guide/textedit/txtee6663a0e/mac">Creare,
+              aprire e convertire documenti in TextEdit sul Mac (Apple)</a>
+            </li>
+            <li>
+              <a href="https://curl.se/docs/manpage.html">curl: manuale (curl.se, in inglese)</a>
+            </li>
+            <li>
+              <a href="https://learn.microsoft.com/it-it/windows/curl/">curl in Windows (Microsoft
+              Learn)</a>
+            </li>
+            <li>
+              <a href="https://curl.se/windows/microsoft.html">curl in Windows 10 e 11 (curl.se, in
+              inglese)</a>
+            </li>
+          </ul>
+        </section>
       </article>
     </main>
 

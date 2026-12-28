@@ -68,6 +68,12 @@
               {
                 "@type": "ListItem",
                 "position": 2,
+                "name": "Anleitungen",
+                "item": "https://link-extractor.com/de/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
                 "name": "Alle PDF-Dateien einer Webseite auf einmal herunterladen",
                 "item": "https://link-extractor.com/de/guides/alle-pdf-dateien-herunterladen/"
               }
@@ -96,7 +102,7 @@
     data-posthog-host="https://us.i.posthog.com"
   >
     <header class="hero guide-hero">
-      <p class="crumbs"><a href="../../">Link Extractor</a> · Anleitungen</p>
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Anleitungen</a></p>
       <h1>Alle PDF-Dateien einer Webseite auf einmal herunterladen</h1>
       <a
         class="cta"
@@ -108,6 +114,7 @@
 
     <main>
       <article class="card guide">
+        <p class="checked">Zuletzt geprüft: <time datetime="2026-12-28">28. Dezember 2026</time></p>
         <p class="short">
           <b>Kurz gesagt:</b> Chrome kann nicht alle PDF-Dateien einer Webseite auf einmal
           herunterladen. In zwei Schritten geht es trotzdem: Sie sammeln die PDF-Links der Seite in
@@ -247,6 +254,11 @@
             <code>bericht-2.pdf</code>.
           </li>
           <li>
+            <b><code>option --no-clobber: is unknown</code>:</b> Ihr curl ist älter als Version
+            7.83. Installieren Sie die Windows-Updates. Oder löschen Sie <code> --no-clobber</code>
+            aus dem Befehl, dann überschreibt curl allerdings Dateien mit gleichem Namen.
+          </li>
+          <li>
             <b><code>links.txt</code> wird nicht gefunden:</b> Die Datei liegt in einem anderen
             Ordner oder heißt anders, etwa <code>links.rtf</code> oder <code>links.txt.txt</code>.
           </li>
@@ -330,6 +342,27 @@
           <a href="../copy-links-from-selection/">Links aus einem markierten Teil der Seite
           kopieren</a>.
         </p>
+
+        <section class="sources">
+          <h2>Quellen</h2>
+          <ul>
+            <li>
+              <a href="https://support.apple.com/de-de/guide/textedit/txtee6663a0e/mac">Dokumente in
+              TextEdit auf dem Mac erstellen, öffnen und konvertieren (Apple)</a>
+            </li>
+            <li>
+              <a href="https://curl.se/docs/manpage.html">curl: Handbuch (curl.se, Englisch)</a>
+            </li>
+            <li>
+              <a href="https://learn.microsoft.com/de-de/windows/curl/">curl unter Windows
+              (Microsoft Learn)</a>
+            </li>
+            <li>
+              <a href="https://curl.se/windows/microsoft.html">curl in Windows 10 und 11 (curl.se,
+              Englisch)</a>
+            </li>
+          </ul>
+        </section>
       </article>
     </main>
 

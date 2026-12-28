@@ -1,0 +1,452 @@
+<!doctype html>
+<!--
+  Written by scripts/site-languages.ts from scripts/site-guides.json and the guides
+  themselves; the texts and topics — scripts/site-guides-index.ts. Not edited by hand.
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>リンクのコピー・書き出し・分析のガイド一覧 — Link Extractor</title>
+    <meta
+      name="description"
+      content="Link Extractor のガイドをテーマ別にまとめました。ページのリンクのコピー、Excel と CSV、PDF やファイル、Google の検索結果、YouTube の再生リスト、SEO を扱います。"
+    />
+    <link rel="canonical" href="https://link-extractor.com/ja/guides/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://link-extractor.com/guides/" />
+    <link rel="alternate" hreflang="de" href="https://link-extractor.com/de/guides/" />
+    <link rel="alternate" hreflang="fr" href="https://link-extractor.com/fr/guides/" />
+    <link rel="alternate" hreflang="es" href="https://link-extractor.com/es/guides/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://link-extractor.com/pt-br/guides/" />
+    <link rel="alternate" hreflang="it" href="https://link-extractor.com/it/guides/" />
+    <link rel="alternate" hreflang="nl" href="https://link-extractor.com/nl/guides/" />
+    <link rel="alternate" hreflang="pl" href="https://link-extractor.com/pl/guides/" />
+    <link rel="alternate" hreflang="ru" href="https://link-extractor.com/ru/guides/" />
+    <link rel="alternate" hreflang="uk" href="https://link-extractor.com/uk/guides/" />
+    <link rel="alternate" hreflang="tr" href="https://link-extractor.com/tr/guides/" />
+    <link rel="alternate" hreflang="ja" href="https://link-extractor.com/ja/guides/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://link-extractor.com/zh-cn/guides/" />
+    <link rel="alternate" hreflang="x-default" href="https://link-extractor.com/guides/" />
+    <!-- /hreflang -->
+    <link rel="icon" href="../../welcome/img/icon-32.png" />
+    <link rel="stylesheet" href="../../home.css" />
+    <link rel="stylesheet" href="../../guides/guide.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Link Extractor" />
+    <meta property="og:title" content="リンクのコピー・書き出し・分析のガイド一覧" />
+    <meta
+      property="og:description"
+      content="Link Extractor のガイドをテーマ別にまとめました。ページのリンクのコピー、Excel と CSV、PDF やファイル、Google の検索結果、YouTube の再生リスト、SEO を扱います。"
+    />
+    <meta property="og:url" content="https://link-extractor.com/ja/guides/" />
+    <meta property="og:image" content="https://link-extractor.com/shared/readme-screenshot.png" />
+    <!-- jsonld -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "name": "リンクを扱うためのガイド一覧",
+            "description": "Link Extractor のガイドをテーマ別にまとめました。ページのリンクのコピー、Excel と CSV、PDF やファイル、Google の検索結果、YouTube の再生リスト、SEO を扱います。",
+            "inLanguage": "ja",
+            "url": "https://link-extractor.com/ja/guides/",
+            "datePublished": "2026-12-28",
+            "dateModified": "2026-12-28",
+            "publisher": {
+              "@id": "https://link-extractor.com/#organization"
+            },
+            "mainEntity": {
+              "@type": "ItemList",
+              "numberOfItems": 23,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "1 万件以上のリンクがある大きなページからすべてのリンクを抽出する方法",
+                  "url": "https://link-extractor.com/ja/guides/extract-links-from-large-pages/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Web ページのリンクをすべてコピーする方法",
+                  "url": "https://link-extractor.com/ja/guides/copy-all-links-from-a-web-page/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "ページの選択した部分からリンクをコピーする方法",
+                  "url": "https://link-extractor.com/ja/guides/copy-links-from-selection/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "name": "JavaScript でページ内のリンクをすべて取得する方法",
+                  "url": "https://link-extractor.com/ja/guides/get-all-links-javascript-console/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 5,
+                  "name": "リンク抽出に使える Chrome 拡張機能 6 つを比較",
+                  "url": "https://link-extractor.com/ja/guides/best-link-extractor-extensions/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 6,
+                  "name": "リンクをページの順番どおりに、テキスト付きで抽出する方法",
+                  "url": "https://link-extractor.com/ja/guides/extract-links-in-page-order/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 7,
+                  "name": "ページ内のリンクを一括コピーする方法（Chrome）",
+                  "url": "https://link-extractor.com/ja/guides/copy-multiple-links-at-once/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 8,
+                  "name": "Linkclump の代替：Chrome で複数のリンクをまとめてコピーする方法",
+                  "url": "https://link-extractor.com/ja/guides/linkclump-link-klipper-alternative/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 9,
+                  "name": "「選択箇所へのリンクをコピー」ができないときの原因と対処法",
+                  "url": "https://link-extractor.com/ja/guides/sentaku-link-copy-dekinai/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 10,
+                  "name": "ページのすべてのリンクを、Excel で開ける CSV に出力する方法",
+                  "url": "https://link-extractor.com/ja/guides/export-links-to-csv/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 11,
+                  "name": "リンクテキストと URL の組を、ページの順序のまま Excel にコピーする方法",
+                  "url": "https://link-extractor.com/ja/guides/copy-link-text-and-url/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 12,
+                  "name": "Webページのリンクを抽出してExcelに貼り付ける方法",
+                  "url": "https://link-extractor.com/ja/guides/copy-hyperlinks-from-website-to-excel/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 13,
+                  "name": "Chrome のブックマークの HTML ファイルをエクセルに変換する方法",
+                  "url": "https://link-extractor.com/ja/guides/convert-bookmarks-html-to-excel/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 14,
+                  "name": "ページからメール、電話、PDF のリンクを抽出する方法",
+                  "url": "https://link-extractor.com/ja/guides/extract-email-phone-and-file-links/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 15,
+                  "name": "Gmail や Outlook のメールからすべてのリンクを抽出する方法",
+                  "url": "https://link-extractor.com/ja/guides/extract-links-from-email/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 16,
+                  "name": "HTML ファイルからすべてのリンクをコードなしで抽出する方法",
+                  "url": "https://link-extractor.com/ja/guides/extract-links-from-html-file/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 17,
+                  "name": "ページ内の PDF を一括ダウンロードする方法（Chrome）",
+                  "url": "https://link-extractor.com/ja/guides/pdf-ikkatsu-download-chrome/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 18,
+                  "name": "Google の検索結果をコードなしで Excel に出力する方法",
+                  "url": "https://link-extractor.com/ja/guides/export-google-search-results-to-excel/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 19,
+                  "name": "YouTube の再生リストにある全動画のリンクをコピーする方法",
+                  "url": "https://link-extractor.com/ja/guides/copy-youtube-playlist-links/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 20,
+                  "name": "YouTube の再生リストを複製（コピー）する方法",
+                  "url": "https://link-extractor.com/ja/guides/youtube-saisei-list-fukusei/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 21,
+                  "name": "UTM タグを削除し、リダイレクトリンクを実際の URL に戻す方法",
+                  "url": "https://link-extractor.com/ja/guides/remove-tracking-and-redirects/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 22,
+                  "name": "ページの内部リンクと外部リンクをすべて見つける方法",
+                  "url": "https://link-extractor.com/ja/guides/find-internal-and-external-links/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 23,
+                  "name": "ページの nofollow・sponsored リンクと外部リンクを見つける方法",
+                  "url": "https://link-extractor.com/ja/guides/find-nofollow-and-outbound-links/"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Link Extractor",
+                "item": "https://link-extractor.com/ja/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "リンクを扱うためのガイド一覧",
+                "item": "https://link-extractor.com/ja/guides/"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://link-extractor.com/#organization",
+            "name": "Link Extractor",
+            "url": "https://link-extractor.com/",
+            "logo": "https://link-extractor.com/welcome/img/icon-128.png",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- /jsonld -->
+    <!-- counter -->
+    <script src="../../shared/visit.js" defer></script>
+    <!-- /counter -->
+  </head>
+  <body
+    data-posthog-key="phc_tFcMxYCCwc2YFPpFawtReMqKPrkwu38JJDbAiKkg5QWo"
+    data-posthog-host="https://us.i.posthog.com"
+  >
+    <header class="hero guide-hero">
+      <p class="crumbs"><a href="../">Link Extractor</a> · ガイド</p>
+      <h1>リンクを扱うためのガイド一覧</h1>
+      <a
+        class="cta"
+        data-place="guides_top"
+        href="https://chromewebstore.google.com/detail/jhkaajdkjhnfgllboflfppkhaaclfagg?utm_source=link-extractor.com&amp;utm_medium=website&amp;utm_campaign=guides"
+        >Chrome に追加（無料）</a
+      >
+    </header>
+
+    <main>
+      <section class="card guide">
+        <p>
+          すべてのガイドをテーマ別に並べています。リンクをコピーする、表にまとめる、うまくいかない原因を調べるなど、1 本につき 1 つの作業を説明します。拡張機能を使わずに
+          Chrome、Excel、Google だけでできる方法を紹介しているガイドも多くあります。
+        </p>
+
+        <h2>リンクのコピー</h2>
+        <ul class="guide-list">
+          <li>
+            <a href="extract-links-from-large-pages/">1 万件以上のリンクがある大きなページからすべてのリンクを抽出する方法</a>
+            <p>
+              サイトマップ、ディレクトリ、長いフィードなど、巨大なページのリンクをすべて抽出。タブを固めず、一覧を途中で切りません。上限と、ほかのツールを選ぶべき場面も解説します。
+            </p>
+          </li>
+          <li>
+            <a href="copy-all-links-from-a-web-page/">Web ページのリンクをすべてコピーする方法</a>
+            <p>
+              Chrome のコンソール、オンラインツール、拡張機能。ページ内のリンクを一括でコピーしてリストにする 3
+              つの方法と、それぞれが気づかないうちに取りこぼすリンクを比べます。無料です。
+            </p>
+          </li>
+          <li>
+            <a href="copy-links-from-selection/">ページの選択した部分からリンクをコピーする方法</a>
+            <p>ページの一部を選択して、その中のリンクだけをコピー。メニュー、フッター、広告は入らず、ページの順序どおり、リンクテキスト付き。無料の Chrome 拡張機能です。</p>
+          </li>
+          <li>
+            <a href="get-all-links-javascript-console/">JavaScript でページ内のリンクをすべて取得する方法</a>
+            <p>
+              Chrome のコンソールに貼るだけのスニペットで、ページ内のリンクを完全な URL・リンクテキスト付き、重複なしで取得。document.links
+              が見落とすリンクも解説します。
+            </p>
+          </li>
+          <li>
+            <a href="best-link-extractor-extensions/">リンク抽出に使える Chrome 拡張機能 6 つを比較</a>
+            <p>
+              ページのリンクを一括で取得できる Chrome 拡張機能 6 つを比較。価格、無料体験の上限、最終更新日、どの作業に向くかをまとめました。Link Extractor
+              のチームが書いています。
+            </p>
+          </li>
+          <li>
+            <a href="extract-links-in-page-order/">リンクをページの順番どおりに、テキスト付きで抽出する方法</a>
+            <p>
+              ページのリンクを、表示されている順番どおりに、URL の横にリンクテキストを付けて取り出します。重複は件数付きの 1
+              行にまとめます。コンソール、オンラインツール、Chrome 拡張機能を比較します。
+            </p>
+          </li>
+          <li>
+            <a href="copy-multiple-links-at-once/">ページ内のリンクを一括コピーする方法（Chrome）</a>
+            <p>
+              複数のリンク、またはページ内のすべてのリンクを一括コピーする方法。一部を選択するかページ全体を対象にして、絞り込んでコピーします。開いているタブとクリップボード履歴の方法も紹介します。
+            </p>
+          </li>
+          <li>
+            <a href="linkclump-link-klipper-alternative/">
+              Linkclump の代替：Chrome で複数のリンクをまとめてコピーする方法
+            </a>
+            <p>
+              Linkclump と Link Klipper は Chrome
+              ウェブストアから消えました。それぞれ何ができたのか、代わりに何を使えるのか、枠を描かずにページの一部からリンクをコピーする方法をまとめました。
+            </p>
+          </li>
+          <li>
+            <a href="sentaku-link-copy-dekinai/">「選択箇所へのリンクをコピー」ができないときの原因と対処法</a>
+            <p>Chrome の「選択箇所へのリンクをコピー」がグレーで押せない、メニューに出ない、リンクを開いても該当箇所に移動しないときの原因と確認手順をまとめました。</p>
+          </li>
+        </ul>
+
+        <h2>Excel・表計算</h2>
+        <ul class="guide-list">
+          <li>
+            <a href="export-links-to-csv/">ページのすべてのリンクを、Excel で開ける CSV に出力する方法</a>
+            <p>
+              Web ページのすべてのリンクを、完全な URL とリンクテキストつきで、ページの順序のまま CSV ファイルに出力。Excel で文字化けせずに開けます。Chrome
+              での手順を順番に解説します。
+            </p>
+          </li>
+          <li>
+            <a href="copy-link-text-and-url/">リンクテキストと URL の組を、ページの順序のまま Excel にコピーする方法</a>
+            <p>
+              ページのすべてのリンクを、アンカーテキストとともに、リンク 1 件につき 1 行、ページの順序で Excel や Google スプレッドシートにコピー。Excel
+              用の表、テキスト — URL、CSV から選べます。
+            </p>
+          </li>
+          <li>
+            <a href="copy-hyperlinks-from-website-to-excel/">Webページのリンクを抽出してExcelに貼り付ける方法</a>
+            <p>
+              Web ページを Excel にコピーすると、入るのはリンクのテキストで URL ではありません。完全な URL
+              とリンクテキストを別々の列に抽出する方法を、Chrome、Power Query、VBA で比べます。
+            </p>
+          </li>
+          <li>
+            <a href="convert-bookmarks-html-to-excel/">Chrome のブックマークの HTML ファイルをエクセルに変換する方法</a>
+            <p>
+              Chrome のブックマークを HTML ファイルにエクスポートし、Chrome で開いて、名前と URL が並ぶ Excel や CSV
+              の表にします。アップロードもコードも不要です。
+            </p>
+          </li>
+        </ul>
+
+        <h2>PDF・ファイル・メール</h2>
+        <ul class="guide-list">
+          <li>
+            <a href="extract-email-phone-and-file-links/">ページからメール、電話、PDF のリンクを抽出する方法</a>
+            <p>
+              Web ページの mailto、tel、ファイル（PDF、文書、アーカイブ）のリンクだけを、リンクテキストつきで取得。コピーも、Excel 用の CSV 出力もできます。
+            </p>
+          </li>
+          <li>
+            <a href="extract-links-from-email/">Gmail や Outlook のメールからすべてのリンクを抽出する方法</a>
+            <p>
+              メールのリンクをすべて、きれいな一覧か Excel 用の表に。マクロは不要です。Outlook の Safe Links は実際の URL に戻し、utm は削除。無料の
+              Chrome 拡張機能です。
+            </p>
+          </li>
+          <li>
+            <a href="extract-links-from-html-file/">HTML ファイルからすべてのリンクをコードなしで抽出する方法</a>
+            <p>
+              ローカルの HTML ファイルを Chrome で開き、すべてのリンクをテキスト付きで一覧、表、CSV
+              に。コードは不要で、ファイルをどこかにアップロードすることもありません。
+            </p>
+          </li>
+          <li>
+            <a href="pdf-ikkatsu-download-chrome/">ページ内の PDF を一括ダウンロードする方法（Chrome）</a>
+            <p>
+              ページ内の PDF を一括ダウンロードする手順です。Chrome だけで保存する方法と、PDF
+              のリンクを一覧にしてまとめて保存する方法、保存できないときの原因を説明します。
+            </p>
+          </li>
+        </ul>
+
+        <h2>Google 検索</h2>
+        <ul class="guide-list">
+          <li>
+            <a href="export-google-search-results-to-excel/">Google の検索結果をコードなしで Excel に出力する方法</a>
+            <p>
+              Google の検索結果のタイトルと URL を、順位どおりに Excel（エクセル）や CSV ファイルへ出力します。広告や google.com/url
+              のリンクは入りません。無料で、コードも不要です。
+            </p>
+          </li>
+        </ul>
+
+        <h2>YouTube</h2>
+        <ul class="guide-list">
+          <li>
+            <a href="copy-youtube-playlist-links/">YouTube の再生リストにある全動画のリンクをコピーする方法</a>
+            <p>
+              YouTube の再生リストやチャンネルにある全動画の URL を順番どおりに。最後までスクロールし、取得して、コピーか CSV でダウンロード。無料の Chrome
+              拡張機能です。
+            </p>
+          </li>
+          <li>
+            <a href="youtube-saisei-list-fukusei/">YouTube の再生リストを複製（コピー）する方法</a>
+            <p>YouTube の再生リストを複製したいときに。「保存」との違い、動画のタイトルと URL を一覧で残す方法、自分の再生リストとして作り直す手順を説明します。</p>
+          </li>
+        </ul>
+
+        <h2>SEO・リンク分析</h2>
+        <ul class="guide-list">
+          <li>
+            <a href="remove-tracking-and-redirects/">UTM タグを削除し、リダイレクトリンクを実際の URL に戻す方法</a>
+            <p>
+              ページからきれいな URL を取得。utm_source、fbclid、gclid などのトラッキング用タグを削除し、Google、Bing、Facebook
+              のリダイレクトリンクを飛び先のアドレスに置き換えます。
+            </p>
+          </li>
+          <li>
+            <a href="find-internal-and-external-links/">ページの内部リンクと外部リンクをすべて見つける方法</a>
+            <p>ページの内部リンクを確認し、外部リンク（発リンク）を見つけます。内部と外部を別々のリストにし、ドメインごとにまとめて Excel へ。Chrome で無料。</p>
+          </li>
+          <li>
+            <a href="find-nofollow-and-outbound-links/">ページの nofollow・sponsored リンクと外部リンクを見つける方法</a>
+            <p>
+              ページの nofollow・sponsored・ugc・dofollow リンクを見つけ、外部リンクを一覧にし、被リンクを確認して CSV に出力します。無料の
+              Chrome 拡張機能です。
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        <a href="../">ホーム</a> · <a href="../../privacy/">プライバシーポリシー</a> ·
+        <a href="../../feedback/">お問い合わせ</a>
+      </p>
+      <p>リンクはブラウザの外に出ません。</p>
+      <!-- languages -->
+      <p class="langs"><a href="../../guides/" hreflang="en" lang="en">English</a> · <a href="../../de/guides/" hreflang="de" lang="de">Deutsch</a> · <a href="../../fr/guides/" hreflang="fr" lang="fr">Français</a> · <a href="../../es/guides/" hreflang="es" lang="es">Español</a> · <a href="../../pt-br/guides/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="../../it/guides/" hreflang="it" lang="it">Italiano</a> · <a href="../../nl/guides/" hreflang="nl" lang="nl">Nederlands</a> · <a href="../../pl/guides/" hreflang="pl" lang="pl">Polski</a> · <a href="../../ru/guides/" hreflang="ru" lang="ru">Русский</a> · <a href="../../uk/guides/" hreflang="uk" lang="uk">Українська</a> · <a href="../../tr/guides/" hreflang="tr" lang="tr">Türkçe</a> · <span aria-current="page">日本語</span> · <a href="../../zh-cn/guides/" hreflang="zh-CN" lang="zh-CN">简体中文</a></p>
+      <!-- /languages -->
+    </footer>
+  </body>
+</html>

@@ -68,6 +68,12 @@
               {
                 "@type": "ListItem",
                 "position": 2,
+                "name": "Инструкции",
+                "item": "https://link-extractor.com/ru/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
                 "name": "Как получить все ссылки с сайта",
                 "item": "https://link-extractor.com/ru/guides/vse-ssylki-s-sajta/"
               }
@@ -96,7 +102,7 @@
     data-posthog-host="https://us.i.posthog.com"
   >
     <header class="hero guide-hero">
-      <p class="crumbs"><a href="../../">Link Extractor</a> · Инструкции</p>
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">Инструкции</a></p>
       <h1>Как получить все ссылки с сайта</h1>
       <a
         class="cta"
@@ -108,6 +114,7 @@
 
     <main>
       <article class="card guide">
+        <p class="checked">Проверено: <time datetime="2026-12-28">28 декабря 2026 г.</time></p>
         <p class="short">
           <b>Коротко:</b> все страницы сайта быстрее всего взять из sitemap.xml, его адрес обычно
           указан в robots.txt. Если карты нет или нужны все ссылки между страницами, понадобится
@@ -257,10 +264,11 @@
         </p>
         <p>
           Самый известный — Screaming Frog SEO Spider, программа для Windows, macOS и Linux.
-          Бесплатная версия обходит до 500 адресов за один запуск. Учтите, что обходит она не только
-          страницы, но и картинки, стили и скрипты, так что даже небольшой сайт может в лимит не
-          уложиться. Без лицензии недоступны и сохранение обхода, и рендеринг JavaScript. Если меню
-          сайта рисует скрипт, бесплатная версия может увидеть лишь пару ссылок.
+          Бесплатная версия обходит до 500 адресов за один запуск. Учтите, что лимит считается в
+          адресах, а не в страницах: если в обход попадают картинки, стили и скрипты, даже небольшой
+          сайт может в него не уложиться. Без лицензии недоступны и сохранение обхода, и рендеринг
+          JavaScript. Если меню сайта рисует скрипт, бесплатная версия может увидеть лишь пару
+          ссылок.
         </p>
         <p>
           Онлайн-парсеры работают так же, только на чужом сервере. Для маленького открытого сайта
@@ -309,6 +317,28 @@
           с сайта в Excel</a> и
           <a href="../copy-all-links-from-a-web-page/">как скопировать все ссылки со страницы</a>.
         </p>
+
+        <section class="sources">
+          <h2>Источники</h2>
+          <ul>
+            <li>
+              <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=ru">Как
+              создать файл Sitemap и сделать его доступным для Google (Центр Google Поиска)</a>
+            </li>
+            <li>
+              <a href="https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site?hl=ru">Как
+              использовать оператор поиска site: (Центр Google Поиска)</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/webmasters/answer/7440203?hl=ru">Отчёт об
+              индексировании страниц (Справка Search Console)</a>
+            </li>
+            <li>
+              <a href="https://make.wordpress.org/core/2020/07/22/new-xml-sitemaps-functionality-in-wordpress-5-5/">New
+              XML Sitemaps Functionality in WordPress 5.5 (WordPress, на английском)</a>
+            </li>
+          </ul>
+        </section>
       </article>
     </main>
 

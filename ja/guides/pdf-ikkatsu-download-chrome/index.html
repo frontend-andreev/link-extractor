@@ -68,6 +68,12 @@
               {
                 "@type": "ListItem",
                 "position": 2,
+                "name": "ガイド",
+                "item": "https://link-extractor.com/ja/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
                 "name": "ページ内の PDF を一括ダウンロードする方法（Chrome）",
                 "item": "https://link-extractor.com/ja/guides/pdf-ikkatsu-download-chrome/"
               }
@@ -96,7 +102,7 @@
     data-posthog-host="https://us.i.posthog.com"
   >
     <header class="hero guide-hero">
-      <p class="crumbs"><a href="../../">Link Extractor</a> · ガイド</p>
+      <p class="crumbs"><a href="../../">Link Extractor</a> · <a href="../">ガイド</a></p>
       <h1>ページ内の PDF を一括ダウンロードする方法（Chrome）</h1>
       <a
         class="cta"
@@ -108,6 +114,7 @@
 
     <main>
       <article class="card guide">
+        <p class="checked">最終確認：<time datetime="2026-12-28">2026年12月28日</time></p>
         <p class="short">
           <b>結論：</b>Chrome には、ページ内の PDF を一括ダウンロードするボタンがありません。数個なら、<b>Alt キーを押しながらリンクをクリック</b>（Mac は
           option キー）すると、PDF を開かずに次々と保存できます。何十個もあるときは、PDF のリンクだけを一覧にしてコピーし、Windows や Mac に最初から入っている
@@ -116,7 +123,7 @@
 
         <h2>数個なら Alt キーを押しながらクリック</h2>
         <p>
-          官公庁の審議会資料のように「資料1」「資料2」とリンクが並んだページでも、数が少なければこの方法で十分です。右クリックして<b>名前を付けてリンク先を保存</b>を選ぶより、1
+          官公庁の審議会資料のように「資料1」「資料2」とリンクが並んだページでも、数が少なければこの方法で十分です。右クリックして<b>リンク先を別名で保存</b>を選ぶより、1
           つあたりの手間が少なくて済みます。
         </p>
         <p>
@@ -168,7 +175,8 @@
         <p>
           どちらのコマンドも、同じ名前のファイルがあれば上書きせず、末尾に番号を付けて保存します（<code>report.pdf.1</code> のような名前になるので、あとで
           <code>.pdf</code> に直してください）。日本語のファイル名は <code>%E8%B3%87…</code>
-          のような文字列になることがあります。中身に問題はなく、どの資料かは先ほどの表で確かめられます。
+          のような文字列になることがあります。中身に問題はなく、どの資料かは先ほどの表で確かめられます。<code>option --no-clobber: is
+          unknown</code> と表示されたら curl が 7.83 より古いので、Windows を更新してください。
         </p>
 
         <h3>コマンドを使いたくない場合</h3>
@@ -217,6 +225,29 @@
           のリンクを抽出する方法</a>、<a href="../copy-hyperlinks-from-website-to-excel/">Web ページのリンクを抽出して Excel
           に貼り付ける方法</a>
         </p>
+
+        <section class="sources">
+          <h2>参考資料</h2>
+          <ul>
+            <li>
+              <a href="https://support.google.com/chrome/answer/95759?hl=ja">ファイルをダウンロードする（Google
+              Chrome ヘルプ）</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/chrome/answer/157179?hl=ja">Chrome のキーボード
+              ショートカット（Google Chrome ヘルプ）</a>
+            </li>
+            <li>
+              <a href="https://support.google.com/websearch/answer/2466433?hl=ja">Google
+              検索の結果を絞り込む（Google 検索 ヘルプ）</a>
+            </li>
+            <li>
+              <a href="https://learn.microsoft.com/ja-jp/windows/curl/">Windows での curl（Microsoft
+              Learn）</a>
+            </li>
+            <li><a href="https://curl.se/docs/manpage.html">curl のマニュアル（curl.se、英語）</a></li>
+          </ul>
+        </section>
       </article>
     </main>
 
